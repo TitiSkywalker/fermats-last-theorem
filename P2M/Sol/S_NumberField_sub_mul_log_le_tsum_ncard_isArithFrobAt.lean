@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_NumberField_sub_mul_log_le_tsum_ncard_isArithFrobAt_of_isCyclotomicExtension
+import P2M.Sol.S_NumberField_sub_mul_log_le_tsum_ncard_isArithFrobAt_of_isCyclotomicExtension
 import P2M.Util
 namespace P2MW.S_NumberField_sub_mul_log_le_tsum_ncard_isArithFrobAt
 set_option maxHeartbeats 4000000

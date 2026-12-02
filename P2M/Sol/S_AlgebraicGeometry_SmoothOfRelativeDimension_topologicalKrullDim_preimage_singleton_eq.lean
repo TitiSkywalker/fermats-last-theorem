@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_le_topologicalKrullDim
-import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_le
+import P2M.Sol.S_AlgebraicGeometry_SmoothOfRelativeDimension_le_topologicalKrullDim
+import P2M.Sol.S_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_le
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_preimage_singleton_eq
 
 set_option autoImplicit false
@@ -30,3 +31,21 @@ theorem solution
     IsHomeomorph.topologicalKrullDim_eq _ (f.fiberHomeo y).isHomeomorph
   rw [← h3]
   exact le_antisymm h2 h1
+
+end S_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_preimage_singleton_eq
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_preimage_singleton_eq.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.SmoothOfRelativeDimension.topologicalKrullDim_preimage_singleton_eq
+    {X Y : Scheme.{u}} (f : X ⟶ Y) (n : ℕ) [SmoothOfRelativeDimension n f]
+    (y : ↥Y) (hy : (f.base ⁻¹' {y}).Nonempty) :
+    topologicalKrullDim ↥(f.base ⁻¹' {y}) = n := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_preimage_singleton_eq.solution
+
+end

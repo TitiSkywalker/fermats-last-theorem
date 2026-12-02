@@ -1,6 +1,6 @@
 import Definitions.Def_CuspForm_ModPForms
 import Definitions.Def_SwdAlgebra
-import Theorems.Thm_ModularForm_exists_gamma0_coe_eq_serreDerivative
+import P2M.Sol.S_ModularForm_exists_gamma0_coe_eq_serreDerivative
 import Mathlib.NumberTheory.ModularForms.Derivative
 import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Transform
 import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.MDifferentiable

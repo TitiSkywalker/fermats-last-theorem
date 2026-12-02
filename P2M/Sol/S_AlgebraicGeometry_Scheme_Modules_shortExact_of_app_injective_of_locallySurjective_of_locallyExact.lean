@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_Hom_mono_iff_injective
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_Hom_epi_iff_locallySurjective
+import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_Hom_mono_iff_injective
+import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_Hom_epi_iff_locallySurjective
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_shortExact_of_app_injective_of_locallySurjective_of_locallyExact
 
 set_option autoImplicit false
@@ -41,3 +42,25 @@ theorem solution
       have := congr($((kernel.ι S.g).mapPresheaf.naturality (homOfLE i).op) s)
       simpa using this
     rw [h1, h2, he]
+
+end S_AlgebraicGeometry_Scheme_Modules_shortExact_of_app_injective_of_locallySurjective_of_locallyExact
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_Modules_shortExact_of_app_injective_of_locallySurjective_of_locallyExact.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
+
+theorem AlgebraicGeometry.Scheme.Modules.shortExact_of_app_injective_of_locallySurjective_of_locallyExact
+    {X : Scheme.{u}} (S : ShortComplex X.Modules)
+    (hf : ∀ U : X.Opens, Function.Injective (S.f.app U))
+    (hg : ∀ (U : X.Opens) (s : Γ(S.X₃, U)), ∀ x ∈ U, ∃ (V : X.Opens) (i : V ≤ U),
+      x ∈ V ∧ S.X₃.presheaf.map (homOfLE i).op s ∈ Set.range (S.g.app V))
+    (hfg : ∀ (U : X.Opens) (m : Γ(S.X₂, U)), S.g.app U m = 0 → ∀ x ∈ U, ∃ (V : X.Opens) (i : V ≤ U),
+      x ∈ V ∧ S.X₂.presheaf.map (homOfLE i).op m ∈ Set.range (S.f.app V)) :
+    S.ShortExact := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_Modules_shortExact_of_app_injective_of_locallySurjective_of_locallyExact.solution
+
+end

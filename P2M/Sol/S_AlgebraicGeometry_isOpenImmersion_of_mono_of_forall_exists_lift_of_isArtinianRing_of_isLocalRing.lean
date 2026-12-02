@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_Module_flat_of_maximalIdeal_rTensor_injective_of_isLocalHom
+import P2M.Sol.S_Module_flat_of_maximalIdeal_rTensor_injective_of_isLocalHom
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_isOpenImmersion_of_mono_of_forall_exists_lift_of_isArtinianRing_of_isLocalRing
 

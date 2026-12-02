@@ -4,6 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 import P2M.Util
+
 namespace P2MW.S_Matrix_specialUnitaryGroup_fin_two_eq_diag_mul_rotation_mul_diag
 
 set_option autoImplicit false
@@ -112,3 +113,19 @@ theorem solution
             !![(Real.cos b : ℂ), -(Real.sin b : ℂ); (Real.sin b : ℂ), (Real.cos b : ℂ)] *
             !![Complex.exp (c * Complex.I), 0; 0, Complex.exp (-(c * Complex.I))] := by
   exact Matrix.SU2EulerAux.main k hk
+
+end S_Matrix_specialUnitaryGroup_fin_two_eq_diag_mul_rotation_mul_diag
+end P2MW
+
+-- merged from Theorems/Thm_Matrix_specialUnitaryGroup_fin_two_eq_diag_mul_rotation_mul_diag.lean
+section
+set_option autoImplicit false
+
+theorem Matrix.specialUnitaryGroup_fin_two_eq_diag_mul_rotation_mul_diag
+    (k : Matrix (Fin 2) (Fin 2) ℂ) (hk : k ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ) :
+    ∃ a b c : ℝ,
+      k = !![Complex.exp (a * Complex.I), 0; 0, Complex.exp (-(a * Complex.I))] *
+            !![(Real.cos b : ℂ), -(Real.sin b : ℂ); (Real.sin b : ℂ), (Real.cos b : ℂ)] *
+            !![Complex.exp (c * Complex.I), 0; 0, Complex.exp (-(c * Complex.I))] := by p2m_exact_reverting @_root_.P2MW.S_Matrix_specialUnitaryGroup_fin_two_eq_diag_mul_rotation_mul_diag.solution
+
+end

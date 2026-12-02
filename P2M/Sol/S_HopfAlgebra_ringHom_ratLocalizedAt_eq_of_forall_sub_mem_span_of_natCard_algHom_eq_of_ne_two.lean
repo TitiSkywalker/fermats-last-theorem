@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_GaloisRep_Flat
 import Theorems.Thm_GaloisRep_mem_ratLocalizedAt_iff
-import Theorems.Thm_HopfAlgebra_isUnit_withConv_algHom
+import P2M.Sol.S_HopfAlgebra_isUnit_withConv_algHom
 import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
 import Theorems.Thm_HopfAlgebra_rational_separating_dense_algHom_algebraicClosure_of_forall_ringEquiv_apply_eq
 import P2M.Util

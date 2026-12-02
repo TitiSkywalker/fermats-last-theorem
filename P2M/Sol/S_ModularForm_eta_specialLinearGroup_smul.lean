@@ -2,9 +2,9 @@ import Definitions.Def_NumberTheory_DedekindSum
 import Mathlib.NumberTheory.ModularForms.Discriminant
 import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
 import Theorems.Thm_rademacher_phi_step
-import Theorems.Thm_Complex_sqrt_mul_sqrt_eq_of_re_pos
-import Theorems.Thm_ModularForm_eta_add_intCast
-import Theorems.Thm_ModularForm_eta_modular_S_smul
+import P2M.Sol.S_Complex_sqrt_mul_sqrt_eq_of_re_pos
+import P2M.Sol.S_ModularForm_eta_add_intCast
+import P2M.Sol.S_ModularForm_eta_modular_S_smul
 import P2M.Util
 namespace P2MW.S_ModularForm_eta_specialLinearGroup_smul
 

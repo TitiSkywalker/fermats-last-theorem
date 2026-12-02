@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Scheme_quotient_baseChange_of_finiteLocallyFree_of_isPullback
+import P2M.Sol.S_AlgebraicGeometry_Scheme_quotient_baseChange_of_finiteLocallyFree_of_isPullback
 import Theorems.Thm_AlgebraicGeometry_Scheme_exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_isAffineOpen_preimage_eq_of_invariant
 
 set_option autoImplicit false
@@ -176,3 +177,28 @@ theorem solution {X R Y : Scheme.{u}} (s t : R ⟶ X)
   let e : V.toScheme ≅ Y'' := IsColimit.coconePointUniqueUpToIso hcolim' hcolim''
   haveI : IsAffine Y'' := hY''
   exact IsAffine.of_isIso e.hom
+
+end S_AlgebraicGeometry_Scheme_exists_isAffineOpen_preimage_eq_of_invariant
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_exists_isAffineOpen_preimage_eq_of_invariant.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicGeometry.Scheme.exists_isAffineOpen_preimage_eq_of_invariant
+    {X R Y : Scheme.{u}} (s t : R ⟶ X)
+    [IsFinite s] [Flat s] [LocallyOfFinitePresentation s]
+    [IsFinite t] [Flat t] [LocallyOfFinitePresentation t]
+    (hmono : ∀ {T : Scheme.{u}} (a b : T ⟶ R), a ≫ s = b ≫ s → a ≫ t = b ≫ t → a = b)
+    (hequiv : ∀ T : Scheme.{u},
+      _root_.Equivalence fun x y : T ⟶ X => ∃ φ : T ⟶ R, φ ≫ s = x ∧ φ ≫ t = y)
+    (p : X ⟶ Y) (w : s ≫ p = t ≫ p)
+    [IsFinite p] [Flat p] [LocallyOfFinitePresentation p] [Surjective p]
+    (hR : IsPullback s t p p) (W : X.Opens) (hW : IsAffineOpen W) (hinv : s ⁻¹ᵁ W = t ⁻¹ᵁ W) :
+    ∃ V : Y.Opens, IsAffineOpen V ∧ p ⁻¹ᵁ V = W := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_exists_isAffineOpen_preimage_eq_of_invariant.solution
+
+end

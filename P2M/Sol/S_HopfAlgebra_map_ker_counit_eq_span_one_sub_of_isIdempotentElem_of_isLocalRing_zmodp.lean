@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_IsAdicComplete_exists_isDomain_isDiscreteValuationRing_of_ker_algebraMap_zmod_eq_span
-import Theorems.Thm_HenselianLocalRing_exists_completeOrthogonalIdempotents_forall_isLocalRing_quotient_of_moduleFinite
+import P2M.Sol.S_IsAdicComplete_exists_isDomain_isDiscreteValuationRing_of_ker_algebraMap_zmod_eq_span
+import P2M.Sol.S_HenselianLocalRing_exists_completeOrthogonalIdempotents_forall_isLocalRing_quotient_of_moduleFinite
 import P2M.Util
+
 namespace P2MW.S_HopfAlgebra_map_ker_counit_eq_span_one_sub_of_isIdempotentElem_of_isLocalRing_zmodp
 
 set_option autoImplicit false
@@ -318,3 +319,24 @@ theorem solution
   change (j : H →+* L) (b * (1 - f)) ∈ Ideal.span {1 - j f}
   rw [map_mul, map_sub, map_one]
   exact Ideal.mul_mem_left _ _ (Ideal.mem_span_singleton_self _)
+
+end S_HopfAlgebra_map_ker_counit_eq_span_one_sub_of_isIdempotentElem_of_isLocalRing_zmodp
+end P2MW
+
+-- merged from Theorems/Thm_HopfAlgebra_map_ker_counit_eq_span_one_sub_of_isIdempotentElem_of_isLocalRing_zmodp.lean
+section
+open scoped TensorProduct
+
+universe u v w
+
+theorem HopfAlgebra.map_ker_counit_eq_span_one_sub_of_isIdempotentElem_of_isLocalRing_zmodp
+    {𝓞 : Type u} [CommRing 𝓞] (p : ℕ) [Fact p.Prime] (hp : (p : 𝓞) ∈ nonZeroDivisors 𝓞)
+    [Algebra 𝓞 (ZMod p)] (hker : RingHom.ker (algebraMap 𝓞 (ZMod p)) = Ideal.span {(p : 𝓞)})
+    [IsAdicComplete (Ideal.span {(p : 𝓞)}) 𝓞]
+    (H : Type v) [CommRing H] [HopfAlgebra 𝓞 H] [Module.Finite 𝓞 H] (hred : IsReduced (ZMod p ⊗[𝓞] H))
+    (L : Type w) [CommRing L] [HopfAlgebra 𝓞 L] (j : H →ₐc[𝓞] L) (hj : Function.Injective j)
+    (f : H) (hf : IsIdempotentElem f) (hεf : Coalgebra.counit (R := 𝓞) f = 1)
+    (hloc : IsLocalRing (L ⧸ Ideal.span {1 - j f})) :
+    Ideal.map (j : H →ₐ[𝓞] L) (RingHom.ker (Bialgebra.counitAlgHom 𝓞 H)) = Ideal.span {1 - j f} := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_map_ker_counit_eq_span_one_sub_of_isIdempotentElem_of_isLocalRing_zmodp.solution
+
+end

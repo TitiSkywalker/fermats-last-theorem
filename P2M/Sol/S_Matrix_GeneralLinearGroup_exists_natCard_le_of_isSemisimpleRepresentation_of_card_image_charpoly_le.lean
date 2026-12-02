@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_Deformations_MatrixRepresentation
-import Theorems.Thm_ModularCurve_SerreImage_contains_SL2
+import P2M.Sol.S_ModularCurve_SerreImage_contains_SL2
 import P2M.Util
 namespace P2MW.S_Matrix_GeneralLinearGroup_exists_natCard_le_of_isSemisimpleRepresentation_of_card_image_charpoly_le
 

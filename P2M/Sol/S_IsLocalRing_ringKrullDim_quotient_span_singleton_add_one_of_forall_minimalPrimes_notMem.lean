@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_IsLocalRing_ringKrullDim_quotient_span_singleton_add_one_of_forall_minimalPrimes_notMem
 
 open IsLocalRing RingTheory
@@ -77,3 +78,16 @@ theorem solution
     (hx : x ∈ maximalIdeal R) (hxmin : ∀ p ∈ minimalPrimes R, x ∉ p) :
     ringKrullDim (R ⧸ Ideal.span {x}) + 1 = ringKrullDim R :=
   W2RLR.No4PatchingCore.ringKrullDim_quotient_span_singleton_succ_eq_of_forall_notMem_minimalPrimes hx hxmin
+
+end S_IsLocalRing_ringKrullDim_quotient_span_singleton_add_one_of_forall_minimalPrimes_notMem
+end P2MW
+
+-- merged from Theorems/Thm_IsLocalRing_ringKrullDim_quotient_span_singleton_add_one_of_forall_minimalPrimes_notMem.lean
+section
+open IsLocalRing
+theorem IsLocalRing.ringKrullDim_quotient_span_singleton_add_one_of_forall_minimalPrimes_notMem
+    {R : Type*} [CommRing R] [IsLocalRing R] [IsNoetherianRing R] {x : R}
+    (hx : x ∈ maximalIdeal R) (hxmin : ∀ p ∈ minimalPrimes R, x ∉ p) :
+    ringKrullDim (R ⧸ Ideal.span {x}) + 1 = ringKrullDim R := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_ringKrullDim_quotient_span_singleton_add_one_of_forall_minimalPrimes_notMem.solution
+
+end

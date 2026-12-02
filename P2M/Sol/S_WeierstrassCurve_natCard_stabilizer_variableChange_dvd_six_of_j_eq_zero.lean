@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_WeierstrassCurve_natCard_stabilizer_variableChange_eq_natCard_rootsOfUnity_six_of_j_eq_zero
+import P2M.Sol.S_WeierstrassCurve_natCard_stabilizer_variableChange_eq_natCard_rootsOfUnity_six_of_j_eq_zero
 import P2M.Util
+
 namespace P2MW.S_WeierstrassCurve_natCard_stabilizer_variableChange_dvd_six_of_j_eq_zero
 
 set_option autoImplicit false
@@ -24,3 +25,15 @@ theorem solution
   rw [WeierstrassCurve.natCard_stabilizer_variableChange_eq_natCard_rootsOfUnity_six_of_j_eq_zero
     h2 h3 E hj]
   exact WeierstrassCurve.natCard_rootsOfUnity_dvd' F 6
+
+end S_WeierstrassCurve_natCard_stabilizer_variableChange_dvd_six_of_j_eq_zero
+end P2MW
+
+-- merged from Theorems/Thm_WeierstrassCurve_natCard_stabilizer_variableChange_dvd_six_of_j_eq_zero.lean
+section
+theorem WeierstrassCurve.natCard_stabilizer_variableChange_dvd_six_of_j_eq_zero
+    {F : Type*} [Field F] (h2 : (2 : F) ≠ 0) (h3 : (3 : F) ≠ 0)
+    (E : WeierstrassCurve F) [E.IsElliptic] (hj : E.j = 0) :
+    Nat.card (MulAction.stabilizer (WeierstrassCurve.VariableChange F) E) ∣ 6 := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_natCard_stabilizer_variableChange_dvd_six_of_j_eq_zero.solution
+
+end

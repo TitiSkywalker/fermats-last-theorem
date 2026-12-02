@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Int_exists_pos_and_not_isSquare_sq_sub_mul_add_of_sq_lt_four_mul
 
 set_option autoImplicit false
@@ -29,3 +30,15 @@ theorem solution
     ∃ k : ℤ, 0 < k ^ 2 - t * k + n ∧ ¬ IsSquare (k ^ 2 - t * k + n) := by
   obtain ⟨k, h1, h2, -⟩ := U1a_8.exists_shift t n htn
   exact ⟨k, by rw [sq]; exact h1, by rw [sq]; exact h2⟩
+
+end S_Int_exists_pos_and_not_isSquare_sq_sub_mul_add_of_sq_lt_four_mul
+end P2MW
+
+-- merged from Theorems/Thm_Int_exists_pos_and_not_isSquare_sq_sub_mul_add_of_sq_lt_four_mul.lean
+section
+set_option autoImplicit false
+theorem Int.exists_pos_and_not_isSquare_sq_sub_mul_add_of_sq_lt_four_mul
+    (t n : ℤ) (htn : t ^ 2 < 4 * n) :
+    ∃ k : ℤ, 0 < k ^ 2 - t * k + n ∧ ¬ IsSquare (k ^ 2 - t * k + n) := by p2m_exact_reverting @_root_.P2MW.S_Int_exists_pos_and_not_isSquare_sq_sub_mul_add_of_sq_lt_four_mul.solution
+
+end

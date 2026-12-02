@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_Height_logHeight_algebraMap
+import P2M.Sol.S_Height_logHeight_algebraMap
 import P2M.Util
 namespace P2MW.S_Height_mulHeightBound_map_le
 

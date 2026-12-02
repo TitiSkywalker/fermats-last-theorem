@@ -1,5 +1,5 @@
 import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_Algebra_TensorProduct_algebraMap_norm_eq_prod_map_algEquiv
+import P2M.Sol.S_Algebra_TensorProduct_algebraMap_norm_eq_prod_map_algEquiv
 import P2M.Util
 namespace P2MW.S_AutomorphicForm_normString_apply_eq_one_tmul_norm_apply_of_diagonal
 

@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_DrinfeldCurve_LocalChart
-import Theorems.Thm_MvPowerSeries_mem_span_X_pow_iff_forall_coeff_eq_zero_of_degree_lt
+import P2M.Sol.S_MvPowerSeries_mem_span_X_pow_iff_forall_coeff_eq_zero_of_degree_lt
 import P2M.Util
 namespace P2MW.S_DrinfeldCurve_LocalChart_mem_of_mk_sum_C_mul_X_mem_span_sq
 

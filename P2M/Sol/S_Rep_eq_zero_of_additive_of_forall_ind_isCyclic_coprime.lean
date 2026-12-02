@@ -1,13 +1,14 @@
 import Mathlib
-import Theorems.Thm_Subgroup_exists_int_forall_finsum_ite_eq_one
-import Theorems.Thm_Subgroup_finsum_card_mul_card_fixedBy_quotient_eq_card
-import Theorems.Thm_MulAction_exists_equiv_map_smul_of_card_fixedBy_eq_of_isCyclic
+import P2M.Sol.S_Subgroup_exists_int_forall_finsum_ite_eq_one
+import P2M.Sol.S_Subgroup_finsum_card_mul_card_fixedBy_quotient_eq_card
+import P2M.Sol.S_MulAction_exists_equiv_map_smul_of_card_fixedBy_eq_of_isCyclic
 import Theorems.Thm_Rep_nonempty_res_tensor_ofMulAction_iso_of_equiv
-import Theorems.Thm_Rep_eq_of_additive_of_forall_nonempty_res_iso
+import P2M.Sol.S_Rep_eq_of_additive_of_forall_nonempty_res_iso
 import Theorems.Thm_Rep_additive_tensor_ofMulAction_sigma
 import Theorems.Thm_Rep_nonempty_ind_res_iso_tensor_ofMulAction_quotient
 import P2M.Util
 import Definitions.Def_Compat_Mathlib430
+
 namespace P2MW.S_Rep_eq_zero_of_additive_of_forall_ind_isCyclic_coprime
 
 set_option autoImplicit false
@@ -220,3 +221,22 @@ theorem solution
   have hfinal : (Nat.card G : ℤ) * ψ M = 0 := by rw [← hA, hdet, hB]
   have hG : (Nat.card G : ℤ) ≠ 0 := by exact_mod_cast Nat.card_pos.ne'
   exact (mul_eq_zero.1 hfinal).resolve_left hG
+
+end S_Rep_eq_zero_of_additive_of_forall_ind_isCyclic_coprime
+end P2MW
+
+-- merged from Theorems/Thm_Rep_eq_zero_of_additive_of_forall_ind_isCyclic_coprime.lean
+section
+set_option autoImplicit false
+open CategoryTheory
+theorem Rep.eq_zero_of_additive_of_forall_ind_isCyclic_coprime
+    {p : ℕ} [Fact p.Prime] {G : Type} [Group G] [Finite G]
+    (ψ : Rep.{0} (ZMod p) G → ℤ)
+    (hadd : ∀ (X : ShortComplex (Rep.{0} (ZMod p) G)), X.ShortExact →
+      FiniteDimensional (ZMod p) X.X₂ → ψ X.X₂ = ψ X.X₁ + ψ X.X₃)
+    (hind : ∀ (H : Subgroup G), IsCyclic H → (Nat.card H).Coprime p →
+      ∀ (N : Rep.{0} (ZMod p) ↥H), FiniteDimensional (ZMod p) N → ψ (Rep.ind H.subtype N) = 0)
+    (M : Rep.{0} (ZMod p) G) [FiniteDimensional (ZMod p) M] :
+    ψ M = 0 := by p2m_exact_reverting @_root_.P2MW.S_Rep_eq_zero_of_additive_of_forall_ind_isCyclic_coprime.solution
+
+end

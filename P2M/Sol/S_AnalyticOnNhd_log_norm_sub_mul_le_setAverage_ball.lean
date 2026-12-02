@@ -1,8 +1,9 @@
 import Mathlib
-import Theorems.Thm_AnalyticOnNhd_log_norm_sub_mul_le_circleAverage
-import Theorems.Thm_AnalyticOnNhd_integrableOn_log_norm_ball
-import Theorems.Thm_Complex_integral_ball_eq_integral_smul_intervalIntegral_circleMap
+import P2M.Sol.S_AnalyticOnNhd_log_norm_sub_mul_le_circleAverage
+import P2M.Sol.S_AnalyticOnNhd_integrableOn_log_norm_ball
+import P2M.Sol.S_Complex_integral_ball_eq_integral_smul_intervalIntegral_circleMap
 import P2M.Util
+
 namespace P2MW.S_AnalyticOnNhd_log_norm_sub_mul_le_setAverage_ball
 
 open MeasureTheory Metric Real Set
@@ -52,3 +53,16 @@ theorem solution {F : ℂ → ℂ} {g : ℂ → ℝ} {c : ℂ}
     rw [integral_sub hψi hLi, setIntegral_const, smul_eq_mul]
   rw [setAverage_eq, smul_eq_mul, le_inv_mul_iff₀ hvol0]
   linarith
+
+end S_AnalyticOnNhd_log_norm_sub_mul_le_setAverage_ball
+end P2MW
+
+-- merged from Theorems/Thm_AnalyticOnNhd_log_norm_sub_mul_le_setAverage_ball.lean
+section
+theorem AnalyticOnNhd.log_norm_sub_mul_le_setAverage_ball {F : ℂ → ℂ} {g : ℂ → ℝ} {c : ℂ}
+    {R k M : ℝ} (hF : AnalyticOnNhd ℂ F (Metric.closedBall c R)) (hc : F c ≠ 0) (hR : 0 < R)
+    (hg : ContinuousOn g (Metric.closedBall c R)) (hM : ∀ z ∈ Metric.closedBall c R, g z ≤ M)
+    (hk : 0 ≤ k) :
+    Real.log ‖F c‖ - k * M ≤ ⨍ z in Metric.ball c R, (Real.log ‖F z‖ - k * g z) := by p2m_exact_reverting @_root_.P2MW.S_AnalyticOnNhd_log_norm_sub_mul_le_setAverage_ball.solution
+
+end

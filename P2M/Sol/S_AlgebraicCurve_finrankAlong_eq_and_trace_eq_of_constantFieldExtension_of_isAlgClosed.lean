@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_AlgebraicCurve_linearIndependent_of_constantFieldExtension_of_isAlgClosed
+import P2M.Sol.S_AlgebraicCurve_linearIndependent_of_constantFieldExtension_of_isAlgClosed
 import Definitions.Def_AlgebraicCurve_Correspondence
 import Definitions.Def_AlgebraicCurve_IsCurveOver
 import P2M.Util

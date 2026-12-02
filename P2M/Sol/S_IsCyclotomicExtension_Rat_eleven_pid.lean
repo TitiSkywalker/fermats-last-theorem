@@ -6,6 +6,8 @@ import Mathlib.RingTheory.Ideal.Pointwise
 import Mathlib.RingTheory.ZMod
 import Mathlib.Tactic
 import P2M.Util
+import Mathlib
+
 namespace P2MW.S_IsCyclotomicExtension_Rat_eleven_pid
 
 p2m_open "NumberField Module NumberField.InfinitePlace Nat Real RingOfIntegers NumberField.RingOfIntegers Finset IsCyclotomicExtension.Rat Polynomial Real.Polynomial Polynomial.cyclotomic Ideal NumberField.Ideal"
@@ -178,3 +180,13 @@ p2m_reactivate "P2MW.S_IsCyclotomicExtension_Rat_eleven_pid.M3dS11"
 
 theorem solution (K : Type*) [Field K] [NumberField K] [IsCyclotomicExtension {11} ℚ K] : IsPrincipalIdealRing (𝓞 K) :=
   M3dS11.eleven_pid K
+
+end S_IsCyclotomicExtension_Rat_eleven_pid
+end P2MW
+
+-- merged from Theorems/Thm_IsCyclotomicExtension_Rat_eleven_pid.lean
+section
+open scoped NumberField
+theorem IsCyclotomicExtension.Rat.eleven_pid (K : Type*) [Field K] [NumberField K] [IsCyclotomicExtension {11} ℚ K] : IsPrincipalIdealRing (𝓞 K) := by p2m_exact_reverting @_root_.P2MW.S_IsCyclotomicExtension_Rat_eleven_pid.solution
+
+end

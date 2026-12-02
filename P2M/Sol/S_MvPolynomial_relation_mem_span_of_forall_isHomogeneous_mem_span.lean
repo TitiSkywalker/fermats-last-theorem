@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_MvPolynomial_exists_skew_eq_sum_mul_X_of_sum_mul_X_eq_zero
+import P2M.Sol.S_MvPolynomial_exists_skew_eq_sum_mul_X_of_sum_mul_X_eq_zero
 import P2M.Util
 namespace P2MW.S_MvPolynomial_relation_mem_span_of_forall_isHomogeneous_mem_span
 

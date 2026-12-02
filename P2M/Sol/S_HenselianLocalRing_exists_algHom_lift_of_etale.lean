@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_HenselianLocalRing_exists_algHom_lift_of_etale
 
 set_option autoImplicit false
@@ -113,3 +114,17 @@ theorem solution
     (φ : S →ₐ[R] IsLocalRing.ResidueField R) :
     ∃ ψ : S →ₐ[R] R, ∀ s : S, algebraMap R (IsLocalRing.ResidueField R) (ψ s) = φ s :=
   W2Port.etale_residueSection_exists_of_henselianLocalRing S φ
+
+end S_HenselianLocalRing_exists_algHom_lift_of_etale
+end P2MW
+
+-- merged from Theorems/Thm_HenselianLocalRing_exists_algHom_lift_of_etale.lean
+section
+universe u
+theorem HenselianLocalRing.exists_algHom_lift_of_etale
+    {R : Type u} [CommRing R] [HenselianLocalRing R]
+    (S : Type u) [CommRing S] [Algebra R S] [Algebra.Etale R S]
+    (φ : S →ₐ[R] IsLocalRing.ResidueField R) :
+    ∃ ψ : S →ₐ[R] R, ∀ s : S, algebraMap R (IsLocalRing.ResidueField R) (ψ s) = φ s := by p2m_exact_reverting @_root_.P2MW.S_HenselianLocalRing_exists_algHom_lift_of_etale.solution
+
+end

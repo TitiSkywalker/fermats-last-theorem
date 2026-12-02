@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_Manifold_exists_forall_eventuallyEq_const_of_meromorphicOrderAt_nonneg
+import P2M.Sol.S_Manifold_exists_forall_eventuallyEq_const_of_meromorphicOrderAt_nonneg
 import P2M.Util
 namespace P2MW.S_Manifold_exists_ne_zero_and_sum_mul_eventuallyEq_zero_of_degree_lt_card
 

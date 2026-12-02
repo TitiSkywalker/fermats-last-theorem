@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_NumberField_exists_valuationSubring_eq_localization
+import P2M.Sol.S_NumberField_exists_valuationSubring_eq_localization
 import Theorems.Thm_NumberField_existsUnique_heightOneSpectrum_forall_map_mem_iff_valuation_le_one
 import P2M.Util
+
 namespace P2MW.S_NumberField_exists_valuationSubring_forall_map_mem_iff_valuation_le_one
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 
@@ -99,3 +100,19 @@ theorem solution
     (v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers F)) :
     ∃ B : ValuationSubring (AlgebraicClosure ℚ), ∀ x : F, σ x ∈ B ↔ v.valuation F x ≤ 1 :=
   PlaceLift.main F σ v
+
+end S_NumberField_exists_valuationSubring_forall_map_mem_iff_valuation_le_one
+end P2MW
+
+-- merged from Theorems/Thm_NumberField_exists_valuationSubring_forall_map_mem_iff_valuation_le_one.lean
+section
+attribute [-instance] AlgebraicClosure.Rat.isGalois
+
+set_option autoImplicit false
+
+theorem NumberField.exists_valuationSubring_forall_map_mem_iff_valuation_le_one
+    (F : Type) [Field F] [NumberField F] (σ : F →+* AlgebraicClosure ℚ)
+    (v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers F)) :
+    ∃ B : ValuationSubring (AlgebraicClosure ℚ), ∀ x : F, σ x ∈ B ↔ v.valuation F x ≤ 1 := by p2m_exact_reverting @_root_.P2MW.S_NumberField_exists_valuationSubring_forall_map_mem_iff_valuation_le_one.solution
+
+end

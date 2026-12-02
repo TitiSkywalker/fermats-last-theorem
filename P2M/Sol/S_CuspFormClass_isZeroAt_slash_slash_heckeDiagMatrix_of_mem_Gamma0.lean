@@ -1,7 +1,7 @@
 import Definitions.Def_CohCarrier_Level
 import Definitions.Def_ModularForm_HeckeOperator
 import Mathlib.NumberTheory.ModularForms.Basic
-import Theorems.Thm_CuspFormClass_isZeroAt_slash_ratCast
+import P2M.Sol.S_CuspFormClass_isZeroAt_slash_ratCast
 import P2M.Util
 namespace P2MW.S_CuspFormClass_isZeroAt_slash_slash_heckeDiagMatrix_of_mem_Gamma0
 

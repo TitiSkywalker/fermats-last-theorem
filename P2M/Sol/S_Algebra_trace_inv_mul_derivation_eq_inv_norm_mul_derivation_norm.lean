@@ -1,10 +1,10 @@
 import Mathlib.RingTheory.Norm.Basic
 import Mathlib.RingTheory.Trace.Basic
 import Mathlib.RingTheory.Derivation.Basic
-
 import Mathlib.LinearAlgebra.Matrix.Adjugate
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import P2M.Util
+
 namespace P2MW.S_Algebra_trace_inv_mul_derivation_eq_inv_norm_mul_derivation_norm
 
 namespace O3aJacobi
@@ -191,3 +191,12 @@ end O3aJacobi
 
 theorem solution {R F F' : Type*} [CommRing R] [Field F] [Field F'] [Algebra R F] [Algebra R F'] [Algebra F F'] (d : Derivation R F F) (d' : Derivation R F' F') (hd : ∀ x : F, d' (algebraMap F F' x) = algebraMap F F' (d x)) (h : F') : Algebra.trace F F' (h⁻¹ * d' h) = (Algebra.norm F h)⁻¹ * d (Algebra.norm F h) :=
   O3aJacobi.trace_inv_mul_deriv_eq_inv_norm_mul_deriv_norm d d' hd h
+
+end S_Algebra_trace_inv_mul_derivation_eq_inv_norm_mul_derivation_norm
+end P2MW
+
+-- merged from Theorems/Thm_Algebra_trace_inv_mul_derivation_eq_inv_norm_mul_derivation_norm.lean
+section
+theorem Algebra.trace_inv_mul_derivation_eq_inv_norm_mul_derivation_norm {R F F' : Type*} [CommRing R] [Field F] [Field F'] [Algebra R F] [Algebra R F'] [Algebra F F'] (d : Derivation R F F) (d' : Derivation R F' F') (hd : ∀ x : F, d' (algebraMap F F' x) = algebraMap F F' (d x)) (h : F') : Algebra.trace F F' (h⁻¹ * d' h) = (Algebra.norm F h)⁻¹ * d (Algebra.norm F h) := by p2m_exact_reverting @_root_.P2MW.S_Algebra_trace_inv_mul_derivation_eq_inv_norm_mul_derivation_norm.solution
+
+end

@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Smooth_isDomain_and_isIntegrallyClosed_stalk_of_isDiscreteValuationRing
-import Theorems.Thm_AlgebraicGeometry_isOpen_irreducibleComponent_of_isDomain_stalk
+import P2M.Sol.S_AlgebraicGeometry_Smooth_isDomain_and_isIntegrallyClosed_stalk_of_isDiscreteValuationRing
+import P2M.Sol.S_AlgebraicGeometry_isOpen_irreducibleComponent_of_isDomain_stalk
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_isIntegral_of_smooth_of_isPreconnected_genericFibre
 
 set_option autoImplicit false
@@ -92,3 +93,25 @@ theorem solution
   haveI : IrreducibleSpace G := IrreducibleSpace.mk ⟨x⟩
 
   exact isIntegral_of_irreducibleSpace_of_isReduced G
+
+end S_AlgebraicGeometry_isIntegral_of_smooth_of_isPreconnected_genericFibre
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_isIntegral_of_smooth_of_isPreconnected_genericFibre.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry Opposite
+
+theorem AlgebraicGeometry.isIntegral_of_smooth_of_isPreconnected_genericFibre
+    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
+    (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
+    {G : Scheme.{u}} (g : G ⟶ Spec (CommRingCat.of R)) [Smooth g] [QuasiCompact g]
+    [Nonempty ↑(pullback g (Spec.map (CommRingCat.ofHom (algebraMap R K))))]
+    (hconn : _root_.IsPreconnected
+      (Set.univ : Set ↑(pullback g (Spec.map (CommRingCat.ofHom (algebraMap R K)))))) :
+    IsIntegral G := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_isIntegral_of_smooth_of_isPreconnected_genericFibre.solution
+
+end

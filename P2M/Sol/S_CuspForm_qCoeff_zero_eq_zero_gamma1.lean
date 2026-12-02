@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_CongruenceSubgroup_isCusp_infty_gamma1_mapGL
+import P2M.Sol.S_CongruenceSubgroup_isCusp_infty_gamma1_mapGL
 import P2M.Util
 namespace P2MW.S_CuspForm_qCoeff_zero_eq_zero_gamma1
 

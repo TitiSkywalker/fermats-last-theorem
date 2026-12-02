@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AddCommGroup_exists_mem_torsionBy_smul_eq_of_card_torsionBy
 
 set_option autoImplicit false
@@ -102,3 +103,18 @@ theorem solution (ℓ : ℕ) [Fact ℓ.Prime] {M : Type*} [AddCommGroup M] (r m 
   obtain ⟨⟨y, hy⟩, hyx⟩ := P2mLwS.mulL_surjective ℓ m r (Fact.out : ℓ.Prime).pos (hcard 1 h1)
     (hcard m hm) (hcard (m + 1) le_rfl) ⟨x, hx⟩
   exact ⟨y, hy, Subtype.ext_iff.1 hyx⟩
+
+end S_AddCommGroup_exists_mem_torsionBy_smul_eq_of_card_torsionBy
+end P2MW
+
+-- merged from Theorems/Thm_AddCommGroup_exists_mem_torsionBy_smul_eq_of_card_torsionBy.lean
+section
+set_option autoImplicit false
+
+theorem AddCommGroup.exists_mem_torsionBy_smul_eq_of_card_torsionBy (ℓ : ℕ) [Fact ℓ.Prime]
+    {M : Type*} [AddCommGroup M] (r m : ℕ)
+    (hcard : ∀ j ≤ m + 1, Nat.card (Submodule.torsionBy ℤ M ((ℓ ^ j : ℕ) : ℤ)) = (ℓ ^ j) ^ r)
+    (x : M) (hx : x ∈ Submodule.torsionBy ℤ M ((ℓ ^ m : ℕ) : ℤ)) :
+    ∃ y ∈ Submodule.torsionBy ℤ M ((ℓ ^ (m + 1) : ℕ) : ℤ), ℓ • y = x := by p2m_exact_reverting @_root_.P2MW.S_AddCommGroup_exists_mem_torsionBy_smul_eq_of_card_torsionBy.solution
+
+end

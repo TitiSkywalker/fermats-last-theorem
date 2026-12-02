@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_quasiCompact_and_isSeparated_of_isPullback_of_faithfullyFlat
 
 set_option autoImplicit false
@@ -37,3 +38,24 @@ theorem solution
       MorphismProperty.of_isPullback_of_descendsAlong (P := MorphismProperty.diagonal @UniversallyClosed)
         (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact) hc.flip hQ hP
     exact ⟨IsClosedImmersion.of_isPreimmersion _ (pullback.diagonal f).isClosedMap.isClosed_range⟩
+
+end S_AlgebraicGeometry_quasiCompact_and_isSeparated_of_isPullback_of_faithfullyFlat
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_quasiCompact_and_isSeparated_of_isPullback_of_faithfullyFlat.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open scoped TensorProduct
+
+theorem AlgebraicGeometry.quasiCompact_and_isSeparated_of_isPullback_of_faithfullyFlat
+    {S : Type u} [CommRing S] (S' : Type u) [CommRing S'] [Algebra S S'] [Module.FaithfullyFlat S S']
+    {X X' : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of S)) (f' : X' ⟶ Spec (CommRingCat.of S')) (c : X' ⟶ X)
+    (hc : IsPullback c f' f (Spec.map (CommRingCat.ofHom (algebraMap S S'))))
+    [QuasiCompact f'] [IsSeparated f'] :
+    QuasiCompact f ∧ IsSeparated f := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_quasiCompact_and_isSeparated_of_isPullback_of_faithfullyFlat.solution
+
+end

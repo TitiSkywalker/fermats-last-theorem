@@ -1,8 +1,9 @@
 import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_Hom_mono_iff_injective
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_app_eq_of_exact_of_app_eq_zero
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_shortExact_of_app_injective_of_locallySurjective_of_locallyExact
+import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_Hom_mono_iff_injective
+import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_exists_app_eq_of_exact_of_app_eq_zero
+import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_shortExact_of_app_injective_of_locallySurjective_of_locallyExact
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_shortExact_map_pushforward_of_forall_exists_surjective_app
 
 set_option autoImplicit false
@@ -52,3 +53,22 @@ theorem solution
       Function.Surjective (S.g.app (π ⁻¹ᵁ V))) :
     (S.map (Scheme.Modules.pushforward π)).ShortExact :=
   AlgebraicGeometry.Scheme.Modules.PushSES.shortExact π S hS hsurj
+
+end S_AlgebraicGeometry_Scheme_Modules_shortExact_map_pushforward_of_forall_exists_surjective_app
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_Modules_shortExact_map_pushforward_of_forall_exists_surjective_app.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
+
+theorem AlgebraicGeometry.Scheme.Modules.shortExact_map_pushforward_of_forall_exists_surjective_app
+    {X T : Scheme.{u}} (π : X ⟶ T) (S : ShortComplex X.Modules) (hS : S.ShortExact)
+    (hsurj : ∀ (U : T.Opens), ∀ y ∈ U, ∃ V : T.Opens, y ∈ V ∧ V ≤ U ∧
+      Function.Surjective (S.g.app (π ⁻¹ᵁ V))) :
+    (S.map (Scheme.Modules.pushforward π)).ShortExact := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_Modules_shortExact_map_pushforward_of_forall_exists_surjective_app.solution
+
+end

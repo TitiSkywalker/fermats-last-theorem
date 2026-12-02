@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_Ideal_height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType
-import Theorems.Thm_AlgebraicGeometry_topologicalKrullDim_eq_ringKrullDim_of_isAffineOpen_of_isIntegral
+import P2M.Sol.S_Ideal_height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType
+import P2M.Sol.S_AlgebraicGeometry_topologicalKrullDim_eq_ringKrullDim_of_isAffineOpen_of_isIntegral
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_ringKrullDim_stalk_add_topologicalKrullDim_closure_of_isIntegral
 
 set_option autoImplicit false
@@ -247,3 +248,22 @@ theorem solution
     ringKrullDim (X.presheaf.stalk x) + topologicalKrullDim ↥(closure ({x} : Set X)) =
       topologicalKrullDim X :=
   AlgebraicGeometry.CodimFormula.main f x
+
+end S_AlgebraicGeometry_ringKrullDim_stalk_add_topologicalKrullDim_closure_of_isIntegral
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_ringKrullDim_stalk_add_topologicalKrullDim_closure_of_isIntegral.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicGeometry.ringKrullDim_stalk_add_topologicalKrullDim_closure_of_isIntegral
+    {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
+    [IsIntegral X] [LocallyOfFiniteType f] (x : X) :
+    ringKrullDim (X.presheaf.stalk x) + topologicalKrullDim ↥(closure ({x} : Set X)) =
+      topologicalKrullDim X := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_ringKrullDim_stalk_add_topologicalKrullDim_closure_of_isIntegral.solution
+
+end

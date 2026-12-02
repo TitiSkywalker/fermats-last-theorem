@@ -1,6 +1,7 @@
 import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.Data.Set.Card
 import P2M.Util
+
 namespace P2MW.S_FrobeniusDensity_ncard_conj_gen_ne_zero_iff
 
 set_option autoImplicit false
@@ -15,3 +16,15 @@ theorem solution {G : Type*} [Group G] [Finite G] (σ τ : G) :
   · rintro ⟨k, hk, hconj⟩
     obtain ⟨g, hg⟩ := isConj_iff.mp hconj
     exact Set.ncard_ne_zero_of_mem (a := g) ⟨k, hk, hg⟩ (Set.toFinite _)
+
+end S_FrobeniusDensity_ncard_conj_gen_ne_zero_iff
+end P2MW
+
+-- merged from Theorems/Thm_FrobeniusDensity_ncard_conj_gen_ne_zero_iff.lean
+section
+theorem FrobeniusDensity.ncard_conj_gen_ne_zero_iff {G : Type*} [Group G] [Finite G]
+    (σ τ : G) :
+    {g : G | ∃ k : ℕ, k.Coprime (orderOf σ) ∧ g * σ ^ k * g⁻¹ = τ}.ncard ≠ 0
+      ↔ ∃ k : ℕ, k.Coprime (orderOf σ) ∧ IsConj (σ ^ k) τ := by p2m_exact_reverting @_root_.P2MW.S_FrobeniusDensity_ncard_conj_gen_ne_zero_iff.solution
+
+end

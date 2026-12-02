@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_LaurentCoeff
-import Theorems.Thm_LinearIndependent_exists_det_submatrix_ne_zero
+import P2M.Sol.S_LinearIndependent_exists_det_submatrix_ne_zero
 import P2M.Util
 namespace P2MW.S_ModularCurve_linearIndependent_coeffMap
 

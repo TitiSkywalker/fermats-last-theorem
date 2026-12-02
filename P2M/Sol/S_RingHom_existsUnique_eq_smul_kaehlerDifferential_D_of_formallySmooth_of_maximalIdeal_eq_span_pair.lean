@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_RingHom_existsUnique_eq_smul_kaehlerDifferential_D_of_formallySmooth_of_maximalIdeal_eq_span_pair
 
 set_option autoImplicit false
@@ -108,3 +109,24 @@ theorem solution
   refine ⟨s, hs, fun s' hs' => ?_⟩
   have : (s' - s) • dt = 0 := by rw [sub_smul, ← hs, ← hs', sub_self]
   exact sub_eq_zero.mp (hinj _ this)
+
+end S_RingHom_existsUnique_eq_smul_kaehlerDifferential_D_of_formallySmooth_of_maximalIdeal_eq_span_pair
+end P2MW
+
+-- merged from Theorems/Thm_RingHom_existsUnique_eq_smul_kaehlerDifferential_D_of_formallySmooth_of_maximalIdeal_eq_span_pair.lean
+section
+set_option autoImplicit false
+
+open IsLocalRing
+
+theorem RingHom.existsUnique_eq_smul_kaehlerDifferential_D_of_formallySmooth_of_maximalIdeal_eq_span_pair
+    {A : Type} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
+    (ϖ : A) (hϖ : maximalIdeal A = Ideal.span {ϖ})
+    {S : Type} [CommRing S] [IsDomain S] [IsLocalRing S]
+    (i : A →+* S) (hi : i.FormallySmooth) (hif : i.EssFiniteType)
+    (hres : Function.Surjective ((IsLocalRing.residue S).comp i))
+    (t : S) (hm : maximalIdeal S = Ideal.span {i ϖ, t}) (ht : t ∉ Ideal.span {i ϖ}) :
+    letI : Algebra A S := i.toAlgebra
+    ∀ ω : KaehlerDifferential A S, ∃! s : S, ω = s • KaehlerDifferential.D A S t := by p2m_exact_reverting @_root_.P2MW.S_RingHom_existsUnique_eq_smul_kaehlerDifferential_D_of_formallySmooth_of_maximalIdeal_eq_span_pair.solution
+
+end

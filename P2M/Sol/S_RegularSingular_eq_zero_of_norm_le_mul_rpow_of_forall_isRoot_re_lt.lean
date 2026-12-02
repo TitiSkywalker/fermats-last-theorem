@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_RegularSingular_eq_zero_of_norm_le_mul_rpow_of_mul_lt
+import P2M.Sol.S_RegularSingular_eq_zero_of_norm_le_mul_rpow_of_mul_lt
 import P2M.Util
 namespace P2MW.S_RegularSingular_eq_zero_of_norm_le_mul_rpow_of_forall_isRoot_re_lt
 

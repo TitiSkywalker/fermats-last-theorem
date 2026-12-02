@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_Algebra_Etale_of_formallyUnramified_of_isStandardSmoothOfRelativeDimension
+import P2M.Sol.S_Algebra_Etale_of_formallyUnramified_of_isStandardSmoothOfRelativeDimension
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_exists_etale_opensInclusion_comp_of_formallyUnramified_stalkMap_of_smoothOfRelativeDimension
 
 set_option autoImplicit false
@@ -139,3 +140,23 @@ theorem solution
       (arrowResLEAppIso φ U₂ (X.basicOpen t) e₄)).mpr hEt
   rw [← Scheme.Hom.resLE_comp_ι φ e₄]
   infer_instance
+
+end S_AlgebraicGeometry_exists_etale_opensInclusion_comp_of_formallyUnramified_stalkMap_of_smoothOfRelativeDimension
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_exists_etale_opensInclusion_comp_of_formallyUnramified_stalkMap_of_smoothOfRelativeDimension.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.exists_etale_opensInclusion_comp_of_formallyUnramified_stalkMap_of_smoothOfRelativeDimension
+    {k : Type u} [Field k] {X Y : Scheme.{u}} (n : ℕ)
+    (fX : X ⟶ Spec (CommRingCat.of k)) (fY : Y ⟶ Spec (CommRingCat.of k))
+    [SmoothOfRelativeDimension n fX] [SmoothOfRelativeDimension n fY]
+    (φ : X ⟶ Y) (hφ : φ ≫ fY = fX) (x : X) (hx : (φ.stalkMap x).hom.FormallyUnramified) :
+    ∃ U : X.Opens, x ∈ U ∧ Etale (U.ι ≫ φ) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_exists_etale_opensInclusion_comp_of_formallyUnramified_stalkMap_of_smoothOfRelativeDimension.solution
+
+end

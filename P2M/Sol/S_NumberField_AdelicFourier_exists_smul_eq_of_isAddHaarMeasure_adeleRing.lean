@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_NumberField_AdelicHaar
 import Definitions.Def_Mathlib_LinearAlgebra_Countable
 import P2M.Util
+
 namespace P2MW.S_NumberField_AdelicFourier_exists_smul_eq_of_isAddHaarMeasure_adeleRing
 
 set_option Elab.async false
@@ -171,3 +172,18 @@ theorem solution (F : Type) [Field F] [NumberField F]
   first
     | exact NumberField.AdelicFourier.exists_smul_eq_of_isAddHaarMeasure_adeleRing_impl F μ ν
     | (apply NumberField.AdelicFourier.exists_smul_eq_of_isAddHaarMeasure_adeleRing_impl <;> assumption)
+
+end S_NumberField_AdelicFourier_exists_smul_eq_of_isAddHaarMeasure_adeleRing
+end P2MW
+
+-- merged from Theorems/Thm_NumberField_AdelicFourier_exists_smul_eq_of_isAddHaarMeasure_adeleRing.lean
+section
+attribute [-instance] instCountableOfNumberField_definitions
+
+open NumberField
+theorem NumberField.AdelicFourier.exists_smul_eq_of_isAddHaarMeasure_adeleRing (F : Type) [Field F] [NumberField F]
+    [MeasurableSpace (AdeleRing (𝓞 F) F)] [BorelSpace (AdeleRing (𝓞 F) F)]
+    (μ ν : MeasureTheory.Measure (AdeleRing (𝓞 F) F)) [μ.IsAddHaarMeasure] [ν.IsAddHaarMeasure] :
+    ∃ c : NNReal, 0 < c ∧ μ = c • ν := by p2m_exact_reverting @_root_.P2MW.S_NumberField_AdelicFourier_exists_smul_eq_of_isAddHaarMeasure_adeleRing.solution
+
+end

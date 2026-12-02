@@ -2,6 +2,8 @@ import Mathlib.FieldTheory.KrullTopology
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import Definitions.Def_FieldTheory_RatAlgClosureGalois
 import P2M.Util
+import Mathlib.FieldTheory.IsAlgClosed.Basic
+
 namespace P2MW.S_MonoidHom_isOpen_ker_of_cycloCharSpec
 
 set_option autoImplicit false
@@ -33,3 +35,18 @@ theorem solution (m : ℕ) [NeZero m]
   exact Subgroup.isOpen_of_openSubgroup _
     (U := ⟨_, stabilizer_isOpen_of_isIntegral (K := ℚ) (L := AlgebraicClosure ℚ) ζ⟩) hsub
 
+end S_MonoidHom_isOpen_ker_of_cycloCharSpec
+end P2MW
+
+-- merged from Theorems/Thm_MonoidHom_isOpen_ker_of_cycloCharSpec.lean
+section
+set_option autoImplicit false
+
+theorem MonoidHom.isOpen_ker_of_cycloCharSpec (m : ℕ) [NeZero m]
+    (cyc : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) →* (ZMod m)ˣ)
+    (hcyc : ∀ (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (μ : AlgebraicClosure ℚ),
+      μ ^ m = 1 → σ μ = μ ^ ((cyc σ : ZMod m)).val) :
+    IsOpen ((cyc.ker : Subgroup (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)) :
+      Set (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)) := by p2m_exact_reverting @_root_.P2MW.S_MonoidHom_isOpen_ker_of_cycloCharSpec.solution
+
+end

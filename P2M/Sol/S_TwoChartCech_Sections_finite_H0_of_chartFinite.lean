@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_TwoChartCech
 import Theorems.Thm_TwoChartCech_Sections_finite_H1_of_chartFinite
-import Theorems.Thm_TwoChartCech_kerMap_injective_of_H0_eq_zero
+import P2M.Sol.S_TwoChartCech_kerMap_injective_of_H0_eq_zero
 import P2M.Util
 namespace P2MW.S_TwoChartCech_Sections_finite_H0_of_chartFinite
 

@@ -1,5 +1,5 @@
 import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_iff_span_eq_top
-import Theorems.Thm_BrauerNesbitt_exists_linearEquiv_of_span_range_eq_top_of_trace_eq
+import P2M.Sol.S_BrauerNesbitt_exists_linearEquiv_of_span_range_eq_top_of_trace_eq
 import Definitions.Def_GaloisRep_ResidualEquiv
 import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.Algebra.Algebra.Rat

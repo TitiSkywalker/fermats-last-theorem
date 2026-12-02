@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Complex_integrableOn_ball_iff_integrableOn_smul_circleMap
 
 open MeasureTheory Metric Real Set
@@ -79,3 +80,16 @@ theorem solution {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (f : ℂ
     IntegrableOn, Measure.restrict_restrict (measurableSet_Ioo.prod measurableSet_Ioo),
     inter_eq_left.mpr (Ioo_prod_Ioo_subset_polarCoord_target R)]
   rfl
+
+end S_Complex_integrableOn_ball_iff_integrableOn_smul_circleMap
+end P2MW
+
+-- merged from Theorems/Thm_Complex_integrableOn_ball_iff_integrableOn_smul_circleMap.lean
+section
+theorem Complex.integrableOn_ball_iff_integrableOn_smul_circleMap {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] (f : ℂ → E) (c : ℂ) (R : ℝ) :
+    MeasureTheory.IntegrableOn f (Metric.ball c R) ↔
+      MeasureTheory.IntegrableOn (fun p : ℝ × ℝ ↦ p.1 • f (circleMap c p.1 p.2))
+        (Set.Ioo 0 R ×ˢ Set.Ioo (-Real.pi) Real.pi) := by p2m_exact_reverting @_root_.P2MW.S_Complex_integrableOn_ball_iff_integrableOn_smul_circleMap.solution
+
+end

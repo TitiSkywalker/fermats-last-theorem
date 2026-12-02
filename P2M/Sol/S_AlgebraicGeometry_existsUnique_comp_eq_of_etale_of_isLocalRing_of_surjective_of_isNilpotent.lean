@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_existsUnique_comp_eq_of_etale_of_isLocalRing_of_surjective_of_isNilpotent
 
 set_option autoImplicit false
@@ -239,3 +240,24 @@ theorem solution
     (h : a₀ ≫ p = Spec.map (CommRingCat.ofHom π) ≫ Q) :
     ∃! Q' : Spec (CommRingCat.of B) ⟶ X, Q' ≫ p = Q ∧ Spec.map (CommRingCat.ofHom π) ≫ Q' = a₀ := by
   exact TanLift10.main_of_section (fun q _ π hπ hker a ha => TanLift8.existsUnique_section q π hπ hker a ha) p π hπ hker Q a₀ h
+
+end S_AlgebraicGeometry_existsUnique_comp_eq_of_etale_of_isLocalRing_of_surjective_of_isNilpotent
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_existsUnique_comp_eq_of_etale_of_isLocalRing_of_surjective_of_isNilpotent.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.existsUnique_comp_eq_of_etale_of_isLocalRing_of_surjective_of_isNilpotent
+    {X Y : Scheme.{u}} (p : X ⟶ Y) [Etale p]
+    {B C : Type u} [CommRing B] [IsLocalRing B] [CommRing C] [IsLocalRing C]
+    (π : B →+* C) (hπ : Function.Surjective π) (hker : IsNilpotent (RingHom.ker π))
+    (Q : Spec (CommRingCat.of B) ⟶ Y) (a₀ : Spec (CommRingCat.of C) ⟶ X)
+    (h : a₀ ≫ p = Spec.map (CommRingCat.ofHom π) ≫ Q) :
+    ∃! Q' : Spec (CommRingCat.of B) ⟶ X, Q' ≫ p = Q ∧ Spec.map (CommRingCat.ofHom π) ≫ Q' = a₀ := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_existsUnique_comp_eq_of_etale_of_isLocalRing_of_surjective_of_isNilpotent.solution
+
+end

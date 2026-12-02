@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 import Mathlib.MeasureTheory.Function.JacobianOneDim
 import P2M.Util
+
 namespace P2MW.S_LanglandsTunnell_integrableOn_and_integral_cpow_mul_one_add_cpow_neg_eq_betaIntegral
 
 set_option autoImplicit false
@@ -97,3 +98,19 @@ theorem solution
   · exact (integrableOn_congr_fun hcongr hs).1 (hiff.1 hgint)
   · rw [← setIntegral_congr_fun hs hcongr, ← hint, Complex.betaIntegral, intervalIntegral.integral_of_le zero_le_one,
       setIntegral_congr_set Ioo_ae_eq_Ioc]
+
+end S_LanglandsTunnell_integrableOn_and_integral_cpow_mul_one_add_cpow_neg_eq_betaIntegral
+end P2MW
+
+-- merged from Theorems/Thm_LanglandsTunnell_integrableOn_and_integral_cpow_mul_one_add_cpow_neg_eq_betaIntegral.lean
+section
+set_option autoImplicit false
+
+open MeasureTheory
+
+theorem LanglandsTunnell.integrableOn_and_integral_cpow_mul_one_add_cpow_neg_eq_betaIntegral
+    (a b : ℂ) (ha : 0 < a.re) (hb : 0 < b.re) :
+    IntegrableOn (fun q : ℝ => (q : ℂ) ^ (b - 1) * ((1 + q : ℝ) : ℂ) ^ (-(a + b))) (Set.Ioi (0 : ℝ)) ∧
+      ∫ q in Set.Ioi (0 : ℝ), (q : ℂ) ^ (b - 1) * ((1 + q : ℝ) : ℂ) ^ (-(a + b)) = Complex.betaIntegral b a := by p2m_exact_reverting @_root_.P2MW.S_LanglandsTunnell_integrableOn_and_integral_cpow_mul_one_add_cpow_neg_eq_betaIntegral.solution
+
+end

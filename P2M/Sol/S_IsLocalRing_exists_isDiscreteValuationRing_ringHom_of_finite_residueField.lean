@@ -1,10 +1,11 @@
 import Mathlib
-import Theorems.Thm_AdicCompletion_isNoetherianRing_and_exists_isLocalRing_maximalIdeal_eq_map_of_isMaximal
-import Theorems.Thm_IsLocalRing_faithfullyFlat_adicCompletion_maximalIdeal
-import Theorems.Thm_IsAdicComplete_exists_isDomain_isDiscreteValuationRing_of_span_singleton_isMaximal
-import Theorems.Thm_AdicCompletion_exists_ringHom_comp_algebraMap_eq_of_forall_exists_pow_le_comap
+import P2M.Sol.S_AdicCompletion_isNoetherianRing_and_exists_isLocalRing_maximalIdeal_eq_map_of_isMaximal
+import P2M.Sol.S_IsLocalRing_faithfullyFlat_adicCompletion_maximalIdeal
+import P2M.Sol.S_IsAdicComplete_exists_isDomain_isDiscreteValuationRing_of_span_singleton_isMaximal
+import P2M.Sol.S_AdicCompletion_exists_ringHom_comp_algebraMap_eq_of_forall_exists_pow_le_comap
 import Theorems.Thm_AdjoinRoot_exists_isLocalRing_etale_residueField_algEquiv_of_isAdicComplete
 import P2M.Util
+
 namespace P2MW.S_IsLocalRing_exists_isDiscreteValuationRing_ringHom_of_finite_residueField
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
 
@@ -173,3 +174,26 @@ theorem solution
     ext a
     simp only [σ, RingHom.comp_apply, hτof, hψι]
 
+end S_IsLocalRing_exists_isDiscreteValuationRing_ringHom_of_finite_residueField
+end P2MW
+
+-- merged from Theorems/Thm_IsLocalRing_exists_isDiscreteValuationRing_ringHom_of_finite_residueField.lean
+section
+attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
+
+set_option autoImplicit false
+
+universe u
+
+theorem IsLocalRing.exists_isDiscreteValuationRing_ringHom_of_finite_residueField
+    (A : Type u) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] (ϖ : A)
+    (hϖ : IsLocalRing.maximalIdeal A = Ideal.span {ϖ})
+    (S : Type u) [CommRing S] [IsNoetherianRing S] [IsLocalRing S]
+    [IsAdicComplete (IsLocalRing.maximalIdeal S) S] [Algebra A S] [IsLocalHom (algebraMap A S)]
+    [Finite (IsLocalRing.ResidueField S)] :
+    ∃ (W : Type u) (_ : CommRing W) (_ : IsDomain W) (_ : IsDiscreteValuationRing W)
+      (_ : IsAdicComplete (IsLocalRing.maximalIdeal W) W) (σ : A →+* W)
+      (_ : IsLocalRing.maximalIdeal W = Ideal.span {σ ϖ}) (τ : W →+* S),
+      IsLocalHom τ ∧ Function.Surjective ((IsLocalRing.residue S).comp τ) ∧ τ.comp σ = algebraMap A S := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_exists_isDiscreteValuationRing_ringHom_of_finite_residueField.solution
+
+end

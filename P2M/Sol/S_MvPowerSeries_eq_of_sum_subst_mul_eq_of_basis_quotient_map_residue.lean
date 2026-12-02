@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_MvPowerSeries_finite_flat_exists_basis_substAlgHom_of_finite_quotient
+import P2M.Sol.S_MvPowerSeries_finite_flat_exists_basis_substAlgHom_of_finite_quotient
 import P2M.Util
+
 namespace P2MW.S_MvPowerSeries_eq_of_sum_subst_mul_eq_of_basis_quotient_map_residue
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -346,3 +347,29 @@ theorem solution
     fun w hw => K2Free.eq_zero_of_sum_subst_mul_eq_zero_field (fun i => map (residue B) (ρ i))
       (fun i => by rw [constantCoeff_map, hρ0, map_zero]) (fun j => map (residue B) (b j)) β hβ w hw
   exact sub_eq_zero.mp (K2Free.eq_zero_of_sum_subst_mul_eq_zero_of_residue hρ0 b hres (c - c') h0)
+
+end S_MvPowerSeries_eq_of_sum_subst_mul_eq_of_basis_quotient_map_residue
+end P2MW
+
+-- merged from Theorems/Thm_MvPowerSeries_eq_of_sum_subst_mul_eq_of_basis_quotient_map_residue.lean
+section
+attribute [-instance] instTopologicallyFGOfFiniteType
+
+set_option autoImplicit false
+
+p2m_open "MvPowerSeries~finite_flat_exists_basis_substAlgHom_of_finite_quotient"
+
+theorem MvPowerSeries.eq_of_sum_subst_mul_eq_of_basis_quotient_map_residue
+    {B : Type} [CommRing B] [IsLocalRing B] [IsNoetherianRing B] {n d : ℕ}
+    (ρ : Fin n → MvPowerSeries (Fin n) B) (hρ0 : ∀ i, MvPowerSeries.constantCoeff (ρ i) = 0)
+    (b : Fin d → MvPowerSeries (Fin n) B)
+    (β : Module.Basis (Fin d) (IsLocalRing.ResidueField B)
+      (MvPowerSeries (Fin n) (IsLocalRing.ResidueField B) ⧸
+        Ideal.span (Set.range fun i => MvPowerSeries.map (IsLocalRing.residue B) (ρ i))))
+    (hβ : ∀ j, β j = Ideal.Quotient.mk
+      (Ideal.span (Set.range fun i => MvPowerSeries.map (IsLocalRing.residue B) (ρ i)))
+      (MvPowerSeries.map (IsLocalRing.residue B) (b j)))
+    (c c' : Fin d → MvPowerSeries (Fin n) B)
+    (h : ∑ j, MvPowerSeries.subst ρ (c j) * b j = ∑ j, MvPowerSeries.subst ρ (c' j) * b j) : c = c' := by p2m_exact_reverting @_root_.P2MW.S_MvPowerSeries_eq_of_sum_subst_mul_eq_of_basis_quotient_map_residue.solution
+
+end

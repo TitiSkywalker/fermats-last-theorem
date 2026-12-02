@@ -3,7 +3,7 @@ import Mathlib.AlgebraicGeometry.Morphisms.Affine
 import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Theorems.Thm_Module_Flat_of_flat_of_faithfullyFlat_right
+import P2M.Sol.S_Module_Flat_of_flat_of_faithfullyFlat_right
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Flat_of_comp_of_isAffineHom_of_flat_of_surjective
 

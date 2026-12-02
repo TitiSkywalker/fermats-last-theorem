@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_MvFormalGroup_BasicV2
 import Definitions.Def_MvFormalGroup_PointsV2
-import Theorems.Thm_IsAdicComplete_of_module_finite_free_span_natCast
+import P2M.Sol.S_IsAdicComplete_of_module_finite_free_span_natCast
 import P2M.Util
 namespace P2MW.S_MvFormalGroup_isCocomm_of_comul_eq_adicEval_toPowerSeries
 

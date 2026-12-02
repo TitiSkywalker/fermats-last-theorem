@@ -4,6 +4,7 @@ import Definitions.Def_PadicComplex_GaloisAction
 import Definitions.Def_GaloisRep_CompletionBridge
 import Definitions.Def_FLTPrelim_Ramification
 import P2M.Util
+
 namespace P2MW.S_PadicAlgCl_apply_eq_self_of_forall_norm_sub_lt_one_of_pow_eq_one_of_coprime
 
 set_option autoImplicit false
@@ -67,3 +68,19 @@ theorem solution
     rw [hωdef, sub_mul, inv_mul_cancel_right₀ hζ0, one_mul]
   rw [hfac, norm_mul, hζ1, mul_one, norm_sub_rev] at hlt
   exact absurd (lt_of_le_of_lt hle hlt) (lt_irrefl _)
+
+end S_PadicAlgCl_apply_eq_self_of_forall_norm_sub_lt_one_of_pow_eq_one_of_coprime
+end P2MW
+
+-- merged from Theorems/Thm_PadicAlgCl_apply_eq_self_of_forall_norm_sub_lt_one_of_pow_eq_one_of_coprime.lean
+section
+set_option autoImplicit false
+
+open scoped TensorProduct
+theorem PadicAlgCl.apply_eq_self_of_forall_norm_sub_lt_one_of_pow_eq_one_of_coprime
+    (p : ℕ) [Fact p.Prime] (σ : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p)
+    (hσ : ∀ x : PadicAlgCl p, ‖x‖ ≤ 1 → ‖σ x - x‖ < 1)
+    {m : ℕ} (hm : Nat.Coprime p m) {ζ : PadicAlgCl p} (hζ : ζ ^ m = 1) :
+    σ ζ = ζ := by p2m_exact_reverting @_root_.P2MW.S_PadicAlgCl_apply_eq_self_of_forall_norm_sub_lt_one_of_pow_eq_one_of_coprime.solution
+
+end

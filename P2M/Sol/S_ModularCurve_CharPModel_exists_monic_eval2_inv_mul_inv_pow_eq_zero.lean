@@ -4,6 +4,7 @@ import Mathlib.Algebra.Polynomial.Monic
 import Mathlib.Algebra.Polynomial.Bivariate
 import Mathlib.Algebra.BigOperators.Fin
 import P2M.Util
+
 namespace P2MW.S_ModularCurve_CharPModel_exists_monic_eval2_inv_mul_inv_pow_eq_zero
 
 open Polynomial
@@ -95,3 +96,22 @@ theorem solution {R K : Type*} [CommRing R] [Nontrivial R]
     ∃ Q : R[X][Y], Q.Monic ∧ Q.natDegree = P.natDegree ∧
       Q.eval₂ (eval₂RingHom f x⁻¹) (y * x⁻¹ ^ m) = 0 :=
   CharpS10bB.exists_monic_eval₂_inv_mul_inv_pow_eq_zero f P hP m hdeg hx y hroot
+
+end S_ModularCurve_CharPModel_exists_monic_eval2_inv_mul_inv_pow_eq_zero
+end P2MW
+
+-- merged from Theorems/Thm_ModularCurve_CharPModel_exists_monic_eval2_inv_mul_inv_pow_eq_zero.lean
+section
+set_option autoImplicit false
+
+open Polynomial
+
+open scoped Polynomial.Bivariate
+theorem ModularCurve.CharPModel.exists_monic_eval2_inv_mul_inv_pow_eq_zero {R K : Type*} [CommRing R] [Nontrivial R]
+    [Field K] (f : R →+* K) (P : R[X][Y]) (hP : P.Monic) (m : ℕ)
+    (hdeg : ∀ i < P.natDegree, (P.coeff i).natDegree ≤ m * (P.natDegree - i))
+    {x : K} (hx : x ≠ 0) (y : K) (hroot : P.eval₂ (eval₂RingHom f x) y = 0) :
+    ∃ Q : R[X][Y], Q.Monic ∧ Q.natDegree = P.natDegree ∧
+      Q.eval₂ (eval₂RingHom f x⁻¹) (y * x⁻¹ ^ m) = 0 := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_CharPModel_exists_monic_eval2_inv_mul_inv_pow_eq_zero.solution
+
+end

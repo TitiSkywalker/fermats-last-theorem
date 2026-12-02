@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Algebra_TensorProduct_nontrivial_and_forall_isIdempotentElem_of_isAlgClosed
 
 set_option autoImplicit false
@@ -140,3 +141,22 @@ theorem solution
   haveI := E160GC.isLocalRing_tensorProduct_of_isAlgClosed k R hR K
   exact ⟨inferInstance, fun e he =>
     E160GC.eq_zero_or_eq_one_of_isIdempotentElem_of_isLocalRing e he⟩
+
+end S_Algebra_TensorProduct_nontrivial_and_forall_isIdempotentElem_of_isAlgClosed
+end P2MW
+
+-- merged from Theorems/Thm_Algebra_TensorProduct_nontrivial_and_forall_isIdempotentElem_of_isAlgClosed.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct
+
+universe u
+
+theorem Algebra.TensorProduct.nontrivial_and_forall_isIdempotentElem_of_isAlgClosed
+    (k : Type u) [Field k] [IsAlgClosed k] (R : Type u) [CommRing R] [Algebra k R]
+    [Module.Finite k R] [Nontrivial R] (hR : ∀ e : R, IsIdempotentElem e → e = 0 ∨ e = 1)
+    (K : Type u) [Field K] [Algebra k K] :
+    Nontrivial (K ⊗[k] R) ∧ ∀ e : K ⊗[k] R, IsIdempotentElem e → e = 0 ∨ e = 1 := by p2m_exact_reverting @_root_.P2MW.S_Algebra_TensorProduct_nontrivial_and_forall_isIdempotentElem_of_isAlgClosed.solution
+
+end

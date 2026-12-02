@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodLattice
 import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitive
-import Theorems.Thm_CuspForm_finiteDimensional_Gamma0
+import P2M.Sol.S_CuspForm_finiteDimensional_Gamma0
 import P2M.Util
 namespace P2MW.S_ModularCurve_addSubgroupClosure_range_periodAlong_eq_top
 

@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Theorems.Thm_TwoChartCech_isLocallyConstant_fibreEulerChar
+import P2M.Sol.S_TwoChartCech_isLocallyConstant_fibreEulerChar
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_finrank_ker_sub_finrank_coker_baseChange_eq
 attribute [-simp] TwoChartCech.Mumford.dK_apply TwoChartCech.Mumford.ι0_apply TwoChartCech.Mumford.ι1_apply TwoChartCech.KerCoprod.dK_apply TwoChartCech.KerCoprod.ι1_apply TwoChartCech.KerCoprod.ι0_apply

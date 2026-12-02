@@ -1,8 +1,9 @@
 import Mathlib
-import Theorems.Thm_ModularGroup_exists_mulEquiv_freeProduct_quotient_center
-import Theorems.Thm_Monoid_CoprodI_nonempty_freeGroupBasis_fin_kuroshRank
-import Theorems.Thm_Subgroup_card_orbitRelQuotient_mul_card_eq_index
+import P2M.Sol.S_ModularGroup_exists_mulEquiv_freeProduct_quotient_center
+import P2M.Sol.S_Monoid_CoprodI_nonempty_freeGroupBasis_fin_kuroshRank
+import P2M.Sol.S_Subgroup_card_orbitRelQuotient_mul_card_eq_index
 import P2M.Util
+
 namespace P2MW.S_Matrix_SpecialLinearGroup_nonempty_freeGroupBasis_map_quotient_center_of_forall_trace_ne
 
 set_option autoImplicit false
@@ -178,3 +179,19 @@ theorem solution (Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℤ)) [Γ.Fin
     Nonempty (FreeGroupBasis (Fin (1 + Γ.index / 6))
       (Γ.map (QuotientGroup.mk' (Subgroup.center (Matrix.SpecialLinearGroup (Fin 2) ℤ))))) :=
   ModularCurve.FreeTransport.nonempty_freeGroupBasis Γ hΓ hneg
+
+end S_Matrix_SpecialLinearGroup_nonempty_freeGroupBasis_map_quotient_center_of_forall_trace_ne
+end P2MW
+
+-- merged from Theorems/Thm_Matrix_SpecialLinearGroup_nonempty_freeGroupBasis_map_quotient_center_of_forall_trace_ne.lean
+section
+set_option autoImplicit false
+theorem Matrix.SpecialLinearGroup.nonempty_freeGroupBasis_map_quotient_center_of_forall_trace_ne
+    (Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℤ)) [Γ.FiniteIndex]
+    (hneg : (-1 : Matrix.SpecialLinearGroup (Fin 2) ℤ) ∈ Γ)
+    (hΓ : ∀ γ ∈ Γ, (γ : Matrix (Fin 2) (Fin 2) ℤ).trace ≠ 0 ∧
+      (γ : Matrix (Fin 2) (Fin 2) ℤ).trace ≠ 1 ∧ (γ : Matrix (Fin 2) (Fin 2) ℤ).trace ≠ -1) :
+    Nonempty (FreeGroupBasis (Fin (1 + Γ.index / 6))
+      (Γ.map (QuotientGroup.mk' (Subgroup.center (Matrix.SpecialLinearGroup (Fin 2) ℤ))))) := by p2m_exact_reverting @_root_.P2MW.S_Matrix_SpecialLinearGroup_nonempty_freeGroupBasis_map_quotient_center_of_forall_trace_ne.solution
+
+end

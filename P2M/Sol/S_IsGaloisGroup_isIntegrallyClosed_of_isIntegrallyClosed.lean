@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_IsGaloisGroup_isIntegrallyClosed_of_isIntegrallyClosed
 
 set_option autoImplicit false
@@ -49,3 +50,17 @@ theorem solution
   refine ⟨a, ?_⟩
   have haa : a * a₂ = a₁ := hinj (by rw [map_mul, ha, hb'])
   rw [eq_div_iff hKa₂, ← map_mul, haa]
+
+end S_IsGaloisGroup_isIntegrallyClosed_of_isIntegrallyClosed
+end P2MW
+
+-- merged from Theorems/Thm_IsGaloisGroup_isIntegrallyClosed_of_isIntegrallyClosed.lean
+section
+set_option autoImplicit false
+
+theorem IsGaloisGroup.isIntegrallyClosed_of_isIntegrallyClosed
+    (G : Type*) [Group G] {A B : Type*} [CommRing A] [IsDomain A] [CommRing B] [IsDomain B]
+    [Algebra A B] [FaithfulSMul A B] [MulSemiringAction G B] [IsGaloisGroup G A B]
+    [IsIntegrallyClosed B] : IsIntegrallyClosed A := by p2m_exact_reverting @_root_.P2MW.S_IsGaloisGroup_isIntegrallyClosed_of_isIntegrallyClosed.solution
+
+end

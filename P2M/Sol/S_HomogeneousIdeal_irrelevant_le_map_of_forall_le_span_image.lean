@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_HomogeneousIdeal_irrelevant_le_map_of_forall_le_span_image
 
 set_option autoImplicit false
@@ -33,3 +34,23 @@ theorem solution
       rintro _ ⟨r, hr, rfl⟩
       exact Ideal.mem_map_of_mem _ (HomogeneousIdeal.mem_irrelevant_of_mem 𝓡 (Nat.pos_of_ne_zero h0) hr)
     exact Submodule.span_le.mpr hT hmem
+
+end S_HomogeneousIdeal_irrelevant_le_map_of_forall_le_span_image
+end P2MW
+
+-- merged from Theorems/Thm_HomogeneousIdeal_irrelevant_le_map_of_forall_le_span_image.lean
+section
+set_option autoImplicit false
+
+universe u
+
+theorem HomogeneousIdeal.irrelevant_le_map_of_forall_le_span_image
+    {S : Type u} [CommRing S] {S' : Type u} [CommRing S']
+    (R : Type u) [CommRing R] [Algebra S R] (𝓡 : ℕ → Submodule S R) [GradedAlgebra 𝓡]
+    (R' : Type u) [CommRing R'] [Algebra S' R'] (𝓡' : ℕ → Submodule S' R') [GradedAlgebra 𝓡']
+    (ϑ : R →+* R') (hϑdeg : ∀ n, ∀ x ∈ 𝓡 n, ϑ x ∈ 𝓡' n)
+    (hspan : ∀ n, 0 < n → 𝓡' n ≤ Submodule.span S' (ϑ '' (𝓡 n : Set R))) :
+    HomogeneousIdeal.irrelevant 𝓡' ≤
+      (HomogeneousIdeal.irrelevant 𝓡).map ({ ϑ with map_mem := fun h => hϑdeg _ _ h } : 𝓡 →+*ᵍ 𝓡') := by p2m_exact_reverting @_root_.P2MW.S_HomogeneousIdeal_irrelevant_le_map_of_forall_le_span_image.solution
+
+end

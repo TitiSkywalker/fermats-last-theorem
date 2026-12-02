@@ -1,8 +1,9 @@
 import Mathlib.NumberTheory.ModularForms.QExpansion
 import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 import Mathlib.RingTheory.PowerSeries.Order
-import Theorems.Thm_ModularForm_sturm_bound_of_isArithmetic
+import P2M.Sol.S_ModularForm_sturm_bound_of_isArithmetic
 import P2M.Util
+
 namespace P2MW.S_ModularForm_sturm_bound_Gamma0
 
 open UpperHalfPlane ModularForm SlashInvariantForm Matrix.SpecialLinearGroup ConjAct
@@ -23,4 +24,15 @@ theorem solution (N : ℕ) [NeZero N] {k : ℤ} (f : ModularForm (CongruenceSubg
   rw [Subgroup.relIndex_map_mapGL_W2D]
   refine lt_of_lt_of_le (by exact_mod_cast Nat.lt_succ_self _) (PowerSeries.nat_le_order _ _ fun n hn ↦ ?_)
   exact h n (by lia)
+end
+
+end S_ModularForm_sturm_bound_Gamma0
+end P2MW
+
+-- merged from Theorems/Thm_ModularForm_sturm_bound_Gamma0.lean
+section
+open UpperHalfPlane
+open scoped MatrixGroups
+theorem ModularForm.sturm_bound_Gamma0 (N : ℕ) [NeZero N] {k : ℤ} (f : ModularForm (CongruenceSubgroup.Gamma0 N) k) (h : ∀ n : ℕ, n ≤ (k * (CongruenceSubgroup.Gamma0 N).index).toNat / 12 → (qExpansion 1 f).coeff n = 0) : f = 0 := by p2m_exact_reverting @_root_.P2MW.S_ModularForm_sturm_bound_Gamma0.solution
+
 end

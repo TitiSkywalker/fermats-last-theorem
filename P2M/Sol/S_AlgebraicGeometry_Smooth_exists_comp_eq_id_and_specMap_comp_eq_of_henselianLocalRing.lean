@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_HenselianLocalRing_exists_algHom_lift_of_isSmoothAt
+import P2M.Sol.S_HenselianLocalRing_exists_algHom_lift_of_isSmoothAt
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Smooth_exists_comp_eq_id_and_specMap_comp_eq_of_henselianLocalRing
 
 set_option autoImplicit false
@@ -87,3 +88,23 @@ theorem solution
     ∃ s : Spec (CommRingCat.of R) ⟶ X, s ≫ f = 𝟙 _ ∧
       Spec.map (CommRingCat.ofHom (algebraMap R (IsLocalRing.ResidueField R))) ≫ s = x₀ :=
   HenselSmoothSection.exists_section f x₀ hx₀
+
+end S_AlgebraicGeometry_Smooth_exists_comp_eq_id_and_specMap_comp_eq_of_henselianLocalRing
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Smooth_exists_comp_eq_id_and_specMap_comp_eq_of_henselianLocalRing.lean
+section
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.Smooth.exists_comp_eq_id_and_specMap_comp_eq_of_henselianLocalRing
+    {R : Type u} [CommRing R] [HenselianLocalRing R] {X : Scheme.{u}}
+    (f : X ⟶ Spec (CommRingCat.of R)) [Smooth f]
+    (x₀ : Spec (CommRingCat.of (IsLocalRing.ResidueField R)) ⟶ X)
+    (hx₀ : x₀ ≫ f =
+      Spec.map (CommRingCat.ofHom (algebraMap R (IsLocalRing.ResidueField R)))) :
+    ∃ s : Spec (CommRingCat.of R) ⟶ X, s ≫ f = 𝟙 _ ∧
+      Spec.map (CommRingCat.ofHom (algebraMap R (IsLocalRing.ResidueField R))) ≫ s = x₀ := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Smooth_exists_comp_eq_id_and_specMap_comp_eq_of_henselianLocalRing.solution
+
+end

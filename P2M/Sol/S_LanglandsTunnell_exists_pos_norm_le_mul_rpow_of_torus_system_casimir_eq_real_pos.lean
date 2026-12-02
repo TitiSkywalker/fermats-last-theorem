@@ -5,9 +5,10 @@ import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Topology.Order.Compact
 import Mathlib
-import Theorems.Thm_LanglandsTunnell_norm_le_mul_rpow_half_sub_abs_re_near_zero_of_whittaker_ode
-import Theorems.Thm_LanglandsTunnell_norm_le_mul_rpow_near_zero_of_whittaker_ode_of_forcing
+import P2M.Sol.S_LanglandsTunnell_norm_le_mul_rpow_half_sub_abs_re_near_zero_of_whittaker_ode
+import P2M.Sol.S_LanglandsTunnell_norm_le_mul_rpow_near_zero_of_whittaker_ode_of_forcing
 import P2M.Util
+
 namespace P2MW.S_LanglandsTunnell_exists_pos_norm_le_mul_rpow_of_torus_system_casimir_eq_real_pos
 
 set_option autoImplicit false
@@ -497,3 +498,32 @@ theorem solution
     (le_max_left _ _).trans (Finset.single_le_sum (f := fun q : Fin (n + 1) => max (Cp q (Nat.le_of_lt_succ q.isLt)) 0)
       (fun q _ => le_max_right _ _) (Finset.mem_univ p))
   exact h.trans (mul_le_mul_of_nonneg_right hle (Real.rpow_nonneg hy.le _))
+
+end S_LanglandsTunnell_exists_pos_norm_le_mul_rpow_of_torus_system_casimir_eq_real_pos
+end P2MW
+
+-- merged from Theorems/Thm_LanglandsTunnell_exists_pos_norm_le_mul_rpow_of_torus_system_casimir_eq_real_pos.lean
+section
+set_option autoImplicit false
+
+open scoped Real
+
+theorem LanglandsTunnell.exists_pos_norm_le_mul_rpow_of_torus_system_casimir_eq_real_pos
+    (n : ℕ) (κ lam lam' : ℂ) (hκ : κ ≠ 0) (hlam' : lam' = lam) (hreal : lam.im = 0) (hpos : 0 < lam.re) (f : ℕ → ℝ → ℂ)
+    (hsys :
+    ∀ p : Fin (n + 1),
+      DifferentiableOn ℝ (f p) (Set.Ioi 0) ∧ DifferentiableOn ℝ (deriv (f p)) (Set.Ioi 0) ∧
+      ∀ y : ℝ, 0 < y →
+        ((y : ℂ) ^ 2 * deriv (deriv (f p)) y + (((n : ℂ) - 2 * (p : ℕ)) - 1) * (y : ℂ) * deriv (f p) y +
+            (((n : ℂ) - 2 * (p : ℕ)) * (((n : ℂ) - 2 * (p : ℕ)) - 4) / 4 + 4 * lam -
+                16 * (Real.pi : ℂ) ^ 2 * ((‖κ‖ ^ 2 : ℝ) : ℂ) * (y : ℂ) ^ 2) * f p y +
+            8 * (Real.pi : ℂ) * Complex.I * κ * (y : ℂ) * f ((p : ℕ) + 1) y = 0) ∧
+        ((y : ℂ) ^ 2 * deriv (deriv (f p)) y - (((n : ℂ) - 2 * (p : ℕ)) + 1) * (y : ℂ) * deriv (f p) y +
+            (((n : ℂ) - 2 * (p : ℕ)) * (((n : ℂ) - 2 * (p : ℕ)) + 4) / 4 + 4 * lam' -
+                16 * (Real.pi : ℂ) ^ 2 * ((‖κ‖ ^ 2 : ℝ) : ℂ) * (y : ℂ) ^ 2) * f p y -
+            8 * (Real.pi : ℂ) * Complex.I * (starRingEnd ℂ) κ * ((p : ℕ) * ((n : ℂ) + 1 - (p : ℕ))) * (y : ℂ) *
+              f ((p : ℕ) - 1) y = 0))
+    (hfn : ∀ y : ℝ, f (n + 1) y = 0) :
+    ∃ δ : ℝ, 0 < δ ∧ ∃ C : ℝ, ∀ (p : Fin (n + 1)) (y : ℝ), 0 < y → y ≤ 1 → ‖f p y‖ ≤ C * y ^ δ := by p2m_exact_reverting @_root_.P2MW.S_LanglandsTunnell_exists_pos_norm_le_mul_rpow_of_torus_system_casimir_eq_real_pos.solution
+
+end

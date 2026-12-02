@@ -3,6 +3,7 @@ import Definitions.Def_NumberField_PlaceDecompositionAction
 import Definitions.Def_NumberField_PlaceTransport
 import Theorems.Thm_NumberField_PlaceTransport_stabilizer_eq_decomp
 import P2M.Util
+
 namespace P2MW.S_IsDedekindDomain_HeightOneSpectrum_map_subtype_inertiaSubgroup_valuationSubring_eq_inertia
 
 set_option autoImplicit false
@@ -141,3 +142,22 @@ theorem solution
     refine ⟨⟨g, hgD⟩, ?_, rfl⟩
     exact (mem_inertiaSubgroup_iff_forall E F w ⟨g, hgD⟩).mpr
       ((forall_valuationSubring_iff_forall_ringOfIntegers E F w g hgD).mpr hg')
+
+end S_IsDedekindDomain_HeightOneSpectrum_map_subtype_inertiaSubgroup_valuationSubring_eq_inertia
+end P2MW
+
+-- merged from Theorems/Thm_IsDedekindDomain_HeightOneSpectrum_map_subtype_inertiaSubgroup_valuationSubring_eq_inertia.lean
+section
+set_option autoImplicit false
+
+open NumberField IsDedekindDomain IsDedekindDomain.HeightOneSpectrum
+open scoped NumberField.PlaceDecomp
+
+theorem IsDedekindDomain.HeightOneSpectrum.map_subtype_inertiaSubgroup_valuationSubring_eq_inertia
+    (E F : Type) [Field E] [NumberField E] [Field F] [NumberField F] [Algebra E F]
+    (w : HeightOneSpectrum (𝓞 F)) :
+    (((w.valuation F).valuationSubring).inertiaSubgroup E).map
+        (((w.valuation F).valuationSubring).decompositionSubgroup E).subtype =
+      w.asIdeal.inertia (F ≃ₐ[E] F) := by p2m_exact_reverting @_root_.P2MW.S_IsDedekindDomain_HeightOneSpectrum_map_subtype_inertiaSubgroup_valuationSubring_eq_inertia.solution
+
+end

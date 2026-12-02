@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_eq_of_range_algebraMap_stalk_eq_of_isSeparated
 
 p2m_open "CategoryTheory AlgebraicGeometry P2MW.S_AlgebraicGeometry_eq_of_range_algebraMap_stalk_eq_of_isSeparated.AlgebraicGeometry IsLocalRing"
@@ -108,3 +109,20 @@ theorem solution
     rw [Scheme.Hom.comp_apply, Spec_closedPoint]
     exact Scheme.fromSpecStalk_closedPoint
   rw [← hx, hfg, hy]
+
+end S_AlgebraicGeometry_eq_of_range_algebraMap_stalk_eq_of_isSeparated
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_eq_of_range_algebraMap_stalk_eq_of_isSeparated.lean
+section
+open CategoryTheory AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicGeometry.eq_of_range_algebraMap_stalk_eq_of_isSeparated
+    {X : Scheme.{u}} [IsIntegral X] [X.IsSeparated] (x y : X)
+    (h : (algebraMap (X.presheaf.stalk x) X.functionField).range =
+      (algebraMap (X.presheaf.stalk y) X.functionField).range) :
+    x = y := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_eq_of_range_algebraMap_stalk_eq_of_isSeparated.solution
+
+end

@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_IgusaScheme
-import Theorems.Thm_AlgebraicGeometry_IsAffineOpen_ringKrullDim_stalk_le
+import P2M.Sol.S_AlgebraicGeometry_IsAffineOpen_ringKrullDim_stalk_le
 import P2M.Util
 namespace P2MW.S_ModularCurve_IgusaScheme_ringKrullDim_stalk_le_two
 

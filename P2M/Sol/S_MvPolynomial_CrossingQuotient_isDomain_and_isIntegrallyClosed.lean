@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_MvPolynomial_CrossingQuotient
 import Theorems.Thm_MvPolynomial_CrossingQuotient_linearIndependent_monomial_and_span_eq_top
-import Theorems.Thm_LaurentPolynomial_uniqueFactorizationMonoid
+import P2M.Sol.S_LaurentPolynomial_uniqueFactorizationMonoid
 import P2M.Util
 namespace P2MW.S_MvPolynomial_CrossingQuotient_isDomain_and_isIntegrallyClosed
 

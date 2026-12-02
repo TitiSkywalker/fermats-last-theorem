@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_IgusaScheme
-import Theorems.Thm_LaurentSeries_eq_C_coeff_zero_of_isAlgebraic
+import P2M.Sol.S_LaurentSeries_eq_C_coeff_zero_of_isAlgebraic
 import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
 import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
 import P2M.Util

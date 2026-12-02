@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_UpperHalfPlane_natCard_stabilizer_dvd_two_mul_of_meromorphicOrderAt_eq
 
 set_option autoImplicit false
@@ -241,3 +242,19 @@ theorem solution
     (hn : meromorphicOrderAt (fun z : ℂ => F (ofComplex z)) (τ : ℂ) = n) :
     (Nat.card (MulAction.stabilizer Γ τ) : ℤ) ∣ 2 * n :=
   UpperHalfPlane.StabilizerDvdTwoMulOrder.main Γ F hF τ n hn
+
+end S_UpperHalfPlane_natCard_stabilizer_dvd_two_mul_of_meromorphicOrderAt_eq
+end P2MW
+
+-- merged from Theorems/Thm_UpperHalfPlane_natCard_stabilizer_dvd_two_mul_of_meromorphicOrderAt_eq.lean
+section
+open UpperHalfPlane
+open scoped MatrixGroups
+
+theorem UpperHalfPlane.natCard_stabilizer_dvd_two_mul_of_meromorphicOrderAt_eq
+    (Γ : Subgroup SL(2, ℤ)) (F : ℍ → ℂ) (hF : ∀ γ ∈ Γ, ∀ τ : ℍ, F (γ • τ) = F τ)
+    (τ : ℍ) (n : ℤ)
+    (hn : meromorphicOrderAt (fun z : ℂ => F (ofComplex z)) (τ : ℂ) = n) :
+    (Nat.card (MulAction.stabilizer Γ τ) : ℤ) ∣ 2 * n := by p2m_exact_reverting @_root_.P2MW.S_UpperHalfPlane_natCard_stabilizer_dvd_two_mul_of_meromorphicOrderAt_eq.solution
+
+end

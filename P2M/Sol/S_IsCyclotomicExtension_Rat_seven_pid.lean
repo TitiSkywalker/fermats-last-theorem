@@ -4,6 +4,8 @@ import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.NormNum.Prime
 import P2M.Util
+import Mathlib
+
 namespace P2MW.S_IsCyclotomicExtension_Rat_seven_pid
 
 namespace SevenPidPort
@@ -82,3 +84,13 @@ open scoped NumberField in
 theorem solution (K : Type*) [Field K] [NumberField K] [IsCyclotomicExtension {7} ℚ K] :
     IsPrincipalIdealRing (𝓞 K) :=
   SevenPidPort.seven_pid K
+
+end S_IsCyclotomicExtension_Rat_seven_pid
+end P2MW
+
+-- merged from Theorems/Thm_IsCyclotomicExtension_Rat_seven_pid.lean
+section
+open scoped NumberField
+theorem IsCyclotomicExtension.Rat.seven_pid (K : Type*) [Field K] [NumberField K] [IsCyclotomicExtension {7} ℚ K] : IsPrincipalIdealRing (𝓞 K) := by p2m_exact_reverting @_root_.P2MW.S_IsCyclotomicExtension_Rat_seven_pid.solution
+
+end

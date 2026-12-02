@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_Algebra_IsIntegral_ringKrullDim_le_of_injective
-import Theorems.Thm_IsLocalRing_maximalIdeal_eq_of_le_sup_sq
+import P2M.Sol.S_Algebra_IsIntegral_ringKrullDim_le_of_injective
+import P2M.Sol.S_IsLocalRing_maximalIdeal_eq_of_le_sup_sq
 import P2M.Util
+
 namespace P2MW.S_IsLocalRing_isRegularLocalRing_and_ringKrullDim_eq_two_of_finite_of_maximalIdeal_le_span_pair_sup_sq
 
 set_option autoImplicit false
@@ -39,3 +40,22 @@ theorem solution
     refine le_antisymm ?_ h2
     rw [← this]; exact_mod_cast hspan
   exact ⟨hreg, hdim, h𝔪⟩
+
+end S_IsLocalRing_isRegularLocalRing_and_ringKrullDim_eq_two_of_finite_of_maximalIdeal_le_span_pair_sup_sq
+end P2MW
+
+-- merged from Theorems/Thm_IsLocalRing_isRegularLocalRing_and_ringKrullDim_eq_two_of_finite_of_maximalIdeal_le_span_pair_sup_sq.lean
+section
+set_option autoImplicit false
+
+open IsLocalRing
+
+theorem IsLocalRing.isRegularLocalRing_and_ringKrullDim_eq_two_of_finite_of_maximalIdeal_le_span_pair_sup_sq
+    (S₀ : Type) [CommRing S₀] [IsDomain S₀] [IsNoetherianRing S₀] [IsLocalRing S₀] (hdim₀ : ringKrullDim S₀ = 2)
+    (S : Type) [CommRing S] [IsLocalRing S] [IsNoetherianRing S] [Algebra S₀ S] [Module.Finite S₀ S]
+    (hinj : Function.Injective (algebraMap S₀ S))
+    (ϖ y : S) (hgen : maximalIdeal S ≤ Ideal.span {ϖ, y} ⊔ maximalIdeal S ^ 2)
+    (hϖ : ϖ ∈ maximalIdeal S) (hy : y ∈ maximalIdeal S) :
+    IsRegularLocalRing S ∧ ringKrullDim S = 2 ∧ maximalIdeal S = Ideal.span {ϖ, y} := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_isRegularLocalRing_and_ringKrullDim_eq_two_of_finite_of_maximalIdeal_le_span_pair_sup_sq.solution
+
+end

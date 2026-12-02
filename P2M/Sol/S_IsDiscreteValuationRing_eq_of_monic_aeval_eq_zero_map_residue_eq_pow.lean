@@ -1,5 +1,10 @@
 import Mathlib
 import P2M.Util
+import Mathlib.RingTheory.DiscreteValuationRing.Basic
+import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+import Mathlib.RingTheory.Polynomial.Basic
+import Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
+
 namespace P2MW.S_IsDiscreteValuationRing_eq_of_monic_aeval_eq_zero_map_residue_eq_pow
 
 set_option autoImplicit false
@@ -50,3 +55,24 @@ theorem solution
     (hR'c : R'.map (IsLocalRing.residue 𝒪) = (Polynomial.X - Polynomial.C c') ^ R'.natDegree) :
     c = c' :=
   Ws50RT.eq_of_monic_aeval_eq_zero_map_residue_eq_pow hinj x c c' R hR hRx hRc R' hR' hR'x hR'c
+
+end S_IsDiscreteValuationRing_eq_of_monic_aeval_eq_zero_map_residue_eq_pow
+end P2MW
+
+-- merged from Theorems/Thm_IsDiscreteValuationRing_eq_of_monic_aeval_eq_zero_map_residue_eq_pow.lean
+section
+set_option autoImplicit false
+
+open Polynomial IsLocalRing
+
+theorem IsDiscreteValuationRing.eq_of_monic_aeval_eq_zero_map_residue_eq_pow
+    {𝒪 : Type} [CommRing 𝒪] [IsDomain 𝒪] [IsDiscreteValuationRing 𝒪]
+    {F : Type} [Field F] [Algebra 𝒪 F] (hinj : Function.Injective (algebraMap 𝒪 F))
+    (x : F) (c c' : IsLocalRing.ResidueField 𝒪)
+    (R : Polynomial 𝒪) (hR : R.Monic) (hRx : Polynomial.aeval x R = 0)
+    (hRc : R.map (IsLocalRing.residue 𝒪) = (Polynomial.X - Polynomial.C c) ^ R.natDegree)
+    (R' : Polynomial 𝒪) (hR' : R'.Monic) (hR'x : Polynomial.aeval x R' = 0)
+    (hR'c : R'.map (IsLocalRing.residue 𝒪) = (Polynomial.X - Polynomial.C c') ^ R'.natDegree) :
+    c = c' := by p2m_exact_reverting @_root_.P2MW.S_IsDiscreteValuationRing_eq_of_monic_aeval_eq_zero_map_residue_eq_pow.solution
+
+end

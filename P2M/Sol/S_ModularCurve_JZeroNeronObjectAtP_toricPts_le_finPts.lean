@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Theorems.Thm_ValuationSubring_addMonoidAlgebra_algHom_apply_mem_of_isOfFinAddOrder
+import P2M.Sol.S_ValuationSubring_addMonoidAlgebra_algHom_apply_mem_of_isOfFinAddOrder
 import P2M.Util
 namespace P2MW.S_ModularCurve_JZeroNeronObjectAtP_toricPts_le_finPts
 

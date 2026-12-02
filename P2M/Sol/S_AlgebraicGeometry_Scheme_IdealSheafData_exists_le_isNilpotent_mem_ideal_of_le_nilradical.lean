@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_exists_le_isNilpotent_mem_ideal_of_le_nilradical
 
 set_option autoImplicit false
@@ -225,3 +226,22 @@ theorem solution
     (hs : s ∈ I.ideal U) :
     ∃ J : X.IdealSheafData, J ≤ I ∧ IsNilpotent J ∧ s ∈ J.ideal U :=
   AlgebraicGeometry.ThickAffNilExt.exists_isNilpotent I hI U s hs
+
+end S_AlgebraicGeometry_Scheme_IdealSheafData_exists_le_isNilpotent_mem_ideal_of_le_nilradical
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_IdealSheafData_exists_le_isNilpotent_mem_ideal_of_le_nilradical.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.Scheme.IdealSheafData.exists_le_isNilpotent_mem_ideal_of_le_nilradical
+    {X : Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X]
+    (I : X.IdealSheafData) (hI : I ≤ X.nilradical) (U : X.affineOpens) (s : Γ(X, U))
+    (hs : s ∈ I.ideal U) :
+    ∃ J : X.IdealSheafData, J ≤ I ∧ IsNilpotent J ∧ s ∈ J.ideal U := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_exists_le_isNilpotent_mem_ideal_of_le_nilradical.solution
+
+end

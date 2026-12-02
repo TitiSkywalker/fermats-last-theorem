@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_HopfAlgebra_algebra_etale_of_module_finite_of_charZero
-import Theorems.Thm_Algebra_Etale_natCard_algHom_eq_finrank_of_isAlgClosed
+import P2M.Sol.S_HopfAlgebra_algebra_etale_of_module_finite_of_charZero
+import P2M.Sol.S_Algebra_Etale_natCard_algHom_eq_finrank_of_isAlgClosed
 import P2M.Util
+
 namespace P2MW.S_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
 
 open TensorProduct
@@ -53,3 +54,16 @@ theorem solution (R : Type u) [CommRing R] (H : Type v) [CommRing H] [HopfAlgebr
   have hRHS : Module.finrank K (K ⊗[R] H) = Module.finrank R H := by
     rw [Module.finrank_tensorProduct, Module.finrank_self, one_mul]
   rw [hLHS, hcount, hRHS]
+
+end S_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
+end P2MW
+
+-- merged from Theorems/Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero.lean
+section
+universe u v w
+theorem HopfAlgebra.natCard_algHom_eq_finrank_of_charZero (R : Type u) [CommRing R] (H : Type v) [CommRing H] [HopfAlgebra R H]
+    [Module.Finite R H] [Module.Free R H]
+    (K : Type w) [Field K] [IsAlgClosed K] [CharZero K] [Algebra R K] :
+    Nat.card (H →ₐ[R] K) = Module.finrank R H := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero.solution
+
+end

@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AdjoinRoot_etale_and_finite_X_pow_sub_C_of_isUnit
 
 set_option autoImplicit false
@@ -84,3 +85,21 @@ theorem solution
     haveI : Algebra.IsStandardEtale R (AdjoinRoot (X ^ n - C u : R[X])) :=
       isStandardEtale n u hn0 hn hu
     exact ⟨inferInstance, (monic_X_pow_sub_C u hn0).finite_adjoinRoot⟩
+
+end S_AdjoinRoot_etale_and_finite_X_pow_sub_C_of_isUnit
+end P2MW
+
+-- merged from Theorems/Thm_AdjoinRoot_etale_and_finite_X_pow_sub_C_of_isUnit.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open Polynomial
+
+theorem AdjoinRoot.etale_and_finite_X_pow_sub_C_of_isUnit
+    {R : Type u} [CommRing R] (n : ℕ) (u : R) (hn : IsUnit (n : R)) (hu : IsUnit u) :
+    Algebra.Etale R (AdjoinRoot (X ^ n - C u : R[X])) ∧
+      Module.Finite R (AdjoinRoot (X ^ n - C u : R[X])) := by p2m_exact_reverting @_root_.P2MW.S_AdjoinRoot_etale_and_finite_X_pow_sub_C_of_isUnit.solution
+
+end

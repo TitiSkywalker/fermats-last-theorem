@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_WeierstrassCurve_Phi_nodalCubic_eq_X_pow
 
 set_option autoImplicit false
@@ -282,3 +283,15 @@ end WeierstrassCurve.NodalCubic
 theorem solution (R : Type u) [CommRing R] (n : ℤ) :
     (WeierstrassCurve.mk 1 0 0 0 0 : WeierstrassCurve R).Φ n = Polynomial.X ^ (n.natAbs ^ 2) :=
   WeierstrassCurve.NodalCubic.Φ_eq R n
+
+end S_WeierstrassCurve_Phi_nodalCubic_eq_X_pow
+end P2MW
+
+-- merged from Theorems/Thm_WeierstrassCurve_Phi_nodalCubic_eq_X_pow.lean
+section
+universe u
+
+theorem WeierstrassCurve.Phi_nodalCubic_eq_X_pow (R : Type u) [CommRing R] (n : ℤ) :
+    (WeierstrassCurve.mk 1 0 0 0 0 : WeierstrassCurve R).Φ n = Polynomial.X ^ (n.natAbs ^ 2) := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_Phi_nodalCubic_eq_X_pow.solution
+
+end

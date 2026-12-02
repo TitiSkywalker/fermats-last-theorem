@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_Algebra_FiniteType_of_faithfullyFlat_of_finitePresentation
+import P2M.Sol.S_Algebra_FiniteType_of_faithfullyFlat_of_finitePresentation
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_LocallyOfFinitePresentation_of_comp_of_isFinite_of_flat_of_surjective
 
 set_option autoImplicit false
@@ -176,3 +177,22 @@ theorem solution
     Module.FaithfullyFlat.of_comap_surjective hsurj
   exact C2aAux.finitePresentation_of_finite_of_faithfullyFlat (Γ(Z, U) : Type u) (Γ(Y, V) : Type u)
     (Γ(X, p ⁻¹ᵁ (V : Y.Opens)) : Type u)
+
+end S_AlgebraicGeometry_LocallyOfFinitePresentation_of_comp_of_isFinite_of_flat_of_surjective
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_LocallyOfFinitePresentation_of_comp_of_isFinite_of_flat_of_surjective.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicGeometry.LocallyOfFinitePresentation.of_comp_of_isFinite_of_flat_of_surjective
+    {X Y Z : Scheme.{u}} (p : X ⟶ Y) (g : Y ⟶ Z)
+    [IsFinite p] [Flat p] [Surjective p] [LocallyOfFinitePresentation p]
+    [LocallyOfFinitePresentation (p ≫ g)] :
+    LocallyOfFinitePresentation g := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_LocallyOfFinitePresentation_of_comp_of_isFinite_of_flat_of_surjective.solution
+
+end

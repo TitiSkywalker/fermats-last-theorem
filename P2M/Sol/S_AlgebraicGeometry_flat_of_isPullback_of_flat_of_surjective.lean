@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_flat_of_isPullback_of_flat_of_surjective
 
 set_option autoImplicit false
@@ -26,3 +27,20 @@ theorem solution
   exact MorphismProperty.of_isPullback_of_descendsAlong (P := @Flat)
     (Q := @Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation) h.flip
     ⟨⟨‹Surjective g›, ‹Flat g›⟩, ‹LocallyOfFinitePresentation g›⟩ ‹Flat ψ'›
+
+end S_AlgebraicGeometry_flat_of_isPullback_of_flat_of_surjective
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_flat_of_isPullback_of_flat_of_surjective.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.flat_of_isPullback_of_flat_of_surjective
+    {X Y Y' X' : Scheme.{u}} (ψ : X ⟶ Y) (g : Y' ⟶ Y) [Flat g] [Surjective g] [LocallyOfFinitePresentation g]
+    (ψ' : X' ⟶ Y') (π : X' ⟶ X) (h : IsPullback π ψ' ψ g) [Flat ψ'] : Flat ψ := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_flat_of_isPullback_of_flat_of_surjective.solution
+
+end

@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExactSequences
 import P2M.Util
+
 namespace P2MW.S_CategoryTheory_ShortComplex_ShortExact_extClass_eq_zero_iff_exists_section_g
 
 set_option autoImplicit false
@@ -24,3 +25,17 @@ theorem solution
     have h1 : (Ext.mk₀ s).comp ((Ext.mk₀ S.g).comp hS.extClass (zero_add 1)) (zero_add 1) = 0 := by
       rw [hS.comp_extClass, Ext.comp_zero]
     rwa [← Ext.comp_assoc_of_second_deg_zero, Ext.mk₀_comp_mk₀, hs, Ext.mk₀_id_comp] at h1
+
+end S_CategoryTheory_ShortComplex_ShortExact_extClass_eq_zero_iff_exists_section_g
+end P2MW
+
+-- merged from Theorems/Thm_CategoryTheory_ShortComplex_ShortExact_extClass_eq_zero_iff_exists_section_g.lean
+section
+universe w v u
+open CategoryTheory Abelian Limits
+theorem CategoryTheory.ShortComplex.ShortExact.extClass_eq_zero_iff_exists_section_g
+    {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.Abelian C]
+    [CategoryTheory.HasExt.{w} C] {S : CategoryTheory.ShortComplex C} (hS : S.ShortExact) :
+    hS.extClass = 0 ↔ ∃ s : S.X₃ ⟶ S.X₂, s ≫ S.g = 𝟙 S.X₃ := by p2m_exact_reverting @_root_.P2MW.S_CategoryTheory_ShortComplex_ShortExact_extClass_eq_zero_iff_exists_section_g.solution
+
+end

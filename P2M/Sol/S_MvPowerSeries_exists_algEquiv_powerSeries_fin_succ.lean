@@ -3,6 +3,9 @@ import Mathlib.RingTheory.PowerSeries.Basic
 import Mathlib.Data.Finsupp.Option
 import Mathlib.Logic.Equiv.Fin.Basic
 import P2M.Util
+import Mathlib.RingTheory.MvPowerSeries.Inverse
+import Mathlib.RingTheory.AdicCompletion.Noetherian
+
 namespace P2MW.S_MvPowerSeries_exists_algEquiv_powerSeries_fin_succ
 
 universe u v w
@@ -265,3 +268,13 @@ theorem solution (R : Type u) [CommSemiring R] (n : ℕ) :
         ∀ i : Fin n, e (MvPowerSeries.X i.succ) = PowerSeries.C (MvPowerSeries.X i) :=
   ⟨M4cP1PS.finSuccAlgEquiv R n, M4cP1PS.finSuccAlgEquiv_X_zero R n,
     M4cP1PS.finSuccAlgEquiv_X_succ R n⟩
+
+end S_MvPowerSeries_exists_algEquiv_powerSeries_fin_succ
+end P2MW
+
+-- merged from Theorems/Thm_MvPowerSeries_exists_algEquiv_powerSeries_fin_succ.lean
+section
+universe u v w
+theorem MvPowerSeries.exists_algEquiv_powerSeries_fin_succ (R : Type u) [CommSemiring R] (n : ℕ) : ∃ e : MvPowerSeries (Fin (n + 1)) R ≃ₐ[R] PowerSeries (MvPowerSeries (Fin n) R), e (MvPowerSeries.X 0) = PowerSeries.X ∧ ∀ i : Fin n, e (MvPowerSeries.X i.succ) = PowerSeries.C (MvPowerSeries.X i) := by p2m_exact_reverting @_root_.P2MW.S_MvPowerSeries_exists_algEquiv_powerSeries_fin_succ.solution
+
+end

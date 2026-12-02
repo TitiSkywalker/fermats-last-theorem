@@ -1,7 +1,7 @@
 import Definitions.Def_AutomorphicForm_RationalTorusUnipotentQuotient
 import Definitions.Def_AutomorphicForm_BorelSubgroup
 import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
+import P2M.Sol.S_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
 import P2M.Util
 namespace P2MW.S_AutomorphicForm_isClosed_rationalTorusUnipotent
 

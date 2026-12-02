@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_CongruenceSubgroup_gamma1_inf_gamma0_eq_gamma1_inf_gamma0_mul_of_coprime
 
 set_option autoImplicit false
@@ -27,3 +28,19 @@ theorem solution (N ℓ : ℕ) [NeZero N]
     refine ⟨⟨h00, h11, h10⟩, ?_⟩
     rw [ZMod.intCast_zmod_eq_zero_iff_dvd] at hl ⊢
     exact dvd_trans (by push_cast; exact dvd_mul_left _ _) hl
+
+end S_CongruenceSubgroup_gamma1_inf_gamma0_eq_gamma1_inf_gamma0_mul_of_coprime
+end P2MW
+
+-- merged from Theorems/Thm_CongruenceSubgroup_gamma1_inf_gamma0_eq_gamma1_inf_gamma0_mul_of_coprime.lean
+section
+set_option autoImplicit false
+
+open scoped MatrixGroups
+
+theorem CongruenceSubgroup.gamma1_inf_gamma0_eq_gamma1_inf_gamma0_mul_of_coprime (N ℓ : ℕ) [NeZero N]
+    (hNℓ : Nat.Coprime N ℓ) :
+    CongruenceSubgroup.Gamma1 N ⊓ CongruenceSubgroup.Gamma0 ℓ =
+      CongruenceSubgroup.Gamma1 N ⊓ CongruenceSubgroup.Gamma0 (N * ℓ) := by p2m_exact_reverting @_root_.P2MW.S_CongruenceSubgroup_gamma1_inf_gamma0_eq_gamma1_inf_gamma0_mul_of_coprime.solution
+
+end

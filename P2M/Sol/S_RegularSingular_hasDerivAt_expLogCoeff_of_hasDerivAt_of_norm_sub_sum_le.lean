@@ -2,8 +2,9 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Theorems.Thm_LanglandsTunnell_CubicInduction_expLogSum_coeff_eq_zero_of_re_lt_of_norm_le_rpow
+import P2M.Sol.S_LanglandsTunnell_CubicInduction_expLogSum_coeff_eq_zero_of_re_lt_of_norm_le_rpow
 import P2M.Util
+
 namespace P2MW.S_RegularSingular_hasDerivAt_expLogCoeff_of_hasDerivAt_of_norm_sub_sum_le
 
 set_option autoImplicit false
@@ -140,3 +141,26 @@ theorem solution
     abel
   have hsum : HasDerivAt (fun u => c i₀ z₀ + ∫ ζ in z₀..u, g i₀ ζ) (g i₀ z₀) z₀ := hG.const_add (c i₀ z₀)
   exact hsum.congr_of_eventuallyEq hev
+
+end S_RegularSingular_hasDerivAt_expLogCoeff_of_hasDerivAt_of_norm_sub_sum_le
+end P2MW
+
+-- merged from Theorems/Thm_RegularSingular_hasDerivAt_expLogCoeff_of_hasDerivAt_of_norm_sub_sum_le.lean
+section
+set_option autoImplicit false
+
+theorem RegularSingular.hasDerivAt_expLogCoeff_of_hasDerivAt_of_norm_sub_sum_le
+    {ι : Type*} [Fintype ι] (r : ℕ) (e : ι → ℂ) (n : ι → ℕ)
+    (hinj : Function.Injective fun i => (e i, n i)) (θ : ℝ) (hθ : ∀ i, (e i).re < θ)
+    (F Fz : ℝ → ℝ → (Fin r → ℂ)) (c g : ι → ℝ → (Fin r → ℂ))
+    (hF : ∀ y ∈ Set.Ioc (0 : ℝ) 1, ∀ z ∈ Set.Ioc (0 : ℝ) 2, HasDerivAt (fun z => F y z) (Fz y z) z)
+    (hFz : ∀ y ∈ Set.Ioc (0 : ℝ) 1, ContinuousOn (fun z => Fz y z) (Set.Ioc 0 2))
+    (hg : ∀ i, ContinuousOn (g i) (Set.Ioc 0 2))
+    (hexpF : ∀ z ∈ Set.Ioc (0 : ℝ) 2, ∃ K : ℝ, ∀ y ∈ Set.Ioc (0 : ℝ) 1,
+      ‖F y z - ∑ i, ((y : ℂ) ^ e i * ((Real.log y : ℝ) : ℂ) ^ n i) • c i z‖ ≤ K * y ^ θ)
+    (hexpFz : ∀ z₀ ∈ Set.Ioc (0 : ℝ) 2, ∃ K ε : ℝ, 0 < ε ∧ ∀ z ∈ Set.Ioc (0 : ℝ) 2, |z - z₀| < ε →
+      ∀ y ∈ Set.Ioc (0 : ℝ) 1,
+        ‖Fz y z - ∑ i, ((y : ℂ) ^ e i * ((Real.log y : ℝ) : ℂ) ^ n i) • g i z‖ ≤ K * y ^ θ) :
+    ∀ i, ∀ z ∈ Set.Ioo (0 : ℝ) 2, HasDerivAt (c i) (g i z) z := by p2m_exact_reverting @_root_.P2MW.S_RegularSingular_hasDerivAt_expLogCoeff_of_hasDerivAt_of_norm_sub_sum_le.solution
+
+end

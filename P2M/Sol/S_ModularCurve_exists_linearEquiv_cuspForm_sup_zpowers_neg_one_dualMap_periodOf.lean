@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodOf
-import Theorems.Thm_Matrix_SpecialLinearGroup_mem_sup_zpowers_neg_one_iff
+import P2M.Sol.S_Matrix_SpecialLinearGroup_mem_sup_zpowers_neg_one_iff
 import P2M.Util
 namespace P2MW.S_ModularCurve_exists_linearEquiv_cuspForm_sup_zpowers_neg_one_dualMap_periodOf
 

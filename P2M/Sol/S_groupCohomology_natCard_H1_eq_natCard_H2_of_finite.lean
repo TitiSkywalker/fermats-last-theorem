@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_groupCohomology_natCard_H1_eq_natCard_H2_of_finite
 
 set_option autoImplicit false
@@ -101,3 +102,19 @@ theorem solution
   refine ⟨Finite.of_equiv _ e1.symm, Finite.of_equiv _ e2.symm, ?_⟩
   rw [Nat.card_congr e1, Nat.card_congr e2]
   exact (groupCohomology.Herbrand.natCard_homology_normHomCompSub_eq A g).symm
+
+end S_groupCohomology_natCard_H1_eq_natCard_H2_of_finite
+end P2MW
+
+-- merged from Theorems/Thm_groupCohomology_natCard_H1_eq_natCard_H2_of_finite.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory groupCohomology
+theorem groupCohomology.natCard_H1_eq_natCard_H2_of_finite
+    {G : Type} [Group G] [Finite G] [IsCyclic G] (A : Rep ℤ G) [Finite A] :
+    Finite (H1 A) ∧ Finite (H2 A) ∧ Nat.card (H1 A) = Nat.card (H2 A) := by p2m_exact_reverting @_root_.P2MW.S_groupCohomology_natCard_H1_eq_natCard_H2_of_finite.solution
+
+end

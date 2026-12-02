@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_bijective_appTop_of_isProper_of_flat_of_isAdicComplete
 
 open CategoryTheory CategoryTheory.Limits TensorProduct AlgebraicGeometry Opposite TopologicalSpace
@@ -835,3 +836,22 @@ theorem solution
       (Ideal.Quotient.mk (IsLocalRing.maximalIdeal A))))).appTop) :
     Function.Bijective p.appTop :=
   SolH0T2.bijective_appTop p h
+
+end S_AlgebraicGeometry_bijective_appTop_of_isProper_of_flat_of_isAdicComplete
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_bijective_appTop_of_isProper_of_flat_of_isAdicComplete.lean
+section
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+
+universe u
+
+theorem AlgebraicGeometry.bijective_appTop_of_isProper_of_flat_of_isAdicComplete
+    {X : Scheme.{u}} {A : CommRingCat.{u}} [IsNoetherianRing A] [IsLocalRing A]
+    [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
+    (p : X ⟶ Spec A) [IsProper p] [Flat p]
+    (h : Function.Bijective (pullback.snd p (Spec.map (CommRingCat.ofHom
+      (Ideal.Quotient.mk (IsLocalRing.maximalIdeal A))))).appTop) :
+    Function.Bijective p.appTop := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_bijective_appTop_of_isProper_of_flat_of_isAdicComplete.solution
+
+end

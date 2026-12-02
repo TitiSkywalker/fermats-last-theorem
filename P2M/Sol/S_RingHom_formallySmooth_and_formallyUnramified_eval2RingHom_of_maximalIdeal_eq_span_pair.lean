@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_RingHom_existsUnique_eq_smul_kaehlerDifferential_D_of_formallySmooth_of_maximalIdeal_eq_span_pair
-import Theorems.Thm_RingHom_formallySmooth_and_formallyUnramified_eval2RingHom_of_existsUnique_eq_smul_D
+import P2M.Sol.S_RingHom_existsUnique_eq_smul_kaehlerDifferential_D_of_formallySmooth_of_maximalIdeal_eq_span_pair
+import P2M.Sol.S_RingHom_formallySmooth_and_formallyUnramified_eval2RingHom_of_existsUnique_eq_smul_D
 import P2M.Util
+
 namespace P2MW.S_RingHom_formallySmooth_and_formallyUnramified_eval2RingHom_of_maximalIdeal_eq_span_pair
 
 set_option autoImplicit false
@@ -32,3 +33,24 @@ theorem solution
     ϖ hϖ i hi hif hres t hm ht
   obtain ⟨hJs, hJu⟩ := RingHom.formallySmooth_and_formallyUnramified_eval2RingHom_of_existsUnique_eq_smul_D i hi t hK
   exact ⟨hJs, hJu, hef⟩
+
+end S_RingHom_formallySmooth_and_formallyUnramified_eval2RingHom_of_maximalIdeal_eq_span_pair
+end P2MW
+
+-- merged from Theorems/Thm_RingHom_formallySmooth_and_formallyUnramified_eval2RingHom_of_maximalIdeal_eq_span_pair.lean
+section
+set_option autoImplicit false
+
+open IsLocalRing
+
+theorem RingHom.formallySmooth_and_formallyUnramified_eval2RingHom_of_maximalIdeal_eq_span_pair
+    {A : Type} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
+    (ϖ : A) (hϖ : maximalIdeal A = Ideal.span {ϖ})
+    {S : Type} [CommRing S] [IsDomain S] [IsLocalRing S]
+    (i : A →+* S) (hi : i.FormallySmooth) (hif : i.EssFiniteType)
+    (hres : Function.Surjective ((IsLocalRing.residue S).comp i))
+    (t : S) (hm : maximalIdeal S = Ideal.span {i ϖ, t}) (ht : t ∉ Ideal.span {i ϖ}) :
+    (Polynomial.eval₂RingHom i t).FormallySmooth ∧ (Polynomial.eval₂RingHom i t).FormallyUnramified ∧
+      (Polynomial.eval₂RingHom i t).EssFiniteType := by p2m_exact_reverting @_root_.P2MW.S_RingHom_formallySmooth_and_formallyUnramified_eval2RingHom_of_maximalIdeal_eq_span_pair.solution
+
+end

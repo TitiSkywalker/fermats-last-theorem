@@ -3,6 +3,7 @@ import Mathlib.RingTheory.DedekindDomain.Factorization
 import Mathlib.RingTheory.DedekindDomain.SelmerGroup
 import Mathlib.NumberTheory.NumberField.ClassNumber
 import P2M.Util
+
 namespace P2MW.S_NumberField_AdelicLevel_finiteIdeleClassNumberOne_rat
 
 set_option autoImplicit false
@@ -465,3 +466,25 @@ theorem solution
                 IsDedekindDomain.FiniteAdeleRing (NumberField.RingOfIntegers ℚ) ℚ)) v
           ∈ v.adicCompletionIntegers ℚ) := by
   exact M4aP1R.GL2StrongApprox.finiteIdeleClassNumberOne_rat_impl δ
+
+end S_NumberField_AdelicLevel_finiteIdeleClassNumberOne_rat
+end P2MW
+
+-- merged from Theorems/Thm_NumberField_AdelicLevel_finiteIdeleClassNumberOne_rat.lean
+section
+theorem NumberField.AdelicLevel.finiteIdeleClassNumberOne_rat
+    (δ : (IsDedekindDomain.FiniteAdeleRing (NumberField.RingOfIntegers ℚ) ℚ)ˣ) :
+    ∃ α : ℚˣ,
+      (∀ v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ),
+        (algebraMap ℚ (IsDedekindDomain.FiniteAdeleRing (NumberField.RingOfIntegers ℚ) ℚ)
+              ((α⁻¹ : ℚˣ) : ℚ)
+            * (δ : IsDedekindDomain.FiniteAdeleRing (NumberField.RingOfIntegers ℚ) ℚ)) v
+          ∈ v.adicCompletionIntegers ℚ) ∧
+      (∀ v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ),
+        (algebraMap ℚ (IsDedekindDomain.FiniteAdeleRing (NumberField.RingOfIntegers ℚ) ℚ)
+              ((α : ℚˣ) : ℚ)
+            * ((δ⁻¹ : (IsDedekindDomain.FiniteAdeleRing (NumberField.RingOfIntegers ℚ) ℚ)ˣ) :
+                IsDedekindDomain.FiniteAdeleRing (NumberField.RingOfIntegers ℚ) ℚ)) v
+          ∈ v.adicCompletionIntegers ℚ) := by p2m_exact_reverting @_root_.P2MW.S_NumberField_AdelicLevel_finiteIdeleClassNumberOne_rat.solution
+
+end

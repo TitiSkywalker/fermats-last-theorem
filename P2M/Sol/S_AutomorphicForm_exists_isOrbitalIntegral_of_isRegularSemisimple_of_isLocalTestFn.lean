@@ -1,5 +1,5 @@
 import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Theorems.Thm_MeasureTheory_exists_isLocallyConstant_integral_subgroup_mul_eq_one
+import P2M.Sol.S_MeasureTheory_exists_isLocallyConstant_integral_subgroup_mul_eq_one
 import Mathlib.Topology.Algebra.Group.OpenMapping
 import Mathlib.Topology.Baire.LocallyCompactRegular
 import P2M.Util

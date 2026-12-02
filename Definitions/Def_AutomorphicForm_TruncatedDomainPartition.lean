@@ -1,5 +1,5 @@
 import Mathlib
-import Definitions.Def_AutomorphicForm_FundamentalDomainVolume
+import Definitions.Def_AutomorphicForm_HyperbolicMeasure
 
 open MeasureTheory Set ModularGroup UpperHalfPlane Filter
 open scoped MatrixGroups Modular Pointwise NNReal ENNReal Topology

@@ -3,6 +3,11 @@ import Mathlib.RingTheory.Valuation.ValuationSubring
 import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.Algebra.Algebra.Rat
 import P2M.Util
+import Mathlib
+import Definitions.Def_FLTPrelim_Modularity
+import Definitions.Def_FLTPrelim_Ramification
+import Definitions.Def_EllipticCurve_ZeroComponentAt
+
 namespace P2MW.S_WeierstrassCurve_mem_valuationSubring_of_equation
 
 set_option autoImplicit false
@@ -75,3 +80,13 @@ end M4cP2.G4
 
 theorem solution {K : Type*} [Field K] [Algebra ℚ K] (W : WeierstrassCurve ℤ) (A : ValuationSubring K) {x y : K} (h : ((W.map (Int.castRingHom ℚ))⁄K).toAffine.Equation x y) (hx : x ∈ A) : y ∈ A :=
   M4cP2.G4.mem_valuationSubring_of_equation W A h hx
+
+end S_WeierstrassCurve_mem_valuationSubring_of_equation
+end P2MW
+
+-- merged from Theorems/Thm_WeierstrassCurve_mem_valuationSubring_of_equation.lean
+section
+open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point
+theorem WeierstrassCurve.mem_valuationSubring_of_equation {K : Type*} [Field K] [Algebra ℚ K] (W : WeierstrassCurve ℤ) (A : ValuationSubring K) {x y : K} (h : ((W.map (Int.castRingHom ℚ))⁄K).toAffine.Equation x y) (hx : x ∈ A) : y ∈ A := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_mem_valuationSubring_of_equation.solution
+
+end

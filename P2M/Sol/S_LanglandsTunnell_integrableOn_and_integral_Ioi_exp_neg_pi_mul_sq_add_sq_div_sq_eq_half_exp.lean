@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.MeasureTheory.Function.JacobianOneDim
 import P2M.Util
+
 namespace P2MW.S_LanglandsTunnell_integrableOn_and_integral_Ioi_exp_neg_pi_mul_sq_add_sq_div_sq_eq_half_exp
 
 set_option autoImplicit false
@@ -171,3 +172,20 @@ theorem solution (ρ : ℝ) (hρ : 0 < ρ) :
     exact h1.congr_fun (fun w hw => (hpt w hw).symm) measurableSet_Ioi
   · rw [setIntegral_congr_fun measurableSet_Ioi hpt, integral_const_mul, hval]
     ring
+
+end S_LanglandsTunnell_integrableOn_and_integral_Ioi_exp_neg_pi_mul_sq_add_sq_div_sq_eq_half_exp
+end P2MW
+
+-- merged from Theorems/Thm_LanglandsTunnell_integrableOn_and_integral_Ioi_exp_neg_pi_mul_sq_add_sq_div_sq_eq_half_exp.lean
+section
+set_option autoImplicit false
+
+open MeasureTheory Set
+
+theorem LanglandsTunnell.integrableOn_and_integral_Ioi_exp_neg_pi_mul_sq_add_sq_div_sq_eq_half_exp
+    (ρ : ℝ) (hρ : 0 < ρ) :
+    IntegrableOn (fun w : ℝ => Real.exp (-(Real.pi * (w ^ 2 + ρ ^ 2 / w ^ 2)))) (Ioi 0) ∧
+      ∫ w in Ioi (0 : ℝ), Real.exp (-(Real.pi * (w ^ 2 + ρ ^ 2 / w ^ 2))) =
+        (1 / 2 : ℝ) * Real.exp (-(2 * Real.pi * ρ)) := by p2m_exact_reverting @_root_.P2MW.S_LanglandsTunnell_integrableOn_and_integral_Ioi_exp_neg_pi_mul_sq_add_sq_div_sq_eq_half_exp.solution
+
+end

@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_AlgebraicCurve_SemistableModel
-import Theorems.Thm_AlgebraicGeometry_Scheme_eq_of_forall_mem_valuationSubring_of_isSeparated
+import P2M.Sol.S_AlgebraicGeometry_Scheme_eq_of_forall_mem_valuationSubring_of_isSeparated
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_specializes_iff_localRing_le_of_isSeparated
 

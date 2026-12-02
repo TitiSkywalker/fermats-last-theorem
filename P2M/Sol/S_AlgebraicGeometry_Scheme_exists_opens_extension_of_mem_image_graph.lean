@@ -1,8 +1,9 @@
 import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_isIntegral_image_and_isIso_stalkMap_toImage_genericPoint
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_isIso_stalkMap_of_isIso_stalkMap_genericPoint
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_opens_extension_of_fromSpecStalk
+import P2M.Sol.S_AlgebraicGeometry_Scheme_Hom_isIntegral_image_and_isIso_stalkMap_toImage_genericPoint
+import P2M.Sol.S_AlgebraicGeometry_Scheme_Hom_isIso_stalkMap_of_isIso_stalkMap_genericPoint
+import P2M.Sol.S_AlgebraicGeometry_Scheme_exists_opens_extension_of_fromSpecStalk
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_opens_extension_of_mem_image_graph
 
 set_option autoImplicit false
@@ -437,3 +438,44 @@ theorem solution
   subst hγ
   exact AlgebraicGeometry.HeckeExt.exists_opens_extension_of_mem_image_graph_aux K g h _ rfl φK hφK _
     (pullback.lift_fst _ _ _) (pullback.lift_snd _ _ _) γ hη hirr
+
+end S_AlgebraicGeometry_Scheme_exists_opens_extension_of_mem_image_graph
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_exists_opens_extension_of_mem_image_graph.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry Opposite
+
+theorem AlgebraicGeometry.Scheme.exists_opens_extension_of_mem_image_graph
+    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
+    (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
+    {G H : Scheme.{u}} (g : G ⟶ Spec (CommRingCat.of R)) (h : H ⟶ Spec (CommRingCat.of R))
+    [IsIntegral G] [LocallyOfFiniteType g] [IsSeparated h] [LocallyOfFiniteType h] [QuasiCompact h]
+    (η : G) (hη : g.base η = IsLocalRing.closedPoint R)
+    (hirr : ∀ x : G, g.base x = IsLocalRing.closedPoint R → η ⤳ x)
+    [IsDiscreteValuationRing (G.presheaf.stalk η)]
+    (φK : pullback g (Spec.map (CommRingCat.ofHom (algebraMap R K))) ⟶
+      pullback h (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+    (hφK : φK ≫ pullback.snd h (Spec.map (CommRingCat.ofHom (algebraMap R K))) =
+      pullback.snd g (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+    (γ : ↥((pullback.lift (pullback.fst g (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+            (φK ≫ pullback.fst h (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+            (by rw [pullback.condition, Category.assoc, ← hφK, Category.assoc, pullback.condition])).image))
+    (hγ : ((pullback.lift (pullback.fst g (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+            (φK ≫ pullback.fst h (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+            (by rw [pullback.condition, Category.assoc, ← hφK, Category.assoc, pullback.condition])).imageι ≫
+          pullback.fst g h).base γ = η) :
+    ∃ (V : G.Opens) (v : (V : Scheme.{u}) ⟶ H),
+      v ≫ h = V.ι ≫ g ∧
+      (∀ x : G, g.base x ≠ IsLocalRing.closedPoint R → x ∈ V) ∧
+      η ∈ V ∧
+      ∃ hle : Set.range (pullback.fst g (Spec.map (CommRingCat.ofHom (algebraMap R K)))).base ⊆
+          Set.range V.ι.base,
+        IsOpenImmersion.lift V.ι (pullback.fst g (Spec.map (CommRingCat.ofHom (algebraMap R K)))) hle ≫ v =
+          φK ≫ pullback.fst h (Spec.map (CommRingCat.ofHom (algebraMap R K))) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_exists_opens_extension_of_mem_image_graph.solution
+
+end

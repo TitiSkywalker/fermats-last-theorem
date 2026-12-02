@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Ideal_map_mem_minimalPrimes_span_singleton_of_apply_eq
 
 set_option autoImplicit false
@@ -36,3 +37,17 @@ theorem solution
           ext x; simp, Ideal.map_id] at this
       exact this.symm.le
   exact key γ hγπ P hP
+
+end S_Ideal_map_mem_minimalPrimes_span_singleton_of_apply_eq
+end P2MW
+
+-- merged from Theorems/Thm_Ideal_map_mem_minimalPrimes_span_singleton_of_apply_eq.lean
+section
+set_option autoImplicit false
+
+theorem Ideal.map_mem_minimalPrimes_span_singleton_of_apply_eq
+    {S : Type*} [CommRing S] (γ : S ≃+* S) (π : S) (hγπ : γ π = π)
+    {P : Ideal S} (hP : P ∈ (Ideal.span {π}).minimalPrimes) :
+    P.map (γ : S →+* S) ∈ (Ideal.span {π}).minimalPrimes := by p2m_exact_reverting @_root_.P2MW.S_Ideal_map_mem_minimalPrimes_span_singleton_of_apply_eq.solution
+
+end

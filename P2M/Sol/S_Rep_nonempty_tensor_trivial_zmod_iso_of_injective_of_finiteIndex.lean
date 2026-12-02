@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Rep_nonempty_tensor_trivial_zmod_iso_of_injective_of_finiteIndex
 
 set_option autoImplicit false
@@ -459,3 +460,21 @@ theorem solution
   simp only [E, LinearEquiv.trans_apply, tensorRedEquiv_apply]
   rw [toRed_natural, ← hnat', ← hE₀]
   rfl
+
+end S_Rep_nonempty_tensor_trivial_zmod_iso_of_injective_of_finiteIndex
+end P2MW
+
+-- merged from Theorems/Thm_Rep_nonempty_tensor_trivial_zmod_iso_of_injective_of_finiteIndex.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory MonoidalCategory Module
+open scoped Classical
+
+theorem Rep.nonempty_tensor_trivial_zmod_iso_of_injective_of_finiteIndex
+    {G : Type} [Group G] [Finite G] {p : ℕ} [Fact p.Prime] (hG : (Nat.card G).Coprime p)
+    (L L' : Rep ℤ G) [Module.Finite ℤ L] [Module.Free ℤ L] [Module.Finite ℤ L'] [Module.Free ℤ L']
+    (f : L ⟶ L') (hf : Function.Injective f.hom) (hfi : (f.hom : L →+ L').range.FiniteIndex) :
+    Nonempty (L ⊗ Rep.trivial ℤ G (ZMod p) ≅ L' ⊗ Rep.trivial ℤ G (ZMod p)) := by p2m_exact_reverting @_root_.P2MW.S_Rep_nonempty_tensor_trivial_zmod_iso_of_injective_of_finiteIndex.solution
+
+end

@@ -5,7 +5,7 @@ import Definitions.Def_NumberField_AdelicBox
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Theorems.Thm_contDiff_top_and_hasCompactSupport_integral_comp_affine
+import P2M.Sol.S_contDiff_top_and_hasCompactSupport_integral_comp_affine
 import P2M.Util
 namespace P2MW.S_AutomorphicForm_TwistedBruhat_continuous_and_hasCompactSupport_and_contDiff_integral_archWord
 

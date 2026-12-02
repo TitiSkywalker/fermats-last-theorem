@@ -1,6 +1,6 @@
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_valuation_intCast_eq_one_of_not_dvd
+import P2M.Sol.S_ValuationSubring_valuation_intCast_eq_one_of_not_dvd
 import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.Algebra.Algebra.Rat

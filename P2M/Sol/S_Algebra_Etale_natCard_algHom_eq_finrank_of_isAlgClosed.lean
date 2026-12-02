@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Algebra_Etale_natCard_algHom_eq_finrank_of_isAlgClosed
 
 set_option autoImplicit false
@@ -31,3 +32,14 @@ theorem solution
       ← Nat.card_eq_fintype_card (α := ι),
       Nat.card_eq_of_bijective _ heval]
   rw [hrk, hcard]
+
+end S_Algebra_Etale_natCard_algHom_eq_finrank_of_isAlgClosed
+end P2MW
+
+-- merged from Theorems/Thm_Algebra_Etale_natCard_algHom_eq_finrank_of_isAlgClosed.lean
+section
+theorem Algebra.Etale.natCard_algHom_eq_finrank_of_isAlgClosed
+    (k : Type*) [Field k] [IsAlgClosed k] (R : Type*) [CommRing R] [Algebra k R] [Algebra.Etale k R] :
+    Nat.card (R →ₐ[k] k) = Module.finrank k R := by p2m_exact_reverting @_root_.P2MW.S_Algebra_Etale_natCard_algHom_eq_finrank_of_isAlgClosed.solution
+
+end

@@ -1,6 +1,7 @@
 import Mathlib
 import Definitions.Def_NumberField_AdelicLevel
 import P2M.Util
+
 namespace P2MW.S_IsDedekindDomain_HeightOneSpectrum_image_pow_mem_nhds_one_units_adicCompletion
 
 set_option autoImplicit false
@@ -37,3 +38,19 @@ theorem solution
   rw [h3] at h2
   rw [hemb.nhds_eq_comap, Units.val_one, Filter.mem_comap]
   exact ⟨_, h2, by rw [hemb.injective.preimage_image]⟩
+
+end S_IsDedekindDomain_HeightOneSpectrum_image_pow_mem_nhds_one_units_adicCompletion
+end P2MW
+
+-- merged from Theorems/Thm_IsDedekindDomain_HeightOneSpectrum_image_pow_mem_nhds_one_units_adicCompletion.lean
+section
+set_option autoImplicit false
+
+open NumberField IsDedekindDomain
+
+theorem IsDedekindDomain.HeightOneSpectrum.image_pow_mem_nhds_one_units_adicCompletion
+    (K : Type) [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K)) (n : ℕ) (hn : 0 < n)
+    (V : Set (v.adicCompletion K)ˣ) (hV : V ∈ nhds (1 : (v.adicCompletion K)ˣ)) :
+    (fun s : (v.adicCompletion K)ˣ => s ^ n) '' V ∈ nhds (1 : (v.adicCompletion K)ˣ) := by p2m_exact_reverting @_root_.P2MW.S_IsDedekindDomain_HeightOneSpectrum_image_pow_mem_nhds_one_units_adicCompletion.solution
+
+end

@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_AnalyticOnNhd_log_norm_le_circleAverage_log_norm
-import Theorems.Thm_Complex_integrableOn_ball_iff_integrableOn_smul_circleMap
+import P2M.Sol.S_AnalyticOnNhd_log_norm_le_circleAverage_log_norm
+import P2M.Sol.S_Complex_integrableOn_ball_iff_integrableOn_smul_circleMap
 import P2M.Util
+
 namespace P2MW.S_AnalyticOnNhd_integrableOn_log_norm_ball
 
 open MeasureTheory Metric Real Set
@@ -125,3 +126,14 @@ theorem solution {F : ℂ → ℂ} {c : ℂ} {R : ℝ}
         ≤ R * (2 * π * circleAverage (fun z ↦ |Real.log ‖F z‖|) c r) :=
           mul_le_mul_of_nonneg_right hr.2.le (mul_nonneg (by positivity) hCA0)
       _ ≤ R * (2 * π * (2 * log⁺ B - Real.log ‖F c‖)) := by gcongr
+
+end S_AnalyticOnNhd_integrableOn_log_norm_ball
+end P2MW
+
+-- merged from Theorems/Thm_AnalyticOnNhd_integrableOn_log_norm_ball.lean
+section
+theorem AnalyticOnNhd.integrableOn_log_norm_ball {F : ℂ → ℂ} {c : ℂ} {R : ℝ}
+    (hF : AnalyticOnNhd ℂ F (Metric.closedBall c R)) (hc : F c ≠ 0) :
+    MeasureTheory.IntegrableOn (fun z ↦ Real.log ‖F z‖) (Metric.ball c R) := by p2m_exact_reverting @_root_.P2MW.S_AnalyticOnNhd_integrableOn_log_norm_ball.solution
+
+end

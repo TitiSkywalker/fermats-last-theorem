@@ -7,12 +7,13 @@ import Definitions.Def_NumberField_PrimeNormSums
 import Definitions.Def_NumberField_NormResidueCharacter
 import Theorems.Thm_NumberField_exists_continuousOn_exp_eq_rayClassLSeries
 import Theorems.Thm_NumberField_exists_differentiable_eq_rayClassLSeries_of_ne_one
-import Theorems.Thm_NumberField_ncard_primesOver_eq_finrank_of_isCyclotomicExtension_of_absNorm_modEq_one
-import Theorems.Thm_NumberField_InfinitePlace_sign_norm_eq_prod_sign_embedding_of_isReal
-import Theorems.Thm_Complex_exists_norm_le_of_continuousOn_of_exp_eq_of_tendsto
+import P2M.Sol.S_NumberField_ncard_primesOver_eq_finrank_of_isCyclotomicExtension_of_absNorm_modEq_one
+import P2M.Sol.S_NumberField_InfinitePlace_sign_norm_eq_prod_sign_embedding_of_isReal
+import P2M.Sol.S_Complex_exists_norm_le_of_continuousOn_of_exp_eq_of_tendsto
 import Theorems.Thm_FrobeniusDensity_primeSum_toReal_add_log_isBigO
 import Theorems.Thm_FrobeniusDensity_tailSum_le
 import P2M.Util
+
 namespace P2MW.S_NumberField_exists_forall_abs_tsum_absNorm_rpow_neg_sub_inv_finrank_mul_log_le_of_isCyclotomicExtension
 
 set_option autoImplicit false
@@ -918,3 +919,27 @@ theorem solution
             then (Ideal.absNorm v.asIdeal : ℝ) ^ (-s) else 0)) -
         (Module.finrank K L : ℝ)⁻¹ * Real.log (1 / (s - 1))| ≤ C :=
   P2mHeckeDensity.main hζ τ
+
+end S_NumberField_exists_forall_abs_tsum_absNorm_rpow_neg_sub_inv_finrank_mul_log_le_of_isCyclotomicExtension
+end P2MW
+
+-- merged from Theorems/Thm_NumberField_exists_forall_abs_tsum_absNorm_rpow_neg_sub_inv_finrank_mul_log_le_of_isCyclotomicExtension.lean
+section
+attribute [-instance] Deep.NTSupply.instNormalRayClassSubgroup FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal NumberField.NormResidueChar.fintype_G NumberField.NormResidueChar.finite_G
+attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec
+
+set_option autoImplicit false
+
+open NumberField
+
+theorem NumberField.exists_forall_abs_tsum_absNorm_rpow_neg_sub_inv_finrank_mul_log_le_of_isCyclotomicExtension
+    (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
+    (m : ℕ) [NeZero m] [IsCyclotomicExtension {m} K L] {ζ : L} (hζ : IsPrimitiveRoot ζ m)
+    (τ : L ≃ₐ[K] L) :
+    ∃ C δ : ℝ, 0 < δ ∧ ∀ s : ℝ, 1 < s → s < 1 + δ →
+      |(∑' v : IsDedekindDomain.HeightOneSpectrum (𝓞 K),
+          (if (Ideal.absNorm v.asIdeal : ZMod m) = ((hζ.autToPow K τ : (ZMod m)ˣ) : ZMod m)
+            then (Ideal.absNorm v.asIdeal : ℝ) ^ (-s) else 0)) -
+        (Module.finrank K L : ℝ)⁻¹ * Real.log (1 / (s - 1))| ≤ C := by p2m_exact_reverting @_root_.P2MW.S_NumberField_exists_forall_abs_tsum_absNorm_rpow_neg_sub_inv_finrank_mul_log_le_of_isCyclotomicExtension.solution
+
+end

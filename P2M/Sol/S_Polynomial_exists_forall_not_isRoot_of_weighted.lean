@@ -1,6 +1,6 @@
-import Theorems.Thm_Polynomial_exists_approximants_at_infty
-import Theorems.Thm_Polynomial_exists_branch_near_root
-import Theorems.Thm_exists_polynomial_eq_on_arithProg
+import P2M.Sol.S_Polynomial_exists_approximants_at_infty
+import P2M.Sol.S_Polynomial_exists_branch_near_root
+import P2M.Sol.S_exists_polynomial_eq_on_arithProg
 import Mathlib.Algebra.Polynomial.Degree.Lemmas
 import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.Algebra.Algebra.Rat
@@ -11,6 +11,7 @@ import Mathlib.RingTheory.Polynomial.RationalRoot
 import Mathlib.RingTheory.Localization.FractionRing
 import Mathlib.Algebra.Order.Floor.Defs
 import P2M.Util
+
 namespace P2MW.S_Polynomial_exists_forall_not_isRoot_of_weighted
 
 set_option autoImplicit false
@@ -320,3 +321,13 @@ theorem solution (n w : ℕ) (F : Polynomial (Polynomial ℚ)) (hF : F.natDegree
     (hroot : ∀ g : Polynomial ℚ, F.eval g ≠ 0) (M : ℕ) (hM : M ≠ 0) (m₀ : ℕ) :
     ∃ m : ℕ, m₀ ≤ m ∧ ∀ x : ℚ, ¬ (F.map (Polynomial.evalRingHom ((M : ℚ) * m))).IsRoot x :=
   M4cP1D1.exists_forall_not_isRoot_of_weighted n w F hF hwt hlead hsep hroot M hM m₀
+
+end S_Polynomial_exists_forall_not_isRoot_of_weighted
+end P2MW
+
+-- merged from Theorems/Thm_Polynomial_exists_forall_not_isRoot_of_weighted.lean
+section
+open Polynomial
+theorem Polynomial.exists_forall_not_isRoot_of_weighted (n w : ℕ) (F : Polynomial (Polynomial ℚ)) (hF : F.natDegree ≤ n) (hwt : ∀ k j : ℕ, w * (n - k) < j → (F.coeff k).coeff j = 0) (hlead : (F.coeff n).coeff 0 ≠ 0) (hsep : (∑ k ∈ Finset.range (n + 1), C ((F.coeff k).coeff (w * (n - k))) * X ^ k : Polynomial ℚ).Separable) (hroot : ∀ g : Polynomial ℚ, F.eval g ≠ 0) (M : ℕ) (hM : M ≠ 0) (m₀ : ℕ) : ∃ m : ℕ, m₀ ≤ m ∧ ∀ x : ℚ, ¬ (F.map (Polynomial.evalRingHom ((M : ℚ) * m))).IsRoot x := by p2m_exact_reverting @_root_.P2MW.S_Polynomial_exists_forall_not_isRoot_of_weighted.solution
+
+end

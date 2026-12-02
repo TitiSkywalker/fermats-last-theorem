@@ -2,6 +2,8 @@ import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
 import Mathlib.Tactic.LinearCombination
 import P2M.Util
+import Mathlib
+
 namespace P2MW.S_WeierstrassCurve_Psi2Sq_ne_zero_of_isElliptic
 
 open Polynomial
@@ -25,3 +27,12 @@ theorem PortCard.Ψ₂Sq_ne_zero_of_isElliptic {F : Type*} [Field F] (W : Weiers
 
 theorem solution {F : Type*} [Field F] (W : WeierstrassCurve F) [W.IsElliptic] : W.Ψ₂Sq ≠ 0 :=
   PortCard.Ψ₂Sq_ne_zero_of_isElliptic W
+
+end S_WeierstrassCurve_Psi2Sq_ne_zero_of_isElliptic
+end P2MW
+
+-- merged from Theorems/Thm_WeierstrassCurve_Psi2Sq_ne_zero_of_isElliptic.lean
+section
+theorem WeierstrassCurve.Psi2Sq_ne_zero_of_isElliptic {F : Type*} [Field F] (W : WeierstrassCurve F) [W.IsElliptic] : W.Ψ₂Sq ≠ 0 := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_Psi2Sq_ne_zero_of_isElliptic.solution
+
+end

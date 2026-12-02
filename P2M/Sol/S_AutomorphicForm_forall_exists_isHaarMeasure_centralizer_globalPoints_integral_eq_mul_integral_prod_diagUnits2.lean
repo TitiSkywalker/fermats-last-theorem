@@ -1,4 +1,4 @@
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+import P2M.Sol.S_NumberField_AdeleRing_secondCountableTopology
 import Definitions.Def_AutomorphicForm_TwistedOrbital
 import Definitions.Def_AutomorphicForm_FormalBaseChange
 import Definitions.Def_NumberField_PrincipalLevel

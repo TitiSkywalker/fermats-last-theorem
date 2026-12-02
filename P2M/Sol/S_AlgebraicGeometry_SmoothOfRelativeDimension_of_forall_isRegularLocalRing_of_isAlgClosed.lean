@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_IsRegularLocalRing_spanFinrank_ker_add_finrank_cotangentSpace
+import P2M.Sol.S_IsRegularLocalRing_spanFinrank_ker_add_finrank_cotangentSpace
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_SmoothOfRelativeDimension_of_forall_isRegularLocalRing_of_isAlgClosed
 

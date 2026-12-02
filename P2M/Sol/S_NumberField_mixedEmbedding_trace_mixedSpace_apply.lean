@@ -1,6 +1,7 @@
 import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
 import Mathlib.RingTheory.Complex
 import P2M.Util
+
 namespace P2MW.S_NumberField_mixedEmbedding_trace_mixedSpace_apply
 
 set_option autoImplicit false
@@ -31,3 +32,22 @@ theorem solution
   congr 1
   rw [← Algebra.trace_trace (S := ℂ), Ws1.K5b2.trace_pi_self, Algebra.trace_complex_apply, Complex.re_sum,
     Finset.mul_sum]
+
+end S_NumberField_mixedEmbedding_trace_mixedSpace_apply
+end P2MW
+
+-- merged from Theorems/Thm_NumberField_mixedEmbedding_trace_mixedSpace_apply.lean
+section
+set_option autoImplicit false
+
+open NumberField NumberField.mixedEmbedding
+
+open scoped Classical in
+
+theorem NumberField.mixedEmbedding.trace_mixedSpace_apply
+    (K : Type) [Field K] [NumberField K] (z : mixedSpace K) :
+    Algebra.trace ℝ (mixedSpace K) z =
+      (∑ w : {w : InfinitePlace K // w.IsReal}, z.1 w) +
+        ∑ w : {w : InfinitePlace K // w.IsComplex}, 2 * (z.2 w).re := by p2m_exact_reverting @_root_.P2MW.S_NumberField_mixedEmbedding_trace_mixedSpace_apply.solution
+
+end

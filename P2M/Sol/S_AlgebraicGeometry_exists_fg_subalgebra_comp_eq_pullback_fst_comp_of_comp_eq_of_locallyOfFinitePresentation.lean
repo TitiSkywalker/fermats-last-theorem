@@ -3,6 +3,7 @@ import Definitions.Def_Mathlib_Algebra_IsDirectLimit
 import Theorems.Thm_AlgebraicGeometry_exists_eq_comp_hom_pullback_specMap_of_isDirectLimit_of_locallyOfFinitePresentation
 import Theorems.Thm_AlgebraicGeometry_exists_pullback_fst_comp_eq_of_isDirectLimit_of_locallyOfFiniteType
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_exists_fg_subalgebra_comp_eq_pullback_fst_comp_of_comp_eq_of_locallyOfFinitePresentation
 
 set_option autoImplicit false
@@ -155,3 +156,28 @@ theorem solution
         rw [Category.assoc, hb'₁]
     _ = pullback.fst (w ≫ f) (Spec.map (CommRingCat.ofHom (φ B (⟨B, hB, le_rfl⟩ : Idx B) k hik))) ≫ w := by
         rw [← Category.assoc, hμ₁]
+
+end S_AlgebraicGeometry_exists_fg_subalgebra_comp_eq_pullback_fst_comp_of_comp_eq_of_locallyOfFinitePresentation
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_exists_fg_subalgebra_comp_eq_pullback_fst_comp_of_comp_eq_of_locallyOfFinitePresentation.lean
+section
+attribute [-instance] IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty
+attribute [-simp] IsDirectLimit.Module.linearEquiv_symm_apply IsDirectLimit.linearEquiv_symm_apply IsDirectLimit.lift_of IsDirectLimit.Module.linearEquiv_apply IsDirectLimit.Module.lift_of IsDirectLimit.Equiv_apply
+
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.exists_fg_subalgebra_comp_eq_pullback_fst_comp_of_comp_eq_of_locallyOfFinitePresentation
+    {A₀ : Type} [CommRing A₀] {A : Type} [CommRing A] [Algebra A₀ A] (B : Subalgebra A₀ A) (hB : B.FG)
+    {X W V : Scheme.{0}} (f : X ⟶ Spec (CommRingCat.of ↥B)) [LocallyOfFiniteType f]
+    (w : W ⟶ X) [QuasiCompact (w ≫ f)] [QuasiSeparated (w ≫ f)]
+    (v : V ⟶ X) [LocallyOfFinitePresentation (v ≫ f)]
+    (a : pullback (w ≫ f) (Spec.map (CommRingCat.ofHom B.val.toRingHom)) ⟶ V)
+    (ha : a ≫ v = pullback.fst (w ≫ f) (Spec.map (CommRingCat.ofHom B.val.toRingHom)) ≫ w) :
+    ∃ (T : Subalgebra A₀ A) (_ : T.FG) (hle : B ≤ T)
+      (aT : pullback (w ≫ f) (Spec.map (CommRingCat.ofHom (Subalgebra.inclusion hle).toRingHom)) ⟶ V),
+      aT ≫ v = pullback.fst (w ≫ f) (Spec.map (CommRingCat.ofHom (Subalgebra.inclusion hle).toRingHom)) ≫ w := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_exists_fg_subalgebra_comp_eq_pullback_fst_comp_of_comp_eq_of_locallyOfFinitePresentation.solution
+
+end

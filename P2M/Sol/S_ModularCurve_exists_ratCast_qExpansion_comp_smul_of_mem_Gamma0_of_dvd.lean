@@ -1,13 +1,14 @@
 import Mathlib
-import Theorems.Thm_WLight_frickeFunction_modularity_package
-import Theorems.Thm_WLight_qExpansion_sigmaTransport_package
-import Theorems.Thm_WLight_levelN_structure_package
-import Theorems.Thm_WLight_exists_levelFraction_of_stable_family
-import Theorems.Thm_WLight_exists_monicRel_j_of_mdifferentiable_levelFraction
-import Theorems.Thm_WLight_frickeFunction_intBaseChange
-import Theorems.Thm_WLight_exists_qExpansion_coeff_mem_of_mdifferentiable_levelFraction
-import Theorems.Thm_WLight_linearIndependent_complex_of_qExpansion_rational
+import P2M.Sol.S_WLight_frickeFunction_modularity_package
+import P2M.Sol.S_WLight_qExpansion_sigmaTransport_package
+import P2M.Sol.S_WLight_levelN_structure_package
+import P2M.Sol.S_WLight_exists_levelFraction_of_stable_family
+import P2M.Sol.S_WLight_exists_monicRel_j_of_mdifferentiable_levelFraction
+import P2M.Sol.S_WLight_frickeFunction_intBaseChange
+import P2M.Sol.S_WLight_exists_qExpansion_coeff_mem_of_mdifferentiable_levelFraction
+import P2M.Sol.S_WLight_linearIndependent_complex_of_qExpansion_rational
 import P2M.Util
+
 namespace P2MW.S_ModularCurve_exists_ratCast_qExpansion_comp_smul_of_mem_Gamma0_of_dvd
 
 set_option autoImplicit false
@@ -1386,3 +1387,24 @@ theorem solution (M ℓ : ℕ) [NeZero M]
     ∃ r : ℚ, (UpperHalfPlane.qExpansion ℓ
       ((fun τ : UpperHalfPlane => G (γ • τ)) * ModularForm.discriminant ^ m)).coeff n = (r : ℂ) :=
   A2ALRat.cardK M ℓ m G hG hinv hbd hrat γ hγ hγℓ n
+
+end S_ModularCurve_exists_ratCast_qExpansion_comp_smul_of_mem_Gamma0_of_dvd
+end P2MW
+
+-- merged from Theorems/Thm_ModularCurve_exists_ratCast_qExpansion_comp_smul_of_mem_Gamma0_of_dvd.lean
+section
+open scoped MatrixGroups Manifold in
+
+theorem ModularCurve.exists_ratCast_qExpansion_comp_smul_of_mem_Gamma0_of_dvd (M ℓ : ℕ) [NeZero M]
+    [NeZero ℓ] (m : ℕ) (G : UpperHalfPlane → ℂ) (hG : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) G)
+    (hinv : ∀ g ∈ CongruenceSubgroup.Gamma1 M ⊓ CongruenceSubgroup.Gamma0 (M * ℓ),
+      ∀ τ : UpperHalfPlane, G (g • τ) = G τ)
+    (hbd : ∀ α : SL(2, ℤ), UpperHalfPlane.IsBoundedAtImInfty
+      ((fun τ : UpperHalfPlane => G (α • τ)) * ModularForm.discriminant ^ m))
+    (hrat : ∀ n : ℕ, ∃ r : ℚ,
+      (UpperHalfPlane.qExpansion 1 (G * ModularForm.discriminant ^ m)).coeff n = (r : ℂ))
+    (γ : SL(2, ℤ)) (hγ : γ ∈ CongruenceSubgroup.Gamma0 M) (hγℓ : (ℓ : ℤ) ∣ γ 1 1) (n : ℕ) :
+    ∃ r : ℚ, (UpperHalfPlane.qExpansion ℓ
+      ((fun τ : UpperHalfPlane => G (γ • τ)) * ModularForm.discriminant ^ m)).coeff n = (r : ℂ) := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_exists_ratCast_qExpansion_comp_smul_of_mem_Gamma0_of_dvd.solution
+
+end

@@ -1,6 +1,8 @@
 import Mathlib.RingTheory.DedekindDomain.Factorization
 import Mathlib.RingTheory.DedekindDomain.AdicValuation
 import P2M.Util
+import Mathlib
+
 namespace P2MW.S_IsDedekindDomain_HeightOneSpectrum_valuation_eq_exp_neg_count
 
 open scoped nonZeroDivisors
@@ -32,3 +34,13 @@ theorem solution {R : Type*} [CommRing R] [IsDedekindDomain R] (K : Type*) [Fiel
     ← WithZero.exp_sub]
   congr 1
   ring
+
+end S_IsDedekindDomain_HeightOneSpectrum_valuation_eq_exp_neg_count
+end P2MW
+
+-- merged from Theorems/Thm_IsDedekindDomain_HeightOneSpectrum_valuation_eq_exp_neg_count.lean
+section
+open scoped nonZeroDivisors
+theorem IsDedekindDomain.HeightOneSpectrum.valuation_eq_exp_neg_count {R : Type*} [CommRing R] [IsDedekindDomain R] (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K] (v : IsDedekindDomain.HeightOneSpectrum R) {x : K} (hx : x ≠ 0) : v.valuation K x = WithZero.exp (-FractionalIdeal.count K v (FractionalIdeal.spanSingleton R⁰ x)) := by p2m_exact_reverting @_root_.P2MW.S_IsDedekindDomain_HeightOneSpectrum_valuation_eq_exp_neg_count.solution
+
+end

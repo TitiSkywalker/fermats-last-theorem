@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_AdicCompletion_exists_isLocalRing_and_existsUnique_lift_of_isArtinianRing
+import P2M.Sol.S_AdicCompletion_exists_isLocalRing_and_existsUnique_lift_of_isArtinianRing
 import P2M.Util
+
 namespace P2MW.S_AdicCompletion_finite_residueField_and_card_eq_of_isMaximal
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
 
@@ -20,3 +21,20 @@ theorem solution
   let e : (S ⧸ x) ≃+* IsLocalRing.ResidueField (AdicCompletion x S) :=
     (Ideal.quotEquivOfEq hker.symm).trans (RingHom.quotientKerEquivOfSurjective hsurj)
   exact ⟨Finite.of_equiv _ e.toEquiv, Nat.card_congr e.toEquiv.symm⟩
+
+end S_AdicCompletion_finite_residueField_and_card_eq_of_isMaximal
+end P2MW
+
+-- merged from Theorems/Thm_AdicCompletion_finite_residueField_and_card_eq_of_isMaximal.lean
+section
+attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
+
+set_option autoImplicit false
+
+theorem AdicCompletion.finite_residueField_and_card_eq_of_isMaximal
+    (S : Type) [CommRing S] [IsNoetherianRing S] (x : Ideal S) [x.IsMaximal] [Finite (S ⧸ x)]
+    (inst : IsLocalRing (AdicCompletion x S)) :
+    Finite (@IsLocalRing.ResidueField (AdicCompletion x S) _ inst) ∧
+      Nat.card (@IsLocalRing.ResidueField (AdicCompletion x S) _ inst) = Nat.card (S ⧸ x) := by p2m_exact_reverting @_root_.P2MW.S_AdicCompletion_finite_residueField_and_card_eq_of_isMaximal.solution
+
+end

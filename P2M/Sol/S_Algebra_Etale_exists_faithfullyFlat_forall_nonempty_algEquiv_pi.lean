@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_Algebra_Etale_exists_finite_etale_faithfullyFlat_tensorProduct_algEquiv_pi_of_rankAtStalk_eq
+import P2M.Sol.S_Algebra_Etale_exists_finite_etale_faithfullyFlat_tensorProduct_algEquiv_pi_of_rankAtStalk_eq
 import P2M.Util
+
 namespace P2MW.S_Algebra_Etale_exists_faithfullyFlat_forall_nonempty_algEquiv_pi
 
 set_option autoImplicit false
@@ -67,3 +68,25 @@ theorem solution
       ∀ i, Nonempty (R' ⊗[R] (B i) ≃ₐ[R'] (Fin (deg i) → R')) :=
   (Finite.induction_empty_option (P := CSplitAux.P.{u}) (fun e h => CSplitAux.P_of_equiv e h)
     CSplitAux.P_empty (fun h => CSplitAux.P_option h) ι) R B deg hdeg
+
+end S_Algebra_Etale_exists_faithfullyFlat_forall_nonempty_algEquiv_pi
+end P2MW
+
+-- merged from Theorems/Thm_Algebra_Etale_exists_faithfullyFlat_forall_nonempty_algEquiv_pi.lean
+section
+set_option autoImplicit false
+
+open TensorProduct
+
+universe u
+
+theorem Algebra.Etale.exists_faithfullyFlat_forall_nonempty_algEquiv_pi
+    (R : Type u) [CommRing R]
+    {ι : Type} [Finite ι] (B : ι → Type u) [∀ i, CommRing (B i)] [∀ i, Algebra R (B i)]
+    [∀ i, Module.Finite R (B i)] [∀ i, Algebra.Etale R (B i)]
+    (deg : ι → ℕ) (hdeg : ∀ i, Module.rankAtStalk (R := R) (B i) = deg i) :
+    ∃ (R' : Type u) (_ : CommRing R') (_ : Algebra R R'),
+      Module.Finite R R' ∧ Algebra.Etale R R' ∧ Module.FaithfullyFlat R R' ∧
+      ∀ i, Nonempty (R' ⊗[R] (B i) ≃ₐ[R'] (Fin (deg i) → R')) := by p2m_exact_reverting @_root_.P2MW.S_Algebra_Etale_exists_faithfullyFlat_forall_nonempty_algEquiv_pi.solution
+
+end

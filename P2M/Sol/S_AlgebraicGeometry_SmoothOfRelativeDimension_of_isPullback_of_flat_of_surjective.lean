@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_SmoothOfRelativeDimension_of_isPullback_of_flat_of_surjective
 
 set_option autoImplicit false
@@ -178,3 +179,20 @@ theorem solution (n : ℕ)
   exact MorphismProperty.of_isPullback_of_descendsAlong (P := @SmoothOfRelativeDimension n)
     (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact) H ⟨⟨‹_›, ‹_›⟩, ‹_›⟩ ‹_›
 
+end S_AlgebraicGeometry_SmoothOfRelativeDimension_of_isPullback_of_flat_of_surjective
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_SmoothOfRelativeDimension_of_isPullback_of_flat_of_surjective.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.SmoothOfRelativeDimension.of_isPullback_of_flat_of_surjective (n : ℕ)
+    {P X Y Z : Scheme.{u}} {fst : P ⟶ X} {snd : P ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z}
+    (H : IsPullback fst snd f g) [Flat f] [Surjective f] [QuasiCompact f]
+    [SmoothOfRelativeDimension n fst] : SmoothOfRelativeDimension n g := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_SmoothOfRelativeDimension_of_isPullback_of_flat_of_surjective.solution
+
+end

@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_isRegularLocalRing_localization_atPrime_of_isStandardSmooth
+import P2M.Sol.S_isRegularLocalRing_localization_atPrime_of_isStandardSmooth
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
@@ -34,3 +35,23 @@ theorem solution
   exact IsRegularLocalRing.of_ringEquiv
     (IsLocalization.algEquiv (hV.primeIdealOf ⟨x, hxV⟩).asIdeal.primeCompl
       (Localization.AtPrime (hV.primeIdealOf ⟨x, hxV⟩).asIdeal) (X.presheaf.stalk x)).toRingEquiv
+
+end S_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk.lean
+section
+attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.Smooth.isRegularLocalRing_stalk
+    {k : Type u} [Field k] {X : Scheme.{u}} {f : X ⟶ Spec (CommRingCat.of k)}
+    [Smooth f] (x : X) :
+    IsRegularLocalRing (X.presheaf.stalk x) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk.solution
+
+end

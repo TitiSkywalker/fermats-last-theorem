@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_Module_Flat_isOpen_setOf_flat_localization_atPrime
-import Theorems.Thm_Module_Flat_exists_fg_subalgebra_flat_localization_tensorProduct
+import P2M.Sol.S_Module_Flat_isOpen_setOf_flat_localization_atPrime
+import P2M.Sol.S_Module_Flat_exists_fg_subalgebra_flat_localization_tensorProduct
 import P2M.Util
+
 namespace P2MW.S_Module_Flat_exists_fg_subalgebra_flat_tensorProduct
 
 open TensorProduct
@@ -472,3 +473,18 @@ theorem solution
     [Module.Flat R (R ⊗[R₀] B₀)] (s : Finset R) :
     ∃ R₁ : Subalgebra R₀ R, R₁.FG ∧ (↑s : Set R) ⊆ R₁ ∧ Module.Flat R₁ (R₁ ⊗[R₀] B₀) :=
   FlatDescentGlobal.general_case s
+
+end S_Module_Flat_exists_fg_subalgebra_flat_tensorProduct
+end P2MW
+
+-- merged from Theorems/Thm_Module_Flat_exists_fg_subalgebra_flat_tensorProduct.lean
+section
+open TensorProduct
+
+theorem Module.Flat.exists_fg_subalgebra_flat_tensorProduct
+    {R₀ R B₀ : Type*} [CommRing R₀] [CommRing R] [CommRing B₀]
+    [Algebra R₀ R] [Algebra R₀ B₀] [Algebra.FinitePresentation R₀ B₀]
+    [Module.Flat R (R ⊗[R₀] B₀)] (s : Finset R) :
+    ∃ R₁ : Subalgebra R₀ R, R₁.FG ∧ (↑s : Set R) ⊆ R₁ ∧ Module.Flat R₁ (R₁ ⊗[R₀] B₀) := by p2m_exact_reverting @_root_.P2MW.S_Module_Flat_exists_fg_subalgebra_flat_tensorProduct.solution
+
+end

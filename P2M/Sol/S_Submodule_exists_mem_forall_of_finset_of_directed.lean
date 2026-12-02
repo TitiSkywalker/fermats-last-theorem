@@ -3,6 +3,7 @@ import Definitions.Def_GroupCohomology_LocallyConstantClasses
 import Theorems.Thm_groupCohomology_inflationImage_antitone
 import Theorems.Thm_groupCohomology_finiteDimensional_inflationImage
 import P2M.Util
+
 namespace P2MW.S_Submodule_exists_mem_forall_of_finset_of_directed
 
 set_option autoImplicit false
@@ -34,3 +35,15 @@ theorem solution {k V : Type*} [Field k] [AddCommGroup V] [Module k V]
     {ι : Type*} [Nonempty ι] (T : ι → Submodule k V) (hdir : Directed (· ≤ ·) T)
     (s : Finset V) (hs : ∀ x ∈ s, ∃ i, x ∈ T i) : ∃ j, ∀ x ∈ s, x ∈ T j :=
   Submodule.exists_mem_forall_of_finset_of_directed T hdir s hs
+
+end S_Submodule_exists_mem_forall_of_finset_of_directed
+end P2MW
+
+-- merged from Theorems/Thm_Submodule_exists_mem_forall_of_finset_of_directed.lean
+section
+open CategoryTheory
+theorem Submodule.exists_mem_forall_of_finset_of_directed {k V : Type*} [Field k] [AddCommGroup V] [Module k V]
+    {ι : Type*} [Nonempty ι] (T : ι → Submodule k V) (hdir : Directed (· ≤ ·) T)
+    (s : Finset V) (hs : ∀ x ∈ s, ∃ i, x ∈ T i) : ∃ j, ∀ x ∈ s, x ∈ T j := by p2m_exact_reverting @_root_.P2MW.S_Submodule_exists_mem_forall_of_finset_of_directed.solution
+
+end

@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_Submodule_eq_top_of_isAdicComplete_of_fg_of_sup_smul_eq_top
+import P2M.Sol.S_Submodule_eq_top_of_isAdicComplete_of_fg_of_sup_smul_eq_top
 import P2M.Util
 namespace P2MW.S_Module_exists_basis_coe_eq_of_isAdicComplete_of_isHausdorff_of_isSMulRegular
 

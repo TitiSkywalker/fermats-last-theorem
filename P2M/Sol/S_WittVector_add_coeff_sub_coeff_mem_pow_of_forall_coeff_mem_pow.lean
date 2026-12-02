@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_WittVector_isWeightedHomogeneous_wittStructureInt
+import P2M.Sol.S_WittVector_isWeightedHomogeneous_wittStructureInt
 import P2M.Util
 namespace P2MW.S_WittVector_add_coeff_sub_coeff_mem_pow_of_forall_coeff_mem_pow
 

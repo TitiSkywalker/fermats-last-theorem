@@ -8,6 +8,7 @@ import Mathlib.Data.Nat.Factorization.Induction
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Tactic.LinearCombination
 import P2M.Util
+
 namespace P2MW.S_Ihara_prime_dvd_card_SL2_ZMod_two_pow_mul_three_pow
 
 set_option Elab.async false
@@ -254,3 +255,14 @@ open scoped MatrixGroups in
 theorem solution (a b : ℕ) {ℓ : ℕ} (hℓ : ℓ.Prime)
     (hdvd : ℓ ∣ Nat.card (SL(2, ZMod (2 ^ a * 3 ^ b)))) : ℓ = 2 ∨ ℓ = 3 :=
   Ihara.prime_dvd_card_SL2_ZMod_two_pow_mul_three_pow_impl a b hℓ hdvd
+
+end S_Ihara_prime_dvd_card_SL2_ZMod_two_pow_mul_three_pow
+end P2MW
+
+-- merged from Theorems/Thm_Ihara_prime_dvd_card_SL2_ZMod_two_pow_mul_three_pow.lean
+section
+open scoped MatrixGroups
+theorem Ihara.prime_dvd_card_SL2_ZMod_two_pow_mul_three_pow (a b : ℕ) {ℓ : ℕ} (hℓ : ℓ.Prime)
+    (hdvd : ℓ ∣ Nat.card (SL(2, ZMod (2 ^ a * 3 ^ b)))) : ℓ = 2 ∨ ℓ = 3 := by p2m_exact_reverting @_root_.P2MW.S_Ihara_prime_dvd_card_SL2_ZMod_two_pow_mul_three_pow.solution
+
+end

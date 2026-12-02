@@ -21,6 +21,7 @@ import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 import Mathlib.RingTheory.Ideal.GoingUp
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 import P2M.Util
+
 namespace P2MW.S_ModularCurve_CharPModel_exists_eq_const_mul_of_redHom_eq_zero
 
 set_option autoImplicit false
@@ -320,3 +321,27 @@ theorem solution
   rw [hrc, map_mul, show red₀ (φR c) = algebraMap k S (red c) from hcompat c] at h1
   have h2 := (mul_eq_zero.1 h1).resolve_right (fun h => hr' (RingHom.mem_ker.2 h))
   exact (algebraMap k S).injective (by rw [h2, map_zero])
+
+end S_ModularCurve_CharPModel_exists_eq_const_mul_of_redHom_eq_zero
+end P2MW
+
+-- merged from Theorems/Thm_ModularCurve_CharPModel_exists_eq_const_mul_of_redHom_eq_zero.lean
+section
+set_option autoImplicit false
+theorem ModularCurve.CharPModel.exists_eq_const_mul_of_redHom_eq_zero
+    {A : Type*} [CommRing A] [IsDomain A] [ValuationRing A]
+    {k : Type*} [Field k] (red : A →+* k)
+    {E : Type*} [CommRing E] (φ : A →+* E) (X Y : E)
+    (P : Polynomial (Polynomial A)) (hP : P.Monic) (hn : 0 < P.natDegree)
+    (hrel : P.eval₂ (Polynomial.eval₂RingHom φ X) Y = 0)
+    (R : Subring E) (hφ : ∀ a : A, φ a ∈ R) (hXR : X ∈ R) (hYR : Y ∈ R)
+    (hRle : R ≤ Subring.closure (Set.range φ ∪ {X, Y}))
+    {S : Type*} [Field S] [Algebra k S] (red₀ : R →+* S)
+    (hcompat : ∀ a : A, red₀ ⟨φ a, hφ a⟩ = algebraMap k S (red a))
+    (hX : Transcendental k (red₀ ⟨X, hXR⟩))
+    (hdeg : (IntermediateField.adjoin k {red₀ ⟨X, hXR⟩}).relfinrank
+      (IntermediateField.adjoin k {red₀ ⟨X, hXR⟩, red₀ ⟨Y, hYR⟩}) = P.natDegree)
+    (r : R) (hr : red₀ r = 0) :
+    ∃ m : A, red m = 0 ∧ ∃ r' : R, r = ⟨φ m, hφ m⟩ * r' := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_CharPModel_exists_eq_const_mul_of_redHom_eq_zero.solution
+
+end

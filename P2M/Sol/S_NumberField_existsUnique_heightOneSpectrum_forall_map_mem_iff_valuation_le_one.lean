@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_IsDiscreteValuationRing_subalgebra_eq_bot_or_eq_top
+import P2M.Sol.S_IsDiscreteValuationRing_subalgebra_eq_bot_or_eq_top
 import P2M.Util
 namespace P2MW.S_NumberField_existsUnique_heightOneSpectrum_forall_map_mem_iff_valuation_le_one
 

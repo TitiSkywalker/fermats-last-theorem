@@ -3,6 +3,7 @@ import Mathlib.Data.ZMod.Basic
 import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 import Mathlib.Data.Int.GCD
 import P2M.Util
+
 namespace P2MW.S_ModularCurve_surjective_specialLinearGroup_map_zmod
 
 set_option autoImplicit false
@@ -157,3 +158,14 @@ theorem solution (N : ℕ) [NeZero N] :
   fin_cases i <;> fin_cases j <;>
     simpa [SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply, Matrix.map_apply]
       using ‹_›
+
+end S_ModularCurve_surjective_specialLinearGroup_map_zmod
+end P2MW
+
+-- merged from Theorems/Thm_ModularCurve_surjective_specialLinearGroup_map_zmod.lean
+section
+theorem ModularCurve.surjective_specialLinearGroup_map_zmod (N : ℕ) [NeZero N] :
+    Function.Surjective
+      (Matrix.SpecialLinearGroup.map (n := Fin 2) (Int.castRingHom (ZMod N))) := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_surjective_specialLinearGroup_map_zmod.solution
+
+end

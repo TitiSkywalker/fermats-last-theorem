@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Theorems.Thm_Algebra_algebraMap_norm_eq_norm_mul_norm_of_adjoin_eq_top
+import P2M.Sol.S_Algebra_algebraMap_norm_eq_norm_mul_norm_of_adjoin_eq_top
 import Theorems.Thm_AlgebraicCurve_Place_ord_norm_eq_sum_fiberOver
 import Theorems.Thm_AlgebraicCurve_Place_exists_forall_ord_eq
 import P2M.Util

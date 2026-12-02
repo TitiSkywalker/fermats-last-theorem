@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_CuspForm_intervalIntegral_slash_vadd_eq_zero
 
 set_option autoImplicit false
@@ -112,3 +113,19 @@ theorem solution
     rw [← ModularForm.SL_slash]
     exact CuspFormClass.zero_at_infty_slash h ρ
   exact Ws41.L5a.intervalIntegral_slash_vadd_eq_zero (NeZero.ne M) (⇑h) hhol hinv ρ hρ z
+
+end S_CuspForm_intervalIntegral_slash_vadd_eq_zero
+end P2MW
+
+-- merged from Theorems/Thm_CuspForm_intervalIntegral_slash_vadd_eq_zero.lean
+section
+set_option autoImplicit false
+
+open scoped MatrixGroups ModularForm
+
+theorem CuspForm.intervalIntegral_slash_vadd_eq_zero
+    {M : ℕ} [NeZero M] {k : ℤ} (h : CuspForm (CongruenceSubgroup.Gamma1 M) k) (ρ : SL(2, ℤ))
+    (z : UpperHalfPlane) :
+    ∫ s in (0 : ℝ)..(M : ℝ), ((⇑h) ∣[k] (ρ : GL (Fin 2) ℝ)) (s +ᵥ z) = 0 := by p2m_exact_reverting @_root_.P2MW.S_CuspForm_intervalIntegral_slash_vadd_eq_zero.solution
+
+end

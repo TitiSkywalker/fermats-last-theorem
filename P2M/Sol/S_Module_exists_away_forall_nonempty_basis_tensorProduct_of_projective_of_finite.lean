@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Module_exists_away_forall_nonempty_basis_tensorProduct_of_projective_of_finite
 
 set_option autoImplicit false
@@ -40,3 +41,23 @@ theorem solution
   · haveI : Subsingleton (S' ⊗[S] P) := Module.subsingleton S' _
     exact ⟨0, ⟨Module.Basis.empty _⟩⟩
   · exact ⟨_, ⟨Module.finBasis S' (S' ⊗[S] P)⟩⟩
+
+end S_Module_exists_away_forall_nonempty_basis_tensorProduct_of_projective_of_finite
+end P2MW
+
+-- merged from Theorems/Thm_Module_exists_away_forall_nonempty_basis_tensorProduct_of_projective_of_finite.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open scoped TensorProduct
+
+theorem Module.exists_away_forall_nonempty_basis_tensorProduct_of_projective_of_finite
+    {S : Type u} [CommRing S] (P : Type u) [AddCommGroup P] [Module S P] [Module.Finite S P] [Module.Projective S P]
+    (p : PrimeSpectrum S) :
+    ∃ r : S, r ∉ p.asIdeal ∧
+      ∀ (S' : Type u) [CommRing S'] [Algebra S S'] [IsLocalization.Away r S'],
+        ∃ m : ℕ, Nonempty (Module.Basis (Fin m) S' (S' ⊗[S] P)) := by p2m_exact_reverting @_root_.P2MW.S_Module_exists_away_forall_nonempty_basis_tensorProduct_of_projective_of_finite.solution
+
+end

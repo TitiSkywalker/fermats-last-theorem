@@ -5,9 +5,10 @@ import Mathlib.RingTheory.Invariant.Galois
 import Mathlib.RingTheory.Valuation.LocalSubring
 import Mathlib.RingTheory.Localization.Integral
 import Mathlib.RingTheory.Ideal.Pointwise
-import Theorems.Thm_ValuationSubring_exists_isMaximal_valuation_lt_one_iff_and_exists_of_isMaximal_integralClosure
-import Theorems.Thm_ValuationSubring_mem_iff_exists_integralClosure_valuation_eq_one_mul_eq_of_isAlgebraic
+import P2M.Sol.S_ValuationSubring_exists_isMaximal_valuation_lt_one_iff_and_exists_of_isMaximal_integralClosure
+import P2M.Sol.S_ValuationSubring_mem_iff_exists_integralClosure_valuation_eq_one_mul_eq_of_isAlgebraic
 import P2M.Util
+
 namespace P2MW.S_ValuationSubring_normal_residueField_and_forall_algEquiv_exists_smul_eq_of_isGalois
 
 set_option autoImplicit false
@@ -287,3 +288,27 @@ theorem solution
     rw [heq, ← eLift_stabilizerHom O O' hO σ y, hσ]
     show e (e.symm (τ (e y))) = τ (e y)
     exact e.apply_symm_apply _
+
+end S_ValuationSubring_normal_residueField_and_forall_algEquiv_exists_smul_eq_of_isGalois
+end P2MW
+
+-- merged from Theorems/Thm_ValuationSubring_normal_residueField_and_forall_algEquiv_exists_smul_eq_of_isGalois.lean
+section
+theorem ValuationSubring.normal_residueField_and_forall_algEquiv_exists_smul_eq_of_isGalois
+    {E F : Type*} [Field E] [Field F] [Algebra E F]
+    [FiniteDimensional E F]
+    [IsGalois E F]
+    (O : ValuationSubring E)
+    (O' : ValuationSubring F)
+    (hO : ∀ x : E, algebraMap E F x ∈ O' ↔ x ∈ O)
+    [Algebra (IsLocalRing.ResidueField O) (IsLocalRing.ResidueField O')]
+    (hcompat : ∀ a : O, algebraMap (IsLocalRing.ResidueField O) (IsLocalRing.ResidueField O')
+        (IsLocalRing.residue O a) = IsLocalRing.residue O' ⟨algebraMap E F a, (hO a).mpr a.2⟩) :
+    (∀ (σ : O'.decompositionSubgroup E) (a : IsLocalRing.ResidueField O),
+        σ • algebraMap (IsLocalRing.ResidueField O) (IsLocalRing.ResidueField O') a =
+          algebraMap (IsLocalRing.ResidueField O) (IsLocalRing.ResidueField O') a) ∧
+    Normal (IsLocalRing.ResidueField O) (IsLocalRing.ResidueField O') ∧
+    ∀ τ : IsLocalRing.ResidueField O' ≃ₐ[IsLocalRing.ResidueField O] IsLocalRing.ResidueField O',
+      ∃ σ : O'.decompositionSubgroup E, ∀ x : IsLocalRing.ResidueField O', σ • x = τ x := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_normal_residueField_and_forall_algEquiv_exists_smul_eq_of_isGalois.solution
+
+end

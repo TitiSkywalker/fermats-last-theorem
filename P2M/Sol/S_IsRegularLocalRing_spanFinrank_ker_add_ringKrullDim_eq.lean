@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_IsRegularLocalRing_isDomain
+import P2M.Sol.S_IsRegularLocalRing_isDomain
 import P2M.Util
+
 namespace P2MW.S_IsRegularLocalRing_spanFinrank_ker_add_ringKrullDim_eq
 
 set_option autoImplicit false
@@ -427,3 +428,17 @@ theorem solution
     (f : A →+* B) (hf : Function.Surjective f) :
     ((RingHom.ker f).spanFinrank : WithBot ℕ∞) + ringKrullDim B = ringKrullDim A :=
   RSMU.main f hf
+
+end S_IsRegularLocalRing_spanFinrank_ker_add_ringKrullDim_eq
+end P2MW
+
+-- merged from Theorems/Thm_IsRegularLocalRing_spanFinrank_ker_add_ringKrullDim_eq.lean
+section
+open IsLocalRing
+
+theorem IsRegularLocalRing.spanFinrank_ker_add_ringKrullDim_eq
+    {A B : Type*} [CommRing A] [CommRing B] [IsRegularLocalRing A] [IsRegularLocalRing B]
+    (f : A →+* B) (hf : Function.Surjective f) :
+    ((RingHom.ker f).spanFinrank : WithBot ℕ∞) + ringKrullDim B = ringKrullDim A := by p2m_exact_reverting @_root_.P2MW.S_IsRegularLocalRing_spanFinrank_ker_add_ringKrullDim_eq.solution
+
+end

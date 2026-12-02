@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_Matrix_isUnit_det_padicInt_of_norm_sub_one_lt_one
+import P2M.Sol.S_Matrix_isUnit_det_padicInt_of_norm_sub_one_lt_one
 import P2M.Util
 namespace P2MW.S_Matrix_exists_rat_mul_eq_map_padicInt_of_isUnit_det
 

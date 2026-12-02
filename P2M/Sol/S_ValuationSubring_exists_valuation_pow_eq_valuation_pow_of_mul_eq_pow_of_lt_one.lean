@@ -1,7 +1,8 @@
 import Mathlib
 import Definitions.Def_FieldTheory_RatAlgClosureGalois
-import Theorems.Thm_ValuationSubring_exists_valuation_pow_eq_valuation_zpow_of_isAlgebraic
+import P2M.Sol.S_ValuationSubring_exists_valuation_pow_eq_valuation_zpow_of_isAlgebraic
 import P2M.Util
+
 namespace P2MW.S_ValuationSubring_exists_valuation_pow_eq_valuation_pow_of_mul_eq_pow_of_lt_one
 
 set_option autoImplicit false
@@ -55,3 +56,23 @@ theorem solution
     exact pow_lt_pow_left₀ halow zero_le' hm.ne'
   refine ⟨m, hm, kk.toNat, by omega, by omega, ?_⟩
   rw [hk, ← zpow_natCast, Int.toNat_of_nonneg hk0.le]
+
+end S_ValuationSubring_exists_valuation_pow_eq_valuation_pow_of_mul_eq_pow_of_lt_one
+end P2MW
+
+-- merged from Theorems/Thm_ValuationSubring_exists_valuation_pow_eq_valuation_pow_of_mul_eq_pow_of_lt_one.lean
+section
+attribute [-instance] AlgebraicClosure.Rat.isGalois
+
+set_option autoImplicit false
+
+theorem ValuationSubring.exists_valuation_pow_eq_valuation_pow_of_mul_eq_pow_of_lt_one
+    (A : ValuationSubring (AlgebraicClosure ℚ)) {q : ℕ} [Fact q.Prime]
+    (ϖ : AlgebraicClosure ℚ) (eK : ℕ) (heK : 1 ≤ eK) (ε : AlgebraicClosure ℚ) (hε : A.valuation ε = 1)
+    (hqϖ : ((q : ℕ) : AlgebraicClosure ℚ) = ϖ ^ eK * ε)
+    (E : ℕ) (hE : 1 ≤ E) (a b : AlgebraicClosure ℚ)
+    (ha : A.valuation a < 1) (hb : A.valuation b < 1)
+    (hab : A.valuation a * A.valuation b = A.valuation ϖ ^ E) :
+    ∃ r : ℕ, 1 ≤ r ∧ ∃ p : ℕ, 1 ≤ p ∧ p + 1 ≤ r * E ∧ A.valuation a ^ r = A.valuation ϖ ^ p := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_exists_valuation_pow_eq_valuation_pow_of_mul_eq_pow_of_lt_one.solution
+
+end

@@ -1,6 +1,7 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_TwoChartCechLaurentChart
 import P2M.Util
+
 namespace P2MW.S_RingHom_laurentSeries_derivative_eq_of_kaehlerDifferential_D_eq_smul
 
 universe u v
@@ -45,3 +46,19 @@ theorem solution {R : Type u} {A : Type v} [CommRing R] [CommRing A] [Algebra R 
   · have h1 := hδt
     rw [hD, map_zero] at h1
     exact zero_ne_one h1
+
+end S_RingHom_laurentSeries_derivative_eq_of_kaehlerDifferential_D_eq_smul
+end P2MW
+
+-- merged from Theorems/Thm_RingHom_laurentSeries_derivative_eq_of_kaehlerDifferential_D_eq_smul.lean
+section
+universe u v
+
+theorem RingHom.laurentSeries_derivative_eq_of_kaehlerDifferential_D_eq_smul {R : Type u} {A : Type v} [CommRing R] [CommRing A] [Algebra R A]
+    (Λ : A →+* LaurentSeries R) (hΛC : ∀ r : R, Λ (algebraMap R A r) = HahnSeries.C r)
+    {t₀ : A} (ht₀ : Λ t₀ = HahnSeries.single 1 1) :
+    (∀ g c : A, KaehlerDifferential.D R A g = c • KaehlerDifferential.D R A t₀ →
+        LaurentSeries.derivative R (Λ g) = Λ c) ∧
+      (Nontrivial R → KaehlerDifferential.D R A t₀ ≠ 0) := by p2m_exact_reverting @_root_.P2MW.S_RingHom_laurentSeries_derivative_eq_of_kaehlerDifferential_D_eq_smul.solution
+
+end

@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_ValuationSubring_apply_eq_self_of_pow_apply_eq_self_of_wild
 
 universe u v
@@ -100,3 +101,16 @@ theorem solution {K : Type u} {L : Type v} [Field K] [Field L]
     (h : (σ ^ m) y = y) : σ y = y :=
   IsWildAt.apply_eq_of_pow_apply_eq A (isWildAt_of_forall_mem_nonunits A hwild)
     ((ValuationSubring.mem_nonunits_iff A).mp hA) hm y h
+
+end S_ValuationSubring_apply_eq_self_of_pow_apply_eq_self_of_wild
+end P2MW
+
+-- merged from Theorems/Thm_ValuationSubring_apply_eq_self_of_pow_apply_eq_self_of_wild.lean
+section
+universe u v
+theorem ValuationSubring.apply_eq_self_of_pow_apply_eq_self_of_wild {K : Type u} {L : Type v} [Field K] [Field L]
+    [Algebra K L] (A : ValuationSubring L) {q : ℕ} (hA : ((q : ℕ) : L) ∈ A.nonunits) {σ : L ≃ₐ[K] L}
+    (hwild : ∀ z : L, z ≠ 0 → σ z * z⁻¹ - 1 ∈ A.nonunits) {m : ℕ} (hm : m.Coprime q) {y : L}
+    (h : (σ ^ m) y = y) : σ y = y := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_apply_eq_self_of_pow_apply_eq_self_of_wild.solution
+
+end

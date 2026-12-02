@@ -1,7 +1,7 @@
 import Definitions.Def_ModularCurve_JZeroNaiveHeight
 import Mathlib.NumberTheory.Height.Projectivization
 import Mathlib.Order.Northcott
-import Theorems.Thm_northcott_projMulHeight_numberField
+import P2M.Sol.S_northcott_projMulHeight_numberField
 import Theorems.Thm_ModularCurve_jCoordinate_spec_modularFunctionFieldBar
 import Theorems.Thm_ModularCurve_symVec_mem_of_stable
 import Theorems.Thm_ModularCurve_JZero_exists_galoisStable_rep

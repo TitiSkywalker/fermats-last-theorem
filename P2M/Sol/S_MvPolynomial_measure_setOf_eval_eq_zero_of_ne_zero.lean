@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_MvPolynomial_measure_setOf_eval_eq_zero_of_ne_zero
 
 set_option autoImplicit false
@@ -120,3 +121,21 @@ theorem solution
     (μ : Measure (ι → F)) [μ.IsAddHaarMeasure] :
     μ {x : ι → F | MvPolynomial.eval x p = 0} = 0 :=
   E8A.NS.nullset F hF ι p hp μ
+
+end S_MvPolynomial_measure_setOf_eval_eq_zero_of_ne_zero
+end P2MW
+
+-- merged from Theorems/Thm_MvPolynomial_measure_setOf_eval_eq_zero_of_ne_zero.lean
+section
+set_option autoImplicit false
+
+open MeasureTheory
+
+theorem MvPolynomial.measure_setOf_eval_eq_zero_of_ne_zero
+    (F : Type) [Field F] [TopologicalSpace F] [IsTopologicalRing F] [LocallyCompactSpace F] [T2Space F]
+    [SecondCountableTopology F] [MeasurableSpace F] [BorelSpace F] (hF : ¬ DiscreteTopology F)
+    (ι : Type) [Fintype ι] (p : MvPolynomial ι F) (hp : p ≠ 0)
+    (μ : Measure (ι → F)) [μ.IsAddHaarMeasure] :
+    μ {x : ι → F | MvPolynomial.eval x p = 0} = 0 := by p2m_exact_reverting @_root_.P2MW.S_MvPolynomial_measure_setOf_eval_eq_zero_of_ne_zero.solution
+
+end

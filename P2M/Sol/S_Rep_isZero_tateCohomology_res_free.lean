@@ -6,7 +6,7 @@ import Definitions.Def_GroupCohomology_CochainCup
 import Definitions.Def_GroupCohomology_IsGradedCupProduct
 import Definitions.Def_GroupCohomology_IsTateCupProduct
 import Definitions.Def_GroupCohomology_RelationModule
-import Theorems.Thm_Rep_nonempty_res_free_iso_free
+import P2M.Sol.S_Rep_nonempty_res_free_iso_free
 import Theorems.Thm_Rep_isZero_tateCohomology_free_tensor
 import Theorems.Thm_Rep_isZero_tateCohomology_of_retract
 import P2M.Util

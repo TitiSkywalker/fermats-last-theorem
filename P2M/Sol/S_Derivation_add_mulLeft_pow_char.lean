@@ -8,6 +8,7 @@ import Mathlib.Algebra.Module.NatInt
 import Mathlib.GroupTheory.GroupAction.Ring
 import Mathlib.Algebra.GroupWithZero.Action.Defs
 import P2M.Util
+
 namespace P2MW.S_Derivation_add_mulLeft_pow_char
 
 set_option autoImplicit false
@@ -462,3 +463,18 @@ theorem solution {R : Type u} {F : Type v} [CommRing R] [CommRing F]
     (d.toLinearMap + LinearMap.mulLeft R a) ^ p
       = d.toLinearMap ^ p + LinearMap.mulLeft R (a ^ p + (d.toLinearMap ^ (p - 1)) a) :=
   Star2B.hochschild_full p d a
+
+end S_Derivation_add_mulLeft_pow_char
+end P2MW
+
+-- merged from Theorems/Thm_Derivation_add_mulLeft_pow_char.lean
+section
+set_option autoImplicit false
+universe u v
+
+theorem Derivation.add_mulLeft_pow_char {R : Type u} {F : Type v} [CommRing R] [CommRing F]
+    [Algebra R F] (p : ℕ) [Fact p.Prime] [CharP F p] (d : Derivation R F F) (a : F) :
+    (d.toLinearMap + LinearMap.mulLeft R a) ^ p
+      = d.toLinearMap ^ p + LinearMap.mulLeft R (a ^ p + (d.toLinearMap ^ (p - 1)) a) := by p2m_exact_reverting @_root_.P2MW.S_Derivation_add_mulLeft_pow_char.solution
+
+end

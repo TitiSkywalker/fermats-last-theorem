@@ -3,6 +3,7 @@ import Definitions.Def_Deformations_TameDescent
 import Theorems.Thm_TaylorWiles_tameDescentChar_comp_eq
 import Theorems.Thm_MonoidHom_apply_eq_one_of_sub_one_mem_maximalIdeal_of_pow_eq_one
 import P2M.Util
+
 namespace P2MW.S_MonoidHom_exists_eq_comp_of_forall_val_sub_one_mem_maximalIdeal_of_coprime_card_ker
 
 set_option autoImplicit false
@@ -35,3 +36,19 @@ theorem solution {G : Type u} {Δ : Type v} {R : Type w} [Group G] [Finite G] [G
     exact MonoidHom.apply_eq_one_of_sub_one_mem_maximalIdeal_of_pow_eq_one ξ g (hξ g) hn hpow
   refine ⟨TaylorWiles.tameDescentChar π hπ ξ hker, fun g => ?_⟩
   rw [TaylorWiles.tameDescentChar_comp_eq]
+
+end S_MonoidHom_exists_eq_comp_of_forall_val_sub_one_mem_maximalIdeal_of_coprime_card_ker
+end P2MW
+
+-- merged from Theorems/Thm_MonoidHom_exists_eq_comp_of_forall_val_sub_one_mem_maximalIdeal_of_coprime_card_ker.lean
+section
+set_option autoImplicit false
+
+universe u v w
+theorem MonoidHom.exists_eq_comp_of_forall_val_sub_one_mem_maximalIdeal_of_coprime_card_ker {G : Type u} {Δ : Type v} {R : Type w} [Group G] [Finite G] [Group Δ] [CommRing R] [IsLocalRing R]
+    (π : G →* Δ) (hπ : Function.Surjective π) {p : ℕ} (hp : (p : R) ∈ IsLocalRing.maximalIdeal R)
+    (hcop : (Nat.card π.ker).Coprime p)
+    (ξ : G →* Rˣ) (hξ : ∀ g, (ξ g : R) - 1 ∈ IsLocalRing.maximalIdeal R) :
+    ∃ χ : Δ →* Rˣ, ∀ g, ξ g = χ (π g) := by p2m_exact_reverting @_root_.P2MW.S_MonoidHom_exists_eq_comp_of_forall_val_sub_one_mem_maximalIdeal_of_coprime_card_ker.solution
+
+end

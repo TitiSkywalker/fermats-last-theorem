@@ -1,6 +1,7 @@
 import Mathlib
 import Definitions.Def_Mathlib_RingTheory_Invariant_FixedSubringLocal
 import P2M.Util
+
 namespace P2MW.S_FixedPoints_isDiscreteValuationRing_subring
 
 set_option autoImplicit false
@@ -146,3 +147,19 @@ theorem solution
     {H : Type*} [Group H] [Finite H] [MulSemiringAction H R] :
     IsDiscreteValuationRing (FixedPoints.subring R H) :=
   HerbrandPortV.isDiscreteValuationRing_subring
+
+end S_FixedPoints_isDiscreteValuationRing_subring
+end P2MW
+
+-- merged from Theorems/Thm_FixedPoints_isDiscreteValuationRing_subring.lean
+section
+attribute [-instance] FixedPoints.isLocalRing_subring FixedPoints.isLocalHom_subring_subtype
+
+set_option autoImplicit false
+
+theorem FixedPoints.isDiscreteValuationRing_subring
+    {R : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
+    {H : Type*} [Group H] [Finite H] [MulSemiringAction H R] :
+    IsDiscreteValuationRing (FixedPoints.subring R H) := by p2m_exact_reverting @_root_.P2MW.S_FixedPoints_isDiscreteValuationRing_subring.solution
+
+end

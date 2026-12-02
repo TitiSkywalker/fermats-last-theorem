@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_HilbertFunctor
-import Theorems.Thm_Module_free_quotient_range_of_ker_baseChange_residueField_le
+import P2M.Sol.S_Module_free_quotient_range_of_ker_baseChange_residueField_le
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_HilbertFunctor_free_piece_of_isLocalRing_of_forall_relation_mem_span
 

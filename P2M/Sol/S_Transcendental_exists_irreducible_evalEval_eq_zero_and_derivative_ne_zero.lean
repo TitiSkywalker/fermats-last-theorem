@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Transcendental_exists_irreducible_evalEval_eq_zero_and_derivative_ne_zero
 
 set_option autoImplicit false
@@ -165,3 +166,21 @@ theorem solution
     simpa using Algebra.IsAlgebraic.trdeg_le_cardinalMk K ({x₀} : Set F)
   exact G1.exists_irreducible_evalEval_eq_zero_and_derivative_ne_zero_of_trdeg_le_one h3 hz y
 
+end S_Transcendental_exists_irreducible_evalEval_eq_zero_and_derivative_ne_zero
+end P2MW
+
+-- merged from Theorems/Thm_Transcendental_exists_irreducible_evalEval_eq_zero_and_derivative_ne_zero.lean
+section
+set_option autoImplicit false
+
+open Polynomial
+
+theorem Transcendental.exists_irreducible_evalEval_eq_zero_and_derivative_ne_zero
+    {K F : Type*} [Field K] [Field F] [Algebra K F] [CharZero K]
+    (x₀ : F) [FiniteDimensional (IntermediateField.adjoin K ({x₀} : Set F)) F]
+    {z : F} (hz : Transcendental K z) (y : F) :
+    ∃ G : Polynomial (Polynomial K), Irreducible G ∧
+      (G.map (Polynomial.mapRingHom (algebraMap K F))).evalEval z y = 0 ∧
+      ((Polynomial.derivative G).map (Polynomial.mapRingHom (algebraMap K F))).evalEval z y ≠ 0 := by p2m_exact_reverting @_root_.P2MW.S_Transcendental_exists_irreducible_evalEval_eq_zero_and_derivative_ne_zero.solution
+
+end

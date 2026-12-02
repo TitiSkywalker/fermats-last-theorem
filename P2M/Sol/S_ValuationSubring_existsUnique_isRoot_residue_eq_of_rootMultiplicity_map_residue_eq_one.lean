@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_ValuationSubring_existsUnique_isRoot_residue_eq_of_rootMultiplicity_map_residue_eq_one
 
 set_option autoImplicit false
@@ -213,3 +214,17 @@ theorem solution
     (b : IsLocalRing.ResidueField A) (hb : (g.map (IsLocalRing.residue A)).rootMultiplicity b = 1) :
     ∃! r : K, (g.map (algebraMap A K)).IsRoot r ∧ ∃ h : r ∈ A, IsLocalRing.residue A ⟨r, h⟩ = b :=
   ValuationSubring.existsUnique_isRoot_residue_eq_of_rootMultiplicity_map_residue_eq_one' A g hsplit b hb
+
+end S_ValuationSubring_existsUnique_isRoot_residue_eq_of_rootMultiplicity_map_residue_eq_one
+end P2MW
+
+-- merged from Theorems/Thm_ValuationSubring_existsUnique_isRoot_residue_eq_of_rootMultiplicity_map_residue_eq_one.lean
+section
+open Polynomial
+theorem ValuationSubring.existsUnique_isRoot_residue_eq_of_rootMultiplicity_map_residue_eq_one
+    {K : Type*} [Field K] (A : ValuationSubring K) (g : Polynomial A)
+    (hsplit : (g.map (algebraMap A K)).Splits)
+    (b : IsLocalRing.ResidueField A) (hb : (g.map (IsLocalRing.residue A)).rootMultiplicity b = 1) :
+    ∃! r : K, (g.map (algebraMap A K)).IsRoot r ∧ ∃ h : r ∈ A, IsLocalRing.residue A ⟨r, h⟩ = b := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_existsUnique_isRoot_residue_eq_of_rootMultiplicity_map_residue_eq_one.solution
+
+end

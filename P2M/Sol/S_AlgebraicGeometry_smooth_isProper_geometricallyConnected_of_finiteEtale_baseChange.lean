@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Smooth_descendsAlong_surjective_inf_flat_inf_quasiCompact
+import P2M.Sol.S_AlgebraicGeometry_Smooth_descendsAlong_surjective_inf_flat_inf_quasiCompact
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_smooth_isProper_geometricallyConnected_of_finiteEtale_baseChange
 
 set_option autoImplicit false
@@ -109,3 +110,23 @@ theorem solution
     exact MorphismProperty.of_pullback_snd_of_descendsAlong (P := @IsProper)
       (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact) hσ hpr'
   · exact geometricallyConnected_of_pullback_snd f (Spec.map (CommRingCat.ofHom (algebraMap R R')))
+
+end S_AlgebraicGeometry_smooth_isProper_geometricallyConnected_of_finiteEtale_baseChange
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_smooth_isProper_geometricallyConnected_of_finiteEtale_baseChange.lean
+section
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.smooth_isProper_geometricallyConnected_of_finiteEtale_baseChange
+    (R : Type u) [CommRing R] (R' : Type u) [CommRing R'] [Algebra R R'] [Module.Finite R R']
+    [Algebra.Etale R R'] [Module.FaithfullyFlat R R']
+    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R)) {X' : Scheme.{u}} (x' : X' ⟶ Spec (CommRingCat.of R'))
+    (hsm : Smooth x') (hpr : IsProper x') (hgc : GeometricallyConnected x')
+    (e : pullback f (Spec.map (CommRingCat.ofHom (algebraMap R R'))) ≅ X')
+    (he : e.hom ≫ x' = pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap R R')))) :
+    Smooth f ∧ IsProper f ∧ GeometricallyConnected f := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_smooth_isProper_geometricallyConnected_of_finiteEtale_baseChange.solution
+
+end

@@ -2,8 +2,9 @@ import Mathlib.RingTheory.LocalRing.Module
 import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 import Mathlib.RingTheory.Regular.IsSMulRegular
 import Mathlib.RingTheory.Regular.RegularSequence
-import Theorems.Thm_QuotSMulTop_exists_basis_lift
+import P2M.Sol.S_QuotSMulTop_exists_basis_lift
 import P2M.Util
+
 namespace P2MW.S_Module_finrank_quotSMulTop_eq
 
 open scoped Pointwise
@@ -25,3 +26,14 @@ theorem solution {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R
   rw [Module.finrank_eq_card_basis b',
     Module.finrank_eq_card_basis
       (Module.Free.chooseBasis (R ⧸ Ideal.span {x}) (QuotSMulTop x M))]
+
+end S_Module_finrank_quotSMulTop_eq
+end P2MW
+
+-- merged from Theorems/Thm_Module_finrank_quotSMulTop_eq.lean
+section
+open scoped Pointwise
+theorem Module.finrank_quotSMulTop_eq {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M] [IsLocalRing R] [IsNoetherianRing R] [Module.Finite R M] (x : R) (hx : x ∈ IsLocalRing.maximalIdeal R) (hreg : IsSMulRegular M x) (hfree : Module.Free (R ⧸ Ideal.span {x}) (QuotSMulTop x M)) :
+    Module.finrank (R ⧸ Ideal.span {x}) (QuotSMulTop x M) = Module.finrank R M := by p2m_exact_reverting @_root_.P2MW.S_Module_finrank_quotSMulTop_eq.solution
+
+end

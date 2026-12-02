@@ -1,6 +1,6 @@
 import Mathlib.Analysis.Fourier.FourierTransform
 import Mathlib.MeasureTheory.Measure.Haar.OfBasis
-import Theorems.Thm_VectorFourier_ae_eq_zero_of_integrable_of_forall_fourierIntegral_eq_zero
+import P2M.Sol.S_VectorFourier_ae_eq_zero_of_integrable_of_forall_fourierIntegral_eq_zero
 import P2M.Util
 namespace P2MW.S_MeasureTheory_exists_integral_fourierChar_bilinForm_mul_ne_zero_of_continuousOn
 

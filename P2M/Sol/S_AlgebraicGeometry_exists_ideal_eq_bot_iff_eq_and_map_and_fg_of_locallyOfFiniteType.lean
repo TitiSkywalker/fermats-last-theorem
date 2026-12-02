@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_exists_ideal_eq_bot_iff_eq_and_map_and_fg_of_locallyOfFiniteType
 
 set_option autoImplicit false
@@ -235,3 +236,27 @@ theorem solution
       (∀ (R : Type u) [CommRing R] (σ τ : Spec (CommRingCat.of R) ⟶ Y) (h : σ ≫ p = τ ≫ p), (I R σ τ h).FG) :=
   ⟨fun R _ σ τ h => G1.eqIdeal p R σ τ h, fun R _ σ τ h => G1.eqIdeal_eq_bot_iff p σ τ h,
     fun R R' _ _ ψ σ τ h => G1.eqIdeal_baseChange p ψ σ τ h, fun R _ σ τ h => G1.eqIdeal_fg p σ τ h⟩
+
+end S_AlgebraicGeometry_exists_ideal_eq_bot_iff_eq_and_map_and_fg_of_locallyOfFiniteType
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_exists_ideal_eq_bot_iff_eq_and_map_and_fg_of_locallyOfFiniteType.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicGeometry.exists_ideal_eq_bot_iff_eq_and_map_and_fg_of_locallyOfFiniteType
+    {Y S : Scheme.{u}} (p : Y ⟶ S) [IsSeparated p] [LocallyOfFiniteType p] :
+    ∃ I : ∀ (R : Type u) [CommRing R] (σ τ : Spec (CommRingCat.of R) ⟶ Y), σ ≫ p = τ ≫ p → Ideal R,
+      (∀ (R : Type u) [CommRing R] (σ τ : Spec (CommRingCat.of R) ⟶ Y) (h : σ ≫ p = τ ≫ p),
+          I R σ τ h = ⊥ ↔ σ = τ) ∧
+      (∀ (R R' : Type u) [CommRing R] [CommRing R'] (ψ : R →+* R') (σ τ : Spec (CommRingCat.of R) ⟶ Y)
+          (h : σ ≫ p = τ ≫ p),
+        I R' (Spec.map (CommRingCat.ofHom ψ) ≫ σ) (Spec.map (CommRingCat.ofHom ψ) ≫ τ)
+            (by rw [Category.assoc, Category.assoc, h]) = (I R σ τ h).map ψ) ∧
+      (∀ (R : Type u) [CommRing R] (σ τ : Spec (CommRingCat.of R) ⟶ Y) (h : σ ≫ p = τ ≫ p), (I R σ τ h).FG) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_exists_ideal_eq_bot_iff_eq_and_map_and_fg_of_locallyOfFiniteType.solution
+
+end

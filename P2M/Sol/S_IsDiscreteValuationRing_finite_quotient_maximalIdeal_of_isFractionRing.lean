@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_IsDiscreteValuationRing_finite_quotient_maximalIdeal_of_isFractionRing
 
 set_option autoImplicit false
@@ -119,3 +120,17 @@ theorem solution (A : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing 
   haveI : Module.Finite (ZMod p) κ :=
     Module.rank_lt_aleph0_iff.mp (lt_of_le_of_lt hrank (Cardinal.natCast_lt_aleph0))
   exact Module.finite_of_finite (ZMod p)
+
+end S_IsDiscreteValuationRing_finite_quotient_maximalIdeal_of_isFractionRing
+end P2MW
+
+-- merged from Theorems/Thm_IsDiscreteValuationRing_finite_quotient_maximalIdeal_of_isFractionRing.lean
+section
+set_option autoImplicit false
+
+theorem IsDiscreteValuationRing.finite_quotient_maximalIdeal_of_isFractionRing (A : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
+    (L : Type*) [Field L] [CharZero L] [Algebra A L] [IsFractionRing A L] [FiniteDimensional ℚ L]
+    (p : ℕ) [Fact p.Prime] (hAp : (p : A) ∈ IsLocalRing.maximalIdeal A) :
+    Finite (A ⧸ IsLocalRing.maximalIdeal A) := by p2m_exact_reverting @_root_.P2MW.S_IsDiscreteValuationRing_finite_quotient_maximalIdeal_of_isFractionRing.solution
+
+end

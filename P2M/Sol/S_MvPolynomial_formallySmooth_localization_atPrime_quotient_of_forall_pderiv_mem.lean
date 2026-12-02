@@ -1,9 +1,10 @@
 import Mathlib
-import Theorems.Thm_MvPolynomial_formallySmooth_and_free_and_finite_kaehlerDifferential_of_isLocalization
-import Theorems.Thm_Localization_localRingHom_surjective_and_ker_eq_map_of_surjective
-import Theorems.Thm_Ideal_exists_eq_smul_one_tmul_and_one_tmul_eq_zero_of_isLocalization
-import Theorems.Thm_MvPolynomial_exists_tensor_kaehlerDifferential_linearEquiv_pi_of_isLocalization
+import P2M.Sol.S_MvPolynomial_formallySmooth_and_free_and_finite_kaehlerDifferential_of_isLocalization
+import P2M.Sol.S_Localization_localRingHom_surjective_and_ker_eq_map_of_surjective
+import P2M.Sol.S_Ideal_exists_eq_smul_one_tmul_and_one_tmul_eq_zero_of_isLocalization
+import P2M.Sol.S_MvPolynomial_exists_tensor_kaehlerDifferential_linearEquiv_pi_of_isLocalization
 import P2M.Util
+
 namespace P2MW.S_MvPolynomial_formallySmooth_localization_atPrime_quotient_of_forall_pderiv_mem
 
 set_option autoImplicit false
@@ -124,3 +125,23 @@ theorem solution
       ↥(RingHom.ker (algebraMap (Localization.AtPrime J) (Localization.AtPrime (J.map (Ideal.Quotient.mk I)))))) =
       ⟨algebraMap (MvPolynomial (Fin n) R) (Localization.AtPrime J) a, h𝔞 ▸ Ideal.mem_map_of_mem (algebraMap (MvPolynomial (Fin n) R) (Localization.AtPrime J)) (Ideal.mul_le_right hmem)⟩ from rfl,
     h0, smul_zero]
+
+end S_MvPolynomial_formallySmooth_localization_atPrime_quotient_of_forall_pderiv_mem
+end P2MW
+
+-- merged from Theorems/Thm_MvPolynomial_formallySmooth_localization_atPrime_quotient_of_forall_pderiv_mem.lean
+section
+set_option autoImplicit false
+
+open MvPolynomial IsLocalRing
+
+theorem MvPolynomial.formallySmooth_localization_atPrime_quotient_of_forall_pderiv_mem
+    (R : Type) [CommRing R] [IsNoetherianRing R] {n : ℕ}
+    (I J : Ideal (MvPolynomial (Fin n) R)) (hIJ : I ≤ J) [hJ : J.IsMaximal]
+    (hJac : ∀ v ∈ I, (∀ i : Fin n, MvPolynomial.pderiv i v ∈ J) → v ∈ J * I) :
+    haveI : (J.map (Ideal.Quotient.mk I)).IsPrime :=
+      Ideal.map_isPrime_of_surjective Ideal.Quotient.mk_surjective (by
+        rw [Ideal.mk_ker]; exact hIJ)
+    Algebra.FormallySmooth R (Localization.AtPrime (J.map (Ideal.Quotient.mk I))) := by p2m_exact_reverting @_root_.P2MW.S_MvPolynomial_formallySmooth_localization_atPrime_quotient_of_forall_pderiv_mem.solution
+
+end

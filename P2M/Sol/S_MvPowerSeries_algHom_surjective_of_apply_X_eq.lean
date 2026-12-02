@@ -4,6 +4,7 @@ import Mathlib.RingTheory.AdicCompletion.RingHom
 import Mathlib.RingTheory.AdicCompletion.Completeness
 import Mathlib.RingTheory.MvPowerSeries.Equiv
 import P2M.Util
+
 namespace P2MW.S_MvPowerSeries_algHom_surjective_of_apply_X_eq
 
 set_option autoImplicit false
@@ -190,3 +191,13 @@ theorem solution {σ : Type u} {𝒪 : Type v} {A : Type w} [Finite σ]
     (h𝒪 : Function.Surjective (⇑(Ideal.Quotient.mk (Ideal.span (Set.range a))) ∘ ⇑(algebraMap 𝒪 A))) :
     Function.Surjective φ :=
   M4cP4PS.algHom_surjective_of_mk_comp_algebraMap_surjective φ a hφ ha h𝒪
+
+end S_MvPowerSeries_algHom_surjective_of_apply_X_eq
+end P2MW
+
+-- merged from Theorems/Thm_MvPowerSeries_algHom_surjective_of_apply_X_eq.lean
+section
+universe u v w
+theorem MvPowerSeries.algHom_surjective_of_apply_X_eq {σ : Type u} {𝒪 : Type v} {A : Type w} [Finite σ] [CommRing 𝒪] [CommRing A] [Algebra 𝒪 A] [IsLocalRing A] [IsNoetherianRing A] (φ : MvPowerSeries σ 𝒪 →ₐ[𝒪] A) (a : σ → A) (hφ : ∀ i, φ (MvPowerSeries.X i) = a i) (ha : ∀ i, a i ∈ IsLocalRing.maximalIdeal A) (h𝒪 : Function.Surjective (⇑(Ideal.Quotient.mk (Ideal.span (Set.range a))) ∘ ⇑(algebraMap 𝒪 A))) : Function.Surjective φ := by p2m_exact_reverting @_root_.P2MW.S_MvPowerSeries_algHom_surjective_of_apply_X_eq.solution
+
+end

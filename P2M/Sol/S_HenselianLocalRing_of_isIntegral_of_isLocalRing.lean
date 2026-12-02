@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_HenselianLocalRing_of_moduleFinite_of_isLocalRing
-import Theorems.Thm_HenselianLocalRing_exists_completeOrthogonalIdempotents_forall_isLocalRing_quotient_of_moduleFinite
+import P2M.Sol.S_HenselianLocalRing_of_moduleFinite_of_isLocalRing
+import P2M.Sol.S_HenselianLocalRing_exists_completeOrthogonalIdempotents_forall_isLocalRing_quotient_of_moduleFinite
 import P2M.Util
+
 namespace P2MW.S_HenselianLocalRing_of_isIntegral_of_isLocalRing
 
 set_option autoImplicit false
@@ -102,3 +103,19 @@ theorem solution
   · have hm := ha₀
     rw [← hcomap, Ideal.mem_comap, map_sub] at hm
     exact hm
+
+end S_HenselianLocalRing_of_isIntegral_of_isLocalRing
+end P2MW
+
+-- merged from Theorems/Thm_HenselianLocalRing_of_isIntegral_of_isLocalRing.lean
+section
+set_option autoImplicit false
+
+universe u v
+
+theorem HenselianLocalRing.of_isIntegral_of_isLocalRing
+    {R : Type u} [CommRing R] [HenselianLocalRing R]
+    {S : Type v} [CommRing S] [IsLocalRing S] [Algebra R S] [Algebra.IsIntegral R S] :
+    HenselianLocalRing S := by p2m_exact_reverting @_root_.P2MW.S_HenselianLocalRing_of_isIntegral_of_isLocalRing.solution
+
+end

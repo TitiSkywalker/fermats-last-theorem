@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Pencil_norm_dotProduct_mul_sup_le
 
 theorem solution {r : ℕ} (a v w : Fin r → ℂ) (hav : ∑ i, a i * v i = 0) :
@@ -30,3 +31,14 @@ theorem solution {r : ℕ} (a v w : Fin r → ℂ) (hav : ∑ i, a i * v i = 0) 
     _ ≤ ∑ i, ‖a i‖ * S := Finset.sum_le_sum fun i _ ↦ by
         rw [norm_mul]; exact mul_le_mul_of_nonneg_left (hS (i₀, i)) (norm_nonneg _)
     _ = (∑ i, ‖a i‖) * S := by rw [Finset.sum_mul]
+
+end S_Pencil_norm_dotProduct_mul_sup_le
+end P2MW
+
+-- merged from Theorems/Thm_Pencil_norm_dotProduct_mul_sup_le.lean
+section
+theorem Pencil.norm_dotProduct_mul_sup_le {r : ℕ} (a v w : Fin r → ℂ) (hav : ∑ i, a i * v i = 0) :
+    ‖∑ i, a i * w i‖ * (⨆ i, ‖v i‖)
+      ≤ (∑ i, ‖a i‖) * ⨆ p : Fin r × Fin r, ‖v p.1 * w p.2 - v p.2 * w p.1‖ := by p2m_exact_reverting @_root_.P2MW.S_Pencil_norm_dotProduct_mul_sup_le.solution
+
+end

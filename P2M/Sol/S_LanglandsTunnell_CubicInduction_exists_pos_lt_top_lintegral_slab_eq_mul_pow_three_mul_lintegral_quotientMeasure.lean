@@ -1,5 +1,5 @@
 import Definitions.Def_LanglandsTunnell_CubicInduction_WhittakerBlock
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+import P2M.Sol.S_NumberField_AdeleRing_secondCountableTopology
 import Definitions.Def_NumberField_StandardGlobalAddCharRat
 import Mathlib.MeasureTheory.Group.FundamentalDomain
 import Mathlib.MeasureTheory.Group.Measure

@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_MvPowerSeries_mem_span_X_pow_iff_forall_coeff_eq_zero_of_degree_lt
+import P2M.Sol.S_MvPowerSeries_mem_span_X_pow_iff_forall_coeff_eq_zero_of_degree_lt
 import P2M.Util
+
 namespace P2MW.S_MvPowerSeries_mul_pow_mem_span_X_pow_and_sum_coeff_mul_pow_eq_constantCoeff_mul_pow
 
 set_option autoImplicit false
@@ -161,3 +162,27 @@ theorem solution
     rw [zero_add] at h2
     rw [h2, PowerSeries.coeff_zero_eq_constantCoeff_apply, map_mul, map_pow, constantCoeff_lineEval,
       MvPowerSeries.coeff_zero_eq_constantCoeff_apply]
+
+end S_MvPowerSeries_mul_pow_mem_span_X_pow_and_sum_coeff_mul_pow_eq_constantCoeff_mul_pow
+end P2MW
+
+-- merged from Theorems/Thm_MvPowerSeries_mul_pow_mem_span_X_pow_and_sum_coeff_mul_pow_eq_constantCoeff_mul_pow.lean
+section
+attribute [-instance] DrinfeldCurve.instAlgebraCoordRing DrinfeldCurve.instCommRingCoordRing
+attribute [-simp] DrinfeldCurve.LocalChart.ChartPresentation.mk.sizeOf_spec DrinfeldCurve.LocalChart.ChartPresentation.mk.injEq
+
+set_option autoImplicit false
+
+theorem MvPowerSeries.mul_pow_mem_span_X_pow_and_sum_coeff_mul_pow_eq_constantCoeff_mul_pow
+    (W : Type) [CommRing W] (G h : MvPowerSeries (Fin 2) W) (d k : ℕ)
+    (hh : h ∈ (Ideal.span {(MvPowerSeries.X 0 : MvPowerSeries (Fin 2) W), MvPowerSeries.X 1}) ^ d) (a b : W) :
+    G * h ^ k ∈ (Ideal.span {(MvPowerSeries.X 0 : MvPowerSeries (Fin 2) W), MvPowerSeries.X 1}) ^ (d * k) ∧
+      (∑ i ∈ Finset.range (d * k + 1),
+            MvPowerSeries.coeff (Finsupp.single (0 : Fin 2) i + Finsupp.single (1 : Fin 2) (d * k - i)) (G * h ^ k)
+              * a ^ i * b ^ (d * k - i)) =
+        MvPowerSeries.constantCoeff G *
+          (∑ i ∈ Finset.range (d + 1),
+            MvPowerSeries.coeff (Finsupp.single (0 : Fin 2) i + Finsupp.single (1 : Fin 2) (d - i)) h
+              * a ^ i * b ^ (d - i)) ^ k := by p2m_exact_reverting @_root_.P2MW.S_MvPowerSeries_mul_pow_mem_span_X_pow_and_sum_coeff_mul_pow_eq_constantCoeff_mul_pow.solution
+
+end

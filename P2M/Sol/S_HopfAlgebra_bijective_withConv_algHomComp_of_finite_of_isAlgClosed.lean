@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_HopfAlgebra_bijective_withConv_algHomComp_of_finite_of_isAlgClosed
 
 private theorem convMul_apply_repr' {K L : Type} [CommRing K] [CommRing L] [Algebra K L]
@@ -63,3 +64,23 @@ theorem solution
     exact Finset.sum_congr rfl fun i _ => by
       simp only [WithConv.ofConv_toConv, AlgHom.comp_apply]
       exact ι.map_mul _ _
+
+end S_HopfAlgebra_bijective_withConv_algHomComp_of_finite_of_isAlgClosed
+end P2MW
+
+-- merged from Theorems/Thm_HopfAlgebra_bijective_withConv_algHomComp_of_finite_of_isAlgClosed.lean
+section
+theorem HopfAlgebra.bijective_withConv_algHomComp_of_finite_of_isAlgClosed
+    (K : Type) [Field K]
+    (L₁ : Type) [Field L₁] [Algebra K L₁] [IsAlgClosed L₁]
+    (L₂ : Type) [Field L₂] [Algebra K L₂] [IsAlgClosed L₂]
+    (ι : L₁ →ₐ[K] L₂)
+    (A : Type) [CommRing A] [HopfAlgebra K A] (hfin : Module.Finite K A) :
+    Function.Bijective
+      (fun f : WithConv (A →ₐ[K] L₁) => (WithConv.toConv (ι.comp f.ofConv) :
+        WithConv (A →ₐ[K] L₂))) ∧
+    ∀ f g : WithConv (A →ₐ[K] L₁),
+      WithConv.toConv (ι.comp (f * g).ofConv)
+        = WithConv.toConv (ι.comp f.ofConv) * WithConv.toConv (ι.comp g.ofConv) := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_bijective_withConv_algHomComp_of_finite_of_isAlgClosed.solution
+
+end

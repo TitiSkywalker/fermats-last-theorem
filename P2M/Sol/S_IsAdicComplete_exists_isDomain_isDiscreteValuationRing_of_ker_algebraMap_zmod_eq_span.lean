@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_IsAdicComplete_exists_isDomain_isDiscreteValuationRing_of_ker_algebraMap_zmod_eq_span
 
 set_option autoImplicit false
@@ -139,3 +140,19 @@ theorem solution
   haveI hDVR : IsDiscreteValuationRing 𝓞 := isDiscreteValuationRing_of_isAdicComplete hp hk hker
   exact ⟨hD, hDVR, irreducible_natCast hp hk hker,
     (IsLocalRing.eq_maximalIdeal (isMaximal_span hk hker)).symm⟩
+
+end S_IsAdicComplete_exists_isDomain_isDiscreteValuationRing_of_ker_algebraMap_zmod_eq_span
+end P2MW
+
+-- merged from Theorems/Thm_IsAdicComplete_exists_isDomain_isDiscreteValuationRing_of_ker_algebraMap_zmod_eq_span.lean
+section
+universe u
+
+theorem IsAdicComplete.exists_isDomain_isDiscreteValuationRing_of_ker_algebraMap_zmod_eq_span
+    {𝓞 : Type u} [CommRing 𝓞] (p : ℕ) [Fact p.Prime] (hp : (p : 𝓞) ∈ nonZeroDivisors 𝓞)
+    [Algebra 𝓞 (ZMod p)] (hker : RingHom.ker (algebraMap 𝓞 (ZMod p)) = Ideal.span {(p : 𝓞)})
+    [IsAdicComplete (Ideal.span {(p : 𝓞)}) 𝓞] :
+    ∃ (_ : IsDomain 𝓞) (_ : IsDiscreteValuationRing 𝓞),
+      Irreducible (p : 𝓞) ∧ IsLocalRing.maximalIdeal 𝓞 = Ideal.span {(p : 𝓞)} := by p2m_exact_reverting @_root_.P2MW.S_IsAdicComplete_exists_isDomain_isDiscreteValuationRing_of_ker_algebraMap_zmod_eq_span.solution
+
+end

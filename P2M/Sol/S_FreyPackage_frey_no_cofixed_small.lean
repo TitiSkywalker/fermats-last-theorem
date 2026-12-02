@@ -1,6 +1,6 @@
-import Theorems.Thm_fermatLastTheoremFive
-import Theorems.Thm_fermatLastTheoremSeven
-import Theorems.Thm_fermatLastTheoremThirteen
+import P2M.Sol.S_fermatLastTheoremFive
+import P2M.Sol.S_fermatLastTheoremSeven
+import P2M.Sol.S_fermatLastTheoremThirteen
 import Definitions.Def_FLTPrelim_FreyPackage
 import Definitions.Def_FLTPrelim_GaloisRep
 import Definitions.Def_FLTPrelim_CofixedLine

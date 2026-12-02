@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_GeometricallyIrreducible_geometricallyConnected
 
 set_option autoImplicit false
@@ -18,3 +19,15 @@ theorem solution {X Y : Scheme.{u}} (f : X ⟶ Y)
   haveI : IrreducibleSpace X' := hg hI hS
   infer_instance
 
+end S_AlgebraicGeometry_GeometricallyIrreducible_geometricallyConnected
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_GeometricallyIrreducible_geometricallyConnected.lean
+section
+universe u
+
+open CategoryTheory AlgebraicGeometry
+theorem AlgebraicGeometry.GeometricallyIrreducible.geometricallyConnected {X Y : Scheme.{u}} (f : X ⟶ Y)
+    [GeometricallyIrreducible f] : GeometricallyConnected f := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_GeometricallyIrreducible_geometricallyConnected.solution
+
+end

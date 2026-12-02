@@ -1,7 +1,8 @@
 import Mathlib
 import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Theorems.Thm_CuspidalType_pow_add_one_eq_one_iff_forall_theta_scalarUnit_eq_one
+import P2M.Sol.S_CuspidalType_pow_add_one_eq_one_iff_forall_theta_scalarUnit_eq_one
 import P2M.Util
+
 namespace P2MW.S_CuspidalType_exists_sq_ne_one_and_forall_apply_eq_zero_iff_of_card_eq_of_forall_apply_pow_eq
 
 set_option autoImplicit false
@@ -98,3 +99,23 @@ theorem solution
     have hne1 : θ₁ ≠ 1 := fun h => h1M (h ▸ hθ₁M)
     have hne2 : θ₂ ≠ 1 := fun h => h1M (h ▸ hθ₂M)
     exact hne (hgen θ₁ θ₂ (by rw [hself θ₁ h11 hne1, hself θ₂ h22 hne2]))
+
+end S_CuspidalType_exists_sq_ne_one_and_forall_apply_eq_zero_iff_of_card_eq_of_forall_apply_pow_eq
+end P2MW
+
+-- merged from Theorems/Thm_CuspidalType_exists_sq_ne_one_and_forall_apply_eq_zero_iff_of_card_eq_of_forall_apply_pow_eq.lean
+section
+set_option autoImplicit false
+
+open Polynomial CuspidalType
+
+theorem CuspidalType.exists_sq_ne_one_and_forall_apply_eq_zero_iff_of_card_eq_of_forall_apply_pow_eq
+    {q : ℕ} [Fact q.Prime] {K : Type*} [Field K] [IsAlgClosed K] [CharZero K]
+    (m : ((GaloisField q 2)ˣ →* Kˣ) →₀ ℕ)
+    (S₀ : Finset ((GaloisField q 2)ˣ →* Kˣ)) (hS₀ : ∀ μ : (GaloisField q 2)ˣ →* Kˣ,
+      μ ∈ S₀ ↔ ∀ c : (ZMod q)ˣ, μ (Units.map (algebraMap (ZMod q) (GaloisField q 2)).toMonoidHom c) = 1) (hcard : S₀.card = q + 1)
+    (hle : ∀ μ, m μ ≤ 1) (h1 : m 1 = 1) (hsupp : ∀ μ ∈ m.support, μ ∈ S₀)
+    (hsum : (m.sum fun _ n => n) = q - 1) (hsym : ∀ μ, m (μ ^ q) = m μ) :
+    ∃ θ ∈ S₀, θ ^ 2 ≠ 1 ∧ ∀ μ ∈ S₀, m μ = 0 ↔ (μ = θ ∨ μ = θ⁻¹) := by p2m_exact_reverting @_root_.P2MW.S_CuspidalType_exists_sq_ne_one_and_forall_apply_eq_zero_iff_of_card_eq_of_forall_apply_pow_eq.solution
+
+end

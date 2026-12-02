@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_Matrix_apply_eq_zero_of_diagonal_mul_eq_pow_mul_diagonal_of_sub_one_mem
+import P2M.Sol.S_Matrix_apply_eq_zero_of_diagonal_mul_eq_pow_mul_diagonal_of_sub_one_mem
 import P2M.Util
 namespace P2MW.S_LinearMap_exists_apply_basis_eq_smul_of_mul_eq_pow_mul_of_toMatrix_sub_one_mem
 

@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Submodule_exists_smul_eq_self_and_smul_mem_torsionBySet_of_torsionBySet_pow_succ_eq
 
 set_option autoImplicit false
@@ -97,3 +98,19 @@ theorem solution
     exact (IdemAux.mem_torsionBySet_ideal_iff _ _).1 hv' _ (Ideal.pow_mem_pow hcI n)
   · rw [hq, mul_smul]
     exact key (q • m)
+
+end S_Submodule_exists_smul_eq_self_and_smul_mem_torsionBySet_of_torsionBySet_pow_succ_eq
+end P2MW
+
+-- merged from Theorems/Thm_Submodule_exists_smul_eq_self_and_smul_mem_torsionBySet_of_torsionBySet_pow_succ_eq.lean
+section
+set_option autoImplicit false
+
+theorem Submodule.exists_smul_eq_self_and_smul_mem_torsionBySet_of_torsionBySet_pow_succ_eq
+    {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] [Finite M]
+    (I : Ideal R) (N : ℕ)
+    (hN : Submodule.torsionBySet R M (↑(I ^ (N + 1)) : Set R) = Submodule.torsionBySet R M (↑(I ^ N) : Set R)) :
+    ∃ t : R, (∀ v ∈ Submodule.torsionBySet R M (↑(I ^ N) : Set R), t • v = v) ∧
+      ∀ m : M, t • m ∈ Submodule.torsionBySet R M (↑(I ^ N) : Set R) := by p2m_exact_reverting @_root_.P2MW.S_Submodule_exists_smul_eq_self_and_smul_mem_torsionBySet_of_torsionBySet_pow_succ_eq.solution
+
+end

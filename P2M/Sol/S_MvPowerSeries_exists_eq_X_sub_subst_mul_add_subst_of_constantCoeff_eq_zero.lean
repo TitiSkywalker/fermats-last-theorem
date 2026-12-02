@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_MvPowerSeries_exists_eq_X_sub_subst_mul_add_subst_of_constantCoeff_eq_zero
 
 set_option autoImplicit false
@@ -139,3 +140,21 @@ theorem solution
   rw [hτσ, subst_add hτ, subst_mul hτ, subst_X hτ, hτρ, hρσ] at key
   simp only [Matrix.cons_val_one, Matrix.cons_val_zero] at key
   exact key.trans (add_comm _ _)
+
+end S_MvPowerSeries_exists_eq_X_sub_subst_mul_add_subst_of_constantCoeff_eq_zero
+end P2MW
+
+-- merged from Theorems/Thm_MvPowerSeries_exists_eq_X_sub_subst_mul_add_subst_of_constantCoeff_eq_zero.lean
+section
+set_option autoImplicit false
+
+open MvPowerSeries
+
+theorem MvPowerSeries.exists_eq_X_sub_subst_mul_add_subst_of_constantCoeff_eq_zero
+    (k : Type*) [CommRing k] (φ : PowerSeries k) (hφ0 : PowerSeries.constantCoeff φ = 0)
+    (G : MvPowerSeries (Fin 2) k) :
+    ∃ Q : MvPowerSeries (Fin 2) k,
+      G = (X 1 - PowerSeries.subst (X 0 : MvPowerSeries (Fin 2) k) φ) * Q +
+        MvPowerSeries.subst ![(X 0 : MvPowerSeries (Fin 2) k), PowerSeries.subst (X 0 : MvPowerSeries (Fin 2) k) φ] G := by p2m_exact_reverting @_root_.P2MW.S_MvPowerSeries_exists_eq_X_sub_subst_mul_add_subst_of_constantCoeff_eq_zero.solution
+
+end

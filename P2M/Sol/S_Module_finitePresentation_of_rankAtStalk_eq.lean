@@ -1,5 +1,6 @@
 import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
 import P2M.Util
+
 namespace P2MW.S_Module_finitePresentation_of_rankAtStalk_eq
 
 set_option autoImplicit false
@@ -200,3 +201,18 @@ theorem solution {R : Type u} [CommRing R]
     (M : Type v) [AddCommGroup M] [Module R M] [Module.Finite R M] [Module.Flat R M] (n : ℕ)
     (h : ∀ p : PrimeSpectrum R, Module.rankAtStalk M p = n) : Module.FinitePresentation R M :=
   FPRank.finitePresentation_of_rankAtStalk_eq h
+
+end S_Module_finitePresentation_of_rankAtStalk_eq
+end P2MW
+
+-- merged from Theorems/Thm_Module_finitePresentation_of_rankAtStalk_eq.lean
+section
+set_option autoImplicit false
+
+universe u v
+
+theorem Module.finitePresentation_of_rankAtStalk_eq {R : Type u} [CommRing R]
+    (M : Type v) [AddCommGroup M] [Module R M] [Module.Finite R M] [Module.Flat R M] (n : ℕ)
+    (h : ∀ p : PrimeSpectrum R, Module.rankAtStalk M p = n) : Module.FinitePresentation R M := by p2m_exact_reverting @_root_.P2MW.S_Module_finitePresentation_of_rankAtStalk_eq.solution
+
+end

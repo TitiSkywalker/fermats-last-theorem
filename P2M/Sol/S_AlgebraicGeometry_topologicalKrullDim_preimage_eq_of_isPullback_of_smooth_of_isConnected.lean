@@ -1,8 +1,9 @@
 import Mathlib
-import Theorems.Thm_AlgebraicGeometry_topologicalKrullDim_preimage_pullback_snd_eq_of_smooth_of_isConnected
-import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_preimage_singleton_eq
-import Theorems.Thm_AlgebraicGeometry_Smooth_exists_smoothOfRelativeDimension_of_preconnectedSpace
+import P2M.Sol.S_AlgebraicGeometry_topologicalKrullDim_preimage_pullback_snd_eq_of_smooth_of_isConnected
+import P2M.Sol.S_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_preimage_singleton_eq
+import P2M.Sol.S_AlgebraicGeometry_Smooth_exists_smoothOfRelativeDimension_of_preconnectedSpace
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_topologicalKrullDim_preimage_eq_of_isPullback_of_smooth_of_isConnected
 
 set_option autoImplicit false
@@ -83,3 +84,19 @@ theorem solution
     (topologicalKrullDim_preimage_eq_of_subsingleton
       (pullback.snd pF (Spec.map (CommRingCat.ofHom φ.hom))).base _).symm.trans hbc
   rw [hdim0, ← hdim2, ← hdim1, hbc']
+
+end S_AlgebraicGeometry_topologicalKrullDim_preimage_eq_of_isPullback_of_smooth_of_isConnected
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_topologicalKrullDim_preimage_eq_of_isPullback_of_smooth_of_isConnected.lean
+section
+set_option autoImplicit false
+
+p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry~topologicalKrullDim_preimage_pullback_snd_eq_of_smooth_of_isConnected"
+
+theorem AlgebraicGeometry.topologicalKrullDim_preimage_eq_of_isPullback_of_smooth_of_isConnected
+    {X S X' S' : Scheme.{0}} (f : X ⟶ S) (hs : Smooth f) (b : S' ⟶ S) (f' : X' ⟶ S') (g : X' ⟶ X)
+    (hg : IsPullback g f' f b) (s' : ↥S') (hconn : _root_.IsConnected (f.base ⁻¹' {b.base s'})) :
+    topologicalKrullDim ↥(f'.base ⁻¹' {s'}) = topologicalKrullDim ↥(f.base ⁻¹' {b.base s'}) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_topologicalKrullDim_preimage_eq_of_isPullback_of_smooth_of_isConnected.solution
+
+end

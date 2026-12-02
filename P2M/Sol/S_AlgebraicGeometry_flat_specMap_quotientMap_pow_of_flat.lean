@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_flat_specMap_quotientMap_pow_of_flat
 
 set_option autoImplicit false
@@ -76,3 +77,18 @@ theorem solution
       (by rw [Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, Ideal.mem_comap, map_pow]; exact Ideal.subset_span rfl)))) := by
   rw [HasRingHomProperty.Spec_iff (P := @Flat), CommRingCat.hom_ofHom]
   exact flat_quotientMap 𝒪 S _ _ _ (by rw [Ideal.map_span, Set.image_singleton, map_pow])
+
+end S_AlgebraicGeometry_flat_specMap_quotientMap_pow_of_flat
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_flat_specMap_quotientMap_pow_of_flat.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory AlgebraicGeometry
+theorem AlgebraicGeometry.flat_specMap_quotientMap_pow_of_flat
+    (𝒪 : Type) [CommRing 𝒪] (π : 𝒪) (S : Type) [CommRing S] [Algebra 𝒪 S] [Module.Flat 𝒪 S] (n : ℕ) :
+    Flat (Spec.map (CommRingCat.ofHom (Ideal.quotientMap (Ideal.span {(algebraMap 𝒪 S π) ^ (n + 1)}) (algebraMap 𝒪 S)
+      (by rw [Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, Ideal.mem_comap, map_pow]; exact Ideal.subset_span rfl)))) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_flat_specMap_quotientMap_pow_of_flat.solution
+
+end

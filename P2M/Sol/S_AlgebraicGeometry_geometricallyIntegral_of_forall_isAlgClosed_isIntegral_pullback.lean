@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed
-import Theorems.Thm_AlgebraicGeometry_GeometricallyIntegral_of_isPullback_of_geometricallyIntegral
+import P2M.Sol.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed
+import P2M.Sol.S_AlgebraicGeometry_GeometricallyIntegral_of_isPullback_of_geometricallyIntegral
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_geometricallyIntegral_of_forall_isAlgClosed_isIntegral_pullback
 
 set_option autoImplicit false
@@ -29,3 +30,20 @@ theorem solution
     GeometricallyIntegral.of_isPullback_of_geometricallyIntegral (pullback.snd f y)
       (pullback.snd (pullback.snd f y) t) (pullback.fst (pullback.snd f y) t) (IsPullback.of_hasPullback _ _)
   exact self_of_isIntegral_of_geometrically (f := pullback.snd f y) GeometricallyIntegral.geometrically_isIntegral
+
+end S_AlgebraicGeometry_geometricallyIntegral_of_forall_isAlgClosed_isIntegral_pullback
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_geometricallyIntegral_of_forall_isAlgClosed_isIntegral_pullback.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.geometricallyIntegral_of_forall_isAlgClosed_isIntegral_pullback
+    {R : Type} [CommRing R] {X : Scheme.{0}} (f : X ⟶ Spec (CommRingCat.of R)) [LocallyOfFiniteType f]
+    (hgeo : ∀ (k : Type) [Field k] [IsAlgClosed k] (s : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of R)),
+      AlgebraicGeometry.IsIntegral (pullback f s)) :
+    GeometricallyIntegral f := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_geometricallyIntegral_of_forall_isAlgClosed_isIntegral_pullback.solution
+
+end

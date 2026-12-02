@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_Ideal_existsUnique_sub_mem_and_eval_eq_zero_of_isUnit_derivative
+import P2M.Sol.S_Ideal_existsUnique_sub_mem_and_eval_eq_zero_of_isUnit_derivative
 import P2M.Util
+
 namespace P2MW.S_Polynomial_abv_coeff_mul_pow_le_of_evalEval_C_add_X_eq_zero
 
 set_option autoImplicit false
@@ -288,3 +289,26 @@ theorem solution
   have hY' : (P2MG3b.BP G (PowerSeries.C z₀ + PowerSeries.X)).eval Y = 0 := by
     rw [P2MG3b.eval_BP, ← P2MG3b.alg_eq_C]; exact hY
   exact P2MG3b.main μ hμ G hG z₀ y₀ hz hy hsep Y hY0 hY' n hn
+
+end S_Polynomial_abv_coeff_mul_pow_le_of_evalEval_C_add_X_eq_zero
+end P2MW
+
+-- merged from Theorems/Thm_Polynomial_abv_coeff_mul_pow_le_of_evalEval_C_add_X_eq_zero.lean
+section
+set_option autoImplicit false
+
+open Polynomial
+
+theorem Polynomial.abv_coeff_mul_pow_le_of_evalEval_C_add_X_eq_zero
+    {K : Type*} [Field K] (μ : AbsoluteValue K ℝ) (hμ : IsNonarchimedean μ)
+    (G : Polynomial (Polynomial K)) (hG : ∀ i j, μ ((G.coeff i).coeff j) ≤ 1)
+    (z₀ y₀ : K) (hz : μ z₀ ≤ 1) (hy : μ y₀ ≤ 1)
+    (hsep : (Polynomial.derivative G).evalEval z₀ y₀ ≠ 0)
+    (Y : PowerSeries K) (hY0 : PowerSeries.constantCoeff Y = y₀)
+    (hY : (G.map (Polynomial.mapRingHom (algebraMap K (PowerSeries K)))).evalEval
+        (PowerSeries.C z₀ + PowerSeries.X) Y = 0)
+    (n : ℕ) (hn : 1 ≤ n) :
+    μ (PowerSeries.coeff n Y) * μ ((Polynomial.derivative G).evalEval z₀ y₀) ^ (2 * n)
+      ≤ μ ((Polynomial.derivative G).evalEval z₀ y₀) := by p2m_exact_reverting @_root_.P2MW.S_Polynomial_abv_coeff_mul_pow_le_of_evalEval_C_add_X_eq_zero.solution
+
+end

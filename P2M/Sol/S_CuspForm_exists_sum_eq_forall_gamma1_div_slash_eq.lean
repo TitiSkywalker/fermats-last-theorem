@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_CongruenceSubgroup_Gamma_div_le_gamma1_inf_Gamma_sup_zpowers
+import P2M.Sol.S_CongruenceSubgroup_Gamma_div_le_gamma1_inf_Gamma_sup_zpowers
 import P2M.Util
 namespace P2MW.S_CuspForm_exists_sum_eq_forall_gamma1_div_slash_eq
 

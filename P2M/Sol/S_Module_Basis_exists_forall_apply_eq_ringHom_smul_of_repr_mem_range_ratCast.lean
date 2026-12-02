@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_RingHom_exists_comp_algebraMap_eq_of_isIntegral_of_isAlgClosed
-import Theorems.Thm_integralClosure_exists_complex_ringEquiv_apply_eq
+import P2M.Sol.S_RingHom_exists_comp_algebraMap_eq_of_isIntegral_of_isAlgClosed
+import P2M.Sol.S_integralClosure_exists_complex_ringEquiv_apply_eq
 import P2M.Util
+
 namespace P2MW.S_Module_Basis_exists_forall_apply_eq_ringHom_smul_of_repr_mem_range_ratCast
 
 set_option autoImplicit false
@@ -129,3 +130,21 @@ theorem solution
     (R : Subalgebra ℤ ℂ) [Module.Finite ℤ R] (hR : ∀ j : J, lam j ∈ R) (τ : R →+* ℂ) :
     ∃ w : V, ℓ w ≠ 0 ∧ ∀ j : J, S j w = τ ⟨lam j, hR j⟩ • w :=
   RationalEigenConj.main b S hS ℓ hℓ lam v hv hℓv R hR τ
+
+end S_Module_Basis_exists_forall_apply_eq_ringHom_smul_of_repr_mem_range_ratCast
+end P2MW
+
+-- merged from Theorems/Thm_Module_Basis_exists_forall_apply_eq_ringHom_smul_of_repr_mem_range_ratCast.lean
+section
+set_option autoImplicit false
+
+theorem Module.Basis.exists_forall_apply_eq_ringHom_smul_of_repr_mem_range_ratCast
+    {ι : Type*} [Fintype ι] {V : Type*} [AddCommGroup V] [Module ℂ V]
+    (b : Module.Basis ι ℂ V) {J : Type*} (S : J → V →ₗ[ℂ] V)
+    (hS : ∀ (j : J) (i i' : ι), b.repr (S j (b i)) i' ∈ Set.range ((↑) : ℚ → ℂ))
+    (ℓ : V →ₗ[ℂ] ℂ) (hℓ : ∀ i : ι, ℓ (b i) ∈ Set.range ((↑) : ℚ → ℂ))
+    (lam : J → ℂ) (v : V) (hv : ∀ j : J, S j v = lam j • v) (hℓv : ℓ v ≠ 0)
+    (R : Subalgebra ℤ ℂ) [Module.Finite ℤ R] (hR : ∀ j : J, lam j ∈ R) (τ : R →+* ℂ) :
+    ∃ w : V, ℓ w ≠ 0 ∧ ∀ j : J, S j w = τ ⟨lam j, hR j⟩ • w := by p2m_exact_reverting @_root_.P2MW.S_Module_Basis_exists_forall_apply_eq_ringHom_smul_of_repr_mem_range_ratCast.solution
+
+end

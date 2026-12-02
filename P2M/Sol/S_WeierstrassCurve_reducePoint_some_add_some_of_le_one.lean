@@ -2,7 +2,7 @@ import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
 import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 import Mathlib.Tactic.LinearCombination
 import Definitions.Def_EllipticCurve_PointReduction
-import Theorems.Thm_WeierstrassCurve_valuation_le_one_of_equation
+import P2M.Sol.S_WeierstrassCurve_valuation_le_one_of_equation
 import Theorems.Thm_WeierstrassCurve_reducePoint_some
 import Theorems.Thm_WeierstrassCurve_reducePoint_some_eq_zero_iff
 import P2M.Util

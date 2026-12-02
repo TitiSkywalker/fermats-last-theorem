@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_nonempty_pushforward_hom_comp_iso
 
 set_option autoImplicit false
@@ -31,3 +32,18 @@ theorem solution
       (Scheme.Modules.pushforward f).obj ((Scheme.Modules.pullback e.inv).obj F)) :=
   ⟨(Scheme.Modules.pushforwardComp e.hom f).symm.app F ≪≫
     (Scheme.Modules.pushforward f).mapIso ((PushIso.pullbackIsoPushforwardInv e.symm).app F).symm⟩
+
+end S_AlgebraicGeometry_Scheme_Modules_nonempty_pushforward_hom_comp_iso
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_Modules_nonempty_pushforward_hom_comp_iso.lean
+section
+universe u
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.Scheme.Modules.nonempty_pushforward_hom_comp_iso
+    {X Y Z : Scheme.{u}} (e : X ≅ Y) (f : Y ⟶ Z) (F : X.Modules) :
+    Nonempty ((Scheme.Modules.pushforward (e.hom ≫ f)).obj F ≅
+      (Scheme.Modules.pushforward f).obj ((Scheme.Modules.pullback e.inv).obj F)) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_Modules_nonempty_pushforward_hom_comp_iso.solution
+
+end

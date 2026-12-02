@@ -4,7 +4,7 @@ import Mathlib.MeasureTheory.Group.FundamentalDomain
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Definitions.Def_LanglandsTunnell_CubicInduction_AdelicEpstein
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+import P2M.Sol.S_NumberField_AdeleRing_secondCountableTopology
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Matrix.Notation

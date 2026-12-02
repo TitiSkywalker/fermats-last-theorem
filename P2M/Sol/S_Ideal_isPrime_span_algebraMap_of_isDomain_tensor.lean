@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Ideal_isPrime_span_algebraMap_of_isDomain_tensor
 
 set_option autoImplicit false
@@ -55,3 +56,19 @@ theorem solution
       rw [← RingHom.mem_ker, hker]; exact Ideal.mem_span_singleton_self ϖ
     rw [Algebra.algebraMap_eq_smul_one, TensorProduct.tmul_smul, TensorProduct.smul_tmul', Algebra.smul_def, mul_one, hϖ0,
       TensorProduct.zero_tmul]
+
+end S_Ideal_isPrime_span_algebraMap_of_isDomain_tensor
+end P2MW
+
+-- merged from Theorems/Thm_Ideal_isPrime_span_algebraMap_of_isDomain_tensor.lean
+section
+set_option autoImplicit false
+
+open scoped TensorProduct
+
+theorem Ideal.isPrime_span_algebraMap_of_isDomain_tensor
+    {R : Type*} [CommRing R] {A : Type*} [CommRing A] [Algebra R A] {κ : Type*} [Field κ] [Algebra R κ]
+    (ϖ : R) (hker : RingHom.ker (algebraMap R κ) = Ideal.span {ϖ}) (hmax : (Ideal.span {ϖ} : Ideal R).IsMaximal)
+    [IsDomain (κ ⊗[R] A)] : (Ideal.span {algebraMap R A ϖ} : Ideal A).IsPrime := by p2m_exact_reverting @_root_.P2MW.S_Ideal_isPrime_span_algebraMap_of_isDomain_tensor.solution
+
+end

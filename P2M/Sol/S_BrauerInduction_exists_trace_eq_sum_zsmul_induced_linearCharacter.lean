@@ -3,6 +3,7 @@ import Definitions.Def_ClassFunction_Induced
 import Theorems.Thm_ClassFunction_exists_one_eq_sum_zsmul_induced_one_of_hyperelementary
 import Theorems.Thm_ClassFunction_exists_trace_eq_sum_induced_linearCharacter_of_normal_comm_of_pow_prime_pow_mem
 import P2M.Util
+
 namespace P2MW.S_BrauerInduction_exists_trace_eq_sum_zsmul_induced_linearCharacter
 
 set_option autoImplicit false
@@ -181,5 +182,25 @@ theorem solution
   rw [this]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [BrauerProof.induced_ext_apply]
+
+end
+
+end S_BrauerInduction_exists_trace_eq_sum_zsmul_induced_linearCharacter
+end P2MW
+
+-- merged from Theorems/Thm_BrauerInduction_exists_trace_eq_sum_zsmul_induced_linearCharacter.lean
+section
+set_option autoImplicit false
+
+open scoped MatrixGroups
+
+open scoped Classical in
+
+theorem BrauerInduction.exists_trace_eq_sum_zsmul_induced_linearCharacter
+    {G : Type} [Group G] [Fintype G] {n : ℕ} (ρ : G →* GL (Fin n) ℂ) :
+    ∃ (k : ℕ) (H : Fin k → Subgroup G) (ψ : (i : Fin k) → (H i →* ℂˣ)) (a : Fin k → ℤ),
+      ∀ g : G, ((ρ g : GL (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ).trace =
+        ∑ i : Fin k, (a i : ℂ) * ((Nat.card (H i) : ℂ)⁻¹ *
+          ∑ x : G, if hx : x⁻¹ * g * x ∈ H i then (((ψ i) ⟨x⁻¹ * g * x, hx⟩ : ℂˣ) : ℂ) else 0) := by p2m_exact_reverting @_root_.P2MW.S_BrauerInduction_exists_trace_eq_sum_zsmul_induced_linearCharacter.solution
 
 end

@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_HenselianLocalRing_exists_isPrimitiveRoot_of_isUnit_of_residueField
 
 set_option autoImplicit false
@@ -38,3 +39,20 @@ theorem solution
   intro l hl0 hln hl
   apply hζ₀.pow_ne_one_of_pos_of_lt hl0.ne' hln
   rw [← hres, ← map_pow, hl, map_one]
+
+end S_HenselianLocalRing_exists_isPrimitiveRoot_of_isUnit_of_residueField
+end P2MW
+
+-- merged from Theorems/Thm_HenselianLocalRing_exists_isPrimitiveRoot_of_isUnit_of_residueField.lean
+section
+set_option autoImplicit false
+
+open IsLocalRing Polynomial
+
+theorem HenselianLocalRing.exists_isPrimitiveRoot_of_isUnit_of_residueField
+    {A : Type*} [CommRing A] [IsLocalRing A] [HenselianLocalRing A]
+    (n : ℕ) (hn : 0 < n) (hnA : IsUnit (n : A))
+    (hk : ∃ ζ₀ : ResidueField A, IsPrimitiveRoot ζ₀ n) :
+    ∃ ζ : A, IsPrimitiveRoot ζ n ∧ ∃ ζ₀ : ResidueField A, IsPrimitiveRoot ζ₀ n ∧ residue A ζ = ζ₀ := by p2m_exact_reverting @_root_.P2MW.S_HenselianLocalRing_exists_isPrimitiveRoot_of_isUnit_of_residueField.solution
+
+end

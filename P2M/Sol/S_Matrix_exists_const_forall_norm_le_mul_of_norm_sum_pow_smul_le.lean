@@ -5,6 +5,7 @@ import Mathlib.Topology.Instances.Matrix
 import Mathlib.LinearAlgebra.Vandermonde
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Matrix_exists_const_forall_norm_le_mul_of_norm_sum_pow_smul_le
 
 set_option autoImplicit false
@@ -38,3 +39,17 @@ theorem solution
     _ ≤ (∑ m : Fin L, ∑ t : Fin L, ‖W m t‖) * B := by
         apply mul_le_mul_of_nonneg_right _ hB0
         exact Finset.single_le_sum (f := fun m => ∑ t : Fin L, ‖W m t‖) (fun _ _ => by positivity) (Finset.mem_univ m)
+
+end S_Matrix_exists_const_forall_norm_le_mul_of_norm_sum_pow_smul_le
+end P2MW
+
+-- merged from Theorems/Thm_Matrix_exists_const_forall_norm_le_mul_of_norm_sum_pow_smul_le.lean
+section
+set_option autoImplicit false
+
+theorem Matrix.exists_const_forall_norm_le_mul_of_norm_sum_pow_smul_le
+    (L : ℕ) (x : Fin L → ℂ) (hx : Function.Injective x) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E] (v : Fin L → E) (B : ℝ),
+      (∀ t : Fin L, ‖∑ m : Fin L, (x t) ^ (m : ℕ) • v m‖ ≤ B) → ∀ m : Fin L, ‖v m‖ ≤ C * B := by p2m_exact_reverting @_root_.P2MW.S_Matrix_exists_const_forall_norm_le_mul_of_norm_sum_pow_smul_le.solution
+
+end

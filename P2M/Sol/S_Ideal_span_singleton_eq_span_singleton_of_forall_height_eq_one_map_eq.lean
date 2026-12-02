@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Ideal_span_singleton_eq_span_singleton_of_forall_height_eq_one_map_eq
 set_option autoImplicit false
 set_option maxHeartbeats 3200000
@@ -117,3 +118,23 @@ theorem solution
   intro p hp k
   haveI : (Ideal.span {p}).IsPrime := (Ideal.span_singleton_prime hp.ne_zero).mpr hp
   exact CmpCore.pow_dvd_iff_of_map_eq hp (h (Ideal.span {p}) (CmpCore.height_span_singleton_eq_one hp.ne_zero)) k
+
+end S_Ideal_span_singleton_eq_span_singleton_of_forall_height_eq_one_map_eq
+end P2MW
+
+-- merged from Theorems/Thm_Ideal_span_singleton_eq_span_singleton_of_forall_height_eq_one_map_eq.lean
+section
+set_option autoImplicit false
+
+universe u
+
+theorem Ideal.span_singleton_eq_span_singleton_of_forall_height_eq_one_map_eq
+    {A : Type u} [CommRing A] [IsDomain A] [IsNoetherianRing A]
+    (hprin : ∀ P : Ideal A, P.IsPrime → P.height = 1 → Submodule.IsPrincipal P)
+    {g t : A} (hg : g ≠ 0) (ht : t ≠ 0)
+    (h : ∀ (P : Ideal A) [P.IsPrime], P.height = 1 →
+      Ideal.map (algebraMap A (Localization.AtPrime P)) (Ideal.span {g}) =
+        Ideal.map (algebraMap A (Localization.AtPrime P)) (Ideal.span {t})) :
+    Ideal.span ({g} : Set A) = Ideal.span {t} := by p2m_exact_reverting @_root_.P2MW.S_Ideal_span_singleton_eq_span_singleton_of_forall_height_eq_one_map_eq.solution
+
+end

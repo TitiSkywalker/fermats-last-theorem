@@ -1,5 +1,5 @@
 import Definitions.Def_IharaLemma_IdempotentSplitting
-import Theorems.Thm_IharaLemma_isPrecomplete_of_finite
+import P2M.Sol.S_IharaLemma_isPrecomplete_of_finite
 import Mathlib.RingTheory.Artinian.Module
 import Mathlib.RingTheory.Artinian.Ring
 import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic

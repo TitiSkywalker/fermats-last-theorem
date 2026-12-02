@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Polynomial_natDegree_le_of_aeval_mul_inv_pow_mem_adjoin_inv
 
 set_option autoImplicit false
@@ -51,3 +52,17 @@ theorem solution
       _ ≤ max N p.natDegree := Polynomial.natDegree_reflect_le
       _ = N := max_eq_left hpN
   omega
+
+end S_Polynomial_natDegree_le_of_aeval_mul_inv_pow_mem_adjoin_inv
+end P2MW
+
+-- merged from Theorems/Thm_Polynomial_natDegree_le_of_aeval_mul_inv_pow_mem_adjoin_inv.lean
+section
+theorem Polynomial.natDegree_le_of_aeval_mul_inv_pow_mem_adjoin_inv
+    {L : Type*} [Field L] {F : Type*} [Field F] [Algebra L F]
+    (x : F) (hxL : Transcendental L x) (hx0 : x ≠ 0)
+    (c : Polynomial L) (n : ℕ)
+    (h : Polynomial.aeval x c * (x ^ n)⁻¹ ∈ Algebra.adjoin L ({x⁻¹} : Set F)) :
+    c.natDegree ≤ n := by p2m_exact_reverting @_root_.P2MW.S_Polynomial_natDegree_le_of_aeval_mul_inv_pow_mem_adjoin_inv.solution
+
+end

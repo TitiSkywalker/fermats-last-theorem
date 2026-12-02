@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_LaurentPolynomial_uniqueFactorizationMonoid
 set_option autoImplicit false
 set_option maxHeartbeats 3200000
@@ -61,3 +62,20 @@ end LaurentUFD
 theorem solution (R : Type u) [CommRing R] [IsDomain R] [UniqueFactorizationMonoid R] :
     UniqueFactorizationMonoid R[T;T⁻¹] :=
   LaurentUFD.laurentPolynomial R
+
+end S_LaurentPolynomial_uniqueFactorizationMonoid
+end P2MW
+
+-- merged from Theorems/Thm_LaurentPolynomial_uniqueFactorizationMonoid.lean
+section
+set_option autoImplicit false
+
+open LaurentPolynomial
+
+universe u
+
+theorem LaurentPolynomial.uniqueFactorizationMonoid
+    (R : Type u) [CommRing R] [IsDomain R] [UniqueFactorizationMonoid R] :
+    UniqueFactorizationMonoid R[T;T⁻¹] := by p2m_exact_reverting @_root_.P2MW.S_LaurentPolynomial_uniqueFactorizationMonoid.solution
+
+end

@@ -3,6 +3,15 @@ import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
 import Mathlib.RingTheory.Ideal.Span
 import Mathlib.Algebra.Group.Subgroup.Lattice
 import P2M.Util
+import Mathlib.RingTheory.MvPowerSeries.Basic
+import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
+import Mathlib.RingTheory.AdicCompletion.Basic
+import Mathlib.RingTheory.Noetherian.Basic
+import Mathlib.GroupTheory.PGroup
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Algebra.Polynomial.Basic
+import Mathlib.RingTheory.Ideal.Quotient.Operations
+
 namespace P2MW.S_MonoidAlgebra_ker_counitAlgHom_eq_span_of_closure_eq_top
 
 set_option autoImplicit false
@@ -65,3 +74,13 @@ theorem solution
   · rw [Ideal.span_le]
     rintro _ ⟨s, -, rfl⟩
     rw [SetLike.mem_coe, RingHom.mem_ker, map_sub, Bialgebra.counitAlgHom_apply, counit_of, map_one, sub_self]
+
+end S_MonoidAlgebra_ker_counitAlgHom_eq_span_of_closure_eq_top
+end P2MW
+
+-- merged from Theorems/Thm_MonoidAlgebra_ker_counitAlgHom_eq_span_of_closure_eq_top.lean
+section
+universe u v
+theorem MonoidAlgebra.ker_counitAlgHom_eq_span_of_closure_eq_top {𝒪 : Type u} [CommRing 𝒪] {G : Type v} [Group G] (S : Set G) (hS : Subgroup.closure S = ⊤) : RingHom.ker (Bialgebra.counitAlgHom 𝒪 (MonoidAlgebra 𝒪 G)) = Ideal.span ((fun g => MonoidAlgebra.of 𝒪 G g - 1) '' S) := by p2m_exact_reverting @_root_.P2MW.S_MonoidAlgebra_ker_counitAlgHom_eq_span_of_closure_eq_top.solution
+
+end

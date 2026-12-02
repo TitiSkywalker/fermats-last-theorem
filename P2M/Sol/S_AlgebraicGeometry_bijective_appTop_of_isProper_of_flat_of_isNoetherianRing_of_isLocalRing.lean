@@ -1,8 +1,9 @@
 import Mathlib
 import Definitions.Def_AdicCompletionLocalRing
-import Theorems.Thm_AdicCompletion_isNoetherianRing_of_isNoetherianRing
-import Theorems.Thm_AlgebraicGeometry_bijective_appTop_of_isProper_of_flat_of_isAdicComplete
+import P2M.Sol.S_AdicCompletion_isNoetherianRing_of_isNoetherianRing
+import P2M.Sol.S_AlgebraicGeometry_bijective_appTop_of_isProper_of_flat_of_isAdicComplete
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_bijective_appTop_of_isProper_of_flat_of_isNoetherianRing_of_isLocalRing
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace TensorProduct
@@ -226,3 +227,23 @@ theorem solution
       (Ideal.Quotient.mk (IsLocalRing.maximalIdeal A))))).appTop) :
     Function.Bijective p.appTop :=
   SolH0Nloc.main p h
+
+end S_AlgebraicGeometry_bijective_appTop_of_isProper_of_flat_of_isNoetherianRing_of_isLocalRing
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_bijective_appTop_of_isProper_of_flat_of_isNoetherianRing_of_isLocalRing.lean
+section
+attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
+
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+
+universe u
+
+theorem AlgebraicGeometry.bijective_appTop_of_isProper_of_flat_of_isNoetherianRing_of_isLocalRing
+    {X : Scheme.{u}} {A : CommRingCat.{u}} [IsNoetherianRing A] [IsLocalRing A]
+    (p : X ⟶ Spec A) [IsProper p] [Flat p]
+    (h : Function.Bijective (pullback.snd p (Spec.map (CommRingCat.ofHom
+      (Ideal.Quotient.mk (IsLocalRing.maximalIdeal A))))).appTop) :
+    Function.Bijective p.appTop := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_bijective_appTop_of_isProper_of_flat_of_isNoetherianRing_of_isLocalRing.solution
+
+end

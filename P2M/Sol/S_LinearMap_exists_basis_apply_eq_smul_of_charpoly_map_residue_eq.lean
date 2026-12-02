@@ -1,9 +1,10 @@
 import Mathlib
-import Theorems.Thm_Matrix_exists_eigenvalues_of_henselianLocalRing
+import P2M.Sol.S_Matrix_exists_eigenvalues_of_henselianLocalRing
 import Theorems.Thm_TaylorWiles_exists_isEigenIdempotent_of_isUnit
 import Theorems.Thm_Matrix_exists_mulVec_eq_and_isUnit_det_of_isIdempotentElem_of_trace_eq_one
 import Definitions.Def_Deformations_LocalSplitting
 import P2M.Util
+
 namespace P2MW.S_LinearMap_exists_basis_apply_eq_smul_of_charpoly_map_residue_eq
 
 set_option autoImplicit false
@@ -88,3 +89,22 @@ theorem solution {R : Type u} [CommRing R] [IsLocalRing R] [HenselianLocalRing R
       ring_nf
     rw [this, key]
     simp [Finset.smul_sum, smul_smul, Pi.smul_apply]
+
+end S_LinearMap_exists_basis_apply_eq_smul_of_charpoly_map_residue_eq
+end P2MW
+
+-- merged from Theorems/Thm_LinearMap_exists_basis_apply_eq_smul_of_charpoly_map_residue_eq.lean
+section
+set_option autoImplicit false
+
+universe u v
+theorem LinearMap.exists_basis_apply_eq_smul_of_charpoly_map_residue_eq {R : Type u} [CommRing R] [IsLocalRing R] [HenselianLocalRing R]
+    {V : Type v} [AddCommGroup V] [Module R V] (b₀ : Module.Basis (Fin 2) R V) (Φ : Module.End R V)
+    {α β : IsLocalRing.ResidueField R} (hαβ : α ≠ β)
+    (hchar : ((LinearMap.toMatrix b₀ b₀ Φ).charpoly).map (IsLocalRing.residue R)
+      = (Polynomial.X - Polynomial.C α) * (Polynomial.X - Polynomial.C β)) :
+    ∃ (b : Module.Basis (Fin 2) R V) (a d : R), IsUnit (a - d) ∧
+      IsLocalRing.residue R a = α ∧ IsLocalRing.residue R d = β ∧
+      Φ (b 0) = a • b 0 ∧ Φ (b 1) = d • b 1 := by p2m_exact_reverting @_root_.P2MW.S_LinearMap_exists_basis_apply_eq_smul_of_charpoly_map_residue_eq.solution
+
+end

@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_PadicComplex_GaloisAction
 import Definitions.Def_PadicComplex_TateTrace
-import Theorems.Thm_PadicComplex_forall_smul_eq_self_iff_mem_closure
+import P2M.Sol.S_PadicComplex_forall_smul_eq_self_iff_mem_closure
 import P2M.Util
 namespace P2MW.S_PadicComplex_exists_forall_pow_eq_one_of_isTateTrace_of_tmul_eq_mul
 

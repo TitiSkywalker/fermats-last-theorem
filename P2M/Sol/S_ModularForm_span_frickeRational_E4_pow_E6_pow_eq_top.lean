@@ -1,18 +1,19 @@
 import Mathlib
-import Theorems.Thm_WLight_frickeFunction_modularity_package
-import Theorems.Thm_WLight_levelN_structure_package
-import Theorems.Thm_WLight_exists_levelFraction_of_stable_family
-import Theorems.Thm_WLight_exists_monicRel_j_of_mdifferentiable_levelFraction
-import Theorems.Thm_WLight_frickeFunction_intBaseChange
-import Theorems.Thm_WLight_exists_qExpansion_coeff_mem_of_mdifferentiable_levelFraction
-import Theorems.Thm_WLight_exists_monicRel_j_K_of_mdifferentiable_frickeQuotient
-import Theorems.Thm_WLight_linearIndependent_complex_of_qExpansion_rational
-import Theorems.Thm_WLight_exists_twist_of_flat
-import Theorems.Thm_WLight_span_inter_rational_of_twist_stable
-import Theorems.Thm_IsAlgClosed_exists_algEquiv_apply_ne_of_notMem_range
-import Theorems.Thm_WLight_isZeroAtImInfty_mul_disc_iff_qExpansion_coeff_le
-import Theorems.Thm_ModularForm_exists_mul_E4_pow_mul_E6_pow_eq_iff
+import P2M.Sol.S_WLight_frickeFunction_modularity_package
+import P2M.Sol.S_WLight_levelN_structure_package
+import P2M.Sol.S_WLight_exists_levelFraction_of_stable_family
+import P2M.Sol.S_WLight_exists_monicRel_j_of_mdifferentiable_levelFraction
+import P2M.Sol.S_WLight_frickeFunction_intBaseChange
+import P2M.Sol.S_WLight_exists_qExpansion_coeff_mem_of_mdifferentiable_levelFraction
+import P2M.Sol.S_WLight_exists_monicRel_j_K_of_mdifferentiable_frickeQuotient
+import P2M.Sol.S_WLight_linearIndependent_complex_of_qExpansion_rational
+import P2M.Sol.S_WLight_exists_twist_of_flat
+import P2M.Sol.S_WLight_span_inter_rational_of_twist_stable
+import P2M.Sol.S_IsAlgClosed_exists_algEquiv_apply_ne_of_notMem_range
+import P2M.Sol.S_WLight_isZeroAtImInfty_mul_disc_iff_qExpansion_coeff_le
+import P2M.Sol.S_ModularForm_exists_mul_E4_pow_mul_E6_pow_eq_iff
 import P2M.Util
+
 namespace P2MW.S_ModularForm_span_frickeRational_E4_pow_E6_pow_eq_top
 
 set_option autoImplicit false
@@ -1430,3 +1431,42 @@ theorem solution
               o.elim jf fun v => fricke v.1) P τ} = ⊤ :=
   FrickeSpan.main (L := L) (hL := hL) (W := W) (hW := hW) (hfricke := hfricke) (hjf := hjf) hK Γ hΓ k a b m hk
 
+end S_ModularForm_span_frickeRational_E4_pow_E6_pow_eq_top
+end P2MW
+
+-- merged from Theorems/Thm_ModularForm_span_frickeRational_E4_pow_E6_pow_eq_top.lean
+section
+set_option autoImplicit false
+
+open Complex Real UpperHalfPlane
+open scoped MatrixGroups ModularForm
+
+theorem ModularForm.span_frickeRational_E4_pow_E6_pow_eq_top
+    (N : ℕ) [NeZero N]
+    (L : ℍ → PeriodPair) (hL : ∀ τ : ℍ, (L τ).ω₁ = (τ : ℂ) ∧ (L τ).ω₂ = 1)
+    (W : (Fin 2 → ZMod N) → ℍ → ℂ)
+    (hW : ∀ (v : Fin 2 → ZMod N) (τ : ℍ), W v τ = ((2 * (Real.pi : ℂ) * Complex.I) ^ 2)⁻¹ *
+      PeriodPair.weierstrassP (L τ) ((((v 0).val : ℂ) * (τ : ℂ) + ((v 1).val : ℂ)) / (N : ℂ)))
+    (fricke : (Fin 2 → ZMod N) → ℍ → ℂ)
+    (hfricke : ∀ (v : Fin 2 → ZMod N) (τ : ℍ), fricke v τ =
+      -(ModularForm.E₄ τ * ModularForm.E₆ τ / ModularForm.discriminant τ) / 2592 * W v τ)
+    (jf : ℍ → ℂ)
+    (hjf : ∀ τ : ℍ, jf τ = ModularForm.E₄ τ ^ 3 / ModularForm.discriminant τ)
+    (K : IntermediateField ℚ ℂ)
+    (hK : K = IntermediateField.adjoin ℚ
+      {Complex.exp (2 * (Real.pi : ℂ) * Complex.I / (N : ℂ))})
+    (Γ : Subgroup SL(2, ℤ)) (hΓ : CongruenceSubgroup.Gamma N ≤ Γ)
+    (k : ℤ) (a b m : ℕ) (hk : k + 4 * a + 6 * b = 12 * m) :
+    Submodule.span ℂ {f : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) k |
+      ∃ P Q : MvPolynomial (Option {v : Fin 2 → ZMod N // v ≠ 0}) ℂ,
+        (∀ mo, P.coeff mo ∈ K) ∧ (∀ mo, Q.coeff mo ∈ K) ∧
+        MvPolynomial.aeval (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} =>
+          o.elim jf fun v => fricke v.1) Q ≠ 0 ∧
+        ∀ τ : ℍ, f τ * (ModularForm.E₄ τ ^ a * ModularForm.E₆ τ ^ b) *
+            MvPolynomial.aeval (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} =>
+              o.elim jf fun v => fricke v.1) Q τ =
+          ModularForm.discriminant τ ^ m *
+            MvPolynomial.aeval (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} =>
+              o.elim jf fun v => fricke v.1) P τ} = ⊤ := by p2m_exact_reverting @_root_.P2MW.S_ModularForm_span_frickeRational_E4_pow_E6_pow_eq_top.solution
+
+end

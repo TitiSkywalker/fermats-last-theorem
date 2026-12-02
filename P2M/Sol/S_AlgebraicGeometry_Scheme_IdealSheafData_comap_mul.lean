@@ -3,6 +3,7 @@ import Mathlib.Algebra.Category.Ring.Constructions
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 import Mathlib.RingTheory.IsTensorProduct
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
 
 set_option autoImplicit false
@@ -146,3 +147,20 @@ theorem solution {X Y : Scheme.{u}}
     simp only [Scheme.IdealSheafData.ideal_mul, Pi.mul_apply]
     rw [Scheme.IdealSheafData.w2a3_ideal_comap_of_le I f U V hVU,
       Scheme.IdealSheafData.w2a3_ideal_comap_of_le J f U V hVU, Ideal.map_mul]
+
+end S_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.Scheme.IdealSheafData.comap_mul {X Y : Scheme.{u}}
+    (I J : Y.IdealSheafData) (f : X ⟶ Y) :
+    (I * J).comap f = I.comap f * J.comap f := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul.solution
+
+end

@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_HopfAlgebra_finrank_quotient_span_pow_prime_eq_pow_finrank_cotangent
+import P2M.Sol.S_HopfAlgebra_finrank_quotient_span_pow_prime_eq_pow_finrank_cotangent
 import P2M.Util
+
 namespace P2MW.S_HopfAlgebra_finrank_le_finrank_span_pow_prime_mul_pow_finrank_cotangent
 
 set_option autoImplicit false
@@ -368,3 +369,21 @@ theorem solution
     exact Subalgebra.finrank_toSubmodule _
   rw [hfin]
   exact finrank_le_finrank_adjoin_pow_mul K p H
+
+end S_HopfAlgebra_finrank_le_finrank_span_pow_prime_mul_pow_finrank_cotangent
+end P2MW
+
+-- merged from Theorems/Thm_HopfAlgebra_finrank_le_finrank_span_pow_prime_mul_pow_finrank_cotangent.lean
+section
+set_option autoImplicit false
+
+universe u v
+
+theorem HopfAlgebra.finrank_le_finrank_span_pow_prime_mul_pow_finrank_cotangent
+    (K : Type u) [Field K] [IsAlgClosed K] (p : ℕ) [Fact p.Prime] [CharP K p]
+    (H : Type v) [CommRing H] [HopfAlgebra K H] [Module.Finite K H] :
+    Module.finrank K H ≤
+      Module.finrank K ↥(Submodule.span K (Set.range fun a : H => a ^ p)) *
+        p ^ Module.finrank K (RingHom.ker (Bialgebra.counitAlgHom K H)).Cotangent := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_finrank_le_finrank_span_pow_prime_mul_pow_finrank_cotangent.solution
+
+end

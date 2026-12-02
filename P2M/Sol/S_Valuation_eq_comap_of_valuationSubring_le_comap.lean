@@ -1,6 +1,8 @@
 import Mathlib.RingTheory.Valuation.Discrete.Basic
 import Mathlib.RingTheory.KrullDimension.PID
 import P2M.Util
+import Mathlib
+
 namespace P2MW.S_Valuation_eq_comap_of_valuationSubring_le_comap
 
 open scoped WithZero
@@ -82,3 +84,12 @@ end Valuation
 
 theorem solution {L L' : Type*} [Field L] [Field L'] {v : Valuation L' (WithZero (Multiplicative ℤ))} {w : Valuation L (WithZero (Multiplicative ℤ))} (hv : Function.Surjective v) (hw : Function.Surjective w) (σ : L ≃+* L') (hle : w.valuationSubring ≤ v.valuationSubring.comap σ.toRingHom) : w = v.comap σ.toRingHom :=
   Valuation.eq_comap_of_valuationSubring_le_comap_aux hv hw σ hle
+
+end S_Valuation_eq_comap_of_valuationSubring_le_comap
+end P2MW
+
+-- merged from Theorems/Thm_Valuation_eq_comap_of_valuationSubring_le_comap.lean
+section
+theorem Valuation.eq_comap_of_valuationSubring_le_comap {L L' : Type*} [Field L] [Field L'] {v : Valuation L' (WithZero (Multiplicative ℤ))} {w : Valuation L (WithZero (Multiplicative ℤ))} (hv : Function.Surjective v) (hw : Function.Surjective w) (σ : L ≃+* L') (hle : w.valuationSubring ≤ v.valuationSubring.comap σ.toRingHom) : w = v.comap σ.toRingHom := by p2m_exact_reverting @_root_.P2MW.S_Valuation_eq_comap_of_valuationSubring_le_comap.solution
+
+end

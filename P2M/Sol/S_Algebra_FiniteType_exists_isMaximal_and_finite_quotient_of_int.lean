@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_Ideal_finite_quotient_of_isMaximal_of_finiteType_of_finite_quotient
+import P2M.Sol.S_Ideal_finite_quotient_of_isMaximal_of_finiteType_of_finite_quotient
 import P2M.Util
+
 namespace P2MW.S_Algebra_FiniteType_exists_isMaximal_and_finite_quotient_of_int
 
 set_option autoImplicit false
@@ -70,3 +71,16 @@ theorem solution
     rw [hg]
     exact Finite.of_equiv _ (Int.quotientSpanEquivZMod g).toEquiv.symm
   exact Ideal.finite_quotient_of_isMaximal_of_finiteType_of_finite_quotient ℤ P R 𝔪 Ideal.map_comap_le
+
+end S_Algebra_FiniteType_exists_isMaximal_and_finite_quotient_of_int
+end P2MW
+
+-- merged from Theorems/Thm_Algebra_FiniteType_exists_isMaximal_and_finite_quotient_of_int.lean
+section
+set_option autoImplicit false
+
+theorem Algebra.FiniteType.exists_isMaximal_and_finite_quotient_of_int
+    (R : Type) [CommRing R] [Algebra ℤ R] [Nontrivial R] [Algebra.FiniteType ℤ R] :
+    ∃ 𝔪 : Ideal R, 𝔪.IsMaximal ∧ Finite (R ⧸ 𝔪) := by p2m_exact_reverting @_root_.P2MW.S_Algebra_FiniteType_exists_isMaximal_and_finite_quotient_of_int.solution
+
+end

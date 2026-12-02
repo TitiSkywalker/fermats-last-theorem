@@ -7,6 +7,8 @@ import Mathlib.RingTheory.LocalRing.RingHom.Basic
 import Mathlib.RingTheory.Artinian.Module
 import Mathlib.RingTheory.Ideal.Over
 import P2M.Util
+import Mathlib.RingTheory.MvPowerSeries.Inverse
+
 namespace P2MW.S_IsLocalRing_isAdicComplete_of_module_finite
 
 universe u v w
@@ -147,3 +149,13 @@ theorem solution {𝒪 : Type u} {T : Type v} [CommRing 𝒪]
     [CommRing T] [Algebra 𝒪 T] [Module.Finite 𝒪 T] [IsLocalRing T] [IsLocalHom (algebraMap 𝒪 T)] :
     IsAdicComplete (IsLocalRing.maximalIdeal T) T :=
   M4cP1X1.isAdicComplete_maximalIdeal_of_module_finite (𝒪 := 𝒪) (T := T)
+
+end S_IsLocalRing_isAdicComplete_of_module_finite
+end P2MW
+
+-- merged from Theorems/Thm_IsLocalRing_isAdicComplete_of_module_finite.lean
+section
+universe u v w
+theorem IsLocalRing.isAdicComplete_of_module_finite {𝒪 : Type u} {T : Type v} [CommRing 𝒪] [IsNoetherianRing 𝒪] [IsLocalRing 𝒪] [IsAdicComplete (IsLocalRing.maximalIdeal 𝒪) 𝒪] [CommRing T] [Algebra 𝒪 T] [Module.Finite 𝒪 T] [IsLocalRing T] [IsLocalHom (algebraMap 𝒪 T)] : IsAdicComplete (IsLocalRing.maximalIdeal T) T := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_isAdicComplete_of_module_finite.solution
+
+end

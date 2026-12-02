@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_groupCohomology_exists_H2inf_eq_of_H2res_eq_zero
 
 set_option autoImplicit false
@@ -198,3 +199,23 @@ theorem solution
 
   obtain ⟨y, hy⟩ := exists_H2inf_eq_of_forall_apply_eq_zero A S F₃ hF₃l hF₃r
   exact ⟨y, by rw [hy, hπ₃, hπ₂, hπ₁]⟩
+
+end S_groupCohomology_exists_H2inf_eq_of_H2res_eq_zero
+end P2MW
+
+-- merged from Theorems/Thm_groupCohomology_exists_H2inf_eq_of_H2res_eq_zero.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory groupCohomology Rep
+theorem groupCohomology.exists_H2inf_eq_of_H2res_eq_zero
+    {k G : Type u} [CommRing k] [Group G] (A : Rep k G) (S : Subgroup G) [S.Normal]
+    [Subsingleton (H1 (Rep.res S.subtype A))] (x : H2 A)
+    (hx : (groupCohomology.map S.subtype (𝟙 (Rep.res S.subtype A)) 2).hom x = 0) :
+    ∃ y : H2 (A.quotientToInvariants S),
+      (groupCohomology.map (A := A.quotientToInvariants S) (B := A)
+        (QuotientGroup.mk' S) (Rep.ofHom (A.ρ.quotientToInvariants_lift S)) 2).hom y = x := by p2m_exact_reverting @_root_.P2MW.S_groupCohomology_exists_H2inf_eq_of_H2res_eq_zero.solution
+
+end

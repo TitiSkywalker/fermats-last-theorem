@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_groupCohomology_isCoboundary1_of_addEquiv_pi
 
 set_option autoImplicit false
@@ -18,3 +19,17 @@ theorem solution
   rw [map_sub, e.apply_symm_apply, Pi.sub_apply, he, e.apply_symm_apply, mul_inv_rev, inv_inv]
 
   rw [hf x⁻¹ g, map_add, Pi.add_apply, he, inv_inv, mul_one, add_sub_cancel_right]
+
+end S_groupCohomology_isCoboundary1_of_addEquiv_pi
+end P2MW
+
+-- merged from Theorems/Thm_groupCohomology_isCoboundary1_of_addEquiv_pi.lean
+section
+set_option autoImplicit false
+open groupCohomology
+theorem groupCohomology.isCoboundary1_of_addEquiv_pi
+    {G P P₀ : Type*} [Group G] [AddCommGroup P] [AddCommGroup P₀] [SMul G P]
+    (e : P ≃+ (G → P₀)) (he : ∀ (h : G) (p : P) (x : G), e (h • p) x = e p (h⁻¹ * x))
+    (f : G → P) (hf : IsCocycle₁ f) : IsCoboundary₁ f := by p2m_exact_reverting @_root_.P2MW.S_groupCohomology_isCoboundary1_of_addEquiv_pi.solution
+
+end

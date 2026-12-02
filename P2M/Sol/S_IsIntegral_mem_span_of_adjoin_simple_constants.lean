@@ -4,6 +4,8 @@ import Mathlib.FieldTheory.Perfect
 import Mathlib.LinearAlgebra.Lagrange
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import P2M.Util
+import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
+
 namespace P2MW.S_IsIntegral_mem_span_of_adjoin_simple_constants
 
 set_option autoImplicit false
@@ -433,5 +435,22 @@ theorem solution {K : Type*} [Field K] [Algebra ℂ K]
   refine Submodule.span_mono (fun z hz => ?_) h
   exact ⟨(WLightR7b.mem_KFld_iff_closure F z).mp hz.1,
     (WLightR7b.isIntegral_TRng_iff_closure F z).mp hz.2⟩
+
+end
+
+end S_IsIntegral_mem_span_of_adjoin_simple_constants
+end P2MW
+
+-- merged from Theorems/Thm_IsIntegral_mem_span_of_adjoin_simple_constants.lean
+section
+theorem IsIntegral.mem_span_of_adjoin_simple_constants {K : Type*} [Field K] [Algebra ℂ K]
+    (F : IntermediateField ℚ ℂ) (B S : Set K) (hBS : B ⊆ S) (c : ℂ) (hc : IsAlgebraic ↥F c)
+    (y : K)
+    (hyS : y ∈ Subfield.closure
+      (⇑(algebraMap ℂ K) '' (IntermediateField.adjoin ↥F {c} : Set ℂ) ∪ S))
+    (hyB : IsIntegral ↥(Subring.closure
+      (⇑(algebraMap ℂ K) '' (IntermediateField.adjoin ↥F {c} : Set ℂ) ∪ B)) y) :
+    y ∈ Submodule.span ℂ {z : K | z ∈ Subfield.closure (⇑(algebraMap ℂ K) '' (F : Set ℂ) ∪ S) ∧
+      IsIntegral ↥(Subring.closure (⇑(algebraMap ℂ K) '' (F : Set ℂ) ∪ B)) z} := by p2m_exact_reverting @_root_.P2MW.S_IsIntegral_mem_span_of_adjoin_simple_constants.solution
 
 end

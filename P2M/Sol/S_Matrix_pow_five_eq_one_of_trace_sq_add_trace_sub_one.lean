@@ -1,6 +1,9 @@
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 import Mathlib.Tactic.LinearCombination
 import P2M.Util
+import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+
 namespace P2MW.S_Matrix_pow_five_eq_one_of_trace_sq_add_trace_sub_one
 
 open Polynomial
@@ -38,3 +41,11 @@ end Matrix
 theorem solution {R : Type*} [CommRing R] (g : Matrix (Fin 2) (Fin 2) R) (hdet : g.det = 1) (ht : g.trace ^ 2 + g.trace - 1 = 0) : g ^ 5 = 1 :=
   Matrix.pow_five_aux g hdet ht
 
+end S_Matrix_pow_five_eq_one_of_trace_sq_add_trace_sub_one
+end P2MW
+
+-- merged from Theorems/Thm_Matrix_pow_five_eq_one_of_trace_sq_add_trace_sub_one.lean
+section
+theorem Matrix.pow_five_eq_one_of_trace_sq_add_trace_sub_one {R : Type*} [CommRing R] (g : Matrix (Fin 2) (Fin 2) R) (hdet : g.det = 1) (ht : g.trace ^ 2 + g.trace - 1 = 0) : g ^ 5 = 1 := by p2m_exact_reverting @_root_.P2MW.S_Matrix_pow_five_eq_one_of_trace_sq_add_trace_sub_one.solution
+
+end

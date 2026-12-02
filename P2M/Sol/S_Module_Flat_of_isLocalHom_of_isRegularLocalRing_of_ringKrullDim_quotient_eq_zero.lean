@@ -3,9 +3,10 @@ import Definitions.Def_Patching_SystemTypes
 import Definitions.Def_Mathlib_RingTheory_RegularLocalRingFlatLocalAscent
 import Theorems.Thm_IsRegularLocalRing_depth_self_eq_ringKrullDim
 import Theorems.Thm_IsLocalRing_isRegular_of_systemOfParameters
-import Theorems.Thm_Module_flat_of_isLocalHom_of_finite_of_isZero_tor_one_residueField
-import Theorems.Thm_RingTheory_Sequence_IsWeaklyRegular_isZero_tor_one_quotient_ofList
+import P2M.Sol.S_Module_flat_of_isLocalHom_of_finite_of_isZero_tor_one_residueField
+import P2M.Sol.S_RingTheory_Sequence_IsWeaklyRegular_isZero_tor_one_quotient_ofList
 import P2M.Util
+
 namespace P2MW.S_Module_Flat_of_isLocalHom_of_isRegularLocalRing_of_ringKrullDim_quotient_eq_zero
 
 set_option autoImplicit false
@@ -127,3 +128,24 @@ theorem solution
     (hdim : ringKrullDim S = ringKrullDim R) :
     Module.Flat R S :=
   Ws14MiracleFlat.main R S hfib hdim
+
+end S_Module_Flat_of_isLocalHom_of_isRegularLocalRing_of_ringKrullDim_quotient_eq_zero
+end P2MW
+
+-- merged from Theorems/Thm_Module_Flat_of_isLocalHom_of_isRegularLocalRing_of_ringKrullDim_quotient_eq_zero.lean
+section
+attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
+
+set_option autoImplicit false
+
+open IsLocalRing
+
+theorem Module.Flat.of_isLocalHom_of_isRegularLocalRing_of_ringKrullDim_quotient_eq_zero
+    (R S : Type*) [CommRing R] [CommRing S] [IsNoetherianRing S]
+    [IsRegularLocalRing R] [IsRegularLocalRing S] [Algebra R S]
+    [IsLocalHom (algebraMap R S)]
+    (hfib : ringKrullDim (S ⧸ (maximalIdeal R).map (algebraMap R S)) = 0)
+    (hdim : ringKrullDim S = ringKrullDim R) :
+    Module.Flat R S := by p2m_exact_reverting @_root_.P2MW.S_Module_Flat_of_isLocalHom_of_isRegularLocalRing_of_ringKrullDim_quotient_eq_zero.solution
+
+end

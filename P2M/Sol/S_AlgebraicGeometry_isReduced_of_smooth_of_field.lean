@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_isReduced_of_smooth_of_field
 p2m_open "AlgebraicGeometry P2MW.S_AlgebraicGeometry_isReduced_of_smooth_of_field.AlgebraicGeometry CategoryTheory"
 
@@ -118,3 +119,17 @@ end SchemeLevel
 theorem solution {K : Type u} [Field K] {X : Scheme.{u}} (sX : X ⟶ Spec (.of K)) [Smooth sX] :
     IsReduced X :=
   AlgebraicGeometry.isReduced_of_smooth_of_field sX
+
+end S_AlgebraicGeometry_isReduced_of_smooth_of_field
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_isReduced_of_smooth_of_field.lean
+section
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+
+universe u
+theorem AlgebraicGeometry.isReduced_of_smooth_of_field
+    {K : Type u} [Field K] {X : Scheme.{u}} (sX : X ⟶ Spec (.of K)) [Smooth sX] :
+    IsReduced X := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_isReduced_of_smooth_of_field.solution
+
+end

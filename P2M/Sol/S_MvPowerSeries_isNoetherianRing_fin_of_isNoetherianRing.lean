@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_MvPowerSeries_isNoetherianRing_fin_of_isNoetherianRing
 
 set_option autoImplicit false
@@ -264,3 +265,18 @@ theorem solution
     (R : Type u) [CommRing R] [IsNoetherianRing R] (n : ℕ) :
     IsNoetherianRing (MvPowerSeries (Fin n) R) :=
   W2MV.MvPowerSeries.isNoetherianRing_fin R n
+
+end S_MvPowerSeries_isNoetherianRing_fin_of_isNoetherianRing
+end P2MW
+
+-- merged from Theorems/Thm_MvPowerSeries_isNoetherianRing_fin_of_isNoetherianRing.lean
+section
+set_option autoImplicit false
+
+universe u
+
+theorem MvPowerSeries.isNoetherianRing_fin_of_isNoetherianRing
+    (R : Type u) [CommRing R] [IsNoetherianRing R] (n : ℕ) :
+    IsNoetherianRing (MvPowerSeries (Fin n) R) := by p2m_exact_reverting @_root_.P2MW.S_MvPowerSeries_isNoetherianRing_fin_of_isNoetherianRing.solution
+
+end

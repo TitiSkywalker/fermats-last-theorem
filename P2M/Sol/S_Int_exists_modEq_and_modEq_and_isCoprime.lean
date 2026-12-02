@@ -6,6 +6,7 @@ import Mathlib.Algebra.BigOperators.Associated
 import Mathlib.Data.Nat.Prime.Int
 import Mathlib.Tactic.LinearCombination
 import P2M.Util
+
 namespace P2MW.S_Int_exists_modEq_and_modEq_and_isCoprime
 
 namespace M4aP1R
@@ -93,3 +94,14 @@ theorem solution {n c d : ℤ}
   first
     | exact M4aP1R.UnimodularLift.exists_modEq_and_modEq_and_isCoprime_impl h
     | (apply M4aP1R.UnimodularLift.exists_modEq_and_modEq_and_isCoprime_impl <;> assumption)
+
+end S_Int_exists_modEq_and_modEq_and_isCoprime
+end P2MW
+
+-- merged from Theorems/Thm_Int_exists_modEq_and_modEq_and_isCoprime.lean
+section
+theorem Int.exists_modEq_and_modEq_and_isCoprime {n c d : ℤ}
+    (h : ∃ x y z : ℤ, x * c + y * d + z * n = 1) :
+    ∃ c' d' : ℤ, c' ≡ c [ZMOD n] ∧ d' ≡ d [ZMOD n] ∧ IsCoprime c' d' := by p2m_exact_reverting @_root_.P2MW.S_Int_exists_modEq_and_modEq_and_isCoprime.solution
+
+end

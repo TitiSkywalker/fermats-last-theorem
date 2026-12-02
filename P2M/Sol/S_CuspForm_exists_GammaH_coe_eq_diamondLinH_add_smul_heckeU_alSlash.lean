@@ -5,7 +5,7 @@ import Definitions.Def_ModularForm_AtkinLehnerDatum
 import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
 import Theorems.Thm_CuspForm_alSlash_alSlash_eq_pow_smul_diamondLinH
 import Theorems.Thm_CuspForm_stableD
-import Theorems.Thm_CuspFormClass_isZeroAt_slash_ratCast
+import P2M.Sol.S_CuspFormClass_isZeroAt_slash_ratCast
 import Theorems.Thm_CuspFormClass_isZeroAt_heckeU
 import Theorems.Thm_ModularForm_mdifferentiable_heckeU
 import P2M.Util

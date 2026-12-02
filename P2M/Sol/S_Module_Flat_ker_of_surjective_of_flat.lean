@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_Module_Flat_lTensor_injective_of_exact_of_surjective_of_flat
+import P2M.Sol.S_Module_Flat_lTensor_injective_of_exact_of_surjective_of_flat
 import P2M.Util
+
 namespace P2MW.S_Module_Flat_ker_of_surjective_of_flat
 
 set_option autoImplicit false
@@ -30,3 +31,22 @@ theorem solution
     rw [LinearMap.rTensor_comp_lTensor, LinearMap.lTensor_comp_rTensor]
   rw [hsq] at h2
   exact Function.Injective.of_comp h2
+
+end S_Module_Flat_ker_of_surjective_of_flat
+end P2MW
+
+-- merged from Theorems/Thm_Module_Flat_ker_of_surjective_of_flat.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open TensorProduct
+
+theorem Module.Flat.ker_of_surjective_of_flat
+    {R : Type u} [CommRing R] {M P : Type u}
+    [AddCommGroup M] [Module R M] [AddCommGroup P] [Module R P]
+    [Module.Flat R M] [Module.Flat R P] (g : M →ₗ[R] P) (hg : Function.Surjective g) :
+    Module.Flat R (LinearMap.ker g) := by p2m_exact_reverting @_root_.P2MW.S_Module_Flat_ker_of_surjective_of_flat.solution
+
+end

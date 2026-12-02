@@ -1,8 +1,9 @@
 import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
-import Theorems.Thm_AlgebraicGeometry_isIntegral_of_isLocallyNoetherian_of_connectedSpace_of_forall_isDomain_stalk
-import Theorems.Thm_IsRegularLocalRing_isDomain
+import P2M.Sol.S_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
+import P2M.Sol.S_AlgebraicGeometry_isIntegral_of_isLocallyNoetherian_of_connectedSpace_of_forall_isDomain_stalk
+import P2M.Sol.S_IsRegularLocalRing_isDomain
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_isIntegral_of_smooth_of_preconnectedSpace
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
@@ -23,3 +24,22 @@ theorem solution
     fun x => by
       haveI := AlgebraicGeometry.Smooth.isRegularLocalRing_stalk (f := f) x
       exact IsRegularLocalRing.isDomain _
+
+end S_AlgebraicGeometry_isIntegral_of_smooth_of_preconnectedSpace
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_isIntegral_of_smooth_of_preconnectedSpace.lean
+section
+attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory AlgebraicGeometry IsLocalRing
+
+theorem AlgebraicGeometry.isIntegral_of_smooth_of_preconnectedSpace
+    {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
+    [Smooth f] [PreconnectedSpace X] [Nonempty X] : IsIntegral X := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_isIntegral_of_smooth_of_preconnectedSpace.solution
+
+end

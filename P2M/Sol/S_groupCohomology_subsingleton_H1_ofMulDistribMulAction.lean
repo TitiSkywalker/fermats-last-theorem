@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_groupCohomology_subsingleton_H1_ofMulDistribMulAction
 
 set_option autoImplicit false
@@ -15,3 +16,17 @@ theorem solution
 
   refine (coboundariesOfIsMulCoboundary₁ ?_).2
   exact h _ (isMulCocycle₁_of_mem_cocycles₁ _ x.2)
+
+end S_groupCohomology_subsingleton_H1_ofMulDistribMulAction
+end P2MW
+
+-- merged from Theorems/Thm_groupCohomology_subsingleton_H1_ofMulDistribMulAction.lean
+section
+set_option autoImplicit false
+open groupCohomology
+theorem groupCohomology.subsingleton_H1_ofMulDistribMulAction
+    {G V : Type} [Group G] [CommGroup V] [MulDistribMulAction G V]
+    (h : ∀ f : G → V, IsMulCocycle₁ f → IsMulCoboundary₁ f) :
+    Subsingleton (H1 (Rep.ofMulDistribMulAction G V)) := by p2m_exact_reverting @_root_.P2MW.S_groupCohomology_subsingleton_H1_ofMulDistribMulAction.solution
+
+end

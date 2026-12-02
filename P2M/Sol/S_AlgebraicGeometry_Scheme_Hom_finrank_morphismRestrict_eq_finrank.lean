@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Scheme_Hom_finrank_morphismRestrict_eq_finrank
 
 set_option autoImplicit false
@@ -130,3 +131,20 @@ theorem solution
     show (Spec.map j.appTop) (T'.isoSpec.hom t') = T.isoSpec.hom t₀
     rw [← Scheme.Hom.comp_apply, Scheme.isoSpec_hom_naturality, Scheme.Hom.comp_apply, hjt']
   rw [h1, h2, h3, hdef]
+
+end S_AlgebraicGeometry_Scheme_Hom_finrank_morphismRestrict_eq_finrank
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_Hom_finrank_morphismRestrict_eq_finrank.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.Scheme.Hom.finrank_morphismRestrict_eq_finrank
+    {X S : Scheme.{u}} (f : X ⟶ S) [IsFinite f] (W : S.Opens) [Flat (f ∣_ W)] (s : S) (hs : s ∈ W) :
+    (f ∣_ W).finrank ⟨s, hs⟩ = f.finrank s := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_Hom_finrank_morphismRestrict_eq_finrank.solution
+
+end

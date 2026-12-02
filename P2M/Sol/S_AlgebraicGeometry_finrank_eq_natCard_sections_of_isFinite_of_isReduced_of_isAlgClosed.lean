@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_AlgHom_natCard_eq_finrank_of_isReduced_of_isAlgClosed
+import P2M.Sol.S_AlgHom_natCard_eq_finrank_of_isReduced_of_isAlgClosed
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_finrank_eq_natCard_sections_of_isFinite_of_isReduced_of_isAlgClosed
 
 set_option autoImplicit false
@@ -144,3 +145,21 @@ theorem solution
     [IsFinite f] [IsReduced X] (s : ↥(Spec (CommRingCat.of k))) :
     f.finrank s = Nat.card {x : Spec (CommRingCat.of k) ⟶ X // x ≫ f = 𝟙 (Spec (CommRingCat.of k))} := by
   exact RANKFIN.finrank_eq_natCard_sections f s
+
+end S_AlgebraicGeometry_finrank_eq_natCard_sections_of_isFinite_of_isReduced_of_isAlgClosed
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_finrank_eq_natCard_sections_of_isFinite_of_isReduced_of_isAlgClosed.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.finrank_eq_natCard_sections_of_isFinite_of_isReduced_of_isAlgClosed
+    {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
+    [IsFinite f] [IsReduced X] (s : ↥(Spec (CommRingCat.of k))) :
+    f.finrank s = Nat.card {x : Spec (CommRingCat.of k) ⟶ X // x ≫ f = 𝟙 (Spec (CommRingCat.of k))} := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_finrank_eq_natCard_sections_of_isFinite_of_isReduced_of_isAlgClosed.solution
+
+end

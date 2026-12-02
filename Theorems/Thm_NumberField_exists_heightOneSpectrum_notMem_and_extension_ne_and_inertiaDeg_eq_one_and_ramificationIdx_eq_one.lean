@@ -1,4 +1,4 @@
-import Definitions.Def_DedekindDomain_IntegralClosure
+import Definitions.Def_Mathlib_RingTheory_Localization_BaseChange
 import P2M.Util
 import P2M.Sol.S_NumberField_exists_heightOneSpectrum_notMem_and_extension_ne_and_inertiaDeg_eq_one_and_ramificationIdx_eq_one
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal

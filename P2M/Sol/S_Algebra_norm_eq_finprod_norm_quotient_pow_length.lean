@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Algebra_norm_eq_finprod_norm_quotient_pow_length
 
 set_option maxHeartbeats 800000
@@ -532,3 +533,21 @@ theorem solution
   rw [hnorm A a, NormDecomp.charpoly_mulLeft_eq_prod_localization K A a, Finset.prod_congr rfl (fun m _ => hloc m),
     Polynomial.coeff_zero_prod, hfr]
   simp_rw [hcz, mul_pow, Finset.prod_mul_distrib, ← pow_mul, Finset.prod_pow_eq_pow_sum]
+
+end S_Algebra_norm_eq_finprod_norm_quotient_pow_length
+end P2MW
+
+-- merged from Theorems/Thm_Algebra_norm_eq_finprod_norm_quotient_pow_length.lean
+section
+set_option autoImplicit false
+
+universe u v
+
+theorem Algebra.norm_eq_finprod_norm_quotient_pow_length
+    (K : Type u) [Field K] (A : Type v) [CommRing A] [Algebra K A] [Module.Finite K A] (a : A) :
+    Algebra.norm K a =
+      ∏ᶠ 𝔪 : MaximalSpectrum A,
+        Algebra.norm K (Ideal.Quotient.mk 𝔪.asIdeal a) ^
+          (Module.length (Localization.AtPrime 𝔪.asIdeal) (Localization.AtPrime 𝔪.asIdeal)).toNat := by p2m_exact_reverting @_root_.P2MW.S_Algebra_norm_eq_finprod_norm_quotient_pow_length.solution
+
+end

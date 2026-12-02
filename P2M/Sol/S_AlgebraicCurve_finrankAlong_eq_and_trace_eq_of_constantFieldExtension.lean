@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_AlgebraicCurve_Correspondence
 import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_AlgebraicCurve_linearIndependent_of_constantFieldExtension
+import P2M.Sol.S_AlgebraicCurve_linearIndependent_of_constantFieldExtension
 import P2M.Util
 namespace P2MW.S_AlgebraicCurve_finrankAlong_eq_and_trace_eq_of_constantFieldExtension
 

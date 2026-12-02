@@ -1,6 +1,7 @@
 import Mathlib.RingTheory.MvPowerSeries.Inverse
 import Mathlib.RingTheory.AdicCompletion.Noetherian
 import P2M.Util
+
 namespace P2MW.S_MvPowerSeries_residue_comp_C_surjective
 
 set_option autoImplicit false
@@ -36,3 +37,13 @@ theorem solution {σ : Type u} {R : Type v} [CommRing R]
     [IsLocalRing R] :
     Function.Surjective (⇑(IsLocalRing.residue (MvPowerSeries σ R)) ∘ ⇑(MvPowerSeries.C (σ := σ) (R := R))) :=
   M4cP4PS.residue_comp_C_surjective
+
+end S_MvPowerSeries_residue_comp_C_surjective
+end P2MW
+
+-- merged from Theorems/Thm_MvPowerSeries_residue_comp_C_surjective.lean
+section
+universe u v w
+theorem MvPowerSeries.residue_comp_C_surjective {σ : Type u} {R : Type v} [CommRing R] [IsLocalRing R] : Function.Surjective (⇑(IsLocalRing.residue (MvPowerSeries σ R)) ∘ ⇑(MvPowerSeries.C (σ := σ) (R := R))) := by p2m_exact_reverting @_root_.P2MW.S_MvPowerSeries_residue_comp_C_surjective.solution
+
+end

@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_IsIntegrallyClosed_mem_minimalPrimes_of_mem_associatedPrimes
+import P2M.Sol.S_IsIntegrallyClosed_mem_minimalPrimes_of_mem_associatedPrimes
 import P2M.Util
+
 namespace P2MW.S_IsIntegrallyClosed_exists_not_mem_and_mul_mem_span_singleton_of_forall_mem_minimalPrimes_not_mem
 
 set_option autoImplicit false
@@ -79,3 +80,21 @@ theorem solution
       IsIntegrallyClosed.mem_minimalPrimes_of_mem_associatedPrimes hx P hPM
     have htJ : t ∈ J := (hJ t).mpr ha
     exact ht P hPx hP𝔪 (hPmin.1.2 htJ)
+
+end S_IsIntegrallyClosed_exists_not_mem_and_mul_mem_span_singleton_of_forall_mem_minimalPrimes_not_mem
+end P2MW
+
+-- merged from Theorems/Thm_IsIntegrallyClosed_exists_not_mem_and_mul_mem_span_singleton_of_forall_mem_minimalPrimes_not_mem.lean
+section
+set_option autoImplicit false
+
+universe u
+
+theorem IsIntegrallyClosed.exists_not_mem_and_mul_mem_span_singleton_of_forall_mem_minimalPrimes_not_mem
+    {A : Type u} [CommRing A] [IsDomain A] [IsNoetherianRing A] [IsIntegrallyClosed A]
+    (x : A) (𝔪 : Ideal A) [𝔪.IsPrime] (t : A)
+    (ht : ∀ 𝔮 ∈ (Ideal.span {x}).minimalPrimes, 𝔮 ≤ 𝔪 → t ∉ 𝔮)
+    (a : A) (ha : t * a ∈ Ideal.span {x}) :
+    ∃ s : A, s ∉ 𝔪 ∧ s * a ∈ Ideal.span {x} := by p2m_exact_reverting @_root_.P2MW.S_IsIntegrallyClosed_exists_not_mem_and_mul_mem_span_singleton_of_forall_mem_minimalPrimes_not_mem.solution
+
+end

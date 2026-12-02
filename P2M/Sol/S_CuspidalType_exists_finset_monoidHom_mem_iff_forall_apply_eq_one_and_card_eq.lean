@@ -1,7 +1,8 @@
 import Mathlib
 import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Theorems.Thm_CuspidalType_pow_add_one_eq_one_iff_forall_theta_scalarUnit_eq_one
+import P2M.Sol.S_CuspidalType_pow_add_one_eq_one_iff_forall_theta_scalarUnit_eq_one
 import P2M.Util
+
 namespace P2MW.S_CuspidalType_exists_finset_monoidHom_mem_iff_forall_apply_eq_one_and_card_eq
 
 set_option autoImplicit false
@@ -54,3 +55,20 @@ theorem solution (q : ℕ) [Fact q.Prime] (K : Type*) [Field K] [IsAlgClosed K] 
       exact ⟨⟨μ β, hζ⟩, mem_univ _, hgen _ _ (hΦ _)⟩
   · rw [card_image_of_injective _ hΦinj, card_univ, ← Nat.card_eq_fintype_card,
       HasEnoughRootsOfUnity.natCard_rootsOfUnity]
+
+end S_CuspidalType_exists_finset_monoidHom_mem_iff_forall_apply_eq_one_and_card_eq
+end P2MW
+
+-- merged from Theorems/Thm_CuspidalType_exists_finset_monoidHom_mem_iff_forall_apply_eq_one_and_card_eq.lean
+section
+set_option autoImplicit false
+
+open Polynomial CuspidalType
+
+theorem CuspidalType.exists_finset_monoidHom_mem_iff_forall_apply_eq_one_and_card_eq (q : ℕ) [Fact q.Prime] (K : Type*) [Field K] [IsAlgClosed K] [CharZero K] :
+    ∃ S₀ : Finset ((GaloisField q 2)ˣ →* Kˣ),
+      (∀ μ : (GaloisField q 2)ˣ →* Kˣ,
+        μ ∈ S₀ ↔ ∀ c : (ZMod q)ˣ, μ (Units.map (algebraMap (ZMod q) (GaloisField q 2)).toMonoidHom c) = 1) ∧
+      S₀.card = q + 1 := by p2m_exact_reverting @_root_.P2MW.S_CuspidalType_exists_finset_monoidHom_mem_iff_forall_apply_eq_one_and_card_eq.solution
+
+end

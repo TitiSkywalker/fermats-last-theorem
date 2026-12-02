@@ -1,7 +1,8 @@
 import Mathlib
 import Theorems.Thm_AlgebraicGeometry_isAffine_of_isClosedImmersion_of_isNilpotent_ker
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_exists_le_isNilpotent_mem_ideal_of_le_nilradical
+import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_exists_le_isNilpotent_mem_ideal_of_le_nilradical
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_isAffine_of_isClosedImmersion_of_surjective
 
 set_option autoImplicit false
@@ -162,3 +163,20 @@ theorem solution
     {X₀ X : Scheme.{u}} (i : X₀ ⟶ X) [IsClosedImmersion i] [Surjective i] [IsAffine X₀] :
     IsAffine X :=
   AlgebraicGeometry.ThickAffMain.isAffine_of_isClosedImmersion_of_surjective i
+
+end S_AlgebraicGeometry_isAffine_of_isClosedImmersion_of_surjective
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_isAffine_of_isClosedImmersion_of_surjective.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.isAffine_of_isClosedImmersion_of_surjective
+    {X₀ X : Scheme.{u}} (i : X₀ ⟶ X) [IsClosedImmersion i] [Surjective i] [IsAffine X₀] :
+    IsAffine X := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_isAffine_of_isClosedImmersion_of_surjective.solution
+
+end

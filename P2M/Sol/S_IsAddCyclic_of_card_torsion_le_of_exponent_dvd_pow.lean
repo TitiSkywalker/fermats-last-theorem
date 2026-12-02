@@ -12,6 +12,8 @@ import Mathlib.Data.Fintype.Basic
 import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Logic.Equiv.Basic
 import P2M.Util
+import Mathlib
+
 namespace P2MW.S_IsAddCyclic_of_card_torsion_le_of_exponent_dvd_pow
 
 private lemma torsion_card_step {G : Type*} [AddCommGroup G] [Finite G] (p k : ℕ)
@@ -96,3 +98,16 @@ theorem solution
   have : IsAddCyclic G := hcyc
   rw [← IsAddCyclic.exponent_eq_card]
   exact AddMonoid.exponent_dvd_of_forall_nsmul_eq_zero hexp
+
+end S_IsAddCyclic_of_card_torsion_le_of_exponent_dvd_pow
+end P2MW
+
+-- merged from Theorems/Thm_IsAddCyclic_of_card_torsion_le_of_exponent_dvd_pow.lean
+section
+theorem IsAddCyclic.of_card_torsion_le_of_exponent_dvd_pow
+    {G : Type*} [AddCommGroup G] [Finite G] {p : ℕ} (hp : p.Prime) (m : ℕ)
+    (hexp : ∀ x : G, p ^ m • x = 0)
+    (hsocle : Nat.card {x : G // p • x = 0} ≤ p) :
+    IsAddCyclic G ∧ Nat.card G ∣ p ^ m := by p2m_exact_reverting @_root_.P2MW.S_IsAddCyclic_of_card_torsion_le_of_exponent_dvd_pow.solution
+
+end

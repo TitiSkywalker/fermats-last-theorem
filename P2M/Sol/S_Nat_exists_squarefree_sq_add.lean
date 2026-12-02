@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Nat_exists_squarefree_sq_add
 
 set_option autoImplicit false
@@ -303,3 +304,13 @@ p2m_reactivate "P2MW.S_Nat_exists_squarefree_sq_add.K2Seam3 P2MW.S_Nat_exists_sq
 theorem solution (D : ℕ) (hD : 1 ≤ D) :
     ∃ c : ℕ, 1 ≤ c ∧ Squarefree (c ^ 2 + D) :=
   K2Seam3.SqfreeSieve.kw_existsSqfreeSqAdd_proved D hD
+
+end S_Nat_exists_squarefree_sq_add
+end P2MW
+
+-- merged from Theorems/Thm_Nat_exists_squarefree_sq_add.lean
+section
+theorem Nat.exists_squarefree_sq_add (D : ℕ) (hD : 1 ≤ D) :
+    ∃ c : ℕ, 1 ≤ c ∧ Squarefree (c ^ 2 + D) := by p2m_exact_reverting @_root_.P2MW.S_Nat_exists_squarefree_sq_add.solution
+
+end

@@ -6,7 +6,7 @@ import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import Mathlib.Order.Preorder.Finite
 import Mathlib.Algebra.Algebra.Rat
 import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_WeierstrassCurve_slope_mem_of_shallow
+import P2M.Sol.S_WeierstrassCurve_slope_mem_of_shallow
 import P2M.Util
 namespace P2MW.S_WeierstrassCurve_valuation_slope_smul_sub_slope_lt_one
 

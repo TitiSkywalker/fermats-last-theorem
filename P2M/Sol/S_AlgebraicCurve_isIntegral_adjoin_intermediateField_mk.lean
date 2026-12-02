@@ -2,6 +2,7 @@ import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
 import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 import Mathlib.FieldTheory.IntermediateField.Basic
 import P2M.Util
+
 namespace P2MW.S_AlgebraicCurve_isIntegral_adjoin_intermediateField_mk
 
 set_option autoImplicit false
@@ -42,3 +43,12 @@ theorem solution {L F : Type*} [Field L] [Field F] [Algebra L F] (E : Intermedia
     { toRingHom := (E.val : E →+* F), commutes' := fun t => rfl }
   have hinjf : Function.Injective f := hinjE
   exact (isIntegral_algHom_iff f hinjf).mp hxT
+
+end S_AlgebraicCurve_isIntegral_adjoin_intermediateField_mk
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicCurve_isIntegral_adjoin_intermediateField_mk.lean
+section
+theorem AlgebraicCurve.isIntegral_adjoin_intermediateField_mk {L F : Type*} [Field L] [Field F] [Algebra L F] (E : IntermediateField L F) {j x : F} (hj : j ∈ E) (hx : x ∈ E) (h : IsIntegral (Algebra.adjoin L {j}) x) : IsIntegral (Algebra.adjoin L {(⟨j, hj⟩ : E)}) (⟨x, hx⟩ : E) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicCurve_isIntegral_adjoin_intermediateField_mk.solution
+
+end

@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_Module_Flat_exists_ne_zero_flat_localization_tensorProduct
-import Theorems.Thm_Module_flat_of_comap_maximalIdeal_rTensor_injective
+import P2M.Sol.S_Module_Flat_exists_ne_zero_flat_localization_tensorProduct
+import P2M.Sol.S_Module_flat_of_comap_maximalIdeal_rTensor_injective
 import P2M.Util
+
 namespace P2MW.S_Module_Flat_isOpen_setOf_flat_localization_atPrime
 
 open TensorProduct
@@ -457,3 +458,15 @@ theorem solution {A B : Type*} [CommRing A] [CommRing B] [Algebra A B] [IsNoethe
     [Algebra.FiniteType A B] :
     IsOpen {Q : PrimeSpectrum B | Module.Flat A (Localization.AtPrime Q.asIdeal)} :=
   OpenFlatLocus.isOpen_flatLocus
+
+end S_Module_Flat_isOpen_setOf_flat_localization_atPrime
+end P2MW
+
+-- merged from Theorems/Thm_Module_Flat_isOpen_setOf_flat_localization_atPrime.lean
+section
+theorem Module.Flat.isOpen_setOf_flat_localization_atPrime
+    {A B : Type*} [CommRing A] [CommRing B] [Algebra A B] [IsNoetherianRing A]
+    [Algebra.FiniteType A B] :
+    IsOpen {Q : PrimeSpectrum B | Module.Flat A (Localization.AtPrime Q.asIdeal)} := by p2m_exact_reverting @_root_.P2MW.S_Module_Flat_isOpen_setOf_flat_localization_atPrime.solution
+
+end

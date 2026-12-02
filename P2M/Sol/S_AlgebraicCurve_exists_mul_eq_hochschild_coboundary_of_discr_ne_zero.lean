@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_Algebra_FormallySmooth_exists_linearMap_eq_of_symmetric_hochschild_two_cocycle
+import P2M.Sol.S_Algebra_FormallySmooth_exists_linearMap_eq_of_symmetric_hochschild_two_cocycle
 import P2M.Util
 namespace P2MW.S_AlgebraicCurve_exists_mul_eq_hochschild_coboundary_of_discr_ne_zero
 

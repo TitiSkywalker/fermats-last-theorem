@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_ArtinL_EulerFactor
 import Definitions.Def_ArtinL_Abelian
-import Theorems.Thm_ArtinL_Abelian_galois_primesOver_dictionary
+import P2M.Sol.S_ArtinL_Abelian_galois_primesOver_dictionary
 import Theorems.Thm_ArtinL_Abelian_isUnramifiedAt_ofSubgroup_iff_and_localValue_eq
 import P2M.Util
 namespace P2MW.S_ArtinL_Abelian_inv_card_inertia_mul_sum_induced_frob_pow_mul_eq_finsum

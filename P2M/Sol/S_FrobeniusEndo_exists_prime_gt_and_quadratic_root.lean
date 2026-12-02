@@ -7,6 +7,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import P2M.Util
+
 namespace P2MW.S_FrobeniusEndo_exists_prime_gt_and_quadratic_root
 
 set_option autoImplicit false
@@ -97,3 +98,12 @@ end FrobeniusEndo
 
 theorem solution (a q : ℤ) (hq : 1 ≤ q) (N : ℕ) : ∃ r : ℕ, N < r ∧ r.Prime ∧ ∃ c : ZMod r, c ^ 2 - (a : ZMod r) * c + (q : ZMod r) = 0 :=
   FrobeniusEndo.exists_prime_gt_and_quadratic_root a q hq N
+
+end S_FrobeniusEndo_exists_prime_gt_and_quadratic_root
+end P2MW
+
+-- merged from Theorems/Thm_FrobeniusEndo_exists_prime_gt_and_quadratic_root.lean
+section
+theorem FrobeniusEndo.exists_prime_gt_and_quadratic_root (a q : ℤ) (hq : 1 ≤ q) (N : ℕ) : ∃ r : ℕ, N < r ∧ r.Prime ∧ ∃ c : ZMod r, c ^ 2 - (a : ZMod r) * c + (q : ZMod r) = 0 := by p2m_exact_reverting @_root_.P2MW.S_FrobeniusEndo_exists_prime_gt_and_quadratic_root.solution
+
+end

@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_HenselianLocalRing_moduleFinite_localizationAtPrime_of_moduleFinite
-import Theorems.Thm_IsLocalRing_exists_forall_sub_sum_mem_span_pair_of_prime_of_not_associated
+import P2M.Sol.S_HenselianLocalRing_moduleFinite_localizationAtPrime_of_moduleFinite
+import P2M.Sol.S_IsLocalRing_exists_forall_sub_sum_mem_span_pair_of_prime_of_not_associated
 import P2M.Util
+
 namespace P2MW.S_HenselianLocalRing_forall_exists_monic_dvd_eval_of_prime_of_not_associated
 
 set_option autoImplicit false
@@ -234,3 +235,26 @@ theorem solution
 
   rw [← hy]
   exact (Algebra.IsIntegral.isIntegral (R := A) y).map gA
+
+end S_HenselianLocalRing_forall_exists_monic_dvd_eval_of_prime_of_not_associated
+end P2MW
+
+-- merged from Theorems/Thm_HenselianLocalRing_forall_exists_monic_dvd_eval_of_prime_of_not_associated.lean
+section
+set_option autoImplicit false
+
+open IsLocalRing
+
+theorem HenselianLocalRing.forall_exists_monic_dvd_eval_of_prime_of_not_associated
+    {A : Type*} [CommRing A] [IsLocalRing A] [IsNoetherianRing A] [HenselianLocalRing A]
+    (ϖ : A) (hϖ : maximalIdeal A = Ideal.span {ϖ})
+    {S : Type*} [CommRing S] [IsLocalRing S] [IsNoetherianRing S]
+    (φ : Polynomial A →+* S) (hφf : φ.EssFiniteType)
+    (hm : maximalIdeal S = Ideal.span {φ (Polynomial.C ϖ), φ Polynomial.X})
+    (hprime : Prime (φ (Polynomial.C ϖ)))
+    (χ₀ : S →+* ResidueField A) (hχ₀ : RingHom.ker χ₀ = maximalIdeal S)
+    (hχ₀C : ∀ a : A, χ₀ (φ (Polynomial.C a)) = IsLocalRing.residue A a) :
+    ∀ p : S, Prime p → ¬ Associated p (φ (Polynomial.C ϖ)) →
+      ∀ x : S, ∃ r : Polynomial A, r.Monic ∧ p ∣ (r.map (φ.comp Polynomial.C)).eval x := by p2m_exact_reverting @_root_.P2MW.S_HenselianLocalRing_forall_exists_monic_dvd_eval_of_prime_of_not_associated.solution
+
+end

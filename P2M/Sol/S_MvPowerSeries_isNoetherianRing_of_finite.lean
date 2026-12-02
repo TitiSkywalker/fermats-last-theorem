@@ -2,6 +2,9 @@ import Mathlib.RingTheory.PowerSeries.Ideal
 import Mathlib.RingTheory.MvPowerSeries.Rename
 import Mathlib.Data.Finsupp.Option
 import P2M.Util
+import Mathlib.RingTheory.MvPowerSeries.Inverse
+import Mathlib.RingTheory.AdicCompletion.Noetherian
+
 namespace P2MW.S_MvPowerSeries_isNoetherianRing_of_finite
 
 universe u v w
@@ -105,3 +108,13 @@ p2m_reactivate "P2MW.S_MvPowerSeries_isNoetherianRing_of_finite.M4cP1PS"
 theorem solution {σ : Type u} {R : Type v} [Finite σ] [CommRing R]
     [IsNoetherianRing R] : IsNoetherianRing (MvPowerSeries σ R) :=
   M4cP1PS.isNoetherianRing_of_finite R σ
+
+end S_MvPowerSeries_isNoetherianRing_of_finite
+end P2MW
+
+-- merged from Theorems/Thm_MvPowerSeries_isNoetherianRing_of_finite.lean
+section
+universe u v w
+theorem MvPowerSeries.isNoetherianRing_of_finite {σ : Type u} {R : Type v} [Finite σ] [CommRing R] [IsNoetherianRing R] : IsNoetherianRing (MvPowerSeries σ R) := by p2m_exact_reverting @_root_.P2MW.S_MvPowerSeries_isNoetherianRing_of_finite.solution
+
+end

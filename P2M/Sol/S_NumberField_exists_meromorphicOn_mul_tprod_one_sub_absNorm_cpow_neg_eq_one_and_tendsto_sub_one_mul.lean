@@ -1,7 +1,8 @@
 import Mathlib
 import Definitions.Def_NumberField_PrimeNormSums
-import Theorems.Thm_NumberField_exists_completedDedekindZeta_package
+import P2M.Sol.S_NumberField_exists_completedDedekindZeta_package
 import P2M.Util
+
 namespace P2MW.S_NumberField_exists_meromorphicOn_mul_tprod_one_sub_absNorm_cpow_neg_eq_one_and_tendsto_sub_one_mul
 
 set_option autoImplicit false
@@ -625,3 +626,29 @@ theorem solution
   have h := SF86a45a1dZ.main_nrm F S
   unfold SF86a45a1dZ.nrm at h
   exact h
+
+end S_NumberField_exists_meromorphicOn_mul_tprod_one_sub_absNorm_cpow_neg_eq_one_and_tendsto_sub_one_mul
+end P2MW
+
+-- merged from Theorems/Thm_NumberField_exists_meromorphicOn_mul_tprod_one_sub_absNorm_cpow_neg_eq_one_and_tendsto_sub_one_mul.lean
+section
+attribute [-instance] FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal
+attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec
+
+set_option autoImplicit false
+
+open NumberField IsDedekindDomain Filter Topology
+
+theorem NumberField.exists_meromorphicOn_mul_tprod_one_sub_absNorm_cpow_neg_eq_one_and_tendsto_sub_one_mul
+    (F : Type) [Field F] [NumberField F] (S : Finset (HeightOneSpectrum (𝓞 F))) :
+    ∃ (Z : ℂ → ℂ) (κ : ℂ), κ ≠ 0 ∧
+      MeromorphicOn Z Set.univ ∧
+      AnalyticOnNhd ℂ Z {w : ℂ | w ≠ 1} ∧
+      (∀ w : ℂ, 1 < w.re →
+        Multipliable (fun v : {v : HeightOneSpectrum (𝓞 F) // v ∉ S} =>
+          (1 - ((Ideal.absNorm v.1.asIdeal : ℕ) : ℂ) ^ (-w))) ∧
+        Z w * ∏' v : {v : HeightOneSpectrum (𝓞 F) // v ∉ S},
+          (1 - ((Ideal.absNorm v.1.asIdeal : ℕ) : ℂ) ^ (-w)) = 1) ∧
+      Tendsto (fun w : ℂ => (w - 1) * Z w) (𝓝[≠] (1 : ℂ)) (𝓝 κ) := by p2m_exact_reverting @_root_.P2MW.S_NumberField_exists_meromorphicOn_mul_tprod_one_sub_absNorm_cpow_neg_eq_one_and_tendsto_sub_one_mul.solution
+
+end

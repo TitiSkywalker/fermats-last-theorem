@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_HenselianLocalRing_existsUnique_isIdempotentElem_mk_eq_of_moduleFinite
+import P2M.Sol.S_HenselianLocalRing_existsUnique_isIdempotentElem_mk_eq_of_moduleFinite
 import P2M.Util
+
 namespace P2MW.S_HenselianLocalRing_exists_completeOrthogonalIdempotents_forall_isLocalRing_quotient_of_moduleFinite
 
 set_option autoImplicit false
@@ -208,3 +209,23 @@ theorem solution
     rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, map_one, h1, sub_self]
   · intro m' hm' hne
     exact hmem m ⟨m', hm'⟩ (fun h => hne (congrArg MaximalSpectrum.asIdeal h).symm)
+
+end S_HenselianLocalRing_exists_completeOrthogonalIdempotents_forall_isLocalRing_quotient_of_moduleFinite
+end P2MW
+
+-- merged from Theorems/Thm_HenselianLocalRing_exists_completeOrthogonalIdempotents_forall_isLocalRing_quotient_of_moduleFinite.lean
+section
+set_option autoImplicit false
+
+universe u v
+
+theorem HenselianLocalRing.exists_completeOrthogonalIdempotents_forall_isLocalRing_quotient_of_moduleFinite
+    {R : Type u} [CommRing R] [HenselianLocalRing R]
+    {S : Type v} [CommRing S] [Algebra R S] [Module.Finite R S] :
+    ∃ (_ : Fintype (MaximalSpectrum S)) (e : MaximalSpectrum S → S),
+      CompleteOrthogonalIdempotents e ∧
+      (∀ m : MaximalSpectrum S, e m ∉ m.asIdeal) ∧
+      (∀ m m' : MaximalSpectrum S, m ≠ m' → e m ∈ m'.asIdeal) ∧
+      (∀ m : MaximalSpectrum S, IsLocalRing (S ⧸ Ideal.span {1 - e m})) := by p2m_exact_reverting @_root_.P2MW.S_HenselianLocalRing_exists_completeOrthogonalIdempotents_forall_isLocalRing_quotient_of_moduleFinite.solution
+
+end

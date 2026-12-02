@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Module_Projective_exists_linearEquiv_of_baseChange_quotient_of_squareZero_of_compat
 
 universe u
@@ -91,3 +92,24 @@ theorem solution
   rw [LinearMap.coe_comp] at igf sfg
   have hbij : Function.Bijective f := ⟨igf.of_comp, sfg.of_comp⟩
   exact ⟨LinearEquiv.ofBijective f hbij, fun p => hf' p⟩
+
+end S_Module_Projective_exists_linearEquiv_of_baseChange_quotient_of_squareZero_of_compat
+end P2MW
+
+-- merged from Theorems/Thm_Module_Projective_exists_linearEquiv_of_baseChange_quotient_of_squareZero_of_compat.lean
+section
+universe u
+
+set_option autoImplicit false
+
+open TensorProduct
+
+theorem Module.Projective.exists_linearEquiv_of_baseChange_quotient_of_squareZero_of_compat
+    {R : Type u} [CommRing R] (I : Ideal R) (hI : I ^ 2 = ⊥)
+    (P₁ P₂ : Type u) [AddCommGroup P₁] [AddCommGroup P₂] [Module R P₁] [Module R P₂]
+    [Module.Projective R P₁] [Module.Finite R P₁]
+    [Module.Projective R P₂] [Module.Finite R P₂]
+    (e : ((R ⧸ I) ⊗[R] P₁) ≃ₗ[R ⧸ I] ((R ⧸ I) ⊗[R] P₂)) :
+    ∃ σ' : P₁ ≃ₗ[R] P₂, ∀ p : P₁, (1 : R ⧸ I) ⊗ₜ[R] σ' p = e ((1 : R ⧸ I) ⊗ₜ[R] p) := by p2m_exact_reverting @_root_.P2MW.S_Module_Projective_exists_linearEquiv_of_baseChange_quotient_of_squareZero_of_compat.solution
+
+end

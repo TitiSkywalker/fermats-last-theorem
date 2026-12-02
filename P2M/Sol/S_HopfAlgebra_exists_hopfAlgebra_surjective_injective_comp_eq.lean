@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_HopfAlgebra_exists_hopfAlgebra_surjective_injective_comp_eq
 
 set_option autoImplicit false
@@ -433,3 +434,21 @@ theorem solution
       Function.Surjective π ∧ Function.Injective ι ∧ ι.comp π = φ :=
   ⟨Q φ, inferInstance, hopfQ φ, moduleFinite φ, flat φ, πb φ, ιb φ,
     π_surjective φ, ι_injective φ, DFunLike.ext _ _ fun x => rfl⟩
+
+end S_HopfAlgebra_exists_hopfAlgebra_surjective_injective_comp_eq
+end P2MW
+
+-- merged from Theorems/Thm_HopfAlgebra_exists_hopfAlgebra_surjective_injective_comp_eq.lean
+section
+universe u v
+
+theorem HopfAlgebra.exists_hopfAlgebra_surjective_injective_comp_eq
+    {R : Type u} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R]
+    {H : Type v} [CommRing H] [HopfAlgebra R H] [Module.Finite R H]
+    {H' : Type v} [CommRing H'] [HopfAlgebra R H'] [Module.Flat R H']
+    (φ : H →ₐc[R] H') :
+    ∃ (Q : Type v) (_ : CommRing Q) (_ : HopfAlgebra R Q) (_ : Module.Finite R Q) (_ : Module.Flat R Q)
+      (π : H →ₐc[R] Q) (ι : Q →ₐc[R] H'),
+      Function.Surjective π ∧ Function.Injective ι ∧ ι.comp π = φ := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_exists_hopfAlgebra_surjective_injective_comp_eq.solution
+
+end

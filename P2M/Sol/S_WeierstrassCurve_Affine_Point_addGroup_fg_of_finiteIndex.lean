@@ -9,6 +9,8 @@ import Mathlib.Tactic.ComputeDegree
 import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.Algebra.Algebra.Rat
 import P2M.Util
+import Mathlib
+
 namespace P2MW.S_WeierstrassCurve_Affine_Point_addGroup_fg_of_finiteIndex
 
 set_option autoImplicit false
@@ -756,3 +758,12 @@ p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_Point_addGroup_fg_of_finiteIndex.
 p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_Point_addGroup_fg_of_finiteIndex.WeierstrassCurve P2MW.S_WeierstrassCurve_Affine_Point_addGroup_fg_of_finiteIndex.WeierstrassCurve.Affine"
 
 theorem solution (W : WeierstrassCurve.Affine ℚ) (hΔ : W.Δ ≠ 0) (hweak : (nsmulAddMonoidHom 2 : W.Point →+ W.Point).range.FiniteIndex) : AddGroup.FG W.Point := WeierstrassCurve.Affine.Point.addGroup_fg_of_Δ_ne_zero hΔ hweak
+
+end S_WeierstrassCurve_Affine_Point_addGroup_fg_of_finiteIndex
+end P2MW
+
+-- merged from Theorems/Thm_WeierstrassCurve_Affine_Point_addGroup_fg_of_finiteIndex.lean
+section
+theorem WeierstrassCurve.Affine.Point.addGroup_fg_of_finiteIndex (W : WeierstrassCurve.Affine ℚ) (hΔ : W.Δ ≠ 0) (hweak : (nsmulAddMonoidHom 2 : W.Point →+ W.Point).range.FiniteIndex) : AddGroup.FG W.Point := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_Affine_Point_addGroup_fg_of_finiteIndex.solution
+
+end

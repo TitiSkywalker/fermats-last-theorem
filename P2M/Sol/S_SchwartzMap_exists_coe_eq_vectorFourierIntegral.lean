@@ -11,6 +11,7 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import P2M.Util
+
 namespace P2MW.S_SchwartzMap_exists_coe_eq_vectorFourierIntegral
 
 set_option autoImplicit false
@@ -156,5 +157,20 @@ theorem solution
     SchwartzMap.compCLMOfContinuousLinearEquiv_apply, Function.comp_apply, smul_eq_mul, ← hg₀, e1, e2]
 
 end BFourier
+
+end
+
+end S_SchwartzMap_exists_coe_eq_vectorFourierIntegral
+end P2MW
+
+-- merged from Theorems/Thm_SchwartzMap_exists_coe_eq_vectorFourierIntegral.lean
+section
+open scoped FourierTransform SchwartzMap
+theorem SchwartzMap.exists_coe_eq_vectorFourierIntegral
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [MeasurableSpace V] [BorelSpace V]
+    (μ : MeasureTheory.Measure V) [μ.IsAddHaarMeasure]
+    (B : LinearMap.BilinForm ℝ V) (hB : B.Nondegenerate) (f : 𝓢(V, ℂ)) :
+    ∃ g : 𝓢(V, ℂ), ⇑g = VectorFourier.fourierIntegral 𝐞 μ B f := by p2m_exact_reverting @_root_.P2MW.S_SchwartzMap_exists_coe_eq_vectorFourierIntegral.solution
 
 end

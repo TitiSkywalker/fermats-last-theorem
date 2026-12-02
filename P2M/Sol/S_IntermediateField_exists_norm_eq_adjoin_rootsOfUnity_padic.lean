@@ -1,14 +1,15 @@
 import Mathlib
 import Definitions.Def_ExtCitation_LocalLevelResidues
-import Theorems.Thm_IntermediateField_finiteDimensional_normal_adjoin_rootsOfUnity_padic
+import P2M.Sol.S_IntermediateField_finiteDimensional_normal_adjoin_rootsOfUnity_padic
 import Theorems.Thm_ExtCitation_LocalLevel_exists_ramification_inertia_Rw
 import Theorems.Thm_ExtCitation_LocalLevel_exists_relative_ramification_inertia_Rw
 import Theorems.Thm_ExtCitation_LocalLevel_finite_residueField_Rw
 import Theorems.Thm_IntermediateField_finrank_adjoin_rootsOfUnity_padic_eq_orderOf
 import Theorems.Thm_ExtCitation_LocalLevel_residue_injOn_rootsOfUnity
-import Theorems.Thm_minpoly_natDegree_eq_orderOf_of_isPrimitiveRoot
+import P2M.Sol.S_minpoly_natDegree_eq_orderOf_of_isPrimitiveRoot
 import Theorems.Thm_ExtCitation_LocalLevel_isDiscreteValuationRing_Rw
 import P2M.Util
+
 namespace P2MW.S_IntermediateField_exists_norm_eq_adjoin_rootsOfUnity_padic
 
 set_option autoImplicit false
@@ -181,3 +182,20 @@ theorem solution (q : ℕ) [Fact q.Prime]
     rw [map_inv₀, map_pow]
     change _ = ‖((((ϖ : Rw q K) : K) : PadicAlgCl q) ^ n)⁻¹‖
     rw [norm_inv, norm_pow, ← hn', inv_inv]
+
+end S_IntermediateField_exists_norm_eq_adjoin_rootsOfUnity_padic
+end P2MW
+
+-- merged from Theorems/Thm_IntermediateField_exists_norm_eq_adjoin_rootsOfUnity_padic.lean
+section
+attribute [-instance] ExtCitation.LocalLevel.compactGw ExtCitation.LocalLevel.isInvariant_gal ExtCitation.LocalLevel.algRwOO ExtCitation.LocalLevel.finiteIndex_fixingSubgroup_s17 ExtCitation.LocalLevel.smulCommOO ExtCitation.LocalLevel.continuousSMulDiscrete_gal ExtCitation.LocalLevel.charP_kbar ExtCitation.LocalLevel.algZModKbar ExtCitation.LocalLevel.smulCommRw ExtCitation.LocalLevel.isInvariantOO ExtCitation.LocalLevel.csdRw ExtCitation.LocalLevel.compactSpace_gal ExtCitation.LocalLevel.isInvariantRw ExtCitation.LocalLevel.actOO ExtCitation.LocalLevel.algOO ExtCitation.LocalLevel.finiteIndex_op_s17 ExtCitation.LocalLevel.csdOO ExtCitation.LocalLevel.smulOO ExtCitation.instGroupExtArithLocalGroups ExtCitation.instFintypeExtArithIndex ExtCitation.instGroupPrimeLocalGaloisGroup groupCohomology.finiteDimensional_selmerAdm_of_adm instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv JacobiSumStickelberger.instModuleZModModP WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete
+attribute [-simp] ExtCitation.LocalLevel.coe_smul_OO ExtCitation.pPrime_coe ExtCitation.extArithLoc_inr ExtCitation.extArithLoc_inl groupCohomology.selmerAdm_top groupCohomology.selmerAdm_bot groupCohomology.mem_orthogonal_iff Representation.twist_one groupCohomology.orthogonal_bot FreyPackage.mk.sizeOf_spec FreyPackage.mk.injEq Stickelberger.mem_exponentSet ExtCitation.archimedeanLoc_archimedeanGen complexConjAlgEquiv_apply galRestrictionDatum_apply Ideal.coe_mapNonZero algAutToRingAut_apply JacobiSumStickelberger.mem_nsmulRange JacobiSumStickelberger.ModP.mapEnd_proj JacobiSumStickelberger.clEnd_clProj JacobiSumStickelberger.ModP.proj_apply JacobiSumStickelberger.ModP.mapHom_proj WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply
+
+set_option autoImplicit false
+open IntermediateField
+theorem IntermediateField.exists_norm_eq_adjoin_rootsOfUnity_padic (q : ℕ) [Fact q.Prime]
+    (K : IntermediateField ℚ_[q] (PadicAlgCl q)) [FiniteDimensional ℚ_[q] K] (N : ℕ) (hN : 0 < N)
+    (x : (IntermediateField.adjoin K {ζ : PadicAlgCl q | ζ ^ (q ^ N - 1) = 1})) (hx : x ≠ 0) :
+    ∃ y : K, ‖(x : PadicAlgCl q)‖ = ‖((y : PadicAlgCl q))‖ := by p2m_exact_reverting @_root_.P2MW.S_IntermediateField_exists_norm_eq_adjoin_rootsOfUnity_padic.solution
+
+end

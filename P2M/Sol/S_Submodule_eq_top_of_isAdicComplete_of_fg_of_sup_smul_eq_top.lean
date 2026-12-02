@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Submodule_eq_top_of_isAdicComplete_of_fg_of_sup_smul_eq_top
 set_option autoImplicit false
 
@@ -86,3 +87,15 @@ theorem solution
   refine Submodule.add_mem _ (r n).2 ?_
   rw [hφ]
   exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem_smul (hL i n) Submodule.mem_top
+
+end S_Submodule_eq_top_of_isAdicComplete_of_fg_of_sup_smul_eq_top
+end P2MW
+
+-- merged from Theorems/Thm_Submodule_eq_top_of_isAdicComplete_of_fg_of_sup_smul_eq_top.lean
+section
+theorem Submodule.eq_top_of_isAdicComplete_of_fg_of_sup_smul_eq_top
+    {A M : Type*} [CommRing A] [AddCommGroup M] [Module A M]
+    (I : Ideal A) [IsAdicComplete I A] [IsHausdorff I M]
+    (N : Submodule A M) (hN : N.FG) (h : N ⊔ I • ⊤ = ⊤) : N = ⊤ := by p2m_exact_reverting @_root_.P2MW.S_Submodule_eq_top_of_isAdicComplete_of_fg_of_sup_smul_eq_top.solution
+
+end

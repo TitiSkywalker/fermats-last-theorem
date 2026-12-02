@@ -1,5 +1,9 @@
 import Definitions.Def_TateCurve_QSeries
 import P2M.Util
+import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import Mathlib.Analysis.Normed.Ring.Ultra
+import Mathlib.Tactic
+
 namespace P2MW.S_WeierstrassCurve_nnnorm_twistParam_eq_one
 
 open scoped NNReal
@@ -48,3 +52,20 @@ theorem solution {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K]
     WeierstrassCurve.nnnorm_c₆_eq_one_of_nnnorm_c₄_eq_one E hc₄ hΔ,
     WeierstrassCurve.nnnorm_c₆_eq_one_of_nnnorm_c₄_eq_one E' hc₄' hΔ', hc₄, hc₄']
   norm_num
+
+end S_WeierstrassCurve_nnnorm_twistParam_eq_one
+end P2MW
+
+-- merged from Theorems/Thm_WeierstrassCurve_nnnorm_twistParam_eq_one.lean
+section
+attribute [-simp] TateCurve.curve_a₂ TateCurve.b_one TateCurve.curve_a₁ TateCurve.term_zero TateCurve.curve_a₆ TateCurve.curve_a₄ TateCurve.curve_a₃
+
+open scoped NNReal
+namespace WeierstrassCurve
+variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K]
+theorem nnnorm_twistParam_eq_one (E E' : WeierstrassCurve K)
+    (hc₄ : ‖E.c₄‖₊ = 1) (hΔ : ‖E.Δ‖₊ < 1) (hc₄' : ‖E'.c₄‖₊ = 1) (hΔ' : ‖E'.Δ‖₊ < 1) :
+    ‖E.c₆ * E'.c₄ / (E'.c₆ * E.c₄)‖₊ = 1 := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_nnnorm_twistParam_eq_one.solution
+end WeierstrassCurve
+
+end

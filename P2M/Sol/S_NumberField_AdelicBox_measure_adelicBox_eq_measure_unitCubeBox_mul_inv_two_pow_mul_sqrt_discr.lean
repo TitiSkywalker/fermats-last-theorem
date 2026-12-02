@@ -1,5 +1,5 @@
 import Theorems.Thm_NumberField_AdelicBox_map_ringEquiv_mixedSpace_eq_smul_volume_prod
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+import P2M.Sol.S_NumberField_AdeleRing_secondCountableTopology
 import Mathlib.NumberTheory.NumberField.Discriminant.Basic
 import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import P2M.Util

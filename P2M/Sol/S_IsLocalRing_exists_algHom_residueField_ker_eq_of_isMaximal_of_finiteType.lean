@@ -4,6 +4,8 @@ import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import Mathlib.RingTheory.FiniteType
 import Mathlib.RingTheory.Finiteness.Quotient
 import P2M.Util
+import Mathlib
+
 namespace P2MW.S_IsLocalRing_exists_algHom_residueField_ker_eq_of_isMaximal_of_finiteType
 
 set_option autoImplicit false
@@ -55,3 +57,22 @@ theorem solution
   rw [RingHom.mem_ker]
   show ψ₀ c = 0 ↔ c ∈ y
   rw [← Ideal.Quotient.eq_zero_iff_mem, ← hψ₀, map_eq_zero_iff _ e.injective]
+
+end S_IsLocalRing_exists_algHom_residueField_ker_eq_of_isMaximal_of_finiteType
+end P2MW
+
+-- merged from Theorems/Thm_IsLocalRing_exists_algHom_residueField_ker_eq_of_isMaximal_of_finiteType.lean
+section
+set_option autoImplicit false
+
+universe u v
+
+open IsLocalRing
+
+theorem IsLocalRing.exists_algHom_residueField_ker_eq_of_isMaximal_of_finiteType
+    {A : Type u} [CommRing A] [IsLocalRing A] [IsAlgClosed (ResidueField A)]
+    {C : Type v} [CommRing C] [Algebra A C] [Algebra.FiniteType A C]
+    (y : Ideal C) [y.IsMaximal] (hy : (maximalIdeal A).map (algebraMap A C) ≤ y) :
+    ∃ ψ : C →ₐ[A] ResidueField A, RingHom.ker ψ.toRingHom = y := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_exists_algHom_residueField_ker_eq_of_isMaximal_of_finiteType.solution
+
+end

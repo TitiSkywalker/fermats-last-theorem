@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Matrix_GeneralLinearGroup_exists_isCompact_forall_conj_mem_of_conj_mul_self_mem_of_trace_ne_zero
 
 set_option autoImplicit false
@@ -106,3 +107,20 @@ theorem solution
     rw [e1]
     simp only [hW, hval, e2, Units.val_mul]
     exact (conj_eq _ _ _ hx1 (hTtr'' (t, x⁻¹ * (t * t) * x) ⟨ht, hx⟩)).symm
+
+end S_Matrix_GeneralLinearGroup_exists_isCompact_forall_conj_mem_of_conj_mul_self_mem_of_trace_ne_zero
+end P2MW
+
+-- merged from Theorems/Thm_Matrix_GeneralLinearGroup_exists_isCompact_forall_conj_mem_of_conj_mul_self_mem_of_trace_ne_zero.lean
+section
+set_option autoImplicit false
+
+theorem Matrix.GeneralLinearGroup.exists_isCompact_forall_conj_mem_of_conj_mul_self_mem_of_trace_ne_zero
+    {𝕜 : Type*} [RCLike 𝕜]
+    (T : Set (GL (Fin 2) 𝕜)) (hT : IsCompact T)
+    (hTtr : ∀ t ∈ T, Matrix.trace ((t : GL (Fin 2) 𝕜) : Matrix (Fin 2) (Fin 2) 𝕜) ≠ 0)
+    (B : Set (GL (Fin 2) 𝕜)) (hB : IsCompact B) :
+    ∃ B' : Set (GL (Fin 2) 𝕜), IsCompact B' ∧
+      ∀ t ∈ T, ∀ x : GL (Fin 2) 𝕜, x⁻¹ * (t * t) * x ∈ B → x⁻¹ * t * x ∈ B' := by p2m_exact_reverting @_root_.P2MW.S_Matrix_GeneralLinearGroup_exists_isCompact_forall_conj_mem_of_conj_mul_self_mem_of_trace_ne_zero.solution
+
+end

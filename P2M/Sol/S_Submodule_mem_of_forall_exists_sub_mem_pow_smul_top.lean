@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_Submodule_iInf_sup_pow_smul_top_eq_of_le_jacobson
+import P2M.Sol.S_Submodule_iInf_sup_pow_smul_top_eq_of_le_jacobson
 import P2M.Util
 namespace P2MW.S_Submodule_mem_of_forall_exists_sub_mem_pow_smul_top
 

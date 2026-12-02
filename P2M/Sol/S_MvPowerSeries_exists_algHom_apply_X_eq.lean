@@ -4,6 +4,7 @@ import Mathlib.RingTheory.AdicCompletion.RingHom
 import Mathlib.RingTheory.AdicCompletion.Completeness
 import Mathlib.RingTheory.MvPowerSeries.Equiv
 import P2M.Util
+
 namespace P2MW.S_MvPowerSeries_exists_algHom_apply_X_eq
 
 set_option autoImplicit false
@@ -108,3 +109,13 @@ theorem solution {σ : Type u} {𝒪 : Type v} {A : Type w} [Finite σ]
     (ha : ∀ i, a i ∈ I) :
     ∃ φ : MvPowerSeries σ 𝒪 →ₐ[𝒪] A, ∀ i, φ (MvPowerSeries.X i) = a i :=
   M4cP4PS.exists_algHom_X_eq I a ha
+
+end S_MvPowerSeries_exists_algHom_apply_X_eq
+end P2MW
+
+-- merged from Theorems/Thm_MvPowerSeries_exists_algHom_apply_X_eq.lean
+section
+universe u v w
+theorem MvPowerSeries.exists_algHom_apply_X_eq {σ : Type u} {𝒪 : Type v} {A : Type w} [Finite σ] [CommRing 𝒪] [CommRing A] [Algebra 𝒪 A] (I : Ideal A) [IsAdicComplete I A] (a : σ → A) (ha : ∀ i, a i ∈ I) : ∃ φ : MvPowerSeries σ 𝒪 →ₐ[𝒪] A, ∀ i, φ (MvPowerSeries.X i) = a i := by p2m_exact_reverting @_root_.P2MW.S_MvPowerSeries_exists_algHom_apply_X_eq.solution
+
+end

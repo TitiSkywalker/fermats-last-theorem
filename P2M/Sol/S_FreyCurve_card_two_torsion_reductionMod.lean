@@ -3,7 +3,7 @@ import Definitions.Def_FLTPrelim_FreyPackage
 import Mathlib.Algebra.Module.Torsion.Basic
 import Theorems.Thm_FreyPackage_dvd_freyCurveInt_discr_iff
 
-import Theorems.Thm_WeierstrassCurve_card_torsionBy_two_eq_card_option_Psi2Sq_roots
+import P2M.Sol.S_WeierstrassCurve_card_torsionBy_two_eq_card_option_Psi2Sq_roots
 
 import Theorems.Thm_FreyCurve_eight_mul_Psi2Sq_eval_reductionMod
 import P2M.Util

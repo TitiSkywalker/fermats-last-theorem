@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_MvPowerSeries_free_and_finite_and_finrank_quotient_span_range_X_pow
 
 set_option autoImplicit false
@@ -204,3 +205,24 @@ theorem solution (R : Type u) [CommRing R] [Nontrivial R] (g : ℕ) (N : Fin g �
   refine ⟨Module.Free.of_equiv (boxEquiv R g N), Module.Finite.equiv (boxEquiv R g N), ?_⟩
   rw [← (boxEquiv R g N).finrank_eq, Module.finrank_fintype_fun_eq_card, Fintype.card_pi]
   simp only [Fintype.card_fin]
+
+end S_MvPowerSeries_free_and_finite_and_finrank_quotient_span_range_X_pow
+end P2MW
+
+-- merged from Theorems/Thm_MvPowerSeries_free_and_finite_and_finrank_quotient_span_range_X_pow.lean
+section
+set_option autoImplicit false
+
+universe u
+
+theorem MvPowerSeries.free_and_finite_and_finrank_quotient_span_range_X_pow
+    (R : Type u) [CommRing R] [Nontrivial R] (g : ℕ) (N : Fin g → ℕ) :
+    Module.Free R (MvPowerSeries (Fin g) R ⧸
+        Ideal.span (Set.range fun i : Fin g => (MvPowerSeries.X i : MvPowerSeries (Fin g) R) ^ N i)) ∧
+      Module.Finite R (MvPowerSeries (Fin g) R ⧸
+        Ideal.span (Set.range fun i : Fin g => (MvPowerSeries.X i : MvPowerSeries (Fin g) R) ^ N i)) ∧
+      Module.finrank R (MvPowerSeries (Fin g) R ⧸
+        Ideal.span (Set.range fun i : Fin g => (MvPowerSeries.X i : MvPowerSeries (Fin g) R) ^ N i))
+          = ∏ i, N i := by p2m_exact_reverting @_root_.P2MW.S_MvPowerSeries_free_and_finite_and_finrank_quotient_span_range_X_pow.solution
+
+end

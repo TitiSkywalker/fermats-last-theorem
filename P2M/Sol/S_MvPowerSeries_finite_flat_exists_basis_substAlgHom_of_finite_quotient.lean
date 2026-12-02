@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_Module_Finite_of_isAdicComplete_of_isHausdorff_of_quotient
-import Theorems.Thm_Module_Flat_of_finite_of_isLocalHom_of_isRegularLocalRing_of_ringKrullDim_eq
+import P2M.Sol.S_Module_Finite_of_isAdicComplete_of_isHausdorff_of_quotient
+import P2M.Sol.S_Module_Flat_of_finite_of_isLocalHom_of_isRegularLocalRing_of_ringKrullDim_eq
 import P2M.Util
+
 namespace P2MW.S_MvPowerSeries_finite_flat_exists_basis_substAlgHom_of_finite_quotient
 
 set_option autoImplicit false
@@ -778,3 +779,28 @@ theorem solution
     funext j
     have := congrFun h2 (σe.symm j)
     simpa only [Equiv.apply_symm_apply] using this
+
+end S_MvPowerSeries_finite_flat_exists_basis_substAlgHom_of_finite_quotient
+end P2MW
+
+-- merged from Theorems/Thm_MvPowerSeries_finite_flat_exists_basis_substAlgHom_of_finite_quotient.lean
+section
+attribute [-instance] instTopologicallyFGOfFiniteType
+
+universe u
+
+theorem MvPowerSeries.finite_flat_exists_basis_substAlgHom_of_finite_quotient
+    {k : Type u} [Field k] {d : ℕ} (g : Fin d → MvPowerSeries (Fin d) k)
+    (hg : ∀ i, MvPowerSeries.constantCoeff (g i) = 0)
+    (hfin : Module.Finite k (MvPowerSeries (Fin d) k ⧸ Ideal.span (Set.range g))) :
+    RingHom.Finite (A := MvPowerSeries (Fin d) k) (B := MvPowerSeries (Fin d) k)
+      (MvPowerSeries.substAlgHom (R := k) (MvPowerSeries.hasSubst_of_constantCoeff_zero hg)).toRingHom ∧
+    RingHom.Flat (R := MvPowerSeries (Fin d) k) (S := MvPowerSeries (Fin d) k)
+      (MvPowerSeries.substAlgHom (R := k) (MvPowerSeries.hasSubst_of_constantCoeff_zero hg)).toRingHom ∧
+    ∃ b : Fin (Module.finrank k (MvPowerSeries (Fin d) k ⧸ Ideal.span (Set.range g))) → MvPowerSeries (Fin d) k,
+      ∀ x : MvPowerSeries (Fin d) k,
+        ∃! c : Fin (Module.finrank k (MvPowerSeries (Fin d) k ⧸ Ideal.span (Set.range g))) →
+            MvPowerSeries (Fin d) k,
+          x = ∑ i, MvPowerSeries.subst g (c i) * b i := by p2m_exact_reverting @_root_.P2MW.S_MvPowerSeries_finite_flat_exists_basis_substAlgHom_of_finite_quotient.solution
+
+end

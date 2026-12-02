@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_eq_of_comp_eq_of_residue_comp_eq_of_formallyUnramified
 
 set_option autoImplicit false
@@ -49,3 +50,21 @@ theorem solution
   have : IsIso e := (isIso_iff_isOpenImmersion_and_surjective e).mpr ⟨hopen, hsurj⟩
   have h12 : e ≫ u₁ = e ≫ u₂ := congr($(equalizer.condition f' g').left)
   exact (cancel_epi e).mp h12
+
+end S_AlgebraicGeometry_eq_of_comp_eq_of_residue_comp_eq_of_formallyUnramified
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_eq_of_comp_eq_of_residue_comp_eq_of_formallyUnramified.lean
+section
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+universe u
+theorem AlgebraicGeometry.eq_of_comp_eq_of_residue_comp_eq_of_formallyUnramified
+    {X Y : Scheme.{u}} (g : X ⟶ Y) [FormallyUnramified g] [LocallyOfFiniteType g]
+    (A : Type u) [CommRing A] [IsLocalRing A]
+    (u₁ u₂ : Spec (CommRingCat.of A) ⟶ X) (hg : u₁ ≫ g = u₂ ≫ g)
+    (hres : Spec.map (CommRingCat.ofHom (IsLocalRing.residue A)) ≫ u₁ =
+      Spec.map (CommRingCat.ofHom (IsLocalRing.residue A)) ≫ u₂) :
+    u₁ = u₂ := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_eq_of_comp_eq_of_residue_comp_eq_of_formallyUnramified.solution
+
+end

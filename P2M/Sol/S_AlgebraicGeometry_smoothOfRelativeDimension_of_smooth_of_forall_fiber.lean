@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_AlgebraicGeometry_eq_of_isStandardSmoothOfRelativeDimension_appLE_of_smoothOfRelativeDimension
-import Theorems.Thm_AlgebraicGeometry_exists_isStandardSmoothOfRelativeDimension_appLE_fiberToSpecResidueField
+import P2M.Sol.S_AlgebraicGeometry_eq_of_isStandardSmoothOfRelativeDimension_appLE_of_smoothOfRelativeDimension
+import P2M.Sol.S_AlgebraicGeometry_exists_isStandardSmoothOfRelativeDimension_appLE_fiberToSpecResidueField
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_smoothOfRelativeDimension_of_smooth_of_forall_fiber
 
 set_option autoImplicit false
@@ -30,3 +31,21 @@ theorem solution
       (f.fiberToSpecResidueField (f.base x)) n (h (f.base x)) m U' V' hV' (f.asFiber x) hxV' e' hm'
   subst hmn
   exact ⟨U, hU, V, hV, hxV, e, hm⟩
+
+end S_AlgebraicGeometry_smoothOfRelativeDimension_of_smooth_of_forall_fiber
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_smoothOfRelativeDimension_of_smooth_of_forall_fiber.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.smoothOfRelativeDimension_of_smooth_of_forall_fiber
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [Smooth f] (n : ℕ)
+    (h : ∀ y : Y, SmoothOfRelativeDimension n (f.fiberToSpecResidueField y)) :
+    SmoothOfRelativeDimension n f := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_smoothOfRelativeDimension_of_smooth_of_forall_fiber.solution
+
+end

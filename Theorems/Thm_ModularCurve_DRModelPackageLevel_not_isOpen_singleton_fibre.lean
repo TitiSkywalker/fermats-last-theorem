@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_ModularCurve_DRModelPackageLevel
 import Definitions.Def_ModularCurve_DRModelPackageLevelAPI
-import Theorems.Thm_AlgebraicCurve_infinite_setOf_isClosed_singleton
+import P2M.Sol.S_AlgebraicCurve_infinite_setOf_isClosed_singleton
 import P2M.Util
 import P2M.Sol.S_ModularCurve_DRModelPackageLevel_not_isOpen_singleton_fibre
 

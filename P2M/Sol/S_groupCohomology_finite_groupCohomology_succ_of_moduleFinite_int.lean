@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_GroupCohomology_TateCohomology
 import Theorems.Thm_Rep_card_smul_eq_zero_of_tateCohomology
 import P2M.Util
+
 namespace P2MW.S_groupCohomology_finite_groupCohomology_succ_of_moduleFinite_int
 attribute [-simp] Rep.coe_tateδneg2_apply
 
@@ -34,3 +35,19 @@ theorem solution {G : Type} [Group G] [Finite G]
   refine Module.finite_of_fg_torsion _ fun x => ⟨⟨(Fintype.card G : ℤ), mem_nonZeroDivisors_of_ne_zero
     (by exact_mod_cast Fintype.card_ne_zero)⟩, ?_⟩
   exact Rep.card_smul_eq_zero_of_tateCohomology L ((n + 1 : ℕ) : ℤ) x
+
+end S_groupCohomology_finite_groupCohomology_succ_of_moduleFinite_int
+end P2MW
+
+-- merged from Theorems/Thm_groupCohomology_finite_groupCohomology_succ_of_moduleFinite_int.lean
+section
+attribute [-simp] Rep.coe_tateδneg2_apply
+
+set_option autoImplicit false
+universe u
+open CategoryTheory groupCohomology
+theorem groupCohomology.finite_groupCohomology_succ_of_moduleFinite_int {G : Type} [Group G] [Finite G]
+    (L : Rep ℤ G) [Module.Finite ℤ L] (n : ℕ) :
+    Finite (groupCohomology L (n + 1)) := by p2m_exact_reverting @_root_.P2MW.S_groupCohomology_finite_groupCohomology_succ_of_moduleFinite_int.solution
+
+end

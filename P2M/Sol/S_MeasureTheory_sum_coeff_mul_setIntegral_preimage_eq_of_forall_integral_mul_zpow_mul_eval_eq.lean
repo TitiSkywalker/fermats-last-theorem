@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_MeasureTheory_hasSum_setIntegral_preimage_mul_zpow_of_integrable_mul_zpow
-import Theorems.Thm_Complex_eq_zero_of_summable_norm_mul_zpow_of_forall_tsum_mul_zpow_eq_zero
+import P2M.Sol.S_MeasureTheory_hasSum_setIntegral_preimage_mul_zpow_of_integrable_mul_zpow
+import P2M.Sol.S_Complex_eq_zero_of_summable_norm_mul_zpow_of_forall_tsum_mul_zpow_eq_zero
 import P2M.Util
+
 namespace P2MW.S_MeasureTheory_sum_coeff_mul_setIntegral_preimage_eq_of_forall_integral_mul_zpow_mul_eval_eq
 
 set_option autoImplicit false
@@ -167,3 +168,25 @@ theorem solution
   have hj := congr_fun hU j
   simp only [he, Pi.zero_apply, sub_eq_zero] at hj
   simpa only [lcoeff] using hj
+
+end S_MeasureTheory_sum_coeff_mul_setIntegral_preimage_eq_of_forall_integral_mul_zpow_mul_eval_eq
+end P2MW
+
+-- merged from Theorems/Thm_MeasureTheory_sum_coeff_mul_setIntegral_preimage_eq_of_forall_integral_mul_zpow_mul_eval_eq.lean
+section
+set_option autoImplicit false
+
+open MeasureTheory
+
+theorem MeasureTheory.sum_coeff_mul_setIntegral_preimage_eq_of_forall_integral_mul_zpow_mul_eval_eq
+    {T : Type*} [MeasurableSpace T] (μ : Measure T) (d : T → ℤ) (hd : Measurable d)
+    (g : T → ℂ) {a b : ℝ} (ha : 0 ≤ a) (hab : a < b)
+    (hg : ∀ Y : ℂ, a < ‖Y‖ → ‖Y‖ < b → Integrable (fun t => g t * Y ^ d t) μ)
+    (Q P : Polynomial ℂ) (n : ℤ)
+    (hfe : ∀ Y : ℂ, a < ‖Y‖ → ‖Y‖ < b →
+      (∫ t, g t * Y ^ d t ∂μ) * Q.eval Y = P.eval Y * Y ^ n)
+    (j : ℤ) :
+    ∑ i ∈ Q.support, Q.coeff i * ∫ t in d ⁻¹' {j - (i : ℤ)}, g t ∂μ =
+      if n ≤ j then P.coeff (j - n).toNat else 0 := by p2m_exact_reverting @_root_.P2MW.S_MeasureTheory_sum_coeff_mul_setIntegral_preimage_eq_of_forall_integral_mul_zpow_mul_eval_eq.solution
+
+end

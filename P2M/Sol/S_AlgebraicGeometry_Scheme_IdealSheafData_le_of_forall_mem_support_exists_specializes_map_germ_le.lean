@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_map_germ_ideal_eq_and_ext_and_support_dichotomy
+import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_map_germ_ideal_eq_and_ext_and_support_dichotomy
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_le_of_forall_mem_support_exists_specializes_map_germ_le
 
 set_option autoImplicit false
@@ -40,3 +41,24 @@ theorem solution
     exact Ideal.map_mono hle hsI
   · rw [(hsupp J U x hxU).1 hxJ]
     exact Submodule.mem_top
+
+end S_AlgebraicGeometry_Scheme_IdealSheafData_le_of_forall_mem_support_exists_specializes_map_germ_le
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_IdealSheafData_le_of_forall_mem_support_exists_specializes_map_germ_le.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open AlgebraicGeometry CategoryTheory
+
+theorem AlgebraicGeometry.Scheme.IdealSheafData.le_of_forall_mem_support_exists_specializes_map_germ_le
+    {X : Scheme.{u}} (I J : X.IdealSheafData)
+    (h : ∀ x : X, x ∈ (J.support : Set X) →
+      ∃ (y : X) (_ : x ⤳ y) (U : X.affineOpens) (hy : y ∈ (U : X.Opens)),
+        Ideal.map (X.presheaf.germ (U : X.Opens) y hy).hom (I.ideal U) ≤
+          Ideal.map (X.presheaf.germ (U : X.Opens) y hy).hom (J.ideal U)) :
+    I ≤ J := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_le_of_forall_mem_support_exists_specializes_map_germ_le.solution
+
+end

@@ -1,6 +1,7 @@
 import Mathlib.NumberTheory.NumberField.Ideal.Asymptotics
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_NumberField_tsum_prod_absNorm_heightOneSpectrum_pow_rpow_neg_lt_top
 
 set_option Elab.async false
@@ -176,3 +177,17 @@ theorem solution (F : Type) [Field F] [NumberField F] {t : ℝ} (ht : 1 < t) :
         (((k.prod fun v n => Ideal.absNorm v.asIdeal ^ n : ℕ) : ℝ≥0∞) ^ (-t)) < ⊤ :=
   AutomorphicForm.WeylIntegrable.tsum_normProd_rpow_neg_lt_top F ht
 
+end S_NumberField_tsum_prod_absNorm_heightOneSpectrum_pow_rpow_neg_lt_top
+end P2MW
+
+-- merged from Theorems/Thm_NumberField_tsum_prod_absNorm_heightOneSpectrum_pow_rpow_neg_lt_top.lean
+section
+open NumberField IsDedekindDomain
+open scoped ENNReal
+
+theorem NumberField.tsum_prod_absNorm_heightOneSpectrum_pow_rpow_neg_lt_top
+    (F : Type) [Field F] [NumberField F] {t : ℝ} (ht : 1 < t) :
+    ∑' k : HeightOneSpectrum (𝓞 F) →₀ ℕ,
+        (((k.prod fun v n => Ideal.absNorm v.asIdeal ^ n : ℕ) : ℝ≥0∞) ^ (-t)) < ⊤ := by p2m_exact_reverting @_root_.P2MW.S_NumberField_tsum_prod_absNorm_heightOneSpectrum_pow_rpow_neg_lt_top.solution
+
+end

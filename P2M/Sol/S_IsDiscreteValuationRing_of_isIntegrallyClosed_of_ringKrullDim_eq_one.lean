@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_IsDiscreteValuationRing_of_isIntegrallyClosed_of_ringKrullDim_eq_one
 
 namespace IsDiscreteValuationRing p2m_export "IsDiscreteValuationRing" "mk TFAE" end IsDiscreteValuationRing
@@ -34,3 +35,14 @@ theorem solution
     (R : Type*) [CommRing R] [IsDomain R] [IsNoetherianRing R] [IsLocalRing R] [IsIntegrallyClosed R]
     (h : ringKrullDim R = 1) : IsDiscreteValuationRing R :=
   IsDiscreteValuationRing.of_isIntegrallyClosed_of_ringKrullDim_eq_one R h
+
+end S_IsDiscreteValuationRing_of_isIntegrallyClosed_of_ringKrullDim_eq_one
+end P2MW
+
+-- merged from Theorems/Thm_IsDiscreteValuationRing_of_isIntegrallyClosed_of_ringKrullDim_eq_one.lean
+section
+theorem IsDiscreteValuationRing.of_isIntegrallyClosed_of_ringKrullDim_eq_one
+    (R : Type*) [CommRing R] [IsDomain R] [IsNoetherianRing R] [IsLocalRing R] [IsIntegrallyClosed R]
+    (h : ringKrullDim R = 1) : IsDiscreteValuationRing R := by p2m_exact_reverting @_root_.P2MW.S_IsDiscreteValuationRing_of_isIntegrallyClosed_of_ringKrullDim_eq_one.solution
+
+end

@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_IsBaseChange_exists_dual_comp_eq_algebraMap_and_sum_smul_eq
+import P2M.Sol.S_IsBaseChange_exists_dual_comp_eq_algebraMap_and_sum_smul_eq
 import P2M.Util
+
 namespace P2MW.S_Module_sum_dual_apply_eq_natCast_of_rankAtStalk_eq
 
 set_option autoImplicit false
@@ -74,3 +75,22 @@ theorem solution
     _ = (Module.finrank (Localization.AtPrime J) (LocalizedModule J.primeCompl M) : Localization.AtPrime J) :=
         Ws23TR.sum_dual_apply_eq_finrank _ φ' h2
     _ = (d : Localization.AtPrime J) := by rw [hrank]
+
+end S_Module_sum_dual_apply_eq_natCast_of_rankAtStalk_eq
+end P2MW
+
+-- merged from Theorems/Thm_Module_sum_dual_apply_eq_natCast_of_rankAtStalk_eq.lean
+section
+set_option autoImplicit false
+
+universe u v
+
+open scoped BigOperators
+
+theorem Module.sum_dual_apply_eq_natCast_of_rankAtStalk_eq
+    {A : Type u} [CommRing A] {M : Type v} [AddCommGroup M] [Module A M]
+    {n : ℕ} (x : Fin n → M) (φ : Fin n → (M →ₗ[A] A)) (hxφ : ∀ m : M, ∑ i, φ i m • x i = m)
+    (d : ℕ) (hd : ∀ p : PrimeSpectrum A, Module.rankAtStalk M p = d) :
+    ∑ i, φ i (x i) = (d : A) := by p2m_exact_reverting @_root_.P2MW.S_Module_sum_dual_apply_eq_natCast_of_rankAtStalk_eq.solution
+
+end

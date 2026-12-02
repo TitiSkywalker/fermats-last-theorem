@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_exteriorPower_exists_linearEquiv_baseChange
+import P2M.Sol.S_exteriorPower_exists_linearEquiv_baseChange
 import P2M.Util
 namespace P2MW.S_IsLocalizedModule_of_forall_apply_iotaMulti_eq
 

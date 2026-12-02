@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_AdjoinRoot_exists_isLocalRing_faithfullyFlat_residueField_algEquiv_of_irreducible_map
-import Theorems.Thm_Subring_exists_isLocalRing_isNoetherianRing_faithfullyFlat_of_directed_of_flat_of_map_maximalIdeal_eq
+import P2M.Sol.S_AdjoinRoot_exists_isLocalRing_faithfullyFlat_residueField_algEquiv_of_irreducible_map
+import P2M.Sol.S_Subring_exists_isLocalRing_isNoetherianRing_faithfullyFlat_of_directed_of_flat_of_map_maximalIdeal_eq
 import P2M.Util
+
 namespace P2MW.S_IsLocalRing_exists_isNoetherianRing_faithfullyFlat_map_maximalIdeal_eq_residueField_algEquiv_of_isAlgebraic
 
 set_option autoImplicit false
@@ -819,3 +820,25 @@ theorem solution
         Nonempty (ResidueField B ≃ₐ[ResidueField T] K) := by
   obtain ⟨_, _⟩ := exists_wellFoundedLT K
   exact P2mResidueExtension.main_ordered
+
+end S_IsLocalRing_exists_isNoetherianRing_faithfullyFlat_map_maximalIdeal_eq_residueField_algEquiv_of_isAlgebraic
+end P2MW
+
+-- merged from Theorems/Thm_IsLocalRing_exists_isNoetherianRing_faithfullyFlat_map_maximalIdeal_eq_residueField_algEquiv_of_isAlgebraic.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open IsLocalRing
+
+theorem IsLocalRing.exists_isNoetherianRing_faithfullyFlat_map_maximalIdeal_eq_residueField_algEquiv_of_isAlgebraic
+    (T : Type u) [CommRing T] [IsLocalRing T] [IsNoetherianRing T]
+    (K : Type u) [Field K] [Algebra (ResidueField T) K] [Algebra.IsAlgebraic (ResidueField T) K] :
+    ∃ (B : Type u) (_ : CommRing B) (_ : IsLocalRing B) (_ : IsNoetherianRing B) (_ : Algebra T B)
+      (_ : IsLocalHom (algebraMap T B)),
+      Module.FaithfullyFlat T B ∧
+        Ideal.map (algebraMap T B) (maximalIdeal T) = maximalIdeal B ∧
+        Nonempty (ResidueField B ≃ₐ[ResidueField T] K) := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_exists_isNoetherianRing_faithfullyFlat_map_maximalIdeal_eq_residueField_algEquiv_of_isAlgebraic.solution
+
+end

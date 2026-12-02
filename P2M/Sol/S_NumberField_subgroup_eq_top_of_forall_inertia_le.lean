@@ -2,6 +2,8 @@ import Mathlib.NumberTheory.NumberField.ExistsRamified
 import Mathlib.NumberTheory.RamificationInertia.HilbertTheory
 import Mathlib.NumberTheory.RamificationInertia.Unramified
 import P2M.Util
+import Mathlib
+
 namespace P2MW.S_NumberField_subgroup_eq_top_of_forall_inertia_le
 
 open scoped NumberField
@@ -58,3 +60,12 @@ theorem solution {K : Type*} [Field K] [NumberField K] [IsGalois ℚ K] (H : Sub
 
   rw [← Subgroup.card_eq_iff_eq_top, IsGaloisGroup.card_eq_finrank H F K,
     IsGaloisGroup.card_eq_finrank (K ≃ₐ[ℚ] K) ℚ K, ← Module.finrank_mul_finrank ℚ F K, hF, one_mul]
+
+end S_NumberField_subgroup_eq_top_of_forall_inertia_le
+end P2MW
+
+-- merged from Theorems/Thm_NumberField_subgroup_eq_top_of_forall_inertia_le.lean
+section
+theorem NumberField.subgroup_eq_top_of_forall_inertia_le {K : Type*} [Field K] [NumberField K] [IsGalois ℚ K] (H : Subgroup (K ≃ₐ[ℚ] K)) (hH : ∀ P : Ideal (NumberField.RingOfIntegers K), P.IsMaximal → P.inertia (K ≃ₐ[ℚ] K) ≤ H) : H = ⊤ := by p2m_exact_reverting @_root_.P2MW.S_NumberField_subgroup_eq_top_of_forall_inertia_le.solution
+
+end

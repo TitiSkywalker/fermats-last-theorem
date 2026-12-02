@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_IsPrimitiveRoot_exists_isDiscreteValuationRing_ringHom_pow_sub_one_eq_mul_of_charP_residueField_of_prime
 
 set_option autoImplicit false
@@ -189,3 +190,21 @@ theorem solution
     refine ⟨((U⁻¹ : Aˣ) : A), Units.isUnit _, ?_⟩
     rw [hprod, hprod2, mul_comm (ϖ ^ (q - 1)) (U : A), ← mul_assoc, Units.inv_mul, one_mul]
   exact ⟨A, inferInstance, inferInstance, inferInstance, hfin, ϖ, hmaxA, ε, hε, hϖq, ι, hloc, hιϖ⟩
+
+end S_IsPrimitiveRoot_exists_isDiscreteValuationRing_ringHom_pow_sub_one_eq_mul_of_charP_residueField_of_prime
+end P2MW
+
+-- merged from Theorems/Thm_IsPrimitiveRoot_exists_isDiscreteValuationRing_ringHom_pow_sub_one_eq_mul_of_charP_residueField_of_prime.lean
+section
+set_option autoImplicit false
+
+theorem IsPrimitiveRoot.exists_isDiscreteValuationRing_ringHom_pow_sub_one_eq_mul_of_charP_residueField_of_prime
+    (q : ℕ) [Fact q.Prime]
+    (R : Type) [CommRing R] [IsDomain R] [CharZero R] [IsLocalRing R]
+    (hchar : CharP (IsLocalRing.ResidueField R) q)
+    (ζ : R) (hζ : IsPrimitiveRoot ζ q) :
+    ∃ (A : Type) (_ : CommRing A) (_ : IsDomain A) (_ : IsDiscreteValuationRing A) (_ : Finite (IsLocalRing.ResidueField A))
+      (ϖ : A) (_ : IsLocalRing.maximalIdeal A = Ideal.span {ϖ}) (ε : A) (_ : IsUnit ε) (_ : ϖ ^ (q - 1) = ε * (q : A))
+      (ι : A →+* R) (_ : IsLocalHom ι), ι ϖ = 1 - ζ := by p2m_exact_reverting @_root_.P2MW.S_IsPrimitiveRoot_exists_isDiscreteValuationRing_ringHom_pow_sub_one_eq_mul_of_charP_residueField_of_prime.solution
+
+end

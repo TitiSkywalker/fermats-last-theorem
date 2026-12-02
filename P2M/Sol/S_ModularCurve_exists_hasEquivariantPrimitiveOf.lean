@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodOf
-import Theorems.Thm_Subgroup_IsArithmetic_exists_nat_mem_strictPeriods_conj
+import P2M.Sol.S_Subgroup_IsArithmetic_exists_nat_mem_strictPeriods_conj
 import P2M.Util
 namespace P2MW.S_ModularCurve_exists_hasEquivariantPrimitiveOf
 

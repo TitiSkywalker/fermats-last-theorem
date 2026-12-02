@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_ModularCurve_JZeroHeightForm
-import Theorems.Thm_Height_inv_finrank_mul_logHeight_inclusion
-import Theorems.Thm_Polynomial_log_norm_coeff_le_logMahlerMeasure_add
+import P2M.Sol.S_Height_inv_finrank_mul_logHeight_inclusion
+import P2M.Sol.S_Polynomial_log_norm_coeff_le_logMahlerMeasure_add
 import P2M.Util
 namespace P2MW.S_AlgebraicCurve_absLogHeight_coeff_le_sum_roots
 

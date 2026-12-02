@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_flat_image_comp_of_isDedekindDomain
 
 set_option autoImplicit false
@@ -81,3 +82,19 @@ theorem solution {R : Type u} [CommRing R] [IsDomain R] [IsDedekindDomain R]
         rw [Category.assoc, Scheme.Hom.app_eq_appLE, Scheme.Hom.appLE_comp_appLE]
       rw [hc]
     infer_instance
+
+end S_AlgebraicGeometry_flat_image_comp_of_isDedekindDomain
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_flat_image_comp_of_isDedekindDomain.lean
+section
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.flat_image_comp_of_isDedekindDomain
+    {R : Type u} [CommRing R] [IsDomain R] [IsDedekindDomain R]
+    {X J : Scheme.{u}} (σ : X ⟶ J) [QuasiCompact σ] (f : J ⟶ Spec (CommRingCat.of R)) [Flat (σ ≫ f)] :
+    Flat (σ.imageι ≫ f) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_flat_image_comp_of_isDedekindDomain.solution
+
+end

@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_MvPowerSeries_isAdicComplete_maximalIdeal
+import P2M.Sol.S_MvPowerSeries_isAdicComplete_maximalIdeal
 import Definitions.Def_FormalGroup_NSeries
 import Definitions.Def_FormalGroup_DrinfeldBasis
 import Definitions.Def_WeierstrassCurve_FormalGroupLaw

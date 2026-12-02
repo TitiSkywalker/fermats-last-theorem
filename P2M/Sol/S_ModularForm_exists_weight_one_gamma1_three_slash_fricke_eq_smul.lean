@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_HexagonalLattice_summable_thetaTerm_and_tsum_neg_inv_three_mul
-import Theorems.Thm_CongruenceSubgroup_closure_T_U_neg_one_eq_Gamma0_three
+import P2M.Sol.S_HexagonalLattice_summable_thetaTerm_and_tsum_neg_inv_three_mul
+import P2M.Sol.S_CongruenceSubgroup_closure_T_U_neg_one_eq_Gamma0_three
 import P2M.Util
+
 namespace P2MW.S_ModularForm_exists_weight_one_gamma1_three_slash_fricke_eq_smul
 
 set_option autoImplicit false
@@ -820,3 +821,20 @@ theorem solution :
     fun W hW => A2Theta3.thetaForm_slash_fricke W hW⟩
   · rw [A2Theta3.qExpansion_coeff_thetaForm]; push_cast; rfl
   · rw [A2Theta3.qExpansion_coeff_thetaForm, A2Theta3.LatticeSum.repCount_zero]; push_cast; rfl
+
+end S_ModularForm_exists_weight_one_gamma1_three_slash_fricke_eq_smul
+end P2MW
+
+-- merged from Theorems/Thm_ModularForm_exists_weight_one_gamma1_three_slash_fricke_eq_smul.lean
+section
+open scoped MatrixGroups ModularForm in
+
+theorem ModularForm.exists_weight_one_gamma1_three_slash_fricke_eq_smul :
+    ∃ g : ModularForm (CongruenceSubgroup.Gamma1 3 : Subgroup (GL (Fin 2) ℝ)) 1,
+      (∀ n : ℕ, ∃ r : ℚ, (UpperHalfPlane.qExpansion 1 g).coeff n = (r : ℂ)) ∧
+      (UpperHalfPlane.qExpansion 1 g).coeff 0 = 1 ∧
+      ∀ W : GL (Fin 2) ℝ, (W : Matrix (Fin 2) (Fin 2) ℝ) = !![(0 : ℝ), -1; 3, 0] →
+        (⇑g : UpperHalfPlane → ℂ) ∣[(1 : ℤ)] W =
+          (-Complex.I / (Real.sqrt 3 : ℂ)) • (⇑g : UpperHalfPlane → ℂ) := by p2m_exact_reverting @_root_.P2MW.S_ModularForm_exists_weight_one_gamma1_three_slash_fricke_eq_smul.solution
+
+end

@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_RingHom_Etale_isPushout_frobenius
 
 set_option autoImplicit false
@@ -273,3 +274,22 @@ theorem solution
     IsPushout (CommRingCat.ofHom (frobenius A p)) (CommRingCat.ofHom φ)
       (CommRingCat.ofHom φ) (CommRingCat.ofHom (frobenius B p)) :=
   FrobRankC1.isPushout_frobenius_of_etale p hφ
+
+end S_RingHom_Etale_isPushout_frobenius
+end P2MW
+
+-- merged from Theorems/Thm_RingHom_Etale_isPushout_frobenius.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits
+
+theorem RingHom.Etale.isPushout_frobenius
+    {A B : Type u} [CommRing A] [CommRing B] (p : ℕ) [Fact p.Prime] [CharP A p] [CharP B p]
+    {φ : A →+* B} (hφ : φ.Etale) :
+    IsPushout (CommRingCat.ofHom (frobenius A p)) (CommRingCat.ofHom φ)
+      (CommRingCat.ofHom φ) (CommRingCat.ofHom (frobenius B p)) := by p2m_exact_reverting @_root_.P2MW.S_RingHom_Etale_isPushout_frobenius.solution
+
+end

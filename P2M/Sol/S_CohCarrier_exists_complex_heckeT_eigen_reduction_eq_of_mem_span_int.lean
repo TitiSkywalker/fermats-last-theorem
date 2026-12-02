@@ -4,7 +4,7 @@ import Definitions.Def_CohCarrier_Inst
 import Theorems.Thm_CohCarrier_heckeT_comp_coeff
 import Theorems.Thm_CohCarrier_heckeT_comm_of_prime
 import Theorems.Thm_CohCarrier_H1_moduleFinite
-import Theorems.Thm_DeligneSerre_exists_eigencharacter_of_annihilator_le
+import P2M.Sol.S_DeligneSerre_exists_eigencharacter_of_annihilator_le
 import P2M.Util
 namespace P2MW.S_CohCarrier_exists_complex_heckeT_eigen_reduction_eq_of_mem_span_int
 attribute [-instance] CohCarrier.GammaHLower_finiteIndex

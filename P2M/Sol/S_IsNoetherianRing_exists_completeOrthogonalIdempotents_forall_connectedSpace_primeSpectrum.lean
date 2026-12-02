@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_IsNoetherianRing_exists_completeOrthogonalIdempotents_forall_connectedSpace_primeSpectrum
 
 universe u
@@ -128,3 +129,17 @@ theorem solution (R : Type u) [CommRing R] [IsNoetherianRing R] :
       exact ⟨z, Set.mem_univ _⟩
     · rw [← hemb.isInducing.isPreconnected_image, Set.image_univ]
       exact hconn.isPreconnected
+
+end S_IsNoetherianRing_exists_completeOrthogonalIdempotents_forall_connectedSpace_primeSpectrum
+end P2MW
+
+-- merged from Theorems/Thm_IsNoetherianRing_exists_completeOrthogonalIdempotents_forall_connectedSpace_primeSpectrum.lean
+section
+universe u
+
+theorem IsNoetherianRing.exists_completeOrthogonalIdempotents_forall_connectedSpace_primeSpectrum
+    (R : Type u) [CommRing R] [IsNoetherianRing R] :
+    ∃ (m : ℕ) (e : Fin m → R), CompleteOrthogonalIdempotents e ∧
+      ∀ i, ConnectedSpace (PrimeSpectrum (Localization.Away (e i))) := by p2m_exact_reverting @_root_.P2MW.S_IsNoetherianRing_exists_completeOrthogonalIdempotents_forall_connectedSpace_primeSpectrum.solution
+
+end

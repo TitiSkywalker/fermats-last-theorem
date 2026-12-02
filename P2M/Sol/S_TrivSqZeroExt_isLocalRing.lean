@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_TrivSqZeroExt_isLocalRing
 
 set_option autoImplicit false
@@ -14,3 +15,15 @@ theorem solution {R : Type*} {M : Type*} [CommRing R] [AddCommGroup M] [Module R
   · exact Or.inl (isUnit_iff_isUnit_fst.2 h)
   · refine Or.inr (isUnit_iff_isUnit_fst.2 ?_)
     rwa [fst_sub, fst_one]
+
+end S_TrivSqZeroExt_isLocalRing
+end P2MW
+
+-- merged from Theorems/Thm_TrivSqZeroExt_isLocalRing.lean
+section
+set_option autoImplicit false
+
+theorem TrivSqZeroExt.isLocalRing {R : Type*} {M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
+    [Module Rᵐᵒᵖ M] [IsCentralScalar R M] [IsLocalRing R] : IsLocalRing (TrivSqZeroExt R M) := by p2m_exact_reverting @_root_.P2MW.S_TrivSqZeroExt_isLocalRing.solution
+
+end

@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_IsIntegrallyClosed_integralClosure_eq_adjoin_and_etale_and_finite_of_eq_mul_pow
+import P2M.Sol.S_IsIntegrallyClosed_integralClosure_eq_adjoin_and_etale_and_finite_of_eq_mul_pow
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_isFinite_and_etale_fromNormalization_kummer_of_isIntegrallyClosed
 
 set_option autoImplicit false
@@ -251,3 +252,30 @@ theorem solution
     convert! (HasRingHomProperty.Spec_iff (P := @Etale)).mpr this
     rw [← cancel_mono V.2.fromSpec]
     simp [IsAffineOpen.isoSpec_hom, e, Scheme.Hom.ι_fromNormalization]
+
+end S_AlgebraicGeometry_isFinite_and_etale_fromNormalization_kummer_of_isIntegrallyClosed
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_isFinite_and_etale_fromNormalization_kummer_of_isIntegrallyClosed.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Polynomial
+
+theorem AlgebraicGeometry.isFinite_and_etale_fromNormalization_kummer_of_isIntegrallyClosed
+    {R : Type u} [CommRing R]
+    {X : Scheme.{u}} [IsIntegral X] (f : X ⟶ Spec (CommRingCat.of R))
+    (hnorm : ∀ x : X, IsIntegrallyClosed (X.presheaf.stalk x))
+    (k : ℕ) (hk : IsUnit ((k : ℕ) : R))
+    (g : X.functionField) (hg : g ≠ 0)
+    (r : ℕ) (U : Fin r → X.Opens) (hU : (⨆ a, U a) = ⊤) (h : Fin r → X.functionField) (hh : ∀ a, h a ≠ 0)
+    (hdiv : ∀ a (x : X), x ∈ U a →
+      g / h a ^ k ∈ (algebraMap (X.presheaf.stalk x) X.functionField).range ∧
+      h a ^ k / g ∈ (algebraMap (X.presheaf.stalk x) X.functionField).range) :
+    let π := (Spec.map (CommRingCat.ofHom (algebraMap X.functionField (AdjoinRoot (Polynomial.X ^ k - Polynomial.C g : Polynomial X.functionField)))) ≫
+      X.fromSpecStalk (genericPoint X)).fromNormalization
+    IsFinite π ∧ AlgebraicGeometry.Etale π := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_isFinite_and_etale_fromNormalization_kummer_of_isIntegrallyClosed.solution
+
+end

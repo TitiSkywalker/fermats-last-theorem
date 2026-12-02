@@ -1,5 +1,5 @@
 import Theorems.Thm_Representation_span_range_eq_top_of_isIrreducible
-import Theorems.Thm_Representation_span_range_baseChange_eq_top_iff
+import P2M.Sol.S_Representation_span_range_baseChange_eq_top_iff
 import Definitions.Def_GaloisRep_ResidualEquiv
 import Mathlib.RepresentationTheory.Irreducible
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure

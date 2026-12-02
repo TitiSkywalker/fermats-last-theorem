@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_le
 
 set_option autoImplicit false
@@ -192,3 +193,21 @@ theorem solution
     [SmoothOfRelativeDimension n f] :
     topologicalKrullDim X ≤ n :=
   P2mSmoothOfRelativeDimensionKrullDim.topologicalKrullDim_le f n
+
+end S_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_le
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_le.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.SmoothOfRelativeDimension.topologicalKrullDim_le
+    {K : Type u} [Field K] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of K)) (n : ℕ)
+    [SmoothOfRelativeDimension n f] :
+    topologicalKrullDim X ≤ n := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_le.solution
+
+end

@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_IsCyclotomicExtension_Padic_isIntegralClosure_adjoin_singleton_of_prime_pow
 
 set_option autoImplicit false
@@ -184,3 +185,18 @@ theorem solution (p : ℕ) [Fact p.Prime] (k : ℕ) (K : Type*) [Field K] [Algeb
     {ζ : K} (hζ : IsPrimitiveRoot ζ (p ^ k)) :
     IsIntegralClosure (Algebra.adjoin ℤ_[p] ({ζ} : Set K)) ℤ_[p] K :=
   TP9D.main p K k hζ
+
+end S_IsCyclotomicExtension_Padic_isIntegralClosure_adjoin_singleton_of_prime_pow
+end P2MW
+
+-- merged from Theorems/Thm_IsCyclotomicExtension_Padic_isIntegralClosure_adjoin_singleton_of_prime_pow.lean
+section
+set_option autoImplicit false
+
+theorem IsCyclotomicExtension.Padic.isIntegralClosure_adjoin_singleton_of_prime_pow
+    (p : ℕ) [Fact p.Prime] (k : ℕ) (K : Type*) [Field K] [Algebra ℚ_[p] K]
+    [Algebra ℤ_[p] K] [IsScalarTower ℤ_[p] ℚ_[p] K] [IsCyclotomicExtension {p ^ k} ℚ_[p] K]
+    {ζ : K} (hζ : IsPrimitiveRoot ζ (p ^ k)) :
+    IsIntegralClosure (Algebra.adjoin ℤ_[p] ({ζ} : Set K)) ℤ_[p] K := by p2m_exact_reverting @_root_.P2MW.S_IsCyclotomicExtension_Padic_isIntegralClosure_adjoin_singleton_of_prime_pow.solution
+
+end

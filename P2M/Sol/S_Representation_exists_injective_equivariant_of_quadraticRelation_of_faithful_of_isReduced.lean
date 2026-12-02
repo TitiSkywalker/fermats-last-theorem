@@ -1,9 +1,10 @@
 import Mathlib
-import Theorems.Thm_Representation_exists_injective_equivariant_of_quadraticRelation_of_isArtinianRing_of_isReduced
-import Theorems.Thm_Module_exists_isArtinianRing_isReduced_faithful_baseChange_of_quadraticRelation
-import Theorems.Thm_LinearMap_baseChange_free_finrank_two_and_span_eq_top_and_trace_eq
-import Theorems.Thm_LinearMap_exists_injective_comp_eq_smul_of_forall_exists_smul_mem_range
+import P2M.Sol.S_Representation_exists_injective_equivariant_of_quadraticRelation_of_isArtinianRing_of_isReduced
+import P2M.Sol.S_Module_exists_isArtinianRing_isReduced_faithful_baseChange_of_quadraticRelation
+import P2M.Sol.S_LinearMap_baseChange_free_finrank_two_and_span_eq_top_and_trace_eq
+import P2M.Sol.S_LinearMap_exists_injective_comp_eq_smul_of_forall_exists_smul_mem_range
 import P2M.Util
+
 namespace P2MW.S_Representation_exists_injective_equivariant_of_quadraticRelation_of_faithful_of_isReduced
 
 set_option autoImplicit false
@@ -83,3 +84,30 @@ theorem solution
     LinearMap.exists_injective_comp_eq_smul_of_forall_exists_smul_mem_range htf ι hι hloc J hJ
   refine ⟨j, hj, fun g v => hι ?_⟩
   rw [hιeq, hjι, hjι, hJeq, ← algebraMap_smul k a (J v), ← algebraMap_smul k a (ρM g (J v)), map_smul]
+
+end S_Representation_exists_injective_equivariant_of_quadraticRelation_of_faithful_of_isReduced
+end P2MW
+
+-- merged from Theorems/Thm_Representation_exists_injective_equivariant_of_quadraticRelation_of_faithful_of_isReduced.lean
+section
+set_option autoImplicit false
+
+theorem Representation.exists_injective_equivariant_of_quadraticRelation_of_faithful_of_isReduced
+    {𝒪 : Type} [CommRing 𝒪] [IsDomain 𝒪] [CharZero 𝒪]
+    {R : Type} [CommRing R] [Algebra 𝒪 R] [Module.Finite 𝒪 R] [IsReduced R]
+    {G : Type} [Group G]
+    {V : Type} [AddCommGroup V] [Module R V] [Module.Free R V] [Module.Finite R V]
+    (hV : Module.finrank R V = 2)
+    (ρV : G →* Module.End R V) (hspan : Submodule.span R (Set.range ⇑ρV) = ⊤)
+    {Y : Type} [AddCommGroup Y] [Module R Y] [Module 𝒪 Y] [IsScalarTower 𝒪 R Y]
+    [Module.Finite 𝒪 Y] [Module.IsTorsionFree 𝒪 Y]
+    (hfaith : ∀ x : R, (∀ y : Y, x • y = 0) → x = 0)
+    (ρY : G →* Module.End R Y)
+    {Δ : Type} [CommGroup Δ] [Finite Δ] (D : Δ →* Module.End R Y)
+    (hD : ∀ (d : Δ) (g : G), D d * ρY g = ρY g * D d)
+    (δ : G →* Δ) (c : G →* Rˣ)
+    (hrel : ∀ g : G,
+      ρY g * ρY g - (LinearMap.trace R V (ρV g)) • ρY g + ((c g : Rˣ) : R) • D (δ g) = 0) :
+    ∃ j : V →ₗ[R] Y, Function.Injective j ∧ ∀ (g : G) (v : V), j (ρV g v) = ρY g (j v) := by p2m_exact_reverting @_root_.P2MW.S_Representation_exists_injective_equivariant_of_quadraticRelation_of_faithful_of_isReduced.solution
+
+end

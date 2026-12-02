@@ -1,6 +1,7 @@
 import Mathlib.NumberTheory.ModularForms.DedekindEta
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import P2M.Util
+
 namespace P2MW.S_ModularForm_eta_add_intCast
 
 set_option autoImplicit false
@@ -37,3 +38,12 @@ end
 
 theorem solution (z : ℂ) (m : ℤ) : ModularForm.eta (z + m) = Complex.exp (Real.pi * Complex.I * m / 12) * ModularForm.eta z :=
   DedekindEtaLaw.eta_add_int z m
+
+end S_ModularForm_eta_add_intCast
+end P2MW
+
+-- merged from Theorems/Thm_ModularForm_eta_add_intCast.lean
+section
+theorem ModularForm.eta_add_intCast (z : ℂ) (m : ℤ) : ModularForm.eta (z + m) = Complex.exp (Real.pi * Complex.I * m / 12) * ModularForm.eta z := by p2m_exact_reverting @_root_.P2MW.S_ModularForm_eta_add_intCast.solution
+
+end

@@ -4,6 +4,7 @@ import Mathlib.RingTheory.AdicCompletion.RingHom
 import Mathlib.RingTheory.AdicCompletion.Completeness
 import Mathlib.RingTheory.MvPowerSeries.Equiv
 import P2M.Util
+
 namespace P2MW.S_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
 
 set_option autoImplicit false
@@ -156,3 +157,13 @@ theorem solution {σ : Type u} {R : Type v} [Finite σ] [CommRing R]
     (k : ℕ) (φ : MvPowerSeries σ R) (hφ : ∀ m : σ →₀ ℕ, m.degree < k → MvPowerSeries.coeff m φ = 0) :
     φ ∈ Ideal.span (Set.range (MvPowerSeries.X : σ → MvPowerSeries σ R)) ^ k :=
   M4cP4PS.mem_pow_span_X_of_coeff_eq_zero k φ hφ
+
+end S_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
+end P2MW
+
+-- merged from Theorems/Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero.lean
+section
+universe u v w
+theorem MvPowerSeries.mem_pow_span_X_of_coeff_eq_zero {σ : Type u} {R : Type v} [Finite σ] [CommRing R] (k : ℕ) (φ : MvPowerSeries σ R) (hφ : ∀ m : σ →₀ ℕ, m.degree < k → MvPowerSeries.coeff m φ = 0) : φ ∈ Ideal.span (Set.range (MvPowerSeries.X : σ → MvPowerSeries σ R)) ^ k := by p2m_exact_reverting @_root_.P2MW.S_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero.solution
+
+end

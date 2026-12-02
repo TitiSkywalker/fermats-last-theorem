@@ -4,13 +4,14 @@ import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Theorems.Thm_LanglandsTunnell_mellinConvergent_and_mellin_gaussTorusTransform_eq_Gamma_mul_Jintegral
-import Theorems.Thm_LanglandsTunnell_exists_forall_mul_integral_norm_tiltKernel_le_norm_integral
-import Theorems.Thm_LanglandsTunnell_exists_forall_mul_setIntegral_le_setIntegral_logBox_tiltKernel
+import P2M.Sol.S_LanglandsTunnell_mellinConvergent_and_mellin_gaussTorusTransform_eq_Gamma_mul_Jintegral
+import P2M.Sol.S_LanglandsTunnell_exists_forall_mul_integral_norm_tiltKernel_le_norm_integral
+import P2M.Sol.S_LanglandsTunnell_exists_forall_mul_setIntegral_le_setIntegral_logBox_tiltKernel
 import Theorems.Thm_LanglandsTunnell_exists_forall_norm_Gamma_add_mul_I_le_mul_rpow_mul_norm_Gamma
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import P2M.Util
+
 namespace P2MW.S_LanglandsTunnell_norm_mellin_gaussTorusTransform_halfStep_le
 
 set_option autoImplicit false
@@ -506,3 +507,41 @@ theorem solution
     _ ≤ δ * (‖cof x‖ * ‖∫ v, F0 v ∂μ2‖) := by
         refine mul_le_mul_of_nonneg_right ?_ (mul_nonneg hcofn hI0n)
         rw [hE']; exact hbook
+
+end S_LanglandsTunnell_norm_mellin_gaussTorusTransform_halfStep_le
+end P2MW
+
+-- merged from Theorems/Thm_LanglandsTunnell_norm_mellin_gaussTorusTransform_halfStep_le.lean
+section
+set_option autoImplicit false
+
+open MeasureTheory Set
+
+theorem LanglandsTunnell.norm_mellin_gaussTorusTransform_halfStep_le
+    (a : ℝ) (ha : a ≠ 0) (p q κ C : ℂ) (hC : C ≠ 0) (p' q' C' : ℂ) (hpq' : (p' + q').re ≤ (p + q).re)
+    (H H' H'' : ℝ → ℂ)
+    (hH : H = fun σ' => (Real.exp (-(Real.pi * a ^ 2 * σ' ^ 2)) : ℂ) *
+        ∫ w in Set.Ioi (0 : ℝ),
+          (C * (((|a| * σ' / w : ℝ)) : ℂ) *
+              ((4 : ℂ) * ∫ r in Set.Ioi (0 : ℝ),
+                ((r : ℂ) ^ p * (Real.exp (-(Real.pi * r ^ 2)) : ℂ)) *
+                  ((((|a| * σ' / w) / r : ℝ) : ℂ) ^ q * (Real.exp (-(Real.pi * ((|a| * σ' / w) / r) ^ 2)) : ℂ)) / (r : ℂ))) *
+            ((w : ℝ) : ℂ) ^ κ * (Real.exp (-(Real.pi * ((w ^ 2)⁻¹ + a ^ 2 * w ^ 2))) : ℂ))
+    (hH' : H' = fun σ' => (Real.exp (-(Real.pi * a ^ 2 * σ' ^ 2)) : ℂ) *
+        ∫ w in Set.Ioi (0 : ℝ),
+          (C' * (((|a| * σ' / w : ℝ)) : ℂ) *
+              ((4 : ℂ) * ∫ r in Set.Ioi (0 : ℝ),
+                ((r : ℂ) ^ p' * (Real.exp (-(Real.pi * r ^ 2)) : ℂ)) *
+                  ((((|a| * σ' / w) / r : ℝ) : ℂ) ^ q' * (Real.exp (-(Real.pi * ((|a| * σ' / w) / r) ^ 2)) : ℂ)) / (r : ℂ))) *
+            ((w : ℝ) : ℂ) ^ (κ - 1) * (Real.exp (-(Real.pi * ((w ^ 2)⁻¹ + a ^ 2 * w ^ 2))) : ℂ))
+    (hH'' : H'' = fun σ' => (Real.exp (-(Real.pi * a ^ 2 * σ' ^ 2)) : ℂ) *
+        ∫ w in Set.Ioi (0 : ℝ),
+          (C * (((|a| * σ' / w : ℝ)) : ℂ) *
+              ((4 : ℂ) * ∫ r in Set.Ioi (0 : ℝ),
+                ((r : ℂ) ^ p * (Real.exp (-(Real.pi * r ^ 2)) : ℂ)) *
+                  ((((|a| * σ' / w) / r : ℝ) : ℂ) ^ q * (Real.exp (-(Real.pi * ((|a| * σ' / w) / r) ^ 2)) : ℂ)) / (r : ℂ))) *
+            ((w : ℝ) : ℂ) ^ (κ - 2) * (Real.exp (-(Real.pi * ((w ^ 2)⁻¹ + a ^ 2 * w ^ 2))) : ℂ)) :
+    ∀ δ : ℝ, 0 < δ → ∃ R : ℝ, ∀ x : ℝ, R ≤ x →
+      ‖mellin H' ((x : ℂ) - 1)‖ ≤ δ * ‖mellin H (x : ℂ)‖ := by p2m_exact_reverting @_root_.P2MW.S_LanglandsTunnell_norm_mellin_gaussTorusTransform_halfStep_le.solution
+
+end

@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_PeriodPair_lattice_eq_of_g2_eq_of_g3_eq
 
 set_option autoImplicit false
@@ -232,3 +233,13 @@ theorem solution (L L' : PeriodPair)
   refine le_antisymm (lattice_le_of_eqOn L L' heq) (lattice_le_of_eqOn L' L ?_)
   rw [Set.union_comm]
   exact heq.symm
+
+end S_PeriodPair_lattice_eq_of_g2_eq_of_g3_eq
+end P2MW
+
+-- merged from Theorems/Thm_PeriodPair_lattice_eq_of_g2_eq_of_g3_eq.lean
+section
+theorem PeriodPair.lattice_eq_of_g2_eq_of_g3_eq (L L' : PeriodPair)
+    (h₂ : L.g₂ = L'.g₂) (h₃ : L.g₃ = L'.g₃) : L.lattice = L'.lattice := by p2m_exact_reverting @_root_.P2MW.S_PeriodPair_lattice_eq_of_g2_eq_of_g3_eq.solution
+
+end

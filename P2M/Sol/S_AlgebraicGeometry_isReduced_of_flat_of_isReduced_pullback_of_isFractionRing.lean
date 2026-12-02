@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_isReduced_of_flat_of_isReduced_pullback_of_isFractionRing
 
 set_option autoImplicit false
@@ -75,3 +76,22 @@ theorem solution
   haveI : ∀ i, IsReduced (X.affineCover.X i) := fun i =>
     isReduced_affine K f (X.affineCover.X i) (X.affineCover.f i)
   exact IsReduced.of_openCover (𝒰 := X.affineCover)
+
+end S_AlgebraicGeometry_isReduced_of_flat_of_isReduced_pullback_of_isFractionRing
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_isReduced_of_flat_of_isReduced_pullback_of_isFractionRing.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicGeometry.isReduced_of_flat_of_isReduced_pullback_of_isFractionRing
+    {R : Type u} [CommRing R] [IsDomain R] (K : Type u) [CommRing K] [Algebra R K] [IsFractionRing R K]
+    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R)) [Flat f]
+    [IsReduced (pullback f (Spec.map (CommRingCat.ofHom (algebraMap R K))))] :
+    IsReduced X := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_isReduced_of_flat_of_isReduced_pullback_of_isFractionRing.solution
+
+end

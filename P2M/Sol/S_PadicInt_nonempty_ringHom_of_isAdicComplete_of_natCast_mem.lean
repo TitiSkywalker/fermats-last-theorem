@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_PadicInt_nonempty_ringHom_of_isAdicComplete_of_natCast_mem
 
 set_option autoImplicit false
@@ -31,3 +32,18 @@ theorem solution
   exact congrArg (fun φ : ZMod (p ^ n) →+* S ⧸ I ^ m => φ.comp (PadicInt.toZModPow n))
     (RingHom.ext_zmod ((Ideal.Quotient.factorPow I hle).comp (g n))
       ((g m).comp (ZMod.castHom (pow_dvd_pow p hle) (ZMod (p ^ m)))))
+
+end S_PadicInt_nonempty_ringHom_of_isAdicComplete_of_natCast_mem
+end P2MW
+
+-- merged from Theorems/Thm_PadicInt_nonempty_ringHom_of_isAdicComplete_of_natCast_mem.lean
+section
+set_option autoImplicit false
+set_option synthInstance.maxHeartbeats 400000
+
+theorem PadicInt.nonempty_ringHom_of_isAdicComplete_of_natCast_mem
+    (S : Type) [CommRing S] (I : Ideal S) [IsAdicComplete I S]
+    (p : ℕ) [Fact p.Prime] (hp : (p : S) ∈ I) :
+    Nonempty (ℤ_[p] →+* S) := by p2m_exact_reverting @_root_.P2MW.S_PadicInt_nonempty_ringHom_of_isAdicComplete_of_natCast_mem.solution
+
+end

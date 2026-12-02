@@ -1,6 +1,6 @@
 import Definitions.Def_GaloisRep_Flat
 import Definitions.Def_WeierstrassCurve_ProjModel
-import Theorems.Thm_AlgebraicGeometry_exists_hopfAlgebra_of_grpObj_over_spec
+import P2M.Sol.S_AlgebraicGeometry_exists_hopfAlgebra_of_grpObj_over_spec
 import Theorems.Thm_WeierstrassProjModel_mul_comm_of_isPointsEval
 import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 import Mathlib.CategoryTheory.Monoidal.Cartesian.Over

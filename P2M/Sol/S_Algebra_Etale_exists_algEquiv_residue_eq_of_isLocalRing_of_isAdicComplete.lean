@@ -1,9 +1,10 @@
 import Mathlib
-import Theorems.Thm_IsLocalRing_isAdicComplete_of_module_finite
-import Theorems.Thm_HenselianLocalRing_of_isAdicComplete_maximalIdeal
-import Theorems.Thm_HenselianLocalRing_exists_algHom_lift_of_etale
-import Theorems.Thm_Algebra_FormallyUnramified_ext_of_isHausdorff
+import P2M.Sol.S_IsLocalRing_isAdicComplete_of_module_finite
+import P2M.Sol.S_HenselianLocalRing_of_isAdicComplete_maximalIdeal
+import P2M.Sol.S_HenselianLocalRing_exists_algHom_lift_of_etale
+import P2M.Sol.S_Algebra_FormallyUnramified_ext_of_isHausdorff
 import P2M.Util
+
 namespace P2MW.S_Algebra_Etale_exists_algEquiv_residue_eq_of_isLocalRing_of_isAdicComplete
 
 set_option autoImplicit false
@@ -97,3 +98,26 @@ theorem solution
   haveI : HenselianLocalRing A := HenselianLocalRing.of_isAdicComplete_maximalIdeal A
   haveI : HenselianLocalRing B := HenselianLocalRing.of_isAdicComplete_maximalIdeal B
   exact exists_algEquiv_residue_eq_of_henselian R A B e₀
+
+end S_Algebra_Etale_exists_algEquiv_residue_eq_of_isLocalRing_of_isAdicComplete
+end P2MW
+
+-- merged from Theorems/Thm_Algebra_Etale_exists_algEquiv_residue_eq_of_isLocalRing_of_isAdicComplete.lean
+section
+set_option autoImplicit false
+
+universe u
+
+p2m_open "IsLocalRing~isAdicComplete_of_module_finite"
+
+theorem Algebra.Etale.exists_algEquiv_residue_eq_of_isLocalRing_of_isAdicComplete
+    (R : Type u) [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
+    [IsAdicComplete (maximalIdeal R) R]
+    (A B : Type u) [CommRing A] [CommRing B] [IsLocalRing A] [IsLocalRing B]
+    [Algebra R A] [Algebra R B] [Module.Finite R A] [Module.Finite R B]
+    [Algebra.Etale R A] [Algebra.Etale R B]
+    [IsLocalHom (algebraMap R A)] [IsLocalHom (algebraMap R B)]
+    (e₀ : ResidueField A ≃ₐ[ResidueField R] ResidueField B) :
+    ∃ e : A ≃ₐ[R] B, ∀ a : A, residue B (e a) = e₀ (residue A a) := by p2m_exact_reverting @_root_.P2MW.S_Algebra_Etale_exists_algEquiv_residue_eq_of_isLocalRing_of_isAdicComplete.solution
+
+end

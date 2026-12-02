@@ -1,5 +1,5 @@
 import Definitions.Def_LanglandsTunnell_JLData
-import Theorems.Thm_LanglandsTunnell_Converse_exists_ne_zero_valuation_eq_exp_neg
+import P2M.Sol.S_LanglandsTunnell_Converse_exists_ne_zero_valuation_eq_exp_neg
 import P2M.Util
 namespace P2MW.S_LanglandsTunnell_Converse_nonempty_sOrderReps
 

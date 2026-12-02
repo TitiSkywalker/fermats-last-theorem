@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_Algebra_norm_eq_finprod_norm_quotient_pow_length
+import P2M.Sol.S_Algebra_norm_eq_finprod_norm_quotient_pow_length
 import P2M.Util
 namespace P2MW.S_ModularCurve_UVCrossingModel_norm_quotient_span_eq_finprod_norm_quotient_pow_length
 

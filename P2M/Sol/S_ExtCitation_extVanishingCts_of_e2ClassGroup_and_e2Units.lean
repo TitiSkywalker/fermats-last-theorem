@@ -11,7 +11,7 @@ import Mathlib.FieldTheory.Galois.IsGaloisGroup
 import Mathlib.FieldTheory.Galois.Basic
 import Mathlib.RingTheory.DedekindDomain.AdicValuation
 import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_NumberField_exists_lift_mem_inertia_integralClosure
+import P2M.Sol.S_NumberField_exists_lift_mem_inertia_integralClosure
 import Theorems.Thm_ValuationSubring_exists_liesOverPrime_mem_inertiaSubgroupIn
 import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 import Mathlib.NumberTheory.RamificationInertia.Basic

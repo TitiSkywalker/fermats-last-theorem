@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_RingHom_QuasiFinite_codescendsAlong_faithfullyFlat
 
 set_option autoImplicit false
@@ -51,3 +52,18 @@ theorem solution :
     RingHom.CodescendsAlong (fun {R S : Type u} [CommRing R] [CommRing S] => @RingHom.QuasiFinite R S _ _)
       (fun {R S : Type u} [CommRing R] [CommRing S] => @RingHom.FaithfullyFlat R S _ _) :=
   RingHom.QuasiFinite.codescendsAlong_faithfullyFlat'
+
+end S_RingHom_QuasiFinite_codescendsAlong_faithfullyFlat
+end P2MW
+
+-- merged from Theorems/Thm_RingHom_QuasiFinite_codescendsAlong_faithfullyFlat.lean
+section
+universe u
+
+open TensorProduct
+
+theorem RingHom.QuasiFinite.codescendsAlong_faithfullyFlat :
+    RingHom.CodescendsAlong (fun {R S : Type u} [CommRing R] [CommRing S] => @RingHom.QuasiFinite R S _ _)
+      (fun {R S : Type u} [CommRing R] [CommRing S] => @RingHom.FaithfullyFlat R S _ _) := by p2m_exact_reverting @_root_.P2MW.S_RingHom_QuasiFinite_codescendsAlong_faithfullyFlat.solution
+
+end

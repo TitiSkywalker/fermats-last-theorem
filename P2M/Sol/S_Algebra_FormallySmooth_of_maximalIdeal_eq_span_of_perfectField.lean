@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_Algebra_FormallySmooth_of_maximalIdeal_eq_span_of_isSeparable_residueField
+import P2M.Sol.S_Algebra_FormallySmooth_of_maximalIdeal_eq_span_of_isSeparable_residueField
 import P2M.Util
 namespace P2MW.S_Algebra_FormallySmooth_of_maximalIdeal_eq_span_of_perfectField
 

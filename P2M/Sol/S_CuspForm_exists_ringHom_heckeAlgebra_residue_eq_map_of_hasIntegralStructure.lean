@@ -1,4 +1,4 @@
-import Theorems.Thm_IsLocalRing_exists_fin_points_dvr_iInf_ker_eq_bot
+import P2M.Sol.S_IsLocalRing_exists_fin_points_dvr_iInf_ker_eq_bot
 import Theorems.Thm_CuspForm_heckeLocal_residue_pi
 import Definitions.Def_CuspForm_HeckeLocal
 import Definitions.Def_CuspForm_HeckeAlgebra

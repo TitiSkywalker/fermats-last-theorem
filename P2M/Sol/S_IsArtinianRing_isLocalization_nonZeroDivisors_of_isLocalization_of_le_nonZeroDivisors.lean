@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_IsArtinianRing_isLocalization_nonZeroDivisors_of_isLocalization_of_le_nonZeroDivisors
 
 set_option autoImplicit false
@@ -26,3 +27,17 @@ theorem solution
     have h2 : (m' : B) * x * r = 0 := by rw [mul_assoc]; exact hm'
     exact (mem_nonZeroDivisors_iff_right.1 hr) _ h2
   exact (IsLocalization.mk'_eq_zero_iff x m).2 ⟨m', hx⟩
+
+end S_IsArtinianRing_isLocalization_nonZeroDivisors_of_isLocalization_of_le_nonZeroDivisors
+end P2MW
+
+-- merged from Theorems/Thm_IsArtinianRing_isLocalization_nonZeroDivisors_of_isLocalization_of_le_nonZeroDivisors.lean
+section
+set_option autoImplicit false
+
+theorem IsArtinianRing.isLocalization_nonZeroDivisors_of_isLocalization_of_le_nonZeroDivisors
+    {B F : Type*} [CommRing B] [CommRing F] [Algebra B F]
+    (M : Submonoid B) (hM : M ≤ nonZeroDivisors B) [IsLocalization M F] [IsArtinianRing F] :
+    IsLocalization (nonZeroDivisors B) F := by p2m_exact_reverting @_root_.P2MW.S_IsArtinianRing_isLocalization_nonZeroDivisors_of_isLocalization_of_le_nonZeroDivisors.solution
+
+end

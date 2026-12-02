@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_PrimeSpectrum_forall_sub_apply_eq_iff
 
 set_option autoImplicit false
@@ -63,3 +64,20 @@ theorem solution {R : Type*} [CommRing R] {ι : Type*} [Fintype ι] [AddCommGrou
   have := forall_add_apply_eq_iff f (fun x => -g x) e (fun i => e' (-i)) hfe hneg k x
   simp only [← sub_eq_add_neg, neg_sub] at this
   exact this
+
+end S_PrimeSpectrum_forall_sub_apply_eq_iff
+end P2MW
+
+-- merged from Theorems/Thm_PrimeSpectrum_forall_sub_apply_eq_iff.lean
+section
+set_option autoImplicit false
+
+open PrimeSpectrum
+
+theorem PrimeSpectrum.forall_sub_apply_eq_iff {R : Type*} [CommRing R] {ι : Type*} [Fintype ι] [AddCommGroup ι]
+    (f g : PrimeSpectrum R → ι) (e e' : ι → R)
+    (hfe : ∀ (i : ι) (x : PrimeSpectrum R), f x = i ↔ e i ∉ x.asIdeal)
+    (hge : ∀ (i : ι) (x : PrimeSpectrum R), g x = i ↔ e' i ∉ x.asIdeal) :
+    ∀ (k : ι) (x : PrimeSpectrum R), f x - g x = k ↔ (∑ i, e i * e' (i - k)) ∉ x.asIdeal := by p2m_exact_reverting @_root_.P2MW.S_PrimeSpectrum_forall_sub_apply_eq_iff.solution
+
+end

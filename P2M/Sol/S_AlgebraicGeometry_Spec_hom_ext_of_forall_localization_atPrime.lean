@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Spec_hom_ext_of_forall_localization_atPrime
 
 set_option autoImplicit false
@@ -99,3 +100,23 @@ theorem solution
   refine LocGlob29.hom_ext_of_fromSpecStalk f g fun p => ?_
   obtain ⟨e, he⟩ := LocGlob29.fromSpecStalk_eq_comp B p
   rw [he, Category.assoc, Category.assoc, h p]
+
+end S_AlgebraicGeometry_Spec_hom_ext_of_forall_localization_atPrime
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Spec_hom_ext_of_forall_localization_atPrime.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicGeometry.Spec_hom_ext_of_forall_localization_atPrime
+    {B : Type u} [CommRing B] {Z : Scheme.{u}} (f g : Spec (CommRingCat.of B) ⟶ Z)
+    (h : ∀ p : PrimeSpectrum B,
+      Spec.map (CommRingCat.ofHom (algebraMap B (Localization.AtPrime p.asIdeal))) ≫ f =
+        Spec.map (CommRingCat.ofHom (algebraMap B (Localization.AtPrime p.asIdeal))) ≫ g) :
+    f = g := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Spec_hom_ext_of_forall_localization_atPrime.solution
+
+end

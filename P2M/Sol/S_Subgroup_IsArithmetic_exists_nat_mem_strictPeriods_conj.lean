@@ -1,5 +1,6 @@
 import Mathlib.NumberTheory.ModularForms.Cusps
 import P2M.Util
+
 namespace P2MW.S_Subgroup_IsArithmetic_exists_nat_mem_strictPeriods_conj
 
 open Matrix.SpecialLinearGroup ConjAct
@@ -28,4 +29,14 @@ theorem solution (𝒢 : Subgroup (GL (Fin 2) ℝ)) [𝒢.IsArithmetic] : ∃ M 
   rw [Subgroup.mem_strictPeriods_iff, Subgroup.mem_pointwise_smul_iff_inv_smul_mem, ← toConjAct_inv,
     toConjAct_smul, inv_inv, hU', ← map_inv, ← map_mul, ← map_mul]
   exact hconj
+end
+
+end S_Subgroup_IsArithmetic_exists_nat_mem_strictPeriods_conj
+end P2MW
+
+-- merged from Theorems/Thm_Subgroup_IsArithmetic_exists_nat_mem_strictPeriods_conj.lean
+section
+open scoped MatrixGroups Pointwise
+theorem Subgroup.IsArithmetic.exists_nat_mem_strictPeriods_conj (𝒢 : Subgroup (GL (Fin 2) ℝ)) [𝒢.IsArithmetic] : ∃ M : ℕ, 0 < M ∧ ∀ γ : SL(2, ℤ), (M : ℝ) ∈ (ConjAct.toConjAct (Matrix.SpecialLinearGroup.mapGL ℝ γ) • 𝒢).strictPeriods := by p2m_exact_reverting @_root_.P2MW.S_Subgroup_IsArithmetic_exists_nat_mem_strictPeriods_conj.solution
+
 end

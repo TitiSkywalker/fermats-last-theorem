@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_WittVector_exists_ringEquiv_comp_eq_constantCoeff_of_isAdicComplete
+import P2M.Sol.S_WittVector_exists_ringEquiv_comp_eq_constantCoeff_of_isAdicComplete
 import P2M.Util
+
 namespace P2MW.S_CerednikDrinfeld_exists_ringEquiv_wittVector_apply_frobenius_eq_of_isAdicComplete_of_isMaximal
 
 set_option autoImplicit false
@@ -88,3 +89,26 @@ theorem solution
   have hcomm := huniq q' hq' hq'ker _ _ h₁ h₂
   refine ⟨Onr ⧸ Ideal.span {ϖ}, inferInstance, hchar, halg, e, q, fun x => ?_, hq, hqker, he_apply⟩
   exact RingHom.congr_fun hcomm x
+
+end S_CerednikDrinfeld_exists_ringEquiv_wittVector_apply_frobenius_eq_of_isAdicComplete_of_isMaximal
+end P2MW
+
+-- merged from Theorems/Thm_CerednikDrinfeld_exists_ringEquiv_wittVector_apply_frobenius_eq_of_isAdicComplete_of_isMaximal.lean
+section
+set_option autoImplicit false
+
+theorem CerednikDrinfeld.exists_ringEquiv_wittVector_apply_frobenius_eq_of_isAdicComplete_of_isMaximal
+    (r : ℕ) [Fact r.Prime]
+    (Onr : Type) [CommRing Onr] [IsDomain Onr] [CharZero Onr]
+    (ϖ : Onr) (hϖ : Ideal.span {ϖ} = Ideal.span {((r : ℕ) : Onr)})
+    (hcomplete : IsAdicComplete (Ideal.span {ϖ}) Onr)
+    (hmax : (Ideal.span {ϖ}).IsMaximal)
+    (hclosed : ∀ q : Polynomial Onr, q.Monic → 0 < q.natDegree → ∃ x : Onr, Polynomial.eval x q ∈ Ideal.span {ϖ})
+    (Fr : Onr ≃+* Onr) (hFr : ∀ x : Onr, Fr x - x ^ r ∈ Ideal.span {ϖ}) :
+    ∃ (k : Type) (_ : Field k) (_ : CharP k r) (_ : IsAlgClosed k) (e : WittVector r k ≃+* Onr)
+      (q : Onr →+* k),
+      (∀ x : WittVector r k, e (WittVector.frobenius x) = Fr (e x)) ∧
+      Function.Surjective q ∧ RingHom.ker q = Ideal.span {ϖ} ∧
+      (∀ x : WittVector r k, q (e x) = x.coeff 0) := by p2m_exact_reverting @_root_.P2MW.S_CerednikDrinfeld_exists_ringEquiv_wittVector_apply_frobenius_eq_of_isAdicComplete_of_isMaximal.solution
+
+end

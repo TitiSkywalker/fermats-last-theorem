@@ -1,9 +1,10 @@
 import Mathlib
-import Theorems.Thm_MvPolynomial_exists_ne_zero_and_forall_irreducible_map_of_irreducible_map_algebraicClosure
-import Theorems.Thm_Ideal_height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType
-import Theorems.Thm_Ideal_natCast_le_ringKrullDim_quotient_of_mem_minimalPrimes_map_of_algebraicIndependent
-import Theorems.Thm_Algebra_exists_monic_irreducible_map_algebraicClosure_hypersurfaceModel_of_forall_isSeparable
+import P2M.Sol.S_MvPolynomial_exists_ne_zero_and_forall_irreducible_map_of_irreducible_map_algebraicClosure
+import P2M.Sol.S_Ideal_height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType
+import P2M.Sol.S_Ideal_natCast_le_ringKrullDim_quotient_of_mem_minimalPrimes_map_of_algebraicIndependent
+import P2M.Sol.S_Algebra_exists_monic_irreducible_map_algebraicClosure_hypersurfaceModel_of_forall_isSeparable
 import P2M.Util
+
 namespace P2MW.S_Ideal_exists_ne_zero_and_forall_isMaximal_radical_map_isPrime
 
 set_option autoImplicit false
@@ -485,3 +486,24 @@ theorem solution
     ∃ r : R, r ≠ 0 ∧ ∀ n : Ideal R, n.IsMaximal → r ∉ n →
       n.map (algebraMap R C) = ⊤ ∨ (n.map (algebraMap R C)).radical.IsPrime :=
   P2mGenIrredAff.main k hgi
+
+end S_Ideal_exists_ne_zero_and_forall_isMaximal_radical_map_isPrime
+end P2MW
+
+-- merged from Theorems/Thm_Ideal_exists_ne_zero_and_forall_isMaximal_radical_map_isPrime.lean
+section
+set_option autoImplicit false
+
+universe u v w
+
+theorem Ideal.exists_ne_zero_and_forall_isMaximal_radical_map_isPrime
+    (k : Type u) [Field k] {R : Type v} {C : Type w} [CommRing R] [IsDomain R] [Algebra k R]
+    [Algebra.FiniteType k R] [CommRing C] [IsDomain C] [Algebra k C] [Algebra R C]
+    [IsScalarTower k R C] [Algebra.FiniteType R C] [FaithfulSMul R C]
+    (hgi : ∀ θ : FractionRing C,
+      IsSeparable (IntermediateField.adjoin k (Set.range (algebraMap R (FractionRing C)))) θ →
+      θ ∈ IntermediateField.adjoin k (Set.range (algebraMap R (FractionRing C)))) :
+    ∃ r : R, r ≠ 0 ∧ ∀ n : Ideal R, n.IsMaximal → r ∉ n →
+      n.map (algebraMap R C) = ⊤ ∨ (n.map (algebraMap R C)).radical.IsPrime := by p2m_exact_reverting @_root_.P2MW.S_Ideal_exists_ne_zero_and_forall_isMaximal_radical_map_isPrime.solution
+
+end

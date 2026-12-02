@@ -3,7 +3,7 @@ import Mathlib.NumberTheory.ModularForms.Discriminant
 import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 import Mathlib.Analysis.Meromorphic.NormalForm
 import Mathlib.Geometry.Manifold.Notation
-import Theorems.Thm_WLight_exists_analyticOnNhd_div_of_monicRel
+import P2M.Sol.S_WLight_exists_analyticOnNhd_div_of_monicRel
 import P2M.Util
 namespace P2MW.S_WLight_exists_mdifferentiable_div_of_monicRel
 

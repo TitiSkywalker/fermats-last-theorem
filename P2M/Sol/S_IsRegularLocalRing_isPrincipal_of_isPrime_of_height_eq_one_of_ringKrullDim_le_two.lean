@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_IsRegularLocalRing_isDomain
-import Theorems.Thm_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
+import P2M.Sol.S_IsRegularLocalRing_isDomain
+import P2M.Sol.S_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
 import P2M.Util
+
 namespace P2MW.S_IsRegularLocalRing_isPrincipal_of_isPrime_of_height_eq_one_of_ringKrullDim_le_two
 
 set_option autoImplicit false
@@ -46,3 +47,17 @@ theorem solution
   haveI : UniqueFactorizationMonoid R :=
     IsRegularLocalRing.uniqueFactorizationMonoid_of_ringKrullDim_le_two R hdim
   exact isPrincipal_of_isPrime_of_height_eq_one_of_ufd P hP hP1
+
+end S_IsRegularLocalRing_isPrincipal_of_isPrime_of_height_eq_one_of_ringKrullDim_le_two
+end P2MW
+
+-- merged from Theorems/Thm_IsRegularLocalRing_isPrincipal_of_isPrime_of_height_eq_one_of_ringKrullDim_le_two.lean
+section
+open IsLocalRing
+
+theorem IsRegularLocalRing.isPrincipal_of_isPrime_of_height_eq_one_of_ringKrullDim_le_two
+    {R : Type*} [CommRing R] [IsRegularLocalRing R] (hdim : ringKrullDim R ≤ 2)
+    (P : Ideal R) (hP : P.IsPrime) (hP1 : P.height = 1) :
+    Submodule.IsPrincipal P := by p2m_exact_reverting @_root_.P2MW.S_IsRegularLocalRing_isPrincipal_of_isPrime_of_height_eq_one_of_ringKrullDim_le_two.solution
+
+end

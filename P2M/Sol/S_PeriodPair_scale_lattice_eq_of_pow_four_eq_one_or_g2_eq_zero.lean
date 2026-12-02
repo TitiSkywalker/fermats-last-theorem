@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_PeriodPair_Uniformization
-import Theorems.Thm_PeriodPair_lattice_eq_of_g2_eq_of_g3_eq
+import P2M.Sol.S_PeriodPair_lattice_eq_of_g2_eq_of_g3_eq
 import P2M.Util
 namespace P2MW.S_PeriodPair_scale_lattice_eq_of_pow_four_eq_one_or_g2_eq_zero
 

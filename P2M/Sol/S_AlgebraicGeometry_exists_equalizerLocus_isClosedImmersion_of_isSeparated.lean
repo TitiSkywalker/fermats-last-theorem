@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_exists_equalizerLocus_isClosedImmersion_of_isSeparated
 
 set_option autoImplicit false
@@ -95,3 +96,25 @@ theorem solution
     (fun j => a ((Fintype.equivFin ι).symm j)) (fun j => b ((Fintype.equivFin ι).symm j)) (fun j => ha _) (fun j => hb _)
   refine ⟨E, m, h1, fun i => ?_, fun T g hg => h3 T g (fun j => hg _), h4⟩
   simpa only [Equiv.symm_apply_apply] using h2 (Fintype.equivFin ι i)
+
+end S_AlgebraicGeometry_exists_equalizerLocus_isClosedImmersion_of_isSeparated
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_exists_equalizerLocus_isClosedImmersion_of_isSeparated.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+universe u v
+
+theorem AlgebraicGeometry.exists_equalizerLocus_isClosedImmersion_of_isSeparated
+    {B X Y : Scheme.{u}} (πX : X ⟶ B) (πY : Y ⟶ B) (hY : IsSeparated πY)
+    {ι : Type v} [Fintype ι] (a b : ι → (X ⟶ Y))
+    (ha : ∀ i, a i ≫ πY = πX) (hb : ∀ i, b i ≫ πY = πX) :
+    ∃ (E : Scheme.{u}) (m : E ⟶ X), IsClosedImmersion m ∧
+      (∀ i, m ≫ a i = m ≫ b i) ∧
+      (∀ (T : Scheme.{u}) (g : T ⟶ X), (∀ i, g ≫ a i = g ≫ b i) → ∃! g' : T ⟶ E, g' ≫ m = g) ∧
+      (LocallyOfFinitePresentation (pullback.diagonal πY) → LocallyOfFinitePresentation m) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_exists_equalizerLocus_isClosedImmersion_of_isSeparated.solution
+
+end

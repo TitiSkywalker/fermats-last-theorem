@@ -8,6 +8,7 @@ import Mathlib.RingTheory.Localization.LocalizationLocalization
 import Mathlib.RingTheory.DiscreteValuationRing.Basic
 import Mathlib.RingTheory.Valuation.Integral
 import P2M.Util
+
 namespace P2MW.S_ValuationSubring_valuation_seq_eq_one_of_forall_pow_eq_of_finiteDimensional
 set_option autoImplicit false
 
@@ -187,3 +188,19 @@ theorem solution
       have hle : q ^ (e 0).natAbs ≤ (e 0).natAbs := Nat.le_of_dvd (Int.natAbs_pos.2 hne) hd'
       exact absurd hle (not_le.2 (Nat.lt_pow_self hq))
     rw [he 0, he0, zpow_zero]
+
+end S_ValuationSubring_valuation_seq_eq_one_of_forall_pow_eq_of_finiteDimensional
+end P2MW
+
+-- merged from Theorems/Thm_ValuationSubring_valuation_seq_eq_one_of_forall_pow_eq_of_finiteDimensional.lean
+section
+set_option autoImplicit false
+
+theorem ValuationSubring.valuation_seq_eq_one_of_forall_pow_eq_of_finiteDimensional
+    (A : ValuationSubring (AlgebraicClosure ℚ)) (K : IntermediateField ℚ (AlgebraicClosure ℚ))
+    [FiniteDimensional ℚ K] {q : ℕ} (hq : 1 < q) (γ : ℕ → A.ValueGroup)
+    (hK : ∀ n, ∃ x ∈ K, x ≠ 0 ∧ A.valuation x = γ n)
+    (hstep : ∀ n, γ (n + 1) ^ q = γ n) :
+    γ 0 = 1 := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_valuation_seq_eq_one_of_forall_pow_eq_of_finiteDimensional.solution
+
+end

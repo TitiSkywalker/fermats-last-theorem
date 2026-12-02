@@ -2,8 +2,9 @@ import Mathlib.RingTheory.LocalRing.Module
 import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 import Mathlib.RingTheory.Regular.IsSMulRegular
 import Mathlib.RingTheory.Regular.RegularSequence
-import Theorems.Thm_QuotSMulTop_exists_basis_lift
+import P2M.Sol.S_QuotSMulTop_exists_basis_lift
 import P2M.Util
+
 namespace P2MW.S_Module_free_of_quotSMulTop_free
 
 open scoped Pointwise
@@ -18,3 +19,14 @@ theorem solution {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R
   obtain ⟨b', -⟩ := QuotSMulTop.exists_basis_lift x hx hreg
     (Module.Free.chooseBasis (R ⧸ Ideal.span {x}) (QuotSMulTop x M))
   exact Module.Free.of_basis b'
+
+end S_Module_free_of_quotSMulTop_free
+end P2MW
+
+-- merged from Theorems/Thm_Module_free_of_quotSMulTop_free.lean
+section
+open scoped Pointwise
+theorem Module.free_of_quotSMulTop_free {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M] [IsLocalRing R] [IsNoetherianRing R] [Module.Finite R M] (x : R) (hx : x ∈ IsLocalRing.maximalIdeal R) (hreg : IsSMulRegular M x) (hfree : Module.Free (R ⧸ Ideal.span {x}) (QuotSMulTop x M)) :
+    Module.Free R M := by p2m_exact_reverting @_root_.P2MW.S_Module_free_of_quotSMulTop_free.solution
+
+end

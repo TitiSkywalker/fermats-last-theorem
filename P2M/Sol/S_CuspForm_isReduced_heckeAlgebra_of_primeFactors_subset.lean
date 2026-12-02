@@ -1,5 +1,5 @@
 import Definitions.Def_CuspForm_HeckeAlgebra
-import Theorems.Thm_CuspForm_finiteDimensional_Gamma0
+import P2M.Sol.S_CuspForm_finiteDimensional_Gamma0
 import Mathlib.Analysis.InnerProductSpace.JointEigenspace
 import Mathlib.NumberTheory.ModularForms.Petersson
 import Mathlib.NumberTheory.Modular

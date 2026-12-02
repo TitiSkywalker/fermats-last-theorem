@@ -1,11 +1,12 @@
 import Mathlib
-import Theorems.Thm_HopfAlgebra_exists_isReduced_bialgHom_injective_comp_eq_pow_zmodp
-import Theorems.Thm_HopfAlgebra_exists_formallyEtale_bialgEquiv_baseChange_zmodp
-import Theorems.Thm_Bialgebra_existsUnique_bialgHom_baseChange_eq_zmodp
-import Theorems.Thm_HenselianLocalRing_existsUnique_isIdempotentElem_mk_eq_of_moduleFinite
-import Theorems.Thm_IsAdicComplete_of_module_finite_free_span_natCast
-import Theorems.Thm_IsAdicComplete_exists_isDomain_isDiscreteValuationRing_of_ker_algebraMap_zmod_eq_span
+import P2M.Sol.S_HopfAlgebra_exists_isReduced_bialgHom_injective_comp_eq_pow_zmodp
+import P2M.Sol.S_HopfAlgebra_exists_formallyEtale_bialgEquiv_baseChange_zmodp
+import P2M.Sol.S_Bialgebra_existsUnique_bialgHom_baseChange_eq_zmodp
+import P2M.Sol.S_HenselianLocalRing_existsUnique_isIdempotentElem_mk_eq_of_moduleFinite
+import P2M.Sol.S_IsAdicComplete_of_module_finite_free_span_natCast
+import P2M.Sol.S_IsAdicComplete_exists_isDomain_isDiscreteValuationRing_of_ker_algebraMap_zmod_eq_span
 import P2M.Util
+
 namespace P2MW.S_HopfAlgebra_exists_formallyEtale_bialgHom_injective_bijective_baseChange_zmodp
 
 set_option autoImplicit false
@@ -506,3 +507,28 @@ theorem solution
     intro e he
     obtain ⟨x, hx⟩ := hidem₀ e he
     exact ⟨ε x, by rw [hjε, hx]⟩
+
+end S_HopfAlgebra_exists_formallyEtale_bialgHom_injective_bijective_baseChange_zmodp
+end P2MW
+
+-- merged from Theorems/Thm_HopfAlgebra_exists_formallyEtale_bialgHom_injective_bijective_baseChange_zmodp.lean
+section
+open scoped TensorProduct
+
+universe u v
+
+theorem HopfAlgebra.exists_formallyEtale_bialgHom_injective_bijective_baseChange_zmodp
+    {𝓞 : Type u} [CommRing 𝓞] (p : ℕ) [Fact p.Prime] (hp : (p : 𝓞) ∈ nonZeroDivisors 𝓞)
+    [Algebra 𝓞 (ZMod p)] (hker : RingHom.ker (algebraMap 𝓞 (ZMod p)) = Ideal.span {(p : 𝓞)})
+    [IsAdicComplete (Ideal.span {(p : 𝓞)}) 𝓞]
+    (L : Type v) [CommRing L] [HopfAlgebra 𝓞 L] [Coalgebra.IsCocomm 𝓞 L]
+    [Module.Free 𝓞 L] [Module.Finite 𝓞 L] :
+    ∃ (H : Type v) (_ : CommRing H) (_ : HopfAlgebra 𝓞 H) (_ : Coalgebra.IsCocomm 𝓞 H)
+      (_ : Module.Free 𝓞 H) (_ : Module.Finite 𝓞 H) (_ : Algebra.FormallyEtale 𝓞 H) (j : H →ₐc[𝓞] L),
+      Function.Injective j ∧
+      IsReduced (ZMod p ⊗[𝓞] H) ∧
+      Function.Bijective ((Ideal.Quotient.mkₐ (ZMod p) (nilradical (ZMod p ⊗[𝓞] L))).comp
+        (Algebra.TensorProduct.map (AlgHom.id (ZMod p) (ZMod p)) (j : H →ₐ[𝓞] L))) ∧
+      ∀ e : L, IsIdempotentElem e → e ∈ Set.range j := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_exists_formallyEtale_bialgHom_injective_bijective_baseChange_zmodp.solution
+
+end

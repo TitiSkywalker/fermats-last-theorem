@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_PeriodOf
-import Theorems.Thm_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
+import P2M.Sol.S_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
 import P2M.Util
 namespace P2MW.S_ModularCurve_periodMapOf_mem_parabolicHoms
 

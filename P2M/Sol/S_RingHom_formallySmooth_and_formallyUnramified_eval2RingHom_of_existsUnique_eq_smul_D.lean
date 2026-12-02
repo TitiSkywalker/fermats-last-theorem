@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_Algebra_FormallyEtale_of_formallySmooth_of_bijective_mapBaseChange
+import P2M.Sol.S_Algebra_FormallyEtale_of_formallySmooth_of_bijective_mapBaseChange
 import P2M.Util
+
 namespace P2MW.S_RingHom_formallySmooth_and_formallyUnramified_eval2RingHom_of_existsUnique_eq_smul_D
 
 set_option autoImplicit false
@@ -54,3 +55,18 @@ theorem solution
   have h1 : Algebra.FormallySmooth A[X] S := inferInstance
   have h2 : Algebra.FormallyUnramified A[X] S := inferInstance
   exact ⟨h1, h2⟩
+
+end S_RingHom_formallySmooth_and_formallyUnramified_eval2RingHom_of_existsUnique_eq_smul_D
+end P2MW
+
+-- merged from Theorems/Thm_RingHom_formallySmooth_and_formallyUnramified_eval2RingHom_of_existsUnique_eq_smul_D.lean
+section
+set_option autoImplicit false
+
+theorem RingHom.formallySmooth_and_formallyUnramified_eval2RingHom_of_existsUnique_eq_smul_D
+    {A S : Type} [CommRing A] [CommRing S] (i : A →+* S) (hi : i.FormallySmooth) (t : S)
+    (hdt : letI : Algebra A S := i.toAlgebra;
+      ∀ ω : KaehlerDifferential A S, ∃! s : S, ω = s • KaehlerDifferential.D A S t) :
+    (Polynomial.eval₂RingHom i t).FormallySmooth ∧ (Polynomial.eval₂RingHom i t).FormallyUnramified := by p2m_exact_reverting @_root_.P2MW.S_RingHom_formallySmooth_and_formallyUnramified_eval2RingHom_of_existsUnique_eq_smul_D.solution
+
+end

@@ -7,6 +7,7 @@ import Mathlib.RingTheory.Etale.Basic
 import Mathlib.RingTheory.Smooth.Flat
 import Mathlib.RingTheory.Flat.Basic
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_isReduced_of_smooth_over_field
 
 set_option autoImplicit false
@@ -77,3 +78,16 @@ theorem solution {k : Type u} [Field k]
 
 end SchemeLevel
 
+end S_AlgebraicGeometry_isReduced_of_smooth_over_field
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_isReduced_of_smooth_over_field.lean
+section
+universe u
+
+open AlgebraicGeometry
+
+theorem AlgebraicGeometry.isReduced_of_smooth_over_field {k : Type u} [Field k]
+    {Z : Scheme.{u}} {g : Z ⟶ Spec (.of k)} (hg : Smooth g) : IsReduced Z := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_isReduced_of_smooth_over_field.solution
+
+end

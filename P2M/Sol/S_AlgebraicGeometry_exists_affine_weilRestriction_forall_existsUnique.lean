@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Theorems.Thm_Algebra_exists_weilRestriction_points_equiv_finiteType
+import P2M.Sol.S_Algebra_exists_weilRestriction_points_equiv_finiteType
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_exists_affine_weilRestriction_forall_existsUnique
 

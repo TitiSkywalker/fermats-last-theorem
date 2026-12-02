@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_OfFormalGroupV2
-import Theorems.Thm_MvPowerSeries_isAdicComplete_maximalIdeal
+import P2M.Sol.S_MvPowerSeries_isAdicComplete_maximalIdeal
 import Theorems.Thm_FormalGroup_evalSeries_nthSeries
 import Theorems.Thm_FormalGroup_IsBaseChange_nthSeries_eq_map
 import Theorems.Thm_FormalGroup_evalSeries_map_algebraMap_eq_subst

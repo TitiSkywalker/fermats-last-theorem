@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_IsLocalRing_map_maximalIdeal_le_jacobson_bot_of_isIntegral
+import P2M.Sol.S_IsLocalRing_map_maximalIdeal_le_jacobson_bot_of_isIntegral
 import P2M.Util
 namespace P2MW.S_IsLocalRing_isUnit_of_isUnit_mod_maximalIdeal_of_isIntegral
 

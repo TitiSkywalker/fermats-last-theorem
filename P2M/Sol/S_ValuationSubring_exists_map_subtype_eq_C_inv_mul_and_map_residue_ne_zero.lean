@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_ValuationSubring_exists_map_subtype_eq_C_inv_mul_and_map_residue_ne_zero
 
 set_option autoImplicit false
@@ -55,3 +56,16 @@ theorem solution
     have h1 : (q.map (IsLocalRing.residue A)).coeff i₀ = 0 := by rw [hzero]; simp
     rw [coeff_map, hone, map_one] at h1
     exact one_ne_zero h1
+
+end S_ValuationSubring_exists_map_subtype_eq_C_inv_mul_and_map_residue_ne_zero
+end P2MW
+
+-- merged from Theorems/Thm_ValuationSubring_exists_map_subtype_eq_C_inv_mul_and_map_residue_ne_zero.lean
+section
+theorem ValuationSubring.exists_map_subtype_eq_C_inv_mul_and_map_residue_ne_zero
+    {L : Type*} [Field L] (A : ValuationSubring L)
+    (q₁ : Polynomial L) (hq₁ : q₁ ≠ 0) :
+    ∃ q : Polynomial A, ∃ c : L, c ≠ 0 ∧
+      (q.map A.subtype = Polynomial.C c⁻¹ * q₁) ∧ q.map (IsLocalRing.residue A) ≠ 0 := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_exists_map_subtype_eq_C_inv_mul_and_map_residue_ne_zero.solution
+
+end

@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_HenselianLocalRing_isLocalRing_of_isDomain_of_moduleFinite
-import Theorems.Thm_ValuationSubring_mem_iff_exists_integralClosure_valuation_eq_one_mul_eq_of_isAlgebraic
+import P2M.Sol.S_HenselianLocalRing_isLocalRing_of_isDomain_of_moduleFinite
+import P2M.Sol.S_ValuationSubring_mem_iff_exists_integralClosure_valuation_eq_one_mul_eq_of_isAlgebraic
 import P2M.Util
+
 namespace P2MW.S_ValuationSubring_forall_mem_iff_isIntegral_and_eq_of_henselianLocalRing
 
 namespace HensUniq
@@ -189,3 +190,17 @@ theorem solution
     (∀ x : L, x ∈ V ↔ IsIntegral O x) ∧
       ∀ V' : ValuationSubring L, (∀ x : K, algebraMap K L x ∈ V' ↔ x ∈ O) → V' = V :=
   HensUniq.main O V hV
+
+end S_ValuationSubring_forall_mem_iff_isIntegral_and_eq_of_henselianLocalRing
+end P2MW
+
+-- merged from Theorems/Thm_ValuationSubring_forall_mem_iff_isIntegral_and_eq_of_henselianLocalRing.lean
+section
+theorem ValuationSubring.forall_mem_iff_isIntegral_and_eq_of_henselianLocalRing
+    {K L : Type*} [Field K] [Field L] [Algebra K L] [Algebra.IsAlgebraic K L]
+    (O : ValuationSubring K) [HenselianLocalRing O]
+    (V : ValuationSubring L) (hV : ∀ x : K, algebraMap K L x ∈ V ↔ x ∈ O) :
+    (∀ x : L, x ∈ V ↔ IsIntegral O x) ∧
+      ∀ V' : ValuationSubring L, (∀ x : K, algebraMap K L x ∈ V' ↔ x ∈ O) → V' = V := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_forall_mem_iff_isIntegral_and_eq_of_henselianLocalRing.solution
+
+end

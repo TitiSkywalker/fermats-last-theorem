@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_IrreducibleSpace_genericPoint_mem_range_of_denseRange
+import P2M.Sol.S_IrreducibleSpace_genericPoint_mem_range_of_denseRange
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_Hom_mem_range_of_specializes_of_mem_closure
 

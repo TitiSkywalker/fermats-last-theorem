@@ -1,6 +1,6 @@
 import Definitions.Def_ModularCurve_QExpansionDiff
 import Definitions.Def_ModularCurve_HeckeDifferential
-import Theorems.Thm_ModularCurve_theta_coeff
+import P2M.Sol.S_ModularCurve_theta_coeff
 import Theorems.Thm_ModularCurve_eq_qExpansionDiffAlong_of_isQExpansionDiffAlong
 import P2M.Util
 namespace P2MW.S_ModularCurve_qExpansionDiffAlong_val_eq_diffQExpBar

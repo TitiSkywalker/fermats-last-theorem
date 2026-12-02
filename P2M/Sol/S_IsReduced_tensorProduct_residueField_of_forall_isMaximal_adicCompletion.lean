@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_IsReduced_tensorProduct_residueField_of_forall_isMaximal_adicCompletion
 
 set_option autoImplicit false
@@ -134,3 +135,22 @@ theorem solution
       (maximalIdeal.isMaximal _).ne_top
   rw [hbot, Ideal.mem_bot] at hinf
   exact hinf
+
+end S_IsReduced_tensorProduct_residueField_of_forall_isMaximal_adicCompletion
+end P2MW
+
+-- merged from Theorems/Thm_IsReduced_tensorProduct_residueField_of_forall_isMaximal_adicCompletion.lean
+section
+set_option autoImplicit false
+
+open IsLocalRing TensorProduct
+
+theorem IsReduced.tensorProduct_residueField_of_forall_isMaximal_adicCompletion
+    {A : Type} [CommRing A] [IsLocalRing A]
+    {C : Type} [CommRing C] [Algebra A C] [IsNoetherianRing C]
+    (h : ∀ x : Ideal C, x.IsMaximal →
+      (maximalIdeal A).map (algebraMap A C) ≤ x →
+      IsReduced (ResidueField A ⊗[A] AdicCompletion x C)) :
+    IsReduced (ResidueField A ⊗[A] C) := by p2m_exact_reverting @_root_.P2MW.S_IsReduced_tensorProduct_residueField_of_forall_isMaximal_adicCompletion.solution
+
+end

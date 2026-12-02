@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Submodule_baseChange_inf
 
 set_option autoImplicit false
@@ -62,3 +63,19 @@ theorem solution
       | add z₁ z₂ h₁ h₂ => rw [map_add, map_add, h₁, h₂, map_add, map_add, Prod.mk_add_mk]
     apply e.injective
     rw [key, hxp, hxq, map_zero, Prod.mk_zero_zero]
+
+end S_Submodule_baseChange_inf
+end P2MW
+
+-- merged from Theorems/Thm_Submodule_baseChange_inf.lean
+section
+set_option autoImplicit false
+
+open scoped TensorProduct
+
+theorem Submodule.baseChange_inf
+    {R : Type*} [Field R] (A : Type*) [CommRing A] [Algebra R A]
+    {M : Type*} [AddCommGroup M] [Module R M] (p q : Submodule R M) :
+    (p ⊓ q).baseChange A = p.baseChange A ⊓ q.baseChange A := by p2m_exact_reverting @_root_.P2MW.S_Submodule_baseChange_inf.solution
+
+end

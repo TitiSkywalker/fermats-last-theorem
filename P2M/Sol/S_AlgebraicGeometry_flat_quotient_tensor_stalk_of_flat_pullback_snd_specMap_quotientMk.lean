@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_flat_quotient_tensor_stalk_of_flat_pullback_snd_specMap_quotientMk
 
 set_option autoImplicit false
@@ -90,3 +91,24 @@ theorem solution
     IsLocalization.flat _ (((hU.primeIdealOf ⟨z, hzU⟩).asIdeal.primeCompl).map (Algebra.TensorProduct.includeRight (R := R) (A := R ⧸ J)))
   have h2 : Module.Flat (R ⧸ J) ((R ⧸ J) ⊗[R] ↑Γ(Z, U)) := flat_tensor_sections J f hU
   exact Module.Flat.trans (R ⧸ J) ((R ⧸ J) ⊗[R] ↑Γ(Z, U)) ((R ⧸ J) ⊗[R] ↑(Z.presheaf.stalk z))
+
+end S_AlgebraicGeometry_flat_quotient_tensor_stalk_of_flat_pullback_snd_specMap_quotientMk
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_flat_quotient_tensor_stalk_of_flat_pullback_snd_specMap_quotientMk.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open scoped TensorProduct
+
+universe u
+
+theorem AlgebraicGeometry.flat_quotient_tensor_stalk_of_flat_pullback_snd_specMap_quotientMk
+    {R : Type u} [CommRing R] (J : Ideal R) {Z : Scheme.{u}} (f : Z ⟶ Spec (CommRingCat.of R))
+    [Flat (pullback.snd f (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))))] (z : ↥Z) :
+    letI : Algebra R ↑(Z.presheaf.stalk z) :=
+      (((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ f.appTop ≫ Z.presheaf.germ ⊤ z trivial).hom).toAlgebra
+    Module.Flat (R ⧸ J) ((R ⧸ J) ⊗[R] ↑(Z.presheaf.stalk z)) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_flat_quotient_tensor_stalk_of_flat_pullback_snd_specMap_quotientMk.solution
+
+end

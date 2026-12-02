@@ -1,8 +1,9 @@
 import Mathlib
-import Theorems.Thm_AlgebraicGeometry_isIntegral_of_isLocallyNoetherian_of_connectedSpace_of_forall_isDomain_stalk
-import Theorems.Thm_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
-import Theorems.Thm_IsRegularLocalRing_isDomain
+import P2M.Sol.S_AlgebraicGeometry_isIntegral_of_isLocallyNoetherian_of_connectedSpace_of_forall_isDomain_stalk
+import P2M.Sol.S_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
+import P2M.Sol.S_IsRegularLocalRing_isDomain
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_geometricallyIntegral_of_smooth_of_geometricallyConnected
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
@@ -36,3 +37,21 @@ theorem solution
   haveI : IsIntegral (pullback f y) := isIntegral_of_smooth_of_connectedSpace (pullback.snd f y)
   exact IsIntegral.of_isIso h.isoPullback.inv
 
+end S_AlgebraicGeometry_geometricallyIntegral_of_smooth_of_geometricallyConnected
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_geometricallyIntegral_of_smooth_of_geometricallyConnected.lean
+section
+attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.geometricallyIntegral_of_smooth_of_geometricallyConnected
+    {X S : Scheme.{u}} (f : X ⟶ S) [Smooth f] [GeometricallyConnected f] :
+    GeometricallyIntegral f := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_geometricallyIntegral_of_smooth_of_geometricallyConnected.solution
+
+end

@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_isIso_fiberToSpecResidueField_of_preimage_eq_singleton_of_isIso_residueFieldMap
 
 set_option autoImplicit false
@@ -179,3 +180,21 @@ theorem _root_.P2MW.S_AlgebraicGeometry_isIso_fiberToSpecResidueField_of_preimag
   exact isIso_of_isAffine_of_bijective_ΓSpecIso_inv_appTop φ hιbij
 
 end AlgebraicGeometry.Layer0.W6
+
+end S_AlgebraicGeometry_isIso_fiberToSpecResidueField_of_preimage_eq_singleton_of_isIso_residueFieldMap
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_isIso_fiberToSpecResidueField_of_preimage_eq_singleton_of_isIso_residueFieldMap.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.isIso_fiberToSpecResidueField_of_preimage_eq_singleton_of_isIso_residueFieldMap
+    {U S : Scheme.{u}} (f : U ⟶ S) [LocallyOfFiniteType f] [FormallyUnramified f]
+    (x : U) (hx : ∀ y : U, f y = f x → y = x) [IsIso (f.residueFieldMap x)] :
+    IsIso (f.fiberToSpecResidueField (f x)) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_isIso_fiberToSpecResidueField_of_preimage_eq_singleton_of_isIso_residueFieldMap.solution
+
+end

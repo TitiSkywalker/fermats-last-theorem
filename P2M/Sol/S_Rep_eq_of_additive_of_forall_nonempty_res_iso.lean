@@ -1,8 +1,9 @@
 import Mathlib
-import Theorems.Thm_Rep_exists_isIrreducible_forall_additive_eq_sum
-import Theorems.Thm_Rep_finrank_hom_eq_add_of_shortExact_of_card_coprime
-import Theorems.Thm_Rep_eq_zero_of_forall_sum_mul_finrank_hom_res_eq_zero
+import P2M.Sol.S_Rep_exists_isIrreducible_forall_additive_eq_sum
+import P2M.Sol.S_Rep_finrank_hom_eq_add_of_shortExact_of_card_coprime
+import P2M.Sol.S_Rep_eq_zero_of_forall_sum_mul_finrank_hom_res_eq_zero
 import P2M.Util
+
 namespace P2MW.S_Rep_eq_of_additive_of_forall_nonempty_res_iso
 
 set_option autoImplicit false
@@ -70,3 +71,25 @@ theorem solution
   obtain ⟨hA, hB⟩ := hφ ψ hadd
   rw [hA, hB]
   exact Finset.sum_congr rfl fun i _ => by rw [hab i]
+
+end S_Rep_eq_of_additive_of_forall_nonempty_res_iso
+end P2MW
+
+-- merged from Theorems/Thm_Rep_eq_of_additive_of_forall_nonempty_res_iso.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory MonoidalCategory Module
+open scoped Classical
+
+theorem Rep.eq_of_additive_of_forall_nonempty_res_iso
+    {p : ℕ} [Fact p.Prime] {G : Type} [Group G] [Finite G]
+    (ψ : Rep.{0} (ZMod p) G → ℤ)
+    (hadd : ∀ (X : ShortComplex (Rep.{0} (ZMod p) G)), X.ShortExact →
+      FiniteDimensional (ZMod p) X.X₂ → ψ X.X₂ = ψ X.X₁ + ψ X.X₃)
+    (A B : Rep.{0} (ZMod p) G) [FiniteDimensional (ZMod p) A] [FiniteDimensional (ZMod p) B]
+    (h : ∀ H : Subgroup G, IsCyclic H → (Nat.card H).Coprime p →
+      Nonempty (Rep.res H.subtype A ≅ Rep.res H.subtype B)) :
+    ψ A = ψ B := by p2m_exact_reverting @_root_.P2MW.S_Rep_eq_of_additive_of_forall_nonempty_res_iso.solution
+
+end

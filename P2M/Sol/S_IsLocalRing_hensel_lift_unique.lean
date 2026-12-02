@@ -4,6 +4,7 @@ import Definitions.Def_AlgebraicCurve_DivisorPushPull
 import Definitions.Def_DedekindDomain_AdicValuation_InlineSpecific
 import Definitions.Def_AlgebraicCurve_PlaceCompletion
 import P2M.Util
+
 namespace P2MW.S_IsLocalRing_hensel_lift_unique
 
 set_option autoImplicit false
@@ -274,3 +275,19 @@ theorem solution {R : Type*} [CommRing R] [IsLocalRing R] {f : Polynomial R} {a 
     (ha : f.IsRoot a) (hb : f.IsRoot b) (hmem : b - a ∈ IsLocalRing.maximalIdeal R)
     (hunit : IsUnit (f.derivative.eval a)) : a = b :=
   kw_ffgc_hensel_lift_unique_port (R := R) (f := f) (a := a) (b := b) (ha := ha) (hb := hb) (hmem := hmem) (hunit := hunit)
+
+end
+end
+end
+end
+end S_IsLocalRing_hensel_lift_unique
+end P2MW
+
+-- merged from Theorems/Thm_IsLocalRing_hensel_lift_unique.lean
+section
+open Polynomial IsLocalRing in
+theorem IsLocalRing.hensel_lift_unique {R : Type*} [CommRing R] [IsLocalRing R] {f : Polynomial R} {a b : R}
+    (ha : f.IsRoot a) (hb : f.IsRoot b) (hmem : b - a ∈ IsLocalRing.maximalIdeal R)
+    (hunit : IsUnit (f.derivative.eval a)) : a = b := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_hensel_lift_unique.solution
+
+end

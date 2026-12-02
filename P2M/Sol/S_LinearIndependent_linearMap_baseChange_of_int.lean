@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_LinearIndependent_linearMap_baseChange_of_int
 
 open scoped TensorProduct
@@ -50,3 +51,17 @@ theorem solution (K : Type) [Field K] [CharZero K]
   have hM : LinearIndependent ℤ (fun i => LinearMap.toMatrix b b (f i)) :=
     hf.map' (LinearMap.toMatrix b b).toLinearMap (LinearEquiv.ker _)
   exact linearIndependent_matrix_map ℤ K _ (fun i => LinearMap.toMatrix b b (f i)) hM
+
+end S_LinearIndependent_linearMap_baseChange_of_int
+end P2MW
+
+-- merged from Theorems/Thm_LinearIndependent_linearMap_baseChange_of_int.lean
+section
+open scoped TensorProduct
+
+theorem LinearIndependent.linearMap_baseChange_of_int (K : Type) [Field K] [CharZero K]
+    (Λ : Type) [AddCommGroup Λ] [Module.Finite ℤ Λ] [Module.Free ℤ Λ] {ι : Type}
+    (f : ι → Module.End ℤ Λ) (hf : LinearIndependent ℤ f) :
+    LinearIndependent K (fun i => ((f i).baseChange K : Module.End K (K ⊗[ℤ] Λ))) := by p2m_exact_reverting @_root_.P2MW.S_LinearIndependent_linearMap_baseChange_of_int.solution
+
+end

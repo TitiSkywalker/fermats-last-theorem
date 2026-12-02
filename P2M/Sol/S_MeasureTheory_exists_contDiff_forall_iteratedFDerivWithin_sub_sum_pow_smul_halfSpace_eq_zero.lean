@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_iteratedFDerivWithin_comp_equivPerm_of_contDiffOn_of_convex
-import Theorems.Thm_iteratedFDeriv_smul_comp_apply_append_inl_inr
+import P2M.Sol.S_iteratedFDerivWithin_comp_equivPerm_of_contDiffOn_of_convex
+import P2M.Sol.S_iteratedFDeriv_smul_comp_apply_append_inl_inr
 import P2M.Util
+
 namespace P2MW.S_MeasureTheory_exists_contDiff_forall_iteratedFDerivWithin_sub_sum_pow_smul_halfSpace_eq_zero
 
 set_option autoImplicit false
@@ -332,3 +333,23 @@ theorem solution
     simp_rw [hterm, ite_smul, one_smul, zero_smul]
     rw [Finset.sum_ite_eq (Finset.range (n + 1)) l (fun k => iteratedFDeriv ℝ j (a k) e u),
       if_pos (Finset.mem_range.mpr (by omega))]
+
+end S_MeasureTheory_exists_contDiff_forall_iteratedFDerivWithin_sub_sum_pow_smul_halfSpace_eq_zero
+end P2MW
+
+-- merged from Theorems/Thm_MeasureTheory_exists_contDiff_forall_iteratedFDerivWithin_sub_sum_pow_smul_halfSpace_eq_zero.lean
+section
+set_option autoImplicit false
+
+theorem MeasureTheory.exists_contDiff_forall_iteratedFDerivWithin_sub_sum_pow_smul_halfSpace_eq_zero
+    {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+    (Ψ : E × ℝ → F) (hΨ : ContDiffOn ℝ (⊤ : ℕ∞) Ψ {p : E × ℝ | 0 ≤ p.2})
+    (C : Set E) (hC : IsCompact C) (hsupp : ∀ p : E × ℝ, p.1 ∉ C → Ψ p = 0) :
+    ∃ a : ℕ → E → F, (∀ k, ContDiff ℝ (⊤ : ℕ∞) (a k)) ∧ (∀ k (e : E), e ∉ C → a k e = 0) ∧
+      ∀ (n m : ℕ), m ≤ n → ∀ e : E,
+        iteratedFDerivWithin ℝ m
+          (fun p : E × ℝ => Ψ p - ∑ k ∈ Finset.range (n + 1), (p.2 ^ k / (k.factorial : ℝ)) • a k p.1)
+          {p : E × ℝ | 0 ≤ p.2} (e, 0) = 0 := by p2m_exact_reverting @_root_.P2MW.S_MeasureTheory_exists_contDiff_forall_iteratedFDerivWithin_sub_sum_pow_smul_halfSpace_eq_zero.solution
+
+end

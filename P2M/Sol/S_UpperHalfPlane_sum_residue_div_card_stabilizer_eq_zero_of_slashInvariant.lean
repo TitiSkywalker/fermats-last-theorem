@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_UpperHalfPlane_levelOne_sum_residue_div_card_stabilizer_eq_zero
+import P2M.Sol.S_UpperHalfPlane_levelOne_sum_residue_div_card_stabilizer_eq_zero
 import P2M.Util
 namespace P2MW.S_UpperHalfPlane_sum_residue_div_card_stabilizer_eq_zero_of_slashInvariant
 

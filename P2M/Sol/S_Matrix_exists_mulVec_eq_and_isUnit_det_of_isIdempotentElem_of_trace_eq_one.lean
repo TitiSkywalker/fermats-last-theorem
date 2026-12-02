@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_Matrix_det_eq_zero_of_isIdempotentElem_of_trace_eq_one
+import P2M.Sol.S_Matrix_det_eq_zero_of_isIdempotentElem_of_trace_eq_one
 import P2M.Util
 namespace P2MW.S_Matrix_exists_mulVec_eq_and_isUnit_det_of_isIdempotentElem_of_trace_eq_one
 

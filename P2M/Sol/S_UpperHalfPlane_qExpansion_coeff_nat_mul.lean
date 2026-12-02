@@ -1,5 +1,6 @@
 import Mathlib.NumberTheory.ModularForms.QExpansion
 import P2M.Util
+
 namespace P2MW.S_UpperHalfPlane_qExpansion_coeff_nat_mul
 
 set_option autoImplicit false
@@ -50,5 +51,16 @@ theorem solution {h : ℝ} (hh : 0 < h) {F : ℍ → ℂ} (hper : Function.Perio
 
   have key := qExpansion_coeff_unique (F := W26FnLike) (show W26FnLike from F) hMh han hsum n
   exact key.symm
+
+end
+
+end S_UpperHalfPlane_qExpansion_coeff_nat_mul
+end P2MW
+
+-- merged from Theorems/Thm_UpperHalfPlane_qExpansion_coeff_nat_mul.lean
+section
+open UpperHalfPlane
+open scoped Manifold
+theorem UpperHalfPlane.qExpansion_coeff_nat_mul {h : ℝ} (hh : 0 < h) {F : ℍ → ℂ} (hper : Function.Periodic (F ∘ UpperHalfPlane.ofComplex) h) (hhol : MDiff F) (hbdd : UpperHalfPlane.IsBoundedAtImInfty F) {M : ℕ} (hM : 0 < M) (n : ℕ) : (qExpansion (M * h) F).coeff n = if M ∣ n then (qExpansion h F).coeff (n / M) else 0 := by p2m_exact_reverting @_root_.P2MW.S_UpperHalfPlane_qExpansion_coeff_nat_mul.solution
 
 end

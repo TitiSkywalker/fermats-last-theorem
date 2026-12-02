@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_HopfAlgebra_antipode_finitePartIdempotent
 set_option maxHeartbeats 1600000
 
@@ -314,3 +315,19 @@ theorem solution
     (hgen : Ideal.map (algebraMap R (Localization.Away (1 - e))) (IsLocalRing.maximalIdeal R) = ⊤) :
     HopfAlgebra.antipode R e = e :=
   FinitePart.antipode_eq_self he hfin hgen
+
+end S_HopfAlgebra_antipode_finitePartIdempotent
+end P2MW
+
+-- merged from Theorems/Thm_HopfAlgebra_antipode_finitePartIdempotent.lean
+section
+open scoped TensorProduct
+
+theorem HopfAlgebra.antipode_finitePartIdempotent
+    (R : Type*) [CommRing R] [IsLocalRing R] (H : Type*) [CommRing H] [HopfAlgebra R H]
+    (e : H) (he : IsIdempotentElem e)
+    (hfin : Module.Finite R (Localization.Away e))
+    (hgen : Ideal.map (algebraMap R (Localization.Away (1 - e))) (IsLocalRing.maximalIdeal R) = ⊤) :
+    HopfAlgebra.antipode R e = e := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_antipode_finitePartIdempotent.solution
+
+end

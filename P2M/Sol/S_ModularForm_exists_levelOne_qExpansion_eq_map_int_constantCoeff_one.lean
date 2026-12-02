@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_ModularForm_exists_levelOne_qExpansion_eq_map_int_constantCoeff_one
 
 set_option autoImplicit false
@@ -60,3 +61,20 @@ theorem solution (a b : ℕ) (e : ℤ)
       ModularForm.qExpansion_pow one_pos one_mem_strictPeriods_SL,
       ModularForm.qExpansion_pow one_pos one_mem_strictPeriods_SL]
   · rw [map_mul, map_pow, map_pow, constantCoeff_P, constantCoeff_P, one_pow, one_pow, one_mul]
+
+end S_ModularForm_exists_levelOne_qExpansion_eq_map_int_constantCoeff_one
+end P2MW
+
+-- merged from Theorems/Thm_ModularForm_exists_levelOne_qExpansion_eq_map_int_constantCoeff_one.lean
+section
+set_option autoImplicit false
+
+open scoped MatrixGroups in
+
+theorem ModularForm.exists_levelOne_qExpansion_eq_map_int_constantCoeff_one (a b : ℕ) (e : ℤ)
+    (he : 4 * (a : ℤ) + 6 * (b : ℤ) = e) :
+    ∃ (E : ModularForm 𝒮ℒ e) (P : PowerSeries ℤ),
+      P.map (Int.castRingHom ℂ) = UpperHalfPlane.qExpansion 1 (⇑E : UpperHalfPlane → ℂ) ∧
+      PowerSeries.constantCoeff P = 1 := by p2m_exact_reverting @_root_.P2MW.S_ModularForm_exists_levelOne_qExpansion_eq_map_int_constantCoeff_one.solution
+
+end

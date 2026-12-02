@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_ZMod_natCard_dvd_of_forall_pow_eq_one_units_prime_pow
 set_option autoImplicit false
 
@@ -26,3 +27,15 @@ theorem solution
     haveI : IsCyclic H := Subgroup.isCyclic H
     rw [← IsCyclic.exponent_eq_card]
     exact hexp
+
+end S_ZMod_natCard_dvd_of_forall_pow_eq_one_units_prime_pow
+end P2MW
+
+-- merged from Theorems/Thm_ZMod_natCard_dvd_of_forall_pow_eq_one_units_prime_pow.lean
+section
+theorem ZMod.natCard_dvd_of_forall_pow_eq_one_units_prime_pow
+    (p : ℕ) (hp : p.Prime) (q : ℕ) (hq : q ≠ 0)
+    (H : Subgroup (ZMod (p ^ (padicValNat p q + 1)))ˣ) (hH : ∀ x ∈ H, x ^ q = 1) :
+    Nat.card H ∣ q := by p2m_exact_reverting @_root_.P2MW.S_ZMod_natCard_dvd_of_forall_pow_eq_one_units_prime_pow.solution
+
+end

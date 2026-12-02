@@ -1,6 +1,7 @@
 import Mathlib
 import Definitions.Def_AutomorphicForm_TwistedOrbital
 import P2M.Util
+
 namespace P2MW.S_AutomorphicForm_exists_smooth_hasCompactSupport_forall_nhds_one_apply_conj_eq_apply_conj_mul_scalar_sq
 
 set_option autoImplicit false
@@ -211,3 +212,27 @@ theorem solution
     · intro t ht h
       show (cut ((h⁻¹ * t * h : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) : ℂ) * f (h⁻¹ * t * h * Dd * (h⁻¹ * t * h * Dd)) = _
       rw [cut_conj, cut_eq_one ht.1.le ht.2.le, Complex.ofReal_one, one_mul, hDd, conj_sq]
+
+end
+end S_AutomorphicForm_exists_smooth_hasCompactSupport_forall_nhds_one_apply_conj_eq_apply_conj_mul_scalar_sq
+end P2MW
+
+-- merged from Theorems/Thm_AutomorphicForm_exists_smooth_hasCompactSupport_forall_nhds_one_apply_conj_eq_apply_conj_mul_scalar_sq.lean
+section
+set_option autoImplicit false
+
+open MeasureTheory AutomorphicForm
+
+theorem AutomorphicForm.exists_smooth_hasCompactSupport_forall_nhds_one_apply_conj_eq_apply_conj_mul_scalar_sq
+    (f : GL (Fin 2) ℝ → ℂ)
+    (hf : (∃ F : (Fin 2 → Fin 2 → ℝ) → ℂ, ContDiff ℝ (⊤ : ℕ∞) F ∧
+      ∀ g, f g = F (fun i j => (g : Matrix (Fin 2) (Fin 2) ℝ) i j)) ∧ HasCompactSupport f)
+    (d : ℝˣ) :
+    ∃ g : GL (Fin 2) ℝ → ℂ,
+      ((∃ G : (Fin 2 → Fin 2 → ℝ) → ℂ, ContDiff ℝ (⊤ : ℕ∞) G ∧
+        ∀ s, g s = G (fun i j => (s : Matrix (Fin 2) (Fin 2) ℝ) i j)) ∧ HasCompactSupport g) ∧
+      ∃ U ∈ nhds (1 : GL (Fin 2) ℝ), ∀ t ∈ U, ∀ h : GL (Fin 2) ℝ,
+        g (h⁻¹ * t * h) =
+          f (h⁻¹ * (t * Matrix.GeneralLinearGroup.scalar (Fin 2) d * (t * Matrix.GeneralLinearGroup.scalar (Fin 2) d)) * h) := by p2m_exact_reverting @_root_.P2MW.S_AutomorphicForm_exists_smooth_hasCompactSupport_forall_nhds_one_apply_conj_eq_apply_conj_mul_scalar_sq.solution
+
+end

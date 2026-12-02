@@ -3,6 +3,7 @@ import Mathlib.RingTheory.DedekindDomain.Factorization
 import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
 import Mathlib.NumberTheory.NumberField.ClassNumber
 import P2M.Util
+
 namespace P2MW.S_M4aHerbrand_finrank_sUnit_eq
 
 set_option autoImplicit false
@@ -385,3 +386,17 @@ theorem solution (K : Type) [Field K] [NumberField K]
     Module.finrank ℤ (Additive (S.unit K)) = Nat.card S + NumberField.Units.rank K :=
   ⟨inferInstance, M4aHerbrandSolH2.finrank_unit_eq (K := K) S⟩
 
+end S_M4aHerbrand_finrank_sUnit_eq
+end P2MW
+
+-- merged from Theorems/Thm_M4aHerbrand_finrank_sUnit_eq.lean
+section
+set_option autoImplicit false
+open IsDedekindDomain NumberField
+
+theorem M4aHerbrand.finrank_sUnit_eq (K : Type) [Field K] [NumberField K]
+    (S : Set (HeightOneSpectrum (𝓞 K))) [Finite S] :
+    Module.Finite ℤ (Additive (S.unit K)) ∧
+    Module.finrank ℤ (Additive (S.unit K)) = Nat.card S + NumberField.Units.rank K := by p2m_exact_reverting @_root_.P2MW.S_M4aHerbrand_finrank_sUnit_eq.solution
+
+end

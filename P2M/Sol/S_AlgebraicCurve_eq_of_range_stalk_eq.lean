@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
 import Definitions.Def_AlgebraicCurve_CurveModel
 import P2M.Util
+
 namespace P2MW.S_AlgebraicCurve_eq_of_range_stalk_eq
 
 set_option autoImplicit false
@@ -98,3 +99,22 @@ theorem solution
     rw [hcl]
     exact Scheme.fromSpecStalk_closedPoint
   rw [← h1, ← h2, hαβ]
+
+end S_AlgebraicCurve_eq_of_range_stalk_eq
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicCurve_eq_of_range_stalk_eq.lean
+section
+open CategoryTheory AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicCurve.eq_of_range_stalk_eq
+    {K : Type u} [Field K] {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of K))
+    [IsIntegral C] [IsSeparated c] [SmoothOfRelativeDimension 1 c]
+    (x y : C)
+    (h : (algebraMap (C.presheaf.stalk x) C.functionField).range =
+      (algebraMap (C.presheaf.stalk y) C.functionField).range) :
+    x = y := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicCurve_eq_of_range_stalk_eq.solution
+
+end

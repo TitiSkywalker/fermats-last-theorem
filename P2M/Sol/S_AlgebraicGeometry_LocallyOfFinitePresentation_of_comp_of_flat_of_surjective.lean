@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_Algebra_FinitePresentation_of_faithfullyFlat_of_finitePresentation
+import P2M.Sol.S_Algebra_FinitePresentation_of_faithfullyFlat_of_finitePresentation
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_LocallyOfFinitePresentation_of_comp_of_flat_of_surjective
 

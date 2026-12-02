@@ -7,7 +7,7 @@ import Mathlib.RingTheory.Flat.Stability
 import Mathlib.FieldTheory.Minpoly.Field
 import Mathlib.FieldTheory.Galois.Infinite
 import Mathlib.FieldTheory.PrimitiveElement
-import Theorems.Thm_HopfAlgebra_exists_finiteFlat_quotient_of_forall_fixing_smul_mem
+import P2M.Sol.S_HopfAlgebra_exists_finiteFlat_quotient_of_forall_fixing_smul_mem
 import P2M.Util
 namespace P2MW.S_GaloisRep_exists_finset_forall_dvr_finiteFlat_inertia_displacement_quotient_of_finiteFlatHopf
 attribute [-instance] instIsScalarTowerTensorProduct_definitions AlgebraicClosure.Rat.isGalois

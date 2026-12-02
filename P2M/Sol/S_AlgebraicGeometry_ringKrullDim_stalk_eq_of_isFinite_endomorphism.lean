@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_Ideal_height_eq_height_under_of_finiteType_of_isIntegral
-import Theorems.Thm_AlgHom_injective_of_finite_of_isFractionRing
+import P2M.Sol.S_Ideal_height_eq_height_under_of_finiteType_of_isIntegral
+import P2M.Sol.S_AlgHom_injective_of_finite_of_isFractionRing
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_ringKrullDim_stalk_eq_of_isFinite_endomorphism
 
 set_option autoImplicit false
@@ -115,3 +116,22 @@ theorem solution
     (h : X ⟶ X) (hov : h ≫ f = f) [IsFinite h] (x : X) :
     ringKrullDim (X.presheaf.stalk x) = ringKrullDim (X.presheaf.stalk (h.base x)) :=
   P2mWs11DimEndo.main h hov x
+
+end S_AlgebraicGeometry_ringKrullDim_stalk_eq_of_isFinite_endomorphism
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_ringKrullDim_stalk_eq_of_isFinite_endomorphism.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.ringKrullDim_stalk_eq_of_isFinite_endomorphism
+    {k : Type u} [Field k] {X : Scheme.{u}} {f : X ⟶ Spec (CommRingCat.of k)}
+    [LocallyOfFiniteType f] [IsIntegral X]
+    (h : X ⟶ X) (hov : h ≫ f = f) [IsFinite h] (x : X) :
+    ringKrullDim (X.presheaf.stalk x) = ringKrullDim (X.presheaf.stalk (h.base x)) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_ringKrullDim_stalk_eq_of_isFinite_endomorphism.solution
+
+end

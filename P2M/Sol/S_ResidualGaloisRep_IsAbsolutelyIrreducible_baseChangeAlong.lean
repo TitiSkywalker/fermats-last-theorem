@@ -1,5 +1,5 @@
 import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_iff_span_eq_top
-import Theorems.Thm_Representation_span_range_baseChange_eq_top_iff
+import P2M.Sol.S_Representation_span_range_baseChange_eq_top_iff
 import Definitions.Def_GaloisRep_ResidualEquiv
 import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.Algebra.Algebra.Rat

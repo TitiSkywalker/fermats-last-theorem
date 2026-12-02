@@ -1,6 +1,7 @@
 import Mathlib
 import Theorems.Thm_AddCommGroup_nonempty_basis_zmod_pow_of_card_torsionBy
 import P2M.Util
+
 namespace P2MW.S_Matrix_nonempty_linearEquiv_self_of_natCard_eq_pow_of_natCard_torsionBy
 
 set_option autoImplicit false
@@ -233,3 +234,20 @@ theorem solution
   have hTbij : Function.Bijective T :=
     hTinj.bijective_of_nat_card_le (by rw [hcardV, ASM21.M2P.card_R', ← pow_mul, mul_comm])
   exact ⟨(LinearEquiv.ofBijective T hTbij).symm⟩
+
+end S_Matrix_nonempty_linearEquiv_self_of_natCard_eq_pow_of_natCard_torsionBy
+end P2MW
+
+-- merged from Theorems/Thm_Matrix_nonempty_linearEquiv_self_of_natCard_eq_pow_of_natCard_torsionBy.lean
+section
+set_option autoImplicit false
+
+universe u
+
+theorem Matrix.nonempty_linearEquiv_self_of_natCard_eq_pow_of_natCard_torsionBy
+    (ℓ : ℕ) [Fact ℓ.Prime] (m : ℕ) [NeZero m]
+    (V : Type u) [AddCommGroup V] [Module (Matrix (Fin 2) (Fin 2) (ZMod (ℓ ^ m))) V] [Finite V]
+    (hV : ∀ j ≤ m, Nat.card {v : V // ℓ ^ j • v = 0} = ℓ ^ (4 * j)) :
+    Nonempty (V ≃ₗ[Matrix (Fin 2) (Fin 2) (ZMod (ℓ ^ m))] Matrix (Fin 2) (Fin 2) (ZMod (ℓ ^ m))) := by p2m_exact_reverting @_root_.P2MW.S_Matrix_nonempty_linearEquiv_self_of_natCard_eq_pow_of_natCard_torsionBy.solution
+
+end

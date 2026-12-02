@@ -1,10 +1,11 @@
 import Mathlib
-import Theorems.Thm_IsArtinianRing_flat_and_finite_and_isNoetherianRing_tensorProduct_int_of_finite_residueField
-import Theorems.Thm_IsArtinianRing_isReduced_and_isArtinianRing_tensorProduct_int_quotient_map_maximalIdeal
-import Theorems.Thm_IsLocalRing_map_maximalIdeal_eq_maximalIdeal_localization_atPrime_of_isReduced_of_isArtinianRing
+import P2M.Sol.S_IsArtinianRing_flat_and_finite_and_isNoetherianRing_tensorProduct_int_of_finite_residueField
+import P2M.Sol.S_IsArtinianRing_isReduced_and_isArtinianRing_tensorProduct_int_quotient_map_maximalIdeal
+import P2M.Sol.S_IsLocalRing_map_maximalIdeal_eq_maximalIdeal_localization_atPrime_of_isReduced_of_isArtinianRing
 import Theorems.Thm_IsArtinianRing_isAlgClosed_residueField_of_isMaximal_tensorProduct_int_of_isAlgClosed_residueField
-import Theorems.Thm_WittVector_exists_isDiscreteValuationRing_charZero_residueField_ringEquiv_and_sq_eq_of_isAlgClosed
+import P2M.Sol.S_WittVector_exists_isDiscreteValuationRing_charZero_residueField_ringEquiv_and_sq_eq_of_isAlgClosed
 import P2M.Util
+
 namespace P2MW.S_IsArtinianRing_exists_faithfullyFlat_isLocalHom_isAlgClosed_residueField_of_finite_residueField
 
 set_option autoImplicit false
@@ -68,3 +69,21 @@ theorem solution
     rfl
   exact ⟨Localization.AtPrime 𝔫, inferInstance, inferInstance, hart', inferInstance, ℓ, hF,
     Module.FaithfullyFlat.of_flat_of_isLocalHom, hloc, hmap, hacD, hchar⟩
+
+end S_IsArtinianRing_exists_faithfullyFlat_isLocalHom_isAlgClosed_residueField_of_finite_residueField
+end P2MW
+
+-- merged from Theorems/Thm_IsArtinianRing_exists_faithfullyFlat_isLocalHom_isAlgClosed_residueField_of_finite_residueField.lean
+section
+set_option autoImplicit false
+
+open IsLocalRing
+
+theorem IsArtinianRing.exists_faithfullyFlat_isLocalHom_isAlgClosed_residueField_of_finite_residueField
+    (C : Type) [CommRing C] [IsLocalRing C] [IsArtinianRing C] [Finite (ResidueField C)] :
+    ∃ (D : Type) (_ : CommRing D) (_ : IsLocalRing D) (_ : IsArtinianRing D) (_ : Algebra C D) (ℓ : ℕ) (_ : Fact ℓ.Prime),
+      Module.FaithfullyFlat C D ∧ IsLocalHom (algebraMap C D) ∧
+      Ideal.map (algebraMap C D) (maximalIdeal C) = maximalIdeal D ∧
+      IsAlgClosed (ResidueField D) ∧ CharP (ResidueField D) ℓ := by p2m_exact_reverting @_root_.P2MW.S_IsArtinianRing_exists_faithfullyFlat_isLocalHom_isAlgClosed_residueField_of_finite_residueField.solution
+
+end

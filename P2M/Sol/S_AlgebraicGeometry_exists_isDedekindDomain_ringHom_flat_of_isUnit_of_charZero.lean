@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_exists_isDedekindDomain_ringHom_flat_of_isUnit_of_charZero
 
 set_option autoImplicit false
@@ -63,3 +64,19 @@ theorem solution
     exact hflat
   · have : ((n : ℕ) : B₀) = algebraMap ℤ B₀ (n : ℤ) := by simp
     rw [this]; exact IsLocalization.Away.algebraMap_isUnit (n : ℤ)
+
+end S_AlgebraicGeometry_exists_isDedekindDomain_ringHom_flat_of_isUnit_of_charZero
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_exists_isDedekindDomain_ringHom_flat_of_isUnit_of_charZero.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.exists_isDedekindDomain_ringHom_flat_of_isUnit_of_charZero
+    (𝒪 : Type) [CommRing 𝒪] [IsDomain 𝒪] [CharZero 𝒪] (n : ℕ) (hn : IsUnit ((n : ℕ) : 𝒪)) :
+    ∃ (B₀ : Type) (_ : CommRing B₀) (_ : IsDedekindDomain B₀) (i : B₀ →+* 𝒪),
+      Flat (Spec.map (CommRingCat.ofHom i)) ∧ IsUnit ((n : ℕ) : B₀) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_exists_isDedekindDomain_ringHom_flat_of_isUnit_of_charZero.solution
+
+end

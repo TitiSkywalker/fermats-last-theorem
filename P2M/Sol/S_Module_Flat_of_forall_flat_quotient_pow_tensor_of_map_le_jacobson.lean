@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Module_Flat_of_forall_flat_quotient_pow_tensor_of_map_le_jacobson
 
 set_option autoImplicit false
@@ -210,3 +211,20 @@ theorem solution
   rw [← hsq] at h0
   have h1 : θ (LinearMap.rTensor B π k) = 0 := hinj (by rw [h0, LinearMap.map_zero])
   exact hθinj (by rw [h1, AddMonoidHom.map_zero])
+
+end S_Module_Flat_of_forall_flat_quotient_pow_tensor_of_map_le_jacobson
+end P2MW
+
+-- merged from Theorems/Thm_Module_Flat_of_forall_flat_quotient_pow_tensor_of_map_le_jacobson.lean
+section
+set_option autoImplicit false
+
+open scoped TensorProduct
+
+theorem Module.Flat.of_forall_flat_quotient_pow_tensor_of_map_le_jacobson
+    {A B : Type*} [CommRing A] [CommRing B] [Algebra A B] [IsNoetherianRing A] [IsNoetherianRing B]
+    (I : Ideal A) (hI : I.map (algebraMap A B) ≤ (⊥ : Ideal B).jacobson)
+    (h : ∀ n : ℕ, Module.Flat (A ⧸ I ^ n) ((A ⧸ I ^ n) ⊗[A] B)) :
+    Module.Flat A B := by p2m_exact_reverting @_root_.P2MW.S_Module_Flat_of_forall_flat_quotient_pow_tensor_of_map_le_jacobson.solution
+
+end

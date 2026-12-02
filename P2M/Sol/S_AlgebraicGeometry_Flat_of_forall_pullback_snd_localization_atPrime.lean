@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Flat_of_forall_pullback_snd_localization_atPrime
 
 set_option autoImplicit false
@@ -88,3 +89,22 @@ theorem solution
   refine FlatGlobal10.ring_core (fun p _ => FlatGlobal10.ring_hyp p ?_)
   rw [← eφ]
   exact H p
+
+end S_AlgebraicGeometry_Flat_of_forall_pullback_snd_localization_atPrime
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Flat_of_forall_pullback_snd_localization_atPrime.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.Flat.of_forall_pullback_snd_localization_atPrime
+    {R : Type u} [CommRing R] {X : Scheme.{u}} (g : X ⟶ Spec (CommRingCat.of R))
+    (H : ∀ (p : Ideal R) [p.IsPrime],
+      Flat (pullback.snd g (Spec.map (CommRingCat.ofHom (algebraMap R (Localization.AtPrime p)))))) :
+    Flat g := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Flat_of_forall_pullback_snd_localization_atPrime.solution
+
+end

@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Rep_shortExact_map_ihom_of_free
 
 set_option autoImplicit false
@@ -91,3 +92,17 @@ theorem solution {G : Type} [Group G] (V : Type) [AddCommGroup V] [Module.Free �
   have hfg := Rep.apply_eq_zero_iff_of_shortExact hX
   exact Rep.shortExact_of_hom₄ (Rep.ihom_map_hom_injective (Rep.of ρ) X.f hf)
     (Rep.ihom_map_hom_surjective V ρ X.g hg) (Rep.ihom_map_hom_apply_eq_zero_iff (Rep.of ρ) hf hfg)
+
+end S_Rep_shortExact_map_ihom_of_free
+end P2MW
+
+-- merged from Theorems/Thm_Rep_shortExact_map_ihom_of_free.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory
+theorem Rep.shortExact_map_ihom_of_free {G : Type} [Group G] (V : Type) [AddCommGroup V] [Module.Free ℤ V]
+    (ρ : Representation ℤ G V) {X : ShortComplex (Rep ℤ G)} (hX : X.ShortExact) :
+    (X.map (ihom (Rep.of ρ))).ShortExact := by p2m_exact_reverting @_root_.P2MW.S_Rep_shortExact_map_ihom_of_free.solution
+
+end

@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_LinearMap_bijective_of_forall_bijective_baseChange_quotient_maximal
+import P2M.Sol.S_LinearMap_bijective_of_forall_bijective_baseChange_quotient_maximal
 import P2M.Util
 namespace P2MW.S_Algebra_bijective_rTensor_dual_bezoutian_of_forall_field
 

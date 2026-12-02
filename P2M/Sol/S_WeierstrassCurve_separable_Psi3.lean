@@ -3,6 +3,7 @@ import Mathlib.FieldTheory.Separable
 import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.Algebra.Algebra.Rat
 import P2M.Util
+
 namespace P2MW.S_WeierstrassCurve_separable_Psi3
 
 set_option autoImplicit false
@@ -42,3 +43,13 @@ end M4cP1D1
 theorem solution {K : Type*} [Field K] (W : WeierstrassCurve K) (hΔ : W.Δ ≠ 0) (h3 : (3 : K) ≠ 0) :
     W.Ψ₃.Separable :=
   M4cP1D1.separable_psi3 W hΔ h3
+
+end S_WeierstrassCurve_separable_Psi3
+end P2MW
+
+-- merged from Theorems/Thm_WeierstrassCurve_separable_Psi3.lean
+section
+open WeierstrassCurve
+theorem WeierstrassCurve.separable_Psi3 {K : Type*} [Field K] (W : WeierstrassCurve K) (hΔ : W.Δ ≠ 0) (h3 : (3 : K) ≠ 0) : W.Ψ₃.Separable := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_separable_Psi3.solution
+
+end

@@ -1,5 +1,5 @@
 import Mathlib
-import Definitions.Def_AlgebraicGeometry_ResolvedModelGlueFibre
+import Definitions.Def_AlgebraicGeometry_ResolvedModelGlue
 
 set_option maxHeartbeats 200000
 

@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Scheme_eq_zero_or_eq_one_of_isIdempotentElem_of_preconnectedSpace
 
 set_option autoImplicit false
@@ -79,3 +80,20 @@ theorem solution
       rw [← SetLike.mem_coe, h1]; trivial
     rw [map_one]
     exact (E160GC.mem_basicOpen_iff_germ_eq_one e he x).mp hx'
+
+end S_AlgebraicGeometry_Scheme_eq_zero_or_eq_one_of_isIdempotentElem_of_preconnectedSpace
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_eq_zero_or_eq_one_of_isIdempotentElem_of_preconnectedSpace.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct
+
+universe u
+
+theorem AlgebraicGeometry.Scheme.eq_zero_or_eq_one_of_isIdempotentElem_of_preconnectedSpace
+    (X : Scheme.{u}) [PreconnectedSpace X] (e : Γ(X, ⊤)) (he : IsIdempotentElem e) :
+    e = 0 ∨ e = 1 := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_eq_zero_or_eq_one_of_isIdempotentElem_of_preconnectedSpace.solution
+
+end

@@ -1,6 +1,7 @@
 import Mathlib.NumberTheory.ModularForms.Discriminant
 import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
 import P2M.Util
+
 namespace P2MW.S_ModularForm_eta_modular_S_smul
 
 set_option autoImplicit false
@@ -86,3 +87,12 @@ end
 
 theorem solution (z : UpperHalfPlane) : ModularForm.eta ((ModularGroup.S • z : UpperHalfPlane) : ℂ) = Complex.sqrt (-Complex.I * z) * ModularForm.eta z :=
   DedekindEtaLaw.eta_S_smul z
+
+end S_ModularForm_eta_modular_S_smul
+end P2MW
+
+-- merged from Theorems/Thm_ModularForm_eta_modular_S_smul.lean
+section
+theorem ModularForm.eta_modular_S_smul (z : UpperHalfPlane) : ModularForm.eta ((ModularGroup.S • z : UpperHalfPlane) : ℂ) = Complex.sqrt (-Complex.I * z) * ModularForm.eta z := by p2m_exact_reverting @_root_.P2MW.S_ModularForm_eta_modular_S_smul.solution
+
+end

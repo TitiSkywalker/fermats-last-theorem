@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AdicCompletion_map_ker_subtype_injective_and_range_eq_ker_map
 
 set_option autoImplicit false
@@ -31,3 +32,22 @@ theorem solution
       | (rw [← AdicCompletion.map_comp, hfac])
   rw [h3, LinearMap.ker_comp_of_ker_eq_bot _ (LinearMap.ker_eq_bot.mpr h2)]
   exact (h1.linearMap_ker_eq).symm
+
+end S_AdicCompletion_map_ker_subtype_injective_and_range_eq_ker_map
+end P2MW
+
+-- merged from Theorems/Thm_AdicCompletion_map_ker_subtype_injective_and_range_eq_ker_map.lean
+section
+set_option autoImplicit false
+
+universe u
+
+theorem AdicCompletion.map_ker_subtype_injective_and_range_eq_ker_map
+    {R : Type u} [CommRing R] [IsNoetherianRing R] (I : Ideal R)
+    {M N : Type u} [AddCommGroup M] [Module R M] [Module.Finite R M]
+    [AddCommGroup N] [Module R N] [Module.Finite R N] (ρ : M →ₗ[R] N) :
+    Function.Injective (AdicCompletion.map I (LinearMap.ker ρ).subtype) ∧
+      LinearMap.range (AdicCompletion.map I (LinearMap.ker ρ).subtype) =
+        LinearMap.ker (AdicCompletion.map I ρ) := by p2m_exact_reverting @_root_.P2MW.S_AdicCompletion_map_ker_subtype_injective_and_range_eq_ker_map.solution
+
+end

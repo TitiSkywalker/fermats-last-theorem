@@ -1,6 +1,6 @@
 import Definitions.Def_M4aHerbrand_IdeleClassVocab
 import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_NumberField_InfiniteAdeleRing_BaseChangeData
+import Definitions.Def_NumberField_Extension
 import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
 import Theorems.Thm_M4aHerbrand_infiniteIdeleFibre_tateCard_eq_localDegreeProd
 import P2M.Util

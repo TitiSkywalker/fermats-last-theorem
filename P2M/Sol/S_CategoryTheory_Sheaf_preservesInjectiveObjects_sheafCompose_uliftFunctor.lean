@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_CategoryTheory_Sheaf_preservesInjectiveObjects_sheafCompose_uliftFunctor
 
 set_option autoImplicit false
@@ -343,3 +344,21 @@ theorem solution
     (sheafCompose J AddCommGrpCat.uliftFunctor.{u+1, u} :
       Sheaf J AddCommGrpCat.{u} ⥤ Sheaf J AddCommGrpCat.{u+1}).PreservesInjectiveObjects :=
   G4.preservesInjectiveObjects_U J
+
+end S_CategoryTheory_Sheaf_preservesInjectiveObjects_sheafCompose_uliftFunctor
+end P2MW
+
+-- merged from Theorems/Thm_CategoryTheory_Sheaf_preservesInjectiveObjects_sheafCompose_uliftFunctor.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory
+
+universe u
+
+theorem CategoryTheory.Sheaf.preservesInjectiveObjects_sheafCompose_uliftFunctor
+    {C : Type u} [SmallCategory C] (J : GrothendieckTopology C) :
+    (sheafCompose J AddCommGrpCat.uliftFunctor.{u+1, u} :
+      Sheaf J AddCommGrpCat.{u} ⥤ Sheaf J AddCommGrpCat.{u+1}).PreservesInjectiveObjects := by p2m_exact_reverting @_root_.P2MW.S_CategoryTheory_Sheaf_preservesInjectiveObjects_sheafCompose_uliftFunctor.solution
+
+end

@@ -3,7 +3,7 @@ import Definitions.Def_NumberField_AdelicBox
 import Definitions.Def_AutomorphicForm_WhittakerCoefficient
 import Mathlib.NumberTheory.NumberField.Discriminant.Different
 import Mathlib.Algebra.Module.ZLattice.Covolume
-import Theorems.Thm_NumberField_mixedEmbedding_trace_mixedEmbedding
+import P2M.Sol.S_NumberField_mixedEmbedding_trace_mixedEmbedding
 import P2M.Util
 namespace P2MW.S_NumberField_AdelicFourier_addChar_zero_finitePart_algebraMap_eq_fourierChar_neg_trace
 

@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_Module_Basis_tensorProduct_tensorProduct_linearIndependent_restrictScalars
+import P2M.Sol.S_Module_Basis_tensorProduct_tensorProduct_linearIndependent_restrictScalars
 import P2M.Util
 namespace P2MW.S_HopfAlgebra_exists_hopfOrder_of_basis_structureConstants_mem_range
 

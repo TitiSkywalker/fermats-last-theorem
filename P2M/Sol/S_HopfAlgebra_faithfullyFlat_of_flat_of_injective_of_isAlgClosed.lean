@@ -1,8 +1,9 @@
 import Mathlib
-import Theorems.Thm_HopfAlgebra_bijective_translate_and_map_mem_and_exists_comp_translate_eq
-import Theorems.Thm_PrimeSpectrum_eq_univ_of_isOpen_of_nonempty_of_forall_isMaximal
-import Theorems.Thm_HopfAlgebra_antipode_antipode
+import P2M.Sol.S_HopfAlgebra_bijective_translate_and_map_mem_and_exists_comp_translate_eq
+import P2M.Sol.S_PrimeSpectrum_eq_univ_of_isOpen_of_nonempty_of_forall_isMaximal
+import P2M.Sol.S_HopfAlgebra_antipode_antipode
 import P2M.Util
+
 namespace P2MW.S_HopfAlgebra_faithfullyFlat_of_flat_of_injective_of_isAlgClosed
 
 set_option autoImplicit false
@@ -287,3 +288,28 @@ theorem solution
     [Module.Flat K H] :
     Module.FaithfullyFlat K H :=
   TakE.main K H hinj hcomul hcounit
+
+end S_HopfAlgebra_faithfullyFlat_of_flat_of_injective_of_isAlgClosed
+end P2MW
+
+-- merged from Theorems/Thm_HopfAlgebra_faithfullyFlat_of_flat_of_injective_of_isAlgClosed.lean
+section
+set_option autoImplicit false
+
+open scoped TensorProduct
+
+universe u v w
+
+theorem HopfAlgebra.faithfullyFlat_of_flat_of_injective_of_isAlgClosed
+    {k : Type u} [Field k] [IsAlgClosed k]
+    (K : Type v) [CommRing K] [HopfAlgebra k K] [Algebra.FiniteType k K]
+    (H : Type w) [CommRing H] [HopfAlgebra k H] [Algebra.FiniteType k H]
+    [Algebra K H] [IsScalarTower k K H] (hinj : Function.Injective (algebraMap K H))
+    (hcomul : ∀ x : K, Coalgebra.comul (R := k) (algebraMap K H x) =
+      TensorProduct.map (IsScalarTower.toAlgHom k K H).toLinearMap (IsScalarTower.toAlgHom k K H).toLinearMap
+        (Coalgebra.comul (R := k) x))
+    (hcounit : ∀ x : K, Coalgebra.counit (R := k) (algebraMap K H x) = Coalgebra.counit (R := k) x)
+    [Module.Flat K H] :
+    Module.FaithfullyFlat K H := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_faithfullyFlat_of_flat_of_injective_of_isAlgClosed.solution
+
+end

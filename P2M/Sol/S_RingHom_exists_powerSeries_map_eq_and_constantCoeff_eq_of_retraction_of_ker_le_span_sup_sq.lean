@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_PowerSeries_exists_map_algebraMap_eq_of_digits
+import P2M.Sol.S_PowerSeries_exists_map_algebraMap_eq_of_digits
 import P2M.Util
 namespace P2MW.S_RingHom_exists_powerSeries_map_eq_and_constantCoeff_eq_of_retraction_of_ker_le_span_sup_sq
 

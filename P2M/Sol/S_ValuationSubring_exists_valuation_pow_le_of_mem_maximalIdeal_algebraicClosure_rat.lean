@@ -1,8 +1,9 @@
 import Mathlib
 import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_exists_dvd_pow_of_mem_maximalIdeal
-import Theorems.Thm_ValuationSubring_exists_pow_valuation_eq_valuation_algebraMap_of_isAlgebraic
+import P2M.Sol.S_ValuationSubring_exists_dvd_pow_of_mem_maximalIdeal
+import P2M.Sol.S_ValuationSubring_exists_pow_valuation_eq_valuation_algebraMap_of_isAlgebraic
 import P2M.Util
+
 namespace P2MW.S_ValuationSubring_exists_valuation_pow_le_of_mem_maximalIdeal_algebraicClosure_rat
 
 set_option autoImplicit false
@@ -86,3 +87,17 @@ theorem solution
     simpa using this
   rw [hd', map_mul]
   exact mul_le_of_le_one_right' (P.valuation_le_one d)
+
+end S_ValuationSubring_exists_valuation_pow_le_of_mem_maximalIdeal_algebraicClosure_rat
+end P2MW
+
+-- merged from Theorems/Thm_ValuationSubring_exists_valuation_pow_le_of_mem_maximalIdeal_algebraicClosure_rat.lean
+section
+set_option autoImplicit false
+
+theorem ValuationSubring.exists_valuation_pow_le_of_mem_maximalIdeal_algebraicClosure_rat
+    (P : ValuationSubring (AlgebraicClosure ℚ)) :
+    ∀ x : AlgebraicClosure ℚ, x ≠ 0 → ∀ y : P, y ∈ IsLocalRing.maximalIdeal P →
+      ∃ n : ℕ, P.valuation ((y : AlgebraicClosure ℚ) ^ n) ≤ P.valuation x := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_exists_valuation_pow_le_of_mem_maximalIdeal_algebraicClosure_rat.solution
+
+end

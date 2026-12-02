@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_card_torsion_mul_of_divisible
 
 open Function
@@ -59,3 +60,20 @@ theorem solution
   have hfab' : Finite (T (a * b)) := (Nat.card_pos_iff.mp hpos).2
   refine ⟨(eT (a*b)).finite_iff.mpr hfab', ?_⟩
   rw [Nat.card_congr (eT (a*b)), Nat.card_congr (eT a), Nat.card_congr (eT b), hcard]
+
+end S_card_torsion_mul_of_divisible
+end P2MW
+
+-- merged from Theorems/Thm_card_torsion_mul_of_divisible.lean
+section
+open Function
+theorem card_torsion_mul_of_divisible
+    {A : Type*} [AddCommGroup A]
+    (hdiv : ∀ m : ℕ, m ≠ 0 → ∀ x : A, ∃ y : A, m • y = x)
+    (a b : ℕ) (ha : a ≠ 0)
+    (hfa : Finite {x : A // a • x = 0}) (hfb : Finite {x : A // b • x = 0}) :
+    Finite {x : A // (a * b) • x = 0} ∧
+      Nat.card {x : A // (a * b) • x = 0} =
+        Nat.card {x : A // a • x = 0} * Nat.card {x : A // b • x = 0} := by p2m_exact_reverting @_root_.P2MW.S_card_torsion_mul_of_divisible.solution
+
+end

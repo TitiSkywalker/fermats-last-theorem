@@ -1,8 +1,9 @@
 import Mathlib
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_locallyTrivial
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_finite_sections_of_locallyTrivial
-import Theorems.Thm_Module_finitePresentation_of_rankAtStalk_eq
+import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_finite_sections_of_locallyTrivial
+import P2M.Sol.S_Module_finitePresentation_of_rankAtStalk_eq
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_projective_sections_of_locallyTrivial
 
 set_option autoImplicit false
@@ -252,3 +253,21 @@ theorem solution
     (U : X.affineOpens) :
     Module.Projective Γ(X, U.1) Γ(M, U.1) :=
   AlgebraicGeometry.Scheme.Modules.SectProj.projective_sections M htriv U
+
+end S_AlgebraicGeometry_Scheme_Modules_projective_sections_of_locallyTrivial
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_Modules_projective_sections_of_locallyTrivial.lean
+section
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.Scheme.Modules.projective_sections_of_locallyTrivial
+    {X : Scheme.{u}} (M : X.Modules)
+    (htriv : ∀ x : X, ∃ (V : X.Opens), x ∈ V ∧
+      Nonempty ((Scheme.Modules.pullback V.ι).obj M ≅ SheafOfModules.unit V.toScheme.ringCatSheaf))
+    (U : X.affineOpens) :
+    Module.Projective Γ(X, U.1) Γ(M, U.1) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_Modules_projective_sections_of_locallyTrivial.solution
+
+end

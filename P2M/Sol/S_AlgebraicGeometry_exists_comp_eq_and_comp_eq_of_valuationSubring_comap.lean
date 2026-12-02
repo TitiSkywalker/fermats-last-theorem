@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_exists_comp_eq_and_comp_eq_of_valuationSubring_comap
 
 open CategoryTheory AlgebraicGeometry
@@ -55,3 +56,22 @@ theorem solution
       exact key' s
     rw [← Spec.map_comp_assoc, e2, hf]
     exact Scheme.Spec_stalkClosedPointTo_fromSpecStalk y
+
+end S_AlgebraicGeometry_exists_comp_eq_and_comp_eq_of_valuationSubring_comap
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_exists_comp_eq_and_comp_eq_of_valuationSubring_comap.lean
+section
+open CategoryTheory AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicGeometry.exists_comp_eq_and_comp_eq_of_valuationSubring_comap
+    {Ω K' : Type u} [Field Ω] [Field K'] (φ : K' →+* Ω) (A : ValuationSubring Ω)
+    {X : Scheme.{u}} (x : Spec (CommRingCat.of K') ⟶ X) (y : Spec (CommRingCat.of ↥A) ⟶ X)
+    (hxy : Spec.map (CommRingCat.ofHom A.subtype) ≫ y = Spec.map (CommRingCat.ofHom φ) ≫ x) :
+    ∃ z : Spec (CommRingCat.of ↥(A.comap φ)) ⟶ X,
+      Spec.map (CommRingCat.ofHom (A.comap φ).subtype) ≫ z = x ∧
+      Spec.map (CommRingCat.ofHom ((φ.comp (A.comap φ).subtype).codRestrict A.toSubring (fun r => r.2))) ≫ z = y := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_exists_comp_eq_and_comp_eq_of_valuationSubring_comap.solution
+
+end

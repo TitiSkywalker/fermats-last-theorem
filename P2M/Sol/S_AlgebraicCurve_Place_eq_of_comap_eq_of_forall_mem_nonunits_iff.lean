@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Theorems.Thm_ValuationSubring_mem_adjoin_singleton_of_isIntegral_of_separable_minpoly
+import P2M.Sol.S_ValuationSubring_mem_adjoin_singleton_of_isIntegral_of_separable_minpoly
 import P2M.Util
 namespace P2MW.S_AlgebraicCurve_Place_eq_of_comap_eq_of_forall_mem_nonunits_iff
 

@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_AddCommGroup_natCard_addMonoidHom_eq_of_isAddCyclic
+import P2M.Sol.S_AddCommGroup_natCard_addMonoidHom_eq_of_isAddCyclic
 import P2M.Util
 namespace P2MW.S_ZMod_card_addMonoidHom_pi_eq_and_bichar_pow_val_of_isUnit_one_sub_pow
 

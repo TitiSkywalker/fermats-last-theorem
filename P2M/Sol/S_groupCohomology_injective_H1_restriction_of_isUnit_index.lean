@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_groupCohomology_H1_subsingleton_of_isUnit_card
+import P2M.Sol.S_groupCohomology_H1_subsingleton_of_isUnit_card
 import P2M.Util
 namespace P2MW.S_groupCohomology_injective_H1_restriction_of_isUnit_index
 

@@ -1,4 +1,4 @@
-import Theorems.Thm_WeierstrassCurve_valuation_le_one_of_equation
+import P2M.Sol.S_WeierstrassCurve_valuation_le_one_of_equation
 import Theorems.Thm_WeierstrassCurve_reducePoint_some
 import Definitions.Def_EllipticCurve_PointReduction
 import P2M.Util

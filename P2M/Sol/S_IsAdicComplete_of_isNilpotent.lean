@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_IsAdicComplete_of_isNilpotent
 
 set_option autoImplicit false
@@ -27,3 +28,18 @@ theorem solution {R : Type u} [CommRing R] {I : Ideal R} (hI : IsNilpotent I) :
         sub_eq_zero] at h
       exact h.symm⟩⟩
   exact ⟨⟩
+
+end S_IsAdicComplete_of_isNilpotent
+end P2MW
+
+-- merged from Theorems/Thm_IsAdicComplete_of_isNilpotent.lean
+section
+set_option autoImplicit false
+
+universe u v
+
+open IsLocalRing
+theorem IsAdicComplete.of_isNilpotent {R : Type u} [CommRing R] {I : Ideal R} (hI : IsNilpotent I) :
+    IsAdicComplete I R := by p2m_exact_reverting @_root_.P2MW.S_IsAdicComplete_of_isNilpotent.solution
+
+end

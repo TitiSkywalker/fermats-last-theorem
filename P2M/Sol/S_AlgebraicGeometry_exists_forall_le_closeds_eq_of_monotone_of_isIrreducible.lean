@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_exists_forall_le_closeds_eq_of_monotone_of_isIrreducible
 
 set_option autoImplicit false
@@ -53,3 +54,20 @@ theorem solution
     exact congrArg (X.fromSpecStalk x) heq
   apply TopologicalSpace.Closeds.ext
   rw [← (hgen i).def, ← (hgen (Function.argmin fun i => Order.height (p i))).def, hζ]
+
+end S_AlgebraicGeometry_exists_forall_le_closeds_eq_of_monotone_of_isIrreducible
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_exists_forall_le_closeds_eq_of_monotone_of_isIrreducible.lean
+section
+universe u v
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.exists_forall_le_closeds_eq_of_monotone_of_isIrreducible
+    {X : Scheme.{u}} [IsLocallyNoetherian X] (x : X) {ι : Type v} [Preorder ι] [Nonempty ι]
+    (Z : ι → TopologicalSpace.Closeds X) (hZ : ∀ i, IsIrreducible (Z i : Set X)) (hx : ∀ i, x ∈ Z i)
+    (hmono : Monotone Z) :
+    ∃ i₀ : ι, ∀ i : ι, i₀ ≤ i → Z i = Z i₀ := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_exists_forall_le_closeds_eq_of_monotone_of_isIrreducible.solution
+
+end

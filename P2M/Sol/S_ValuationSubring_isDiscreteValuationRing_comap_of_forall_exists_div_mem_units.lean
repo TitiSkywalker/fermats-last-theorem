@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_ValuationSubring_isDiscreteValuationRing_comap_of_forall_exists_div_mem_units
 
 set_option autoImplicit false
@@ -134,3 +135,23 @@ theorem solution
     have h1 : p * 1 = p * (a' * b) := by rw [mul_one, ← mul_assoc, ← ha', ← hab]
     have h2 : a' * b = 1 := (mul_left_cancel₀ hp0 h1).symm
     exact isUnit_iff_exists_inv.mpr ⟨a', by rwa [mul_comm] at h2⟩
+
+end S_ValuationSubring_isDiscreteValuationRing_comap_of_forall_exists_div_mem_units
+end P2MW
+
+-- merged from Theorems/Thm_ValuationSubring_isDiscreteValuationRing_comap_of_forall_exists_div_mem_units.lean
+section
+set_option autoImplicit false
+
+universe u
+
+theorem ValuationSubring.isDiscreteValuationRing_comap_of_forall_exists_div_mem_units
+    {L : Type u} [Field L] {Ω : Type u} [Field Ω] [Algebra L Ω]
+    (A : ValuationSubring Ω)
+    (hdvr : IsDiscreteValuationRing ↥(A.comap (algebraMap L Ω)))
+    (M : IntermediateField L Ω)
+    (hval : ∀ x : Ω, x ∈ M → x ≠ 0 →
+      ∃ c : L, c ≠ 0 ∧ x * (algebraMap L Ω c)⁻¹ ∈ A ∧ algebraMap L Ω c * x⁻¹ ∈ A) :
+    IsDiscreteValuationRing ↥(A.comap (algebraMap ↥M Ω)) := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_isDiscreteValuationRing_comap_of_forall_exists_div_mem_units.solution
+
+end

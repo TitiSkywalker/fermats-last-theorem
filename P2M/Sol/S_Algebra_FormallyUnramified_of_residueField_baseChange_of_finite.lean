@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Algebra_FormallyUnramified_of_residueField_baseChange_of_finite
 open scoped TensorProduct
 
@@ -19,3 +20,18 @@ theorem solution (R S : Type*) [CommRing R] [IsLocalRing R] [CommRing S] [Algebr
     h.subsingleton_kaehlerDifferential
   haveI : Subsingleton (ResidueField R ⊗[R] Ω[S⁄R]) := e.toEquiv.subsingleton
   exact ⟨(IsLocalRing.subsingleton_tensorProduct (R := R) (M := Ω[S⁄R])).mp inferInstance⟩
+
+end S_Algebra_FormallyUnramified_of_residueField_baseChange_of_finite
+end P2MW
+
+-- merged from Theorems/Thm_Algebra_FormallyUnramified_of_residueField_baseChange_of_finite.lean
+section
+open scoped TensorProduct
+
+theorem Algebra.FormallyUnramified.of_residueField_baseChange_of_finite (R S : Type*) [CommRing R] [IsLocalRing R] [CommRing S] [Algebra R S]
+    [Module.Finite R S]
+    (h : Algebra.FormallyUnramified (IsLocalRing.ResidueField R)
+      (IsLocalRing.ResidueField R ⊗[R] S)) :
+    Algebra.FormallyUnramified R S := by p2m_exact_reverting @_root_.P2MW.S_Algebra_FormallyUnramified_of_residueField_baseChange_of_finite.solution
+
+end

@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_SiegelFunction
-import Theorems.Thm_ModularCurve_tendsto_atImInfty_of_hasSum_qParam
+import P2M.Sol.S_ModularCurve_tendsto_atImInfty_of_hasSum_qParam
 import P2M.Util
 namespace P2MW.S_ModularCurve_SiegelUnit_exists_isIntegral_hasSum_siegelFun
 

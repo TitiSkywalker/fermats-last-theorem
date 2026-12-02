@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_PrimeSpectrum_exists_completeOrthogonalIdempotents_forall_apply_eq_iff
 
 set_option autoImplicit false
@@ -57,3 +58,20 @@ theorem solution
     have := hsum.one_sub.eq_zero_of_isNilpotent hcompl
     exact (sub_eq_zero.mp this).symm
   exact ⟨e, ⟨hoi, hone⟩, hmem⟩
+
+end S_PrimeSpectrum_exists_completeOrthogonalIdempotents_forall_apply_eq_iff
+end P2MW
+
+-- merged from Theorems/Thm_PrimeSpectrum_exists_completeOrthogonalIdempotents_forall_apply_eq_iff.lean
+section
+set_option autoImplicit false
+
+open PrimeSpectrum
+
+theorem PrimeSpectrum.exists_completeOrthogonalIdempotents_forall_apply_eq_iff
+    {R : Type*} [CommRing R] {ι : Type*} [Fintype ι]
+    (f : LocallyConstant (PrimeSpectrum R) ι) :
+    ∃ e : ι → R, CompleteOrthogonalIdempotents e ∧
+      ∀ (i : ι) (x : PrimeSpectrum R), f x = i ↔ e i ∉ x.asIdeal := by p2m_exact_reverting @_root_.P2MW.S_PrimeSpectrum_exists_completeOrthogonalIdempotents_forall_apply_eq_iff.solution
+
+end

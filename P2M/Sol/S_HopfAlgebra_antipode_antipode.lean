@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_HopfAlgebra_antipode_antipode
 
 p2m_open "Coalgebra HopfAlgebra P2MW.S_HopfAlgebra_antipode_antipode.HopfAlgebra"
@@ -70,3 +71,14 @@ theorem solution {R : Type*} [CommSemiring R]
     HopfAlgebra.antipode R (HopfAlgebra.antipode R a) = a := by
   simpa only [LinearMap.comp_apply, LinearMap.id_apply] using
     LinearMap.congr_fun (HopfAlgebra.antipode_comp_antipode' (R := R) (A := A)) a
+
+end S_HopfAlgebra_antipode_antipode
+end P2MW
+
+-- merged from Theorems/Thm_HopfAlgebra_antipode_antipode.lean
+section
+theorem HopfAlgebra.antipode_antipode {R : Type*} [CommSemiring R]
+    {A : Type*} [CommSemiring A] [HopfAlgebra R A] (a : A) :
+    HopfAlgebra.antipode R (HopfAlgebra.antipode R a) = a := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_antipode_antipode.solution
+
+end

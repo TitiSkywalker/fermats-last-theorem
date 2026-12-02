@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_RingHom_denseRange_of_isAlgClosed
+import P2M.Sol.S_RingHom_denseRange_of_isAlgClosed
 import P2M.Util
 namespace P2MW.S_RingHom_exists_mem_forall_mem_range_of_isOpen
 

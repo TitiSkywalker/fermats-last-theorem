@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_Ideal_height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_isReduced_subscheme_vanishingIdeal_and_le_ker
+import P2M.Sol.S_Ideal_height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType
+import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_isReduced_subscheme_vanishingIdeal_and_le_ker
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_exists_isIrreducible_topologicalKrullDim_le_add_of_apply_eq_of_isClosed_singleton
 
 set_option autoImplicit false
@@ -404,3 +405,26 @@ theorem solution
       topologicalKrullDim ↥X ≤
         topologicalKrullDim ↥Z + topologicalKrullDim ↥(closure (Set.range o)) :=
   AlgebraicGeometry.FibreDimensionC1.main fX fY o ho hy hx
+
+end S_AlgebraicGeometry_exists_isIrreducible_topologicalKrullDim_le_add_of_apply_eq_of_isClosed_singleton
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_exists_isIrreducible_topologicalKrullDim_le_add_of_apply_eq_of_isClosed_singleton.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicGeometry.exists_isIrreducible_topologicalKrullDim_le_add_of_apply_eq_of_isClosed_singleton
+    {k : Type u} [Field k] {X Y : Scheme.{u}}
+    (fX : X ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType fX] [IrreducibleSpace ↥X]
+    (fY : Y ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType fY]
+    (o : X ⟶ Y) (ho : o ≫ fY = fX) {y : ↥Y} (hy : IsClosed ({y} : Set ↥Y))
+    {x : ↥X} (hx : o x = y) :
+    ∃ Z : Set ↥X, x ∈ Z ∧ Z ⊆ o ⁻¹' {y} ∧ IsIrreducible Z ∧ IsClosed Z ∧
+      topologicalKrullDim ↥X ≤
+        topologicalKrullDim ↥Z + topologicalKrullDim ↥(closure (Set.range o)) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_exists_isIrreducible_topologicalKrullDim_le_add_of_apply_eq_of_isClosed_singleton.solution
+
+end

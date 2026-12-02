@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_Mathlib_Algebra_IsDirectLimit
 import Theorems.Thm_Algebra_exists_algEquiv_tensorProduct_map_eq_of_finitePresentation_of_isDirectLimit
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Smooth_exists_fg_subalgebra_of_smooth_pullback_snd
 
 set_option autoImplicit false
@@ -183,3 +184,26 @@ theorem solution
   show Smooth (pullback.snd (𝒰.f i ≫ f) gT)
   rw [hchart]
   exact key
+
+end S_AlgebraicGeometry_Smooth_exists_fg_subalgebra_of_smooth_pullback_snd
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Smooth_exists_fg_subalgebra_of_smooth_pullback_snd.lean
+section
+attribute [-instance] IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty
+attribute [-simp] IsDirectLimit.Module.linearEquiv_symm_apply IsDirectLimit.linearEquiv_symm_apply IsDirectLimit.lift_of IsDirectLimit.Module.linearEquiv_apply IsDirectLimit.Module.lift_of IsDirectLimit.Equiv_apply
+
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicGeometry.Smooth.exists_fg_subalgebra_of_smooth_pullback_snd
+    {A₀ : Type u} [CommRing A₀] {A : Type u} [CommRing A] [Algebra A₀ A]
+    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of A₀)) [QuasiCompact f] [LocallyOfFinitePresentation f]
+    [Smooth (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap A₀ A))))] (s : Finset A) :
+    ∃ (T : Subalgebra A₀ A), T.FG ∧ (↑s : Set A) ⊆ T ∧
+      Smooth (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap A₀ ↥T)))) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Smooth_exists_fg_subalgebra_of_smooth_pullback_snd.solution
+
+end

@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_IsIntegrallyClosed_of_isIntegrallyClosedIn_of_isLocalization
 
 namespace IsIntegrallyClosed p2m_export "IsIntegrallyClosed" "algebraMap_eq_of_integral" end IsIntegrallyClosed
@@ -30,3 +31,15 @@ theorem solution
     (L : Type*) [CommRing L] [IsDomain L] [Algebra C L] [IsLocalization M L]
     [IsIntegrallyClosedIn C L] [IsIntegrallyClosed L] : IsIntegrallyClosed C :=
   IsIntegrallyClosed.of_isIntegrallyClosedIn_of_isLocalization M hM L
+
+end S_IsIntegrallyClosed_of_isIntegrallyClosedIn_of_isLocalization
+end P2MW
+
+-- merged from Theorems/Thm_IsIntegrallyClosed_of_isIntegrallyClosedIn_of_isLocalization.lean
+section
+theorem IsIntegrallyClosed.of_isIntegrallyClosedIn_of_isLocalization
+    {C : Type*} [CommRing C] [IsDomain C] (M : Submonoid C) (hM : M ≤ nonZeroDivisors C)
+    (L : Type*) [CommRing L] [IsDomain L] [Algebra C L] [IsLocalization M L]
+    [IsIntegrallyClosedIn C L] [IsIntegrallyClosed L] : IsIntegrallyClosed C := by p2m_exact_reverting @_root_.P2MW.S_IsIntegrallyClosed_of_isIntegrallyClosedIn_of_isLocalization.solution
+
+end

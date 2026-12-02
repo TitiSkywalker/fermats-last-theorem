@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_MeasureTheory_exists_contDiff_hasCompactSupport_integral_normSq_sub_integral_mul_cexp_lt_of_memLp_two
 
 set_option autoImplicit false
@@ -133,3 +134,21 @@ theorem solution
       smul_eq_mul]
   rw [h4, abs_dil_inv]
   exact (mul_le_mul_of_nonneg_left h3 (by positivity)).trans_lt hδε
+
+end S_MeasureTheory_exists_contDiff_hasCompactSupport_integral_normSq_sub_integral_mul_cexp_lt_of_memLp_two
+end P2MW
+
+-- merged from Theorems/Thm_MeasureTheory_exists_contDiff_hasCompactSupport_integral_normSq_sub_integral_mul_cexp_lt_of_memLp_two.lean
+section
+set_option autoImplicit false
+
+open MeasureTheory
+open scoped ComplexConjugate ContDiff
+
+theorem MeasureTheory.exists_contDiff_hasCompactSupport_integral_normSq_sub_integral_mul_cexp_lt_of_memLp_two
+    (G : ℝ → ℂ) (_hG : MemLp G 2) (ε : ℝ) (_hε : 0 < ε) :
+    ∃ h : ℝ → ℂ, ContDiff ℝ ∞ h ∧ HasCompactSupport h ∧
+      MemLp (fun t : ℝ => ∫ x : ℝ, h x * Complex.exp ((t : ℂ) * Complex.I * (x : ℂ))) 2 ∧
+      ∫ t : ℝ, ‖G t - ∫ x : ℝ, h x * Complex.exp ((t : ℂ) * Complex.I * (x : ℂ))‖ ^ 2 < ε := by p2m_exact_reverting @_root_.P2MW.S_MeasureTheory_exists_contDiff_hasCompactSupport_integral_normSq_sub_integral_mul_cexp_lt_of_memLp_two.solution
+
+end

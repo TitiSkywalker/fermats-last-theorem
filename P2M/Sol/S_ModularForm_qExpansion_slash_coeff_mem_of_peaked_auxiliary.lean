@@ -1,13 +1,14 @@
 import Mathlib
-import Theorems.Thm_PowerSeries_coeff_mem_subring_of_coeff_mul_mem
-import Theorems.Thm_ModularForm_exists_levelOne_qExpansion_eq_map_int_constantCoeff_one
-import Theorems.Thm_UpperHalfPlane_qExpansion_coeff_sum_vAdd_eq_mul_coeff
-import Theorems.Thm_UpperHalfPlane_qExpansion_coeff_mul_width
-import Theorems.Thm_UpperHalfPlane_qExpansion_coeff_eq_zero_of_isBigO_exp_neg
-import Theorems.Thm_ModularForm_exists_levelOne_coe_eq_sum_slash
-import Theorems.Thm_CongruenceSubgroup_exists_finset_transversal_adapted_T_S
-import Theorems.Thm_ModularForm_levelOne_qExpansion_coeff_mem_of_coeff_le_mem
+import P2M.Sol.S_PowerSeries_coeff_mem_subring_of_coeff_mul_mem
+import P2M.Sol.S_ModularForm_exists_levelOne_qExpansion_eq_map_int_constantCoeff_one
+import P2M.Sol.S_UpperHalfPlane_qExpansion_coeff_sum_vAdd_eq_mul_coeff
+import P2M.Sol.S_UpperHalfPlane_qExpansion_coeff_mul_width
+import P2M.Sol.S_UpperHalfPlane_qExpansion_coeff_eq_zero_of_isBigO_exp_neg
+import P2M.Sol.S_ModularForm_exists_levelOne_coe_eq_sum_slash
+import P2M.Sol.S_CongruenceSubgroup_exists_finset_transversal_adapted_T_S
+import P2M.Sol.S_ModularForm_levelOne_qExpansion_coeff_mem_of_coeff_le_mem
 import P2M.Util
+
 namespace P2MW.S_ModularForm_qExpansion_slash_coeff_mem_of_peaked_auxiliary
 attribute [-simp] ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ
 
@@ -877,3 +878,39 @@ theorem solution
     push_cast
     nlinarith [hrδ]
 
+end S_ModularForm_qExpansion_slash_coeff_mem_of_peaked_auxiliary
+end P2MW
+
+-- merged from Theorems/Thm_ModularForm_qExpansion_slash_coeff_mem_of_peaked_auxiliary.lean
+section
+attribute [-simp] ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ
+
+set_option autoImplicit false
+open scoped MatrixGroups ModularForm in
+
+theorem ModularForm.qExpansion_slash_coeff_mem_of_peaked_auxiliary
+    (Γ : Subgroup SL(2, ℤ)) [Γ.FiniteIndex] (h : ℕ) (hh : 0 < h)
+    (hT : ModularGroup.T ^ h ∈ Γ) (hS : ModularGroup.S * ModularGroup.T * ModularGroup.S⁻¹ ∈ Γ)
+    (R : Subring ℂ) {k w : ℤ} (hkw : Even (k + w))
+    (G : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) k)
+    (hG : ∀ n : ℕ, (UpperHalfPlane.qExpansion (h : ℝ) (⇑G : UpperHalfPlane → ℂ)).coeff n ∈ R)
+    (Θ : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) w)
+    (hΘ : ∀ n : ℕ, (UpperHalfPlane.qExpansion (h : ℝ) (⇑Θ : UpperHalfPlane → ℂ)).coeff n ∈ R)
+    (m₀ : ℕ) (hm₀ : w < 12 * (m₀ : ℤ))
+    (hΘS₀ : ∀ n : ℕ, n < m₀ → (UpperHalfPlane.qExpansion 1
+      ((⇑Θ : UpperHalfPlane → ℂ) ∣[w] ((ModularGroup.S : SL(2, ℤ)) : GL (Fin 2) ℝ))).coeff n = 0)
+    (hΘS₁ : ∃ v ∈ R, v * (UpperHalfPlane.qExpansion 1
+      ((⇑Θ : UpperHalfPlane → ℂ) ∣[w] ((ModularGroup.S : SL(2, ℤ)) : GL (Fin 2) ℝ))).coeff m₀ = 1)
+    (hΘS : ∀ n : ℕ, (UpperHalfPlane.qExpansion 1
+      ((⇑Θ : UpperHalfPlane → ℂ) ∣[w] ((ModularGroup.S : SL(2, ℤ)) : GL (Fin 2) ℝ))).coeff n ∈ R)
+    (δ : ℝ) (hδ : 0 < δ)
+    (hdecay : ∀ β : SL(2, ℤ),
+      (∀ j : ℤ, β * ModularGroup.T ^ j ∉ Γ ∧ -(β * ModularGroup.T ^ j) ∉ Γ) →
+      (β * ModularGroup.S⁻¹ ∉ Γ ∧ -(β * ModularGroup.S⁻¹) ∉ Γ) →
+      ((⇑Θ : UpperHalfPlane → ℂ) ∣[w] (β : GL (Fin 2) ℝ)) =O[UpperHalfPlane.atImInfty]
+        fun τ : UpperHalfPlane => Real.exp (-(2 * Real.pi * ((m₀ : ℝ) + δ)) * τ.im))
+    (n : ℕ) :
+    (UpperHalfPlane.qExpansion 1
+      ((⇑G : UpperHalfPlane → ℂ) ∣[k] ((ModularGroup.S : SL(2, ℤ)) : GL (Fin 2) ℝ))).coeff n ∈ R := by p2m_exact_reverting @_root_.P2MW.S_ModularForm_qExpansion_slash_coeff_mem_of_peaked_auxiliary.solution
+
+end

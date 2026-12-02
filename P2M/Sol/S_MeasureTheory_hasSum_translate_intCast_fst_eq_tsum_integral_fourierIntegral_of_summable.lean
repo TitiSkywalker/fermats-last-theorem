@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_Real_tsum_comp_add_intCast_eq_tsum_integral_mul_cexp
+import P2M.Sol.S_Real_tsum_comp_add_intCast_eq_tsum_integral_mul_cexp
 import P2M.Util
 namespace P2MW.S_MeasureTheory_hasSum_translate_intCast_fst_eq_tsum_integral_fourierIntegral_of_summable
 

@@ -1,5 +1,8 @@
 import Mathlib
 import P2M.Util
+import Mathlib.NumberTheory.ArithmeticFunction.Moebius
+import Mathlib.Data.Nat.Totient
+
 namespace P2MW.S_FrobeniusDensity_sum_moebius_mul_eq_totient
 
 set_option autoImplicit false
@@ -27,3 +30,13 @@ end FltWs24.RationalClass
 theorem solution (n : ℕ) (hn : 0 < n) :
     ∑ f ∈ n.divisors, (ArithmeticFunction.moebius (n / f)) * (f : ℤ) = (Nat.totient n : ℤ) :=
   FltWs24.RationalClass.sum_moebius_mul_eq_totient n hn
+
+end S_FrobeniusDensity_sum_moebius_mul_eq_totient
+end P2MW
+
+-- merged from Theorems/Thm_FrobeniusDensity_sum_moebius_mul_eq_totient.lean
+section
+theorem FrobeniusDensity.sum_moebius_mul_eq_totient (n : ℕ) (hn : 0 < n) :
+    ∑ f ∈ n.divisors, (ArithmeticFunction.moebius (n / f)) * (f : ℤ) = (Nat.totient n : ℤ) := by p2m_exact_reverting @_root_.P2MW.S_FrobeniusDensity_sum_moebius_mul_eq_totient.solution
+
+end

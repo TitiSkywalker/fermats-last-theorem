@@ -1,5 +1,5 @@
 import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Theorems.Thm_Representation_exists_extend_forall_apply_mul_of_injective
+import P2M.Sol.S_Representation_exists_extend_forall_apply_mul_of_injective
 import P2M.Util
 namespace P2MW.S_AutomorphicForm_le_iSup_typeSubmodule_dual_of_invariant_pairing
 

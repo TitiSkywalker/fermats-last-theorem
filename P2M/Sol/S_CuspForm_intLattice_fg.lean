@@ -1,7 +1,7 @@
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_CuspForm_IntegralStructure
-import Theorems.Thm_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
-import Theorems.Thm_ModularForm_sturm_bound_Gamma0
+import P2M.Sol.S_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
+import P2M.Sol.S_ModularForm_sturm_bound_Gamma0
 import P2M.Util
 namespace P2MW.S_CuspForm_intLattice_fg
 

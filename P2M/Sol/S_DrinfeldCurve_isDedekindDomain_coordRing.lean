@@ -2,7 +2,7 @@ import Mathlib
 import Mathlib.RingTheory.DedekindDomain.Basic
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Definitions.Def_DrinfeldCurve_CoordRing
-import Theorems.Thm_Algebra_IsStandardSmoothOfRelativeDimension_isDedekindDomain
+import P2M.Sol.S_Algebra_IsStandardSmoothOfRelativeDimension_isDedekindDomain
 import P2M.Util
 namespace P2MW.S_DrinfeldCurve_isDedekindDomain_coordRing
 

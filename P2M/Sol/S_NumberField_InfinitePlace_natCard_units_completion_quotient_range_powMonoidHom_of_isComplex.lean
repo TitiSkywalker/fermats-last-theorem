@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_NumberField_InfinitePlace_natCard_units_completion_quotient_range_powMonoidHom_of_isComplex
 
 set_option autoImplicit false
@@ -31,3 +32,15 @@ theorem solution {K : Type*} [Field K]
     P2mS26ArchPowC.index_range_powMonoidHom_congr
       (Units.mapEquiv (NumberField.InfinitePlace.Completion.ringEquivComplexOfIsComplex hw).toMulEquiv) n,
     P2mS26ArchPowC.range_powMonoidHom_units_eq_top_of_isAlgClosed ℂ hn, Subgroup.index_top]
+
+end S_NumberField_InfinitePlace_natCard_units_completion_quotient_range_powMonoidHom_of_isComplex
+end P2MW
+
+-- merged from Theorems/Thm_NumberField_InfinitePlace_natCard_units_completion_quotient_range_powMonoidHom_of_isComplex.lean
+section
+set_option autoImplicit false
+theorem NumberField.InfinitePlace.natCard_units_completion_quotient_range_powMonoidHom_of_isComplex {K : Type*} [Field K]
+    (w : NumberField.InfinitePlace K) (hw : w.IsComplex) {n : ℕ} (hn : 0 < n) :
+    Nat.card ((w.Completion)ˣ ⧸ (powMonoidHom n : (w.Completion)ˣ →* (w.Completion)ˣ).range) = 1 := by p2m_exact_reverting @_root_.P2MW.S_NumberField_InfinitePlace_natCard_units_completion_quotient_range_powMonoidHom_of_isComplex.solution
+
+end

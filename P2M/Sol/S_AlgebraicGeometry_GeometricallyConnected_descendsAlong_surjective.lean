@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_GeometricallyConnected_descendsAlong_surjective
 
 set_option autoImplicit false
@@ -49,3 +50,17 @@ theorem solution :
     rw [← pullbackSymmetry_hom_comp_fst]
     exact (MorphismProperty.cancel_left_of_respectsIso @GeometricallyConnected _ _).mpr hfst
   exact AlgebraicGeometry.GeometricallyConnectedDescentAux.geometricallyConnected_of_pullback_snd g f
+
+end S_AlgebraicGeometry_GeometricallyConnected_descendsAlong_surjective
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_GeometricallyConnected_descendsAlong_surjective.lean
+section
+universe u
+
+open CategoryTheory MorphismProperty AlgebraicGeometry
+
+theorem AlgebraicGeometry.GeometricallyConnected.descendsAlong_surjective :
+    DescendsAlong (@GeometricallyConnected : MorphismProperty Scheme.{u}) @Surjective := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_GeometricallyConnected_descendsAlong_surjective.solution
+
+end

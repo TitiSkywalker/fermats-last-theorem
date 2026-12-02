@@ -1,9 +1,10 @@
 import Mathlib
 import Theorems.Thm_AdjoinRoot_exists_isLocalRing_etale_residueField_algEquiv_of_isAdicComplete
-import Theorems.Thm_IsRegularLocalRing_of_etale_of_isLocalRing_of_maximalIdeal_eq_span_pair
-import Theorems.Thm_IsRegularLocalRing_isDomain
-import Theorems.Thm_IsAdicComplete_exists_isPrimitiveRoot_of_residueField
+import P2M.Sol.S_IsRegularLocalRing_of_etale_of_isLocalRing_of_maximalIdeal_eq_span_pair
+import P2M.Sol.S_IsRegularLocalRing_isDomain
+import P2M.Sol.S_IsAdicComplete_exists_isPrimitiveRoot_of_residueField
 import P2M.Util
+
 namespace P2MW.S_IsRegularLocalRing_exists_etale_isLocalRing_isPrimitiveRoot_of_isUnit
 
 set_option autoImplicit false
@@ -138,3 +139,27 @@ theorem solution
       hroot.map_of_injective eres.symm.toRingEquiv.injective⟩
   obtain ⟨ζ, hζ⟩ := IsAdicComplete.exists_isPrimitiveRoot_of_residueField e he heR' hk
   exact ⟨AdjoinRoot g, inferInstance, hreg, hdom, inferInstance, hfin, hfree, hfaith, het, hcompl, ζ, hζ, hdim', hmax'⟩
+
+end
+end S_IsRegularLocalRing_exists_etale_isLocalRing_isPrimitiveRoot_of_isUnit
+end P2MW
+
+-- merged from Theorems/Thm_IsRegularLocalRing_exists_etale_isLocalRing_isPrimitiveRoot_of_isUnit.lean
+section
+set_option autoImplicit false
+
+open IsLocalRing Polynomial
+
+universe u
+
+theorem IsRegularLocalRing.exists_etale_isLocalRing_isPrimitiveRoot_of_isUnit
+    {R : Type u} [CommRing R] [IsRegularLocalRing R] [IsDomain R] [IsAdicComplete (maximalIdeal R) R]
+    (ϖ s : R) (hmax : maximalIdeal R = Ideal.span {ϖ, s}) (hdim : ringKrullDim R = 2)
+    (e : ℕ) (he : 0 < e) (heR : IsUnit (e : R)) :
+    ∃ (R' : Type u) (_ : CommRing R') (_ : IsRegularLocalRing R') (_ : IsDomain R') (_ : Algebra R R')
+      (_ : Module.Finite R R') (_ : Module.Free R R') (_ : FaithfulSMul R R') (_ : Algebra.Etale R R')
+      (_ : IsAdicComplete (maximalIdeal R') R') (ζ : R'),
+      IsPrimitiveRoot ζ e ∧ ringKrullDim R' = 2 ∧
+        maximalIdeal R' = Ideal.span {algebraMap R R' ϖ, algebraMap R R' s} := by p2m_exact_reverting @_root_.P2MW.S_IsRegularLocalRing_exists_etale_isLocalRing_isPrimitiveRoot_of_isUnit.solution
+
+end

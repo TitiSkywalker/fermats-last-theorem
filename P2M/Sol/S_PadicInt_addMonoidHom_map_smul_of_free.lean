@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_PadicInt_addMonoidHom_map_smul_of_free
 
 set_option autoImplicit false
@@ -71,3 +72,21 @@ theorem solution
   simp only [Finsupp.sum]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [smul_smul, key, key, smul_smul]
+
+end S_PadicInt_addMonoidHom_map_smul_of_free
+end P2MW
+
+-- merged from Theorems/Thm_PadicInt_addMonoidHom_map_smul_of_free.lean
+section
+set_option autoImplicit false
+
+universe u v
+
+theorem PadicInt.addMonoidHom_map_smul_of_free
+    (p : ℕ) [Fact p.Prime] {N : Type u} {M : Type v}
+    [AddCommGroup N] [Module ℤ_[p] N] [Module.Free ℤ_[p] N]
+    [AddCommGroup M] [Module ℤ_[p] M] [Module.Free ℤ_[p] M]
+    (f : N →+ M) (c : ℤ_[p]) (x : N) :
+    f (c • x) = c • f x := by p2m_exact_reverting @_root_.P2MW.S_PadicInt_addMonoidHom_map_smul_of_free.solution
+
+end

@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_Deformations_LocalSplitting
-import Theorems.Thm_Matrix_sub_smul_one_mul_sub_smul_one_eq_zero
+import P2M.Sol.S_Matrix_sub_smul_one_mul_sub_smul_one_eq_zero
 import P2M.Util
 namespace P2MW.S_TaylorWiles_isEigenIdempotent_smul_sub
 

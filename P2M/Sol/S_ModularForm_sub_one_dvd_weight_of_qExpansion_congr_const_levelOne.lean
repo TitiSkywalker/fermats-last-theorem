@@ -1,10 +1,12 @@
-import Theorems.Thm_EisensteinSeries_ramanujan_system_qExpansion_int
-import Theorems.Thm_ModularForm_exists_isWeightedHomogeneous_aeval_eq_map_qExpansion_levelOne
-import Theorems.Thm_MvPolynomial_squarefree_of_isWeightedHomogeneous_of_aeval_eq_one
-import Theorems.Thm_MvPolynomial_ker_aeval_eq_span_sub_one_of_squarefree_of_isWeightedHomogeneous
-import Theorems.Thm_ModularCurve_StarBank_eisInt_series
-import Theorems.Thm_ModularCurve_StarBank_eisInt_not_dvd_num
+import P2M.Sol.S_EisensteinSeries_ramanujan_system_qExpansion_int
+import P2M.Sol.S_ModularForm_exists_isWeightedHomogeneous_aeval_eq_map_qExpansion_levelOne
+import P2M.Sol.S_MvPolynomial_squarefree_of_isWeightedHomogeneous_of_aeval_eq_one
+import P2M.Sol.S_MvPolynomial_ker_aeval_eq_span_sub_one_of_squarefree_of_isWeightedHomogeneous
+import P2M.Sol.S_ModularCurve_StarBank_eisInt_series
+import P2M.Sol.S_ModularCurve_StarBank_eisInt_not_dvd_num
 import P2M.Util
+import Mathlib
+
 namespace P2MW.S_ModularForm_sub_one_dvd_weight_of_qExpansion_congr_const_levelOne
 attribute [-simp] ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ
 
@@ -253,3 +255,21 @@ theorem solution {ℓ : ℕ}
     (h0 : ¬ (ℓ : ℤ) ∣ PowerSeries.constantCoeff T) :
     ((ℓ - 1 : ℕ) : ℤ) ∣ k :=
   ModularForm.WeightCongruenceProof.main hℓ h5 f hT hdvd h0
+
+end S_ModularForm_sub_one_dvd_weight_of_qExpansion_congr_const_levelOne
+end P2MW
+
+-- merged from Theorems/Thm_ModularForm_sub_one_dvd_weight_of_qExpansion_congr_const_levelOne.lean
+section
+attribute [-simp] ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ
+
+open scoped MatrixGroups
+
+theorem ModularForm.sub_one_dvd_weight_of_qExpansion_congr_const_levelOne {ℓ : ℕ}
+    (hℓ : ℓ.Prime) (h5 : 5 ≤ ℓ) {k : ℤ} (f : ModularForm 𝒮ℒ k) {T : PowerSeries ℤ}
+    (hT : T.map (Int.castRingHom ℂ) = UpperHalfPlane.qExpansion 1 ⇑f)
+    (hdvd : ∀ n : ℕ, 1 ≤ n → (ℓ : ℤ) ∣ T.coeff n)
+    (h0 : ¬ (ℓ : ℤ) ∣ PowerSeries.constantCoeff T) :
+    ((ℓ - 1 : ℕ) : ℤ) ∣ k := by p2m_exact_reverting @_root_.P2MW.S_ModularForm_sub_one_dvd_weight_of_qExpansion_congr_const_levelOne.solution
+
+end

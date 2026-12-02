@@ -6,7 +6,7 @@ import Theorems.Thm_ModularCurve_jCoordinate_spec_modularFunctionFieldBar
 import Mathlib.NumberTheory.Height.NumberField
 import Mathlib.Algebra.Ring.Action.Submonoid
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
-import Theorems.Thm_Height_inv_finrank_mul_logHeight_inclusion
+import P2M.Sol.S_Height_inv_finrank_mul_logHeight_inclusion
 import Theorems.Thm_AlgebraicCurve_sum_absLogHeight_roots_le_coeff
 import Theorems.Thm_ModularCurve_JZero_exists_pointHt_le_absLogHeight_jCoord
 import P2M.Util

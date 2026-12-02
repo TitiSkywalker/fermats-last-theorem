@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_bijective_app_of_forall_isAffineOpen
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
@@ -34,3 +35,18 @@ theorem solution {X B : Scheme.{u}} (p : X ⟶ B)
      SheafGlueGC3.stalkFunctor_map_surjective_of_isBasis B.isBasis_affineOpens
         (fun V hV => (h V hV).2) x⟩)
   exact key
+
+end S_AlgebraicGeometry_bijective_app_of_forall_isAffineOpen
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_bijective_app_of_forall_isAffineOpen.lean
+section
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+
+universe u
+
+theorem AlgebraicGeometry.bijective_app_of_forall_isAffineOpen {X B : Scheme.{u}} (p : X ⟶ B)
+    (h : ∀ U : B.Opens, IsAffineOpen U → Function.Bijective (p.app U)) (U : B.Opens) :
+    Function.Bijective (p.app U) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_bijective_app_of_forall_isAffineOpen.solution
+
+end

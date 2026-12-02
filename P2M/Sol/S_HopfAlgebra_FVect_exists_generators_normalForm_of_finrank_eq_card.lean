@@ -29,8 +29,8 @@ import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.Algebra.DualNumber
 import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 import Mathlib.RingTheory.Ideal.GoingUp
-import Theorems.Thm_CyclicPowerRelations_presentation
-import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
+import P2M.Sol.S_CyclicPowerRelations_presentation
+import P2M.Sol.S_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
 import P2M.Util
 namespace P2MW.S_HopfAlgebra_FVect_exists_generators_normalForm_of_finrank_eq_card
 

@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_MvPolynomial_mem_ideal_iff_forall_map_mem_map_localizationAway
 
 set_option autoImplicit false
@@ -49,3 +50,20 @@ theorem solution
     rintro ⟨_, ⟨_, ⟨i, rfl⟩, rfl⟩⟩
     obtain ⟨n, hn⟩ := P3LocalMem.exists_pow_C_mul_mem (r i) I f (H i)
     exact ⟨n, by simpa [smul_eq_mul] using hn⟩
+
+end S_MvPolynomial_mem_ideal_iff_forall_map_mem_map_localizationAway
+end P2MW
+
+-- merged from Theorems/Thm_MvPolynomial_mem_ideal_iff_forall_map_mem_map_localizationAway.lean
+section
+set_option autoImplicit false
+open MvPolynomial
+
+theorem MvPolynomial.mem_ideal_iff_forall_map_mem_map_localizationAway
+    {σ : Type} (A : Type) [CommRing A] {ι : Type} (r : ι → A) (hr : Ideal.span (Set.range r) = ⊤)
+    (I : Ideal (MvPolynomial σ A)) (f : MvPolynomial σ A) :
+    f ∈ I ↔ ∀ i : ι,
+      MvPolynomial.map (algebraMap A (Localization.Away (r i))) f ∈
+        Ideal.map (MvPolynomial.map (algebraMap A (Localization.Away (r i)))) I := by p2m_exact_reverting @_root_.P2MW.S_MvPolynomial_mem_ideal_iff_forall_map_mem_map_localizationAway.solution
+
+end

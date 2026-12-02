@@ -5,10 +5,11 @@ import Definitions.Def_SemilocalAdicCompletion
 import Definitions.Def_AdicCompletionTensorRing
 import Definitions.Def_AdicCompletionLocalRing
 import Theorems.Thm_AdicCompletion_mem_nonZeroDivisors_algebraMap_of_mem_nonZeroDivisors_of_liesOver
-import Theorems.Thm_IsLocalRing_ringKrullDim_adicCompletion_maximalIdeal_eq
-import Theorems.Thm_IsRegularLocalRing_isDomain
-import Theorems.Thm_AdicCompletion_isNoetherianRing_of_isNoetherianRing
+import P2M.Sol.S_IsLocalRing_ringKrullDim_adicCompletion_maximalIdeal_eq
+import P2M.Sol.S_IsRegularLocalRing_isDomain
+import P2M.Sol.S_AdicCompletion_isNoetherianRing_of_isNoetherianRing
 import P2M.Util
+
 namespace P2MW.S_AdicCompletion_isField_localization_atPrime_of_not_isMaximal_of_isSeparable
 
 set_option autoImplicit false
@@ -365,3 +366,27 @@ theorem solution {O : Type} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O
     Ring.krullDimLE_iff.mpr (by rw [hdim𝔓]; exact le_rfl)
   haveI : IsArtinianRing (Localization.AtPrime 𝔓) := isArtinianRing_iff_krullDimLE_zero.mpr inferInstance
   exact IsArtinianRing.isField_of_isReduced_of_isLocalRing _
+
+end S_AdicCompletion_isField_localization_atPrime_of_not_isMaximal_of_isSeparable
+end P2MW
+
+-- merged from Theorems/Thm_AdicCompletion_isField_localization_atPrime_of_not_isMaximal_of_isSeparable.lean
+section
+attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
+attribute [-simp] AdicCompletion.tensorRingEquiv_tmul AdicCompletion.completionOfAlgHom_apply AdicCompletion.completionBaseChangeHom_of AdicCompletion.tensorRingHom_tmul
+
+set_option autoImplicit false
+
+open IsLocalRing
+open scoped AdicCompletion.GaloisAction
+
+theorem AdicCompletion.isField_localization_atPrime_of_not_isMaximal_of_isSeparable
+    {O : Type} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
+    {C : Type} [CommRing C] [IsDomain C] [Algebra O C] [Module.Finite O C] [FaithfulSMul O C]
+    (K L : Type) [Field K] [Field L] [Algebra O K] [IsFractionRing O K] [Algebra C L] [IsFractionRing C L]
+    [Algebra K L] [Algebra O L] [IsScalarTower O K L] [IsScalarTower O C L] [Algebra.IsSeparable K L]
+    (𝔫 : Ideal C) [𝔫.IsMaximal] [𝔫.LiesOver (maximalIdeal O)]
+    (𝔓 : Ideal (AdicCompletion 𝔫 C)) [𝔓.IsPrime] (h𝔓 : ¬ 𝔓.IsMaximal) :
+    IsField (Localization.AtPrime 𝔓) := by p2m_exact_reverting @_root_.P2MW.S_AdicCompletion_isField_localization_atPrime_of_not_isMaximal_of_isSeparable.solution
+
+end

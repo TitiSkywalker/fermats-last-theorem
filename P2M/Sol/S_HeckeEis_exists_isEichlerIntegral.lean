@@ -2,7 +2,7 @@ import Mathlib
 import Definitions.Def_HeckeEis_BinaryFormRep
 import Definitions.Def_Gamma0CoeffCohomology
 import Definitions.Def_HeckeEis_EichlerIntegral
-import Theorems.Thm_Complex_exists_hasDerivAt_of_starConvex
+import P2M.Sol.S_Complex_exists_hasDerivAt_of_starConvex
 import P2M.Util
 namespace P2MW.S_HeckeEis_exists_isEichlerIntegral
 

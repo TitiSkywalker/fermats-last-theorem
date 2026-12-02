@@ -1,5 +1,11 @@
 import Mathlib
 import P2M.Util
+import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
+import Mathlib.NumberTheory.ModularForms.QExpansion
+import Mathlib.NumberTheory.ModularForms.Discriminant
+import Mathlib.Geometry.Manifold.Notation
+import Mathlib.FieldTheory.IntermediateField.Basic
+
 namespace P2MW.S_WLight_isBoundedAtImInfty_iff_qExpansion_coeff_lt
 
 set_option autoImplicit false
@@ -258,3 +264,22 @@ theorem solution (N : ℕ) [NeZero N] {F : ℍ → ℂ} {M : ℕ}
   exact ⟨qExpansion_coeff_eq_zero_of_isBoundedAtImInfty hFhol hFper,
     isBoundedAtImInfty_of_coeff_lt (NeZero.ne N) (mdiff_mul_discPow hFhol M)
       (hFper.mul (periodic_discPow_comp_ofComplex M N)) hFbd'⟩
+
+end S_WLight_isBoundedAtImInfty_iff_qExpansion_coeff_lt
+end P2MW
+
+-- merged from Theorems/Thm_WLight_isBoundedAtImInfty_iff_qExpansion_coeff_lt.lean
+section
+set_option autoImplicit false
+open Complex Real UpperHalfPlane
+open scoped Manifold MatrixGroups ModularForm
+
+theorem WLight.isBoundedAtImInfty_iff_qExpansion_coeff_lt (N : ℕ) [NeZero N] {F : ℍ → ℂ} {M : ℕ}
+    (hFhol : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) F)
+    (hFper : Function.Periodic (F ∘ UpperHalfPlane.ofComplex) N)
+    (hFbd : IsBoundedAtImInfty (F * ModularForm.discriminant ^ M)) :
+    IsBoundedAtImInfty F ↔
+      ∀ n < N * M,
+        (UpperHalfPlane.qExpansion N (F * ModularForm.discriminant ^ M)).coeff n = 0 := by p2m_exact_reverting @_root_.P2MW.S_WLight_isBoundedAtImInfty_iff_qExpansion_coeff_lt.solution
+
+end

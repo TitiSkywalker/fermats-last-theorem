@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_SchemeFibreEndo
-import Theorems.Thm_AlgebraicGeometry_ker_fiberIota_stalkMap_eq_maximalIdeal_map
+import P2M.Sol.S_AlgebraicGeometry_ker_fiberIota_stalkMap_eq_maximalIdeal_map
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_flat_stalkQuotient_of_forall_flat_schemeFibreEndo
 attribute [-instance] kmfloorsGlue_int_three_isPrime kmfloorsGlue_int_bot_isPrime

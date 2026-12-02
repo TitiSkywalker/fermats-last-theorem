@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_EisensteinSeries_exists_modularForm_gamma_apply_eq_tsum_eisSummand
 
 set_option autoImplicit false
@@ -203,3 +204,23 @@ theorem solution
   refine ⟨fun v => GMF hk v, fun v τ => rfl, fun v γ => ?_⟩
   rw [coe_GMF, coe_GMF, ← ModularForm.SL_slash, G_slash_apply]
   rfl
+
+end S_EisensteinSeries_exists_modularForm_gamma_apply_eq_tsum_eisSummand
+end P2MW
+
+-- merged from Theorems/Thm_EisensteinSeries_exists_modularForm_gamma_apply_eq_tsum_eisSummand.lean
+section
+set_option autoImplicit false
+
+open scoped MatrixGroups ModularForm
+
+theorem EisensteinSeries.exists_modularForm_gamma_apply_eq_tsum_eisSummand
+    (N : ℕ) [NeZero N] (k : ℤ) (hk : 3 ≤ k) :
+    ∃ G : (Fin 2 → ZMod N) → ModularForm (CongruenceSubgroup.Gamma N : Subgroup (GL (Fin 2) ℝ)) k,
+      (∀ (v : Fin 2 → ZMod N) (τ : UpperHalfPlane),
+        G v τ = ∑' x : {x : Fin 2 → ℤ // ((↑) : ℤ → ZMod N) ∘ x = v}, EisensteinSeries.eisSummand k x.1 τ) ∧
+      (∀ (v : Fin 2 → ZMod N) (γ : SL(2, ℤ)),
+        ((⇑(G v) : UpperHalfPlane → ℂ) ∣[k] (γ : GL (Fin 2) ℝ)) =
+          ⇑(G (Matrix.vecMul v ((γ : Matrix (Fin 2) (Fin 2) ℤ).map (Int.cast : ℤ → ZMod N))))) := by p2m_exact_reverting @_root_.P2MW.S_EisensteinSeries_exists_modularForm_gamma_apply_eq_tsum_eisSummand.solution
+
+end

@@ -25,7 +25,7 @@ import Mathlib.Algebra.GroupWithZero.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Ring
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+import P2M.Sol.S_NumberField_AdeleRing_secondCountableTopology
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.Probability.ConditionalProbability

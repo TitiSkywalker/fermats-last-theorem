@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_Gamma0HeckeOperatorHom
 import Definitions.Def_IharaIota
-import Theorems.Thm_Int_exists_modEq_and_modEq_and_isCoprime
+import P2M.Sol.S_Int_exists_modEq_and_modEq_and_isCoprime
 import P2M.Util
 namespace P2MW.S_HeckeEis_exists_iota0_inv_mul_mem_heckeUpper
 

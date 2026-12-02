@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_HopfAlgebra_comul_antipode
 
 set_option autoImplicit false
@@ -121,3 +122,18 @@ theorem solution {R : Type*} [CommSemiring R]
             (Coalgebra.comul a)) := by
   have h := LinearMap.congr_fun (HopfAlgebra.comul_comp_antipode (R := R) (A := A)) a
   simpa only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap] using h
+
+end S_HopfAlgebra_comul_antipode
+end P2MW
+
+-- merged from Theorems/Thm_HopfAlgebra_comul_antipode.lean
+section
+open scoped TensorProduct in
+theorem HopfAlgebra.comul_antipode {R : Type*} [CommSemiring R]
+    {A : Type*} [Semiring A] [HopfAlgebra R A] (a : A) :
+    Coalgebra.comul (HopfAlgebra.antipode R a)
+      = TensorProduct.comm R A A
+          (TensorProduct.map (HopfAlgebra.antipode R) (HopfAlgebra.antipode R)
+            (Coalgebra.comul a)) := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_comul_antipode.solution
+
+end

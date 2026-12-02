@@ -1,6 +1,8 @@
 import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
 import Mathlib.NumberTheory.Bernoulli
 import P2M.Util
+import Definitions.Def_ModularCurve_X0
+
 namespace P2MW.S_ModularCurve_qExpansion_E6_eq_map_mk
 
 open UpperHalfPlane ModularForm Finset
@@ -32,3 +34,16 @@ theorem solution :
     push_cast
     rw [hB]
     norm_num
+
+end S_ModularCurve_qExpansion_E6_eq_map_mk
+end P2MW
+
+-- merged from Theorems/Thm_ModularCurve_qExpansion_E6_eq_map_mk.lean
+section
+open UpperHalfPlane ModularForm Finset
+theorem ModularCurve.qExpansion_E6_eq_map_mk :
+    UpperHalfPlane.qExpansion 1 ⇑ModularForm.E₆ =
+      PowerSeries.map (Int.castRingHom ℂ)
+        (PowerSeries.mk fun n => if n = 0 then 1 else -504 * ∑ d ∈ n.divisors, (d : ℤ) ^ 5) := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_qExpansion_E6_eq_map_mk.solution
+
+end

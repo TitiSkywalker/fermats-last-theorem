@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Ideal_exists_mem_forall_not_mem_of_forall_not_le
 
 set_option autoImplicit false
@@ -22,3 +23,17 @@ theorem solution
     rw [hS0] at hP; exact absurd hP (Finset.notMem_empty P)
   · obtain ⟨P, hP, hle⟩ := (Ideal.subset_union_prime P₀ P₀ (fun P hP _ _ => hS P hP)).mp hsub
     exact h P hP hle
+
+end S_Ideal_exists_mem_forall_not_mem_of_forall_not_le
+end P2MW
+
+-- merged from Theorems/Thm_Ideal_exists_mem_forall_not_mem_of_forall_not_le.lean
+section
+set_option autoImplicit false
+
+theorem Ideal.exists_mem_forall_not_mem_of_forall_not_le
+    {R : Type*} [CommRing R] (J : Ideal R) (S : Finset (Ideal R))
+    (hS : ∀ P ∈ S, P.IsPrime) (h : ∀ P ∈ S, ¬ J ≤ P) :
+    ∃ i ∈ J, ∀ P ∈ S, i ∉ P := by p2m_exact_reverting @_root_.P2MW.S_Ideal_exists_mem_forall_not_mem_of_forall_not_le.solution
+
+end

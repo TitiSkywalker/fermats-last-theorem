@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_ValuationSubring_ringHom_apply_eq_zero_iff_mem_maximalIdeal_of_charP
 set_option autoImplicit false
 
@@ -74,3 +75,17 @@ theorem solution
     (red : A →+* k) (c : A) :
     red c = 0 ↔ c ∈ IsLocalRing.maximalIdeal A := by
   rw [← HKer.ker_eq_maximalIdeal A q red, RingHom.mem_ker]
+
+end S_ValuationSubring_ringHom_apply_eq_zero_iff_mem_maximalIdeal_of_charP
+end P2MW
+
+-- merged from Theorems/Thm_ValuationSubring_ringHom_apply_eq_zero_iff_mem_maximalIdeal_of_charP.lean
+section
+set_option autoImplicit false
+
+theorem ValuationSubring.ringHom_apply_eq_zero_iff_mem_maximalIdeal_of_charP
+    (A : ValuationSubring (AlgebraicClosure ℚ)) {k : Type*} [Field k] (q : ℕ) [Fact q.Prime] [CharP k q]
+    (red : A →+* k) (c : A) :
+    red c = 0 ↔ c ∈ IsLocalRing.maximalIdeal A := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_ringHom_apply_eq_zero_iff_mem_maximalIdeal_of_charP.solution
+
+end

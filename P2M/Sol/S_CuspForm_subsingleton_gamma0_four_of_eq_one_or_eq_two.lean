@@ -4,6 +4,7 @@ import Mathlib.NumberTheory.ModularForms.Basic
 import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 import Mathlib.NumberTheory.ModularForms.QExpansion
 import P2M.Util
+
 namespace P2MW.S_CuspForm_subsingleton_gamma0_four_of_eq_one_or_eq_two
 
 set_option autoImplicit false
@@ -273,3 +274,15 @@ theorem solution (N' : ℕ) (hN' : N' = 1 ∨ N' = 2) :
   rcases hN' with rfl | rfl
   · exact RC2rCosets.arm_one
   · exact ⟨fun a b => by rw [RC2rCosets.f_eq_zero a, RC2rCosets.f_eq_zero b]⟩
+
+end S_CuspForm_subsingleton_gamma0_four_of_eq_one_or_eq_two
+end P2MW
+
+-- merged from Theorems/Thm_CuspForm_subsingleton_gamma0_four_of_eq_one_or_eq_two.lean
+section
+set_option autoImplicit false
+
+theorem CuspForm.subsingleton_gamma0_four_of_eq_one_or_eq_two (N' : ℕ) (hN' : N' = 1 ∨ N' = 2) :
+    Subsingleton (CuspForm (CongruenceSubgroup.Gamma0 N') (4 : ℤ)) := by p2m_exact_reverting @_root_.P2MW.S_CuspForm_subsingleton_gamma0_four_of_eq_one_or_eq_two.solution
+
+end

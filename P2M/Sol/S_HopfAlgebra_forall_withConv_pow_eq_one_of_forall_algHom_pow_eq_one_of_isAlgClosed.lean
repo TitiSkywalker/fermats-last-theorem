@@ -1,8 +1,9 @@
 import Mathlib
-import Theorems.Thm_HopfAlgebra_forall_withConv_pow_eq_one_iff_toConv_id_pow_eq_one
-import Theorems.Thm_HopfAlgebra_algebra_etale_of_module_finite_of_charZero
-import Theorems.Thm_Algebra_Etale_natCard_algHom_eq_finrank_of_isAlgClosed
+import P2M.Sol.S_HopfAlgebra_forall_withConv_pow_eq_one_iff_toConv_id_pow_eq_one
+import P2M.Sol.S_HopfAlgebra_algebra_etale_of_module_finite_of_charZero
+import P2M.Sol.S_Algebra_Etale_natCard_algHom_eq_finrank_of_isAlgClosed
 import P2M.Util
+
 namespace P2MW.S_HopfAlgebra_forall_withConv_pow_eq_one_of_forall_algHom_pow_eq_one_of_isAlgClosed
 
 set_option autoImplicit false
@@ -148,3 +149,19 @@ theorem solution
   apply hι
   exact congrArg (fun g : H →ₐ[R] L ⊗[R] H => g x) key
 
+end S_HopfAlgebra_forall_withConv_pow_eq_one_of_forall_algHom_pow_eq_one_of_isAlgClosed
+end P2MW
+
+-- merged from Theorems/Thm_HopfAlgebra_forall_withConv_pow_eq_one_of_forall_algHom_pow_eq_one_of_isAlgClosed.lean
+section
+set_option autoImplicit false
+
+theorem HopfAlgebra.forall_withConv_pow_eq_one_of_forall_algHom_pow_eq_one_of_isAlgClosed
+    (R : Type) [CommRing R] [IsDomain R] (H : Type) [CommRing H] [HopfAlgebra R H]
+    [Module.Finite R H] [Module.Flat R H]
+    (L : Type) [Field L] [IsAlgClosed L] [CharZero L] [Algebra R L]
+    (hRL : Function.Injective (algebraMap R L))
+    (m : ℕ) (hL : ∀ f : WithConv (H →ₐ[R] L), f ^ m = 1)
+    (T : Type) [CommRing T] [Algebra R T] (f : WithConv (H →ₐ[R] T)) : f ^ m = 1 := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_forall_withConv_pow_eq_one_of_forall_algHom_pow_eq_one_of_isAlgClosed.solution
+
+end

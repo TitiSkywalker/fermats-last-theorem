@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_IsLocalRing_map_ringEquiv_mem_maximalIdeal_pow_iff
 
 set_option autoImplicit false
@@ -25,3 +26,15 @@ theorem solution {R : Type*} [CommRing R] [IsLocalRing R]
   refine ⟨fun h => ?_, hmap σ⟩
   have h2 := hmap σ.symm h
   rwa [RingEquiv.symm_apply_apply] at h2
+
+end S_IsLocalRing_map_ringEquiv_mem_maximalIdeal_pow_iff
+end P2MW
+
+-- merged from Theorems/Thm_IsLocalRing_map_ringEquiv_mem_maximalIdeal_pow_iff.lean
+section
+set_option autoImplicit false
+open IsLocalRing
+theorem IsLocalRing.map_ringEquiv_mem_maximalIdeal_pow_iff {R : Type*} [CommRing R] [IsLocalRing R]
+    (σ : R ≃+* R) {k : ℕ} {x : R} : σ x ∈ maximalIdeal R ^ k ↔ x ∈ maximalIdeal R ^ k := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_map_ringEquiv_mem_maximalIdeal_pow_iff.solution
+
+end

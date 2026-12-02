@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Ideal_height_eq_one_of_isDiscreteValuationRing_localization_atPrime
 
 set_option autoImplicit false
@@ -14,3 +15,14 @@ theorem solution {R : Type*} [CommRing R] [IsDomain R] (p : Ideal R) [p.IsPrime]
     IsPrincipalIdealRing.ringKrullDim_eq_one (Localization.AtPrime p) hnf
   rw [IsLocalization.AtPrime.ringKrullDim_eq_height p (Localization.AtPrime p)] at hd1
   exact_mod_cast hd1
+
+end S_Ideal_height_eq_one_of_isDiscreteValuationRing_localization_atPrime
+end P2MW
+
+-- merged from Theorems/Thm_Ideal_height_eq_one_of_isDiscreteValuationRing_localization_atPrime.lean
+section
+theorem Ideal.height_eq_one_of_isDiscreteValuationRing_localization_atPrime
+    {R : Type*} [CommRing R] [IsDomain R] (p : Ideal R) [p.IsPrime]
+    (h : IsDiscreteValuationRing (Localization.AtPrime p)) : p.height = 1 := by p2m_exact_reverting @_root_.P2MW.S_Ideal_height_eq_one_of_isDiscreteValuationRing_localization_atPrime.solution
+
+end

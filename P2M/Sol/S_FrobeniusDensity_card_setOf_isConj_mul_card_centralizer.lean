@@ -1,5 +1,9 @@
 import Mathlib
 import P2M.Util
+import Mathlib.GroupTheory.GroupAction.ConjAct
+import Mathlib.GroupTheory.Subgroup.Centralizer
+import Mathlib.SetTheory.Cardinal.Finite
+
 namespace P2MW.S_FrobeniusDensity_card_setOf_isConj_mul_card_centralizer
 
 set_option autoImplicit false
@@ -36,3 +40,13 @@ end FltWs24.RationalClass
 theorem solution {G : Type*} [Group G] (σ : G) :
     Nat.card {τ : G | IsConj σ τ} * Nat.card (Subgroup.centralizer ({σ} : Set G)) = Nat.card G :=
   FltWs24.RationalClass.card_setOf_isConj_mul_card_centralizer σ
+
+end S_FrobeniusDensity_card_setOf_isConj_mul_card_centralizer
+end P2MW
+
+-- merged from Theorems/Thm_FrobeniusDensity_card_setOf_isConj_mul_card_centralizer.lean
+section
+theorem FrobeniusDensity.card_setOf_isConj_mul_card_centralizer {G : Type*} [Group G] (σ : G) :
+    Nat.card {τ : G | IsConj σ τ} * Nat.card (Subgroup.centralizer ({σ} : Set G)) = Nat.card G := by p2m_exact_reverting @_root_.P2MW.S_FrobeniusDensity_card_setOf_isConj_mul_card_centralizer.solution
+
+end

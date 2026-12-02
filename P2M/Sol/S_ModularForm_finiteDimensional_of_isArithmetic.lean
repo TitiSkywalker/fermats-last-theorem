@@ -1,8 +1,9 @@
 import Mathlib.NumberTheory.ModularForms.QExpansion
 import Mathlib.RingTheory.PowerSeries.Order
-import Theorems.Thm_Subgroup_IsArithmetic_exists_nat_mem_strictPeriods_conj
-import Theorems.Thm_ModularForm_eq_zero_of_lt_order_qExpansion_of_isArithmetic
+import P2M.Sol.S_Subgroup_IsArithmetic_exists_nat_mem_strictPeriods_conj
+import P2M.Sol.S_ModularForm_eq_zero_of_lt_order_qExpansion_of_isArithmetic
 import P2M.Util
+
 namespace P2MW.S_ModularForm_finiteDimensional_of_isArithmetic
 
 p2m_open "UpperHalfPlane ModularForm P2MW.S_ModularForm_finiteDimensional_of_isArithmetic.ModularForm SlashInvariantForm Matrix.SpecialLinearGroup ConjAct"
@@ -39,4 +40,15 @@ theorem solution (𝒢 : Subgroup (GL (Fin 2) ℝ)) [𝒢.IsArithmetic] [𝒢.Ha
   refine f.eq_zero_of_lt_order_qExpansion_of_isArithmetic hM hconj (lt_of_lt_of_le ?_
     (ModularForm.le_order_of_qExpansionCoeffs_eq_zero_W2D _ hM𝒢 hf))
   exact_mod_cast Nat.lt_succ_self _
+end
+
+end S_ModularForm_finiteDimensional_of_isArithmetic
+end P2MW
+
+-- merged from Theorems/Thm_ModularForm_finiteDimensional_of_isArithmetic.lean
+section
+open UpperHalfPlane
+open scoped MatrixGroups
+theorem ModularForm.finiteDimensional_of_isArithmetic (𝒢 : Subgroup (GL (Fin 2) ℝ)) [𝒢.IsArithmetic] [𝒢.HasDetOne] (k : ℤ) : FiniteDimensional ℂ (ModularForm 𝒢 k) := by p2m_exact_reverting @_root_.P2MW.S_ModularForm_finiteDimensional_of_isArithmetic.solution
+
 end

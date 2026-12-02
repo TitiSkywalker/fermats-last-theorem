@@ -1,7 +1,8 @@
 import Mathlib
 import Theorems.Thm_IsIntegrallyClosed_isDiscreteValuationRing_localization_of_mem_associatedPrimes
-import Theorems.Thm_Ideal_height_eq_one_of_isDiscreteValuationRing_localization_atPrime
+import P2M.Sol.S_Ideal_height_eq_one_of_isDiscreteValuationRing_localization_atPrime
 import P2M.Util
+
 namespace P2MW.S_IsIntegrallyClosed_height_eq_one_of_mem_associatedPrimes
 
 theorem solution
@@ -10,3 +11,15 @@ theorem solution
     (hP : P ∈ associatedPrimes B (B ⧸ Ideal.span {x})) : P.height = 1 :=
   Ideal.height_eq_one_of_isDiscreteValuationRing_localization_atPrime P
     (IsIntegrallyClosed.isDiscreteValuationRing_localization_of_mem_associatedPrimes hx P hP)
+
+end S_IsIntegrallyClosed_height_eq_one_of_mem_associatedPrimes
+end P2MW
+
+-- merged from Theorems/Thm_IsIntegrallyClosed_height_eq_one_of_mem_associatedPrimes.lean
+section
+theorem IsIntegrallyClosed.height_eq_one_of_mem_associatedPrimes
+    {B : Type*} [CommRing B] [IsDomain B] [IsNoetherianRing B] [IsIntegrallyClosed B]
+    {x : B} (hx : x ≠ 0) (P : Ideal B) [P.IsPrime]
+    (hP : P ∈ associatedPrimes B (B ⧸ Ideal.span {x})) : P.height = 1 := by p2m_exact_reverting @_root_.P2MW.S_IsIntegrallyClosed_height_eq_one_of_mem_associatedPrimes.solution
+
+end

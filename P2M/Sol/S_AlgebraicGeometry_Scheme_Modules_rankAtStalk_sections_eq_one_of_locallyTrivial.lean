@@ -1,7 +1,8 @@
 import Mathlib
 import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_locallyTrivial
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_finite_sections_of_locallyTrivial
+import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_finite_sections_of_locallyTrivial
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_rankAtStalk_sections_eq_one_of_locallyTrivial
 
 set_option autoImplicit false
@@ -247,3 +248,23 @@ theorem solution
     (U : X.affineOpens) (𝔭 : PrimeSpectrum Γ(X, U.1)) :
     Module.rankAtStalk (R := Γ(X, U.1)) Γ(M, U.1) 𝔭 = 1 :=
   AlgebraicGeometry.Scheme.Modules.SectRank.rankAtStalk_sections M htriv U 𝔭
+
+end S_AlgebraicGeometry_Scheme_Modules_rankAtStalk_sections_eq_one_of_locallyTrivial
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_Modules_rankAtStalk_sections_eq_one_of_locallyTrivial.lean
+section
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+set_option autoImplicit false
+
+theorem AlgebraicGeometry.Scheme.Modules.rankAtStalk_sections_eq_one_of_locallyTrivial
+    {X : Scheme.{u}} (M : X.Modules)
+    (htriv : ∀ x : X, ∃ (V : X.Opens), x ∈ V ∧
+      Nonempty ((Scheme.Modules.pullback V.ι).obj M ≅ SheafOfModules.unit V.toScheme.ringCatSheaf))
+    (U : X.affineOpens) (𝔭 : PrimeSpectrum Γ(X, U.1)) :
+    Module.rankAtStalk (R := Γ(X, U.1)) Γ(M, U.1) 𝔭 = 1 := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_Modules_rankAtStalk_sections_eq_one_of_locallyTrivial.solution
+
+end

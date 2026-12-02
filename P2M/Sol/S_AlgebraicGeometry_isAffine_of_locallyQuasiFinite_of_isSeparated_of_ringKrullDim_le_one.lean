@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_AlgebraicGeometry_isAffineOpen_of_dense_of_ringKrullDim_le_one
+import P2M.Sol.S_AlgebraicGeometry_isAffineOpen_of_dense_of_ringKrullDim_le_one
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_isAffine_of_locallyQuasiFinite_of_isSeparated_of_ringKrullDim_le_one
 

@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_IsArtinianRing_exists_ne_zero_mem_maximalIdeal_forall_mul_eq_zero
 
 set_option autoImplicit false
@@ -39,3 +40,16 @@ theorem solution
       exact Ideal.mul_mem_mul hx htm
     rw [hn] at this
     exact (Submodule.mem_bot B).mp this
+
+end S_IsArtinianRing_exists_ne_zero_mem_maximalIdeal_forall_mul_eq_zero
+end P2MW
+
+-- merged from Theorems/Thm_IsArtinianRing_exists_ne_zero_mem_maximalIdeal_forall_mul_eq_zero.lean
+section
+set_option autoImplicit false
+
+theorem IsArtinianRing.exists_ne_zero_mem_maximalIdeal_forall_mul_eq_zero
+    (B : Type) [CommRing B] [IsLocalRing B] [IsArtinianRing B] (h : IsLocalRing.maximalIdeal B ≠ ⊥) :
+    ∃ t : B, t ≠ 0 ∧ t ∈ IsLocalRing.maximalIdeal B ∧ ∀ m ∈ IsLocalRing.maximalIdeal B, m * t = 0 := by p2m_exact_reverting @_root_.P2MW.S_IsArtinianRing_exists_ne_zero_mem_maximalIdeal_forall_mul_eq_zero.solution
+
+end

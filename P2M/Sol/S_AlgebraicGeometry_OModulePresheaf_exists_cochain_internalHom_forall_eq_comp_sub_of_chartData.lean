@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_LinearMap_existsUnique_sub_eq_comp_comp_of_extension
+import P2M.Sol.S_LinearMap_existsUnique_sub_eq_comp_comp_of_extension
 import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
 import Definitions.Def_AlgebraicGeometry_OModulePresheafInternalHom
 import P2M.Util

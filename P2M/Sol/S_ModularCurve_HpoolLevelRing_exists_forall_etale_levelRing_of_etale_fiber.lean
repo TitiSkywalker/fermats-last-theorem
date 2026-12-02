@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_HpoolLevelRing
-import Theorems.Thm_Algebra_exists_etale_localizationAway_of_forall_isEtaleAt
+import P2M.Sol.S_Algebra_exists_etale_localizationAway_of_forall_isEtaleAt
 import P2M.Util
 namespace P2MW.S_ModularCurve_HpoolLevelRing_exists_forall_etale_levelRing_of_etale_fiber
 

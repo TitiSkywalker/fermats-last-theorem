@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Module_free_of_isRegular_of_span_eq_maximalIdeal
 
 set_option autoImplicit false
@@ -140,3 +141,18 @@ theorem solution
     (M : Type*) [AddCommGroup M] [Module A M] [Module.Finite A M] (hM : RingTheory.Sequence.IsRegular M rs) :
     Module.Free A M := by
   exact Module.FreeOfRegular.free_of_isWeaklyRegular_aux rs.length A rs rfl hspan M hM.toIsWeaklyRegular
+
+end S_Module_free_of_isRegular_of_span_eq_maximalIdeal
+end P2MW
+
+-- merged from Theorems/Thm_Module_free_of_isRegular_of_span_eq_maximalIdeal.lean
+section
+set_option autoImplicit false
+
+theorem Module.free_of_isRegular_of_span_eq_maximalIdeal
+    {A : Type*} [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
+    (rs : List A) (hA : RingTheory.Sequence.IsRegular A rs) (hspan : Ideal.ofList rs = IsLocalRing.maximalIdeal A)
+    (M : Type*) [AddCommGroup M] [Module A M] [Module.Finite A M] (hM : RingTheory.Sequence.IsRegular M rs) :
+    Module.Free A M := by p2m_exact_reverting @_root_.P2MW.S_Module_free_of_isRegular_of_span_eq_maximalIdeal.solution
+
+end

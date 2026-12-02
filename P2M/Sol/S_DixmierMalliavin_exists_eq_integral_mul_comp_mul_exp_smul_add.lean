@@ -3,7 +3,7 @@ import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Topology.Algebra.Support
-import Theorems.Thm_DixmierMalliavin_exists_contDiff_tendsto_integral_mul
+import P2M.Sol.S_DixmierMalliavin_exists_contDiff_tendsto_integral_mul
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.ContDiff.Comp

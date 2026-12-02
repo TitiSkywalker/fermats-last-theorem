@@ -1,7 +1,7 @@
 import Definitions.Def_NumberField_AdelicBox
 import Mathlib.NumberTheory.NumberField.Discriminant.Defs
 import Mathlib.NumberTheory.NumberField.Discriminant.Basic
-import Theorems.Thm_NumberField_AdelicFourier_exists_smul_eq_of_isAddHaarMeasure_adeleRing
+import P2M.Sol.S_NumberField_AdelicFourier_exists_smul_eq_of_isAddHaarMeasure_adeleRing
 import P2M.Util
 namespace P2MW.S_NumberField_AdelicBox_inv_measure_adelicBox_mul_integral_pureTensor_eq
 attribute [-instance] instCountableOfNumberField_definitions

@@ -9,7 +9,7 @@ import Mathlib.RingTheory.MvPolynomial.Homogeneous
 import Mathlib.RingTheory.Localization.Away.Basic
 import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Basic
 import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
-import Theorems.Thm_WeierstrassProjModel_exists_ringEquiv_zChartAwayDegreeZero
+import P2M.Sol.S_WeierstrassProjModel_exists_ringEquiv_zChartAwayDegreeZero
 import Theorems.Thm_WeierstrassProjModel_projModelStrCR_smooth_of_zChartBridge_of_yChartSmooth
 import P2M.Util
 namespace P2MW.S_WeierstrassProjModel_projModelStrCR_smooth

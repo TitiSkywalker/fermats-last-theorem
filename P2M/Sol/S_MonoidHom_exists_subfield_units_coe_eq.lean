@@ -1,6 +1,8 @@
 import Mathlib.Algebra.Field.Subfield.Basic
 import Mathlib.Algebra.Group.Units.Hom
 import P2M.Util
+import Mathlib
+
 namespace P2MW.S_MonoidHom_exists_subfield_units_coe_eq
 
 set_option autoImplicit false
@@ -20,3 +22,17 @@ theorem solution
   · intro β₁ β₂; ext; simp [u, Units.val_mul]
   · ext β; simp [u]
   · intro α₁ α₂; ext β; simp [u, Units.val_mul]
+
+end S_MonoidHom_exists_subfield_units_coe_eq
+end P2MW
+
+-- merged from Theorems/Thm_MonoidHom_exists_subfield_units_coe_eq.lean
+section
+set_option autoImplicit false
+
+theorem MonoidHom.exists_subfield_units_coe_eq
+    {G : Type*} [Group G] {L : Type*} [Field L] (K : Subfield L)
+    (F : G →* G →* Lˣ) (hF : ∀ α β : G, ((F α β : Lˣ) : L) ∈ K) :
+    ∃ F' : G →* G →* (↥K)ˣ, ∀ α β : G, (((F' α β : (↥K)ˣ) : ↥K) : L) = F α β := by p2m_exact_reverting @_root_.P2MW.S_MonoidHom_exists_subfield_units_coe_eq.solution
+
+end

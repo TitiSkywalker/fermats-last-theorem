@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_GroupCohomology_Selmer
-import Theorems.Thm_LinearMap_exact_dualMap_of_exact
+import P2M.Sol.S_LinearMap_exact_dualMap_of_exact
 import P2M.Util
 namespace P2MW.S_Rep_exists_dualTwist_shortExact
 

@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_AlgebraicCurve_exists_lift_normalForm_structureConstants_of_smallExtension
+import P2M.Sol.S_AlgebraicCurve_exists_lift_normalForm_structureConstants_of_smallExtension
 import P2M.Util
 namespace P2MW.S_AlgebraicCurve_exists_wittVector_lift_of_normalFormOrder
 

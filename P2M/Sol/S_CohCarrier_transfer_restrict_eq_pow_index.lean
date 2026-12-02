@@ -1,5 +1,6 @@
 import Mathlib.GroupTheory.Transfer
 import P2M.Util
+
 namespace P2MW.S_CohCarrier_transfer_restrict_eq_pow_index
 
 open Subgroup Subgroup.leftTransversals
@@ -26,3 +27,15 @@ theorem solution {G : Type*} [Group G] (K : Subgroup G) [K.FiniteIndex]
   rw [hreindex, mul_comm ((φ g) ^ _) _, ← mul_assoc, inv_mul_cancel, one_mul,
     Subgroup.index_eq_card, Nat.card_eq_fintype_card, ← Finset.card_univ]
 
+end S_CohCarrier_transfer_restrict_eq_pow_index
+end P2MW
+
+-- merged from Theorems/Thm_CohCarrier_transfer_restrict_eq_pow_index.lean
+section
+set_option autoImplicit false
+
+theorem CohCarrier.transfer_restrict_eq_pow_index {G : Type*} [Group G] (K : Subgroup G) [K.FiniteIndex] {C : Type*} [CommGroup C]
+    (φ : G →* C) :
+    MonoidHom.transfer (φ.domRestrict K) = φ ^ K.index := by p2m_exact_reverting @_root_.P2MW.S_CohCarrier_transfer_restrict_eq_pow_index.solution
+
+end

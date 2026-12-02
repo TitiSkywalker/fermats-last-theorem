@@ -3,7 +3,7 @@ import Definitions.Def_CuspForm_AtkinLehnerOperator
 import Definitions.Def_ModularForm_HeckeOperatorForms
 import Definitions.Def_CuspForm_LevelLoweringTrace
 import Theorems.Thm_CuspForm_atkinLehnerLin_atkinLehnerLin
-import Theorems.Thm_ModularForm_S2_Gamma0_one_eq_zero
+import P2M.Sol.S_ModularForm_S2_Gamma0_one_eq_zero
 import P2M.Util
 namespace P2MW.S_CuspForm_heckeULin_eq_neg_atkinLehnerLin_of_prime_level
 

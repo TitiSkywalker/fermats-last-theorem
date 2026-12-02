@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_HopfOrder_finrank_eq_finrank
 
 open scoped TensorProduct
@@ -42,3 +43,19 @@ theorem solution
     exact Submodule.span_le_restrictScalars R K (Set.range v) hxR
   let bK : Module.Basis (Module.Free.ChooseBasisIndex R ↥S) K A := Module.Basis.mk hvK hsp
   rw [Module.finrank_eq_card_chooseBasisIndex, Module.finrank_eq_card_basis bK]
+
+end S_HopfOrder_finrank_eq_finrank
+end P2MW
+
+-- merged from Theorems/Thm_HopfOrder_finrank_eq_finrank.lean
+section
+open scoped TensorProduct
+theorem HopfOrder.finrank_eq_finrank
+    {R : Type*} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R]
+    {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
+    {A : Type*} [CommRing A] [HopfAlgebra K A] [Algebra R A] [IsScalarTower R K A]
+    (S : Subalgebra R A)
+    (hfin : Module.Finite R ↥S) (hspan : Submodule.span K (S : Set A) = ⊤) :
+    Module.finrank R ↥S = Module.finrank K A := by p2m_exact_reverting @_root_.P2MW.S_HopfOrder_finrank_eq_finrank.solution
+
+end

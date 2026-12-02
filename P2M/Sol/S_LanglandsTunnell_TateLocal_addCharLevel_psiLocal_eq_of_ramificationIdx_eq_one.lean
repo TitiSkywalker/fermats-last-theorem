@@ -1,4 +1,4 @@
-import Definitions.Def_DedekindDomain_IntegralClosure
+import Definitions.Def_Mathlib_RingTheory_Localization_BaseChange
 import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
 import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_eq_count_differentIdeal
 import P2M.Util

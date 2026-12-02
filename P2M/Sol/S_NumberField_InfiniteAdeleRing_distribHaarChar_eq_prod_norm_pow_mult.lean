@@ -3,6 +3,7 @@ import Definitions.Def_NumberField_AdelicBox
 import Mathlib.MeasureTheory.Measure.Haar.DistribChar
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_NumberField_InfiniteAdeleRing_distribHaarChar_eq_prod_norm_pow_mult
 
 set_option Elab.async false
@@ -416,3 +417,22 @@ theorem solution
     (a : (InfiniteAdeleRing K)ˣ) :
     (distribHaarChar (InfiniteAdeleRing K) a : ℝ) = ∏ w : InfinitePlace K, ‖(a : InfiniteAdeleRing K) w‖ ^ w.mult := by
   exact ArchModS44.distribHaarChar_infiniteAdeleRing a
+
+end S_NumberField_InfiniteAdeleRing_distribHaarChar_eq_prod_norm_pow_mult
+end P2MW
+
+-- merged from Theorems/Thm_NumberField_InfiniteAdeleRing_distribHaarChar_eq_prod_norm_pow_mult.lean
+section
+attribute [-instance] NumberField.AdelicHaar.locallyCompactSpace_adeleRing NumberField.AdelicHaar.finite_residueField_adicCompletionIntegers NumberField.AdelicHaar.locallyCompactSpace_gl_adeleRing NumberField.AdelicHaar.locallyCompactSpace_finiteAdeleRing NumberField.AdelicHaar.compactSpace_adicCompletionIntegers NumberField.AdelicHaar.t2Space_finiteAdeleRing NumberField.AdelicHaar.t2Space_matrix_adeleRing NumberField.AdelicHaar.t2Space_adeleRing NumberField.AdelicHaar.fact_isOpen_adicCompletionIntegers NumberField.AdelicHaar.t2Space_gl_adeleRing NumberField.AdelicHaar.locallyCompactSpace_matrix_adeleRing NumberField.AdelicHaar.t2Space_infiniteAdeleRing NumberField.AdelicHaar.properSpace_adicCompletion
+
+set_option autoImplicit false
+
+open MeasureTheory NumberField
+
+theorem NumberField.InfiniteAdeleRing.distribHaarChar_eq_prod_norm_pow_mult
+    (K : Type) [Field K] [NumberField K]
+    [MeasurableSpace (InfiniteAdeleRing K)] [BorelSpace (InfiniteAdeleRing K)]
+    (a : (InfiniteAdeleRing K)ˣ) :
+    (distribHaarChar (InfiniteAdeleRing K) a : ℝ) = ∏ w : InfinitePlace K, ‖(a : InfiniteAdeleRing K) w‖ ^ w.mult := by p2m_exact_reverting @_root_.P2MW.S_NumberField_InfiniteAdeleRing_distribHaarChar_eq_prod_norm_pow_mult.solution
+
+end

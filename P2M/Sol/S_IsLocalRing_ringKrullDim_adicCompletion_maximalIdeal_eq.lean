@@ -1,8 +1,9 @@
 import Mathlib
-import Theorems.Thm_AdicCompletion_isNoetherianRing_of_isNoetherianRing
-import Theorems.Thm_IsLocalRing_exists_isLocalRing_adicCompletion_isAdicComplete_map_maximalIdeal_eq
-import Theorems.Thm_IsLocalRing_faithfullyFlat_adicCompletion_maximalIdeal
+import P2M.Sol.S_AdicCompletion_isNoetherianRing_of_isNoetherianRing
+import P2M.Sol.S_IsLocalRing_exists_isLocalRing_adicCompletion_isAdicComplete_map_maximalIdeal_eq
+import P2M.Sol.S_IsLocalRing_faithfullyFlat_adicCompletion_maximalIdeal
 import P2M.Util
+
 namespace P2MW.S_IsLocalRing_ringKrullDim_adicCompletion_maximalIdeal_eq
 
 set_option autoImplicit false
@@ -59,3 +60,16 @@ theorem solution
     obtain ⟨L, hL, -, -⟩ := Ideal.exists_ltSeries_of_hasGoingDown l Q.asIdeal
     rw [← hL]
     exact Order.LTSeries.length_le_krullDim L
+
+end S_IsLocalRing_ringKrullDim_adicCompletion_maximalIdeal_eq
+end P2MW
+
+-- merged from Theorems/Thm_IsLocalRing_ringKrullDim_adicCompletion_maximalIdeal_eq.lean
+section
+set_option autoImplicit false
+
+theorem IsLocalRing.ringKrullDim_adicCompletion_maximalIdeal_eq
+    (R : Type*) [CommRing R] [IsNoetherianRing R] [IsLocalRing R] :
+    ringKrullDim (AdicCompletion (IsLocalRing.maximalIdeal R) R) = ringKrullDim R := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_ringKrullDim_adicCompletion_maximalIdeal_eq.solution
+
+end

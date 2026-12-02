@@ -11,9 +11,10 @@ import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
 import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import Mathlib.RingTheory.Localization.FractionRing
 import Mathlib.RingTheory.TensorProduct.Nontrivial
-import Theorems.Thm_IsLocalRing_exists_fin_points_dvr_iInf_ker_eq_bot
-import Theorems.Thm_IsLocalRing_of_isDomain_of_module_finite_of_isAdicComplete
+import P2M.Sol.S_IsLocalRing_exists_fin_points_dvr_iInf_ker_eq_bot
+import P2M.Sol.S_IsLocalRing_of_isDomain_of_module_finite_of_isAdicComplete
 import P2M.Util
+
 namespace P2MW.S_IntegralClosure_exists_extend_ringHom_dvr_finite
 
 set_option autoImplicit false
@@ -253,3 +254,27 @@ theorem solution
   exact ⟨A j, iA1 j, iA2 j, iA3 j, iA4 j, iA5 j, iA6 j, iA7 j, iA8 j, iA9 j, hp'',
     DichR2.algebraMap_injective_of_isLocalHom, (χ j).toRingHom.comp ψ,
     fun x => by rw [RingHom.comp_apply, hψ]; exact (χ j).commutes _⟩
+
+end S_IntegralClosure_exists_extend_ringHom_dvr_finite
+end P2MW
+
+-- merged from Theorems/Thm_IntegralClosure_exists_extend_ringHom_dvr_finite.lean
+section
+set_option autoImplicit false
+
+theorem IntegralClosure.exists_extend_ringHom_dvr_finite
+    {𝒪' : Type} [CommRing 𝒪'] [IsDomain 𝒪'] [IsDiscreteValuationRing 𝒪']
+    [IsAdicComplete (IsLocalRing.maximalIdeal 𝒪') 𝒪'] [Finite (IsLocalRing.ResidueField 𝒪')]
+    [CharZero 𝒪'] {p : ℕ} (hp𝒪' : (p : 𝒪') ∈ IsLocalRing.maximalIdeal 𝒪')
+    (R : Subalgebra ℤ (integralClosure ℤ ℂ)) (s : Finset (integralClosure ℤ ℂ))
+    (φ : R →+* 𝒪') :
+    ∃ (𝒪'' : Type) (_ : CommRing 𝒪'') (_ : IsDomain 𝒪'') (_ : IsDiscreteValuationRing 𝒪'')
+      (_ : IsAdicComplete (IsLocalRing.maximalIdeal 𝒪'') 𝒪'')
+      (_ : Finite (IsLocalRing.ResidueField 𝒪'')) (_ : CharZero 𝒪'')
+      (_ : Algebra 𝒪' 𝒪'') (_ : Module.Finite 𝒪' 𝒪'') (_ : IsLocalHom (algebraMap 𝒪' 𝒪'')),
+      (p : 𝒪'') ∈ IsLocalRing.maximalIdeal 𝒪'' ∧
+      Function.Injective (algebraMap 𝒪' 𝒪'') ∧
+      ∃ φ' : ↥(R ⊔ Algebra.adjoin ℤ (↑s : Set (integralClosure ℤ ℂ))) →+* 𝒪'',
+        ∀ x : R, φ' (Subalgebra.inclusion le_sup_left x) = algebraMap 𝒪' 𝒪'' (φ x) := by p2m_exact_reverting @_root_.P2MW.S_IntegralClosure_exists_extend_ringHom_dvr_finite.solution
+
+end

@@ -6,8 +6,8 @@ import Definitions.Def_EllipticCurve_RubinSilverbergFamily
 import Theorems.Thm_RubinSilverberg_kleinVHom_atomsU
 import Theorems.Thm_RubinSilverberg_kleinHHom_atomsU
 import Theorems.Thm_RubinSilverberg_kleinTHom_atomsU
-import Theorems.Thm_RubinSilverberg_icoU_datumG
-import Theorems.Thm_RubinSilverberg_icoU_datumGam
+import P2M.Sol.S_RubinSilverberg_icoU_datumG
+import P2M.Sol.S_RubinSilverberg_icoU_datumGam
 import P2M.Util
 namespace P2MW.S_RubinSilverberg_isIcoSymmetry_icoU
 

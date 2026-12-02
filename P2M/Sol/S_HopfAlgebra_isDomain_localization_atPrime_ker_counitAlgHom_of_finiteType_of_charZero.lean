@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_HopfAlgebra_mul_not_mem_ker_counitAlgHom_pow_succ_of_lift_basis_charZero
-import Theorems.Thm_HopfAlgebra_exists_fin_lift_basis_ker_counitAlgHom_sq_of_finiteType
+import P2M.Sol.S_HopfAlgebra_mul_not_mem_ker_counitAlgHom_pow_succ_of_lift_basis_charZero
+import P2M.Sol.S_HopfAlgebra_exists_fin_lift_basis_ker_counitAlgHom_sq_of_finiteType
 import P2M.Util
+
 namespace P2MW.S_HopfAlgebra_isDomain_localization_atPrime_ker_counitAlgHom_of_finiteType_of_charZero
 
 open Bialgebra
@@ -107,5 +108,19 @@ theorem solution
     exact hgr ham₀' ham₀'' hbn₀' hbn₀'' (hab_all _)
   haveI : NoZeroDivisors S := ⟨fun {a b} => hNZD a b⟩
   exact { }
+
+end
+
+end S_HopfAlgebra_isDomain_localization_atPrime_ker_counitAlgHom_of_finiteType_of_charZero
+end P2MW
+
+-- merged from Theorems/Thm_HopfAlgebra_isDomain_localization_atPrime_ker_counitAlgHom_of_finiteType_of_charZero.lean
+section
+theorem HopfAlgebra.isDomain_localization_atPrime_ker_counitAlgHom_of_finiteType_of_charZero
+    (K : Type*) [Field K] [CharZero K]
+    (A : Type*) [CommRing A] [HopfAlgebra K A] [Algebra.FiniteType K A] :
+    haveI : (RingHom.ker (Bialgebra.counitAlgHom K A).toRingHom).IsPrime :=
+      RingHom.ker_isPrime (Bialgebra.counitAlgHom K A).toRingHom
+    IsDomain (Localization.AtPrime (RingHom.ker (Bialgebra.counitAlgHom K A).toRingHom)) := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_isDomain_localization_atPrime_ker_counitAlgHom_of_finiteType_of_charZero.solution
 
 end

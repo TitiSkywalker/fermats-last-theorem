@@ -13,12 +13,18 @@ import Mathlib.RingTheory.MvPowerSeries.Inverse
 import Mathlib.RingTheory.AdicCompletion.Noetherian
 import Mathlib.RingTheory.Ideal.Quotient.Noetherian
 import Mathlib.Data.ZMod.Basic
-import Theorems.Thm_MonoidAlgebra_isLocalRing_of_isPGroup
-import Theorems.Thm_MvPowerSeries_exists_algHom_apply_X_eq
-import Theorems.Thm_MvPowerSeries_algHom_ext_of_apply_X_mem
-import Theorems.Thm_IsLocalRing_isAdicComplete_of_module_finite
-import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
+import P2M.Sol.S_MonoidAlgebra_isLocalRing_of_isPGroup
+import P2M.Sol.S_MvPowerSeries_exists_algHom_apply_X_eq
+import P2M.Sol.S_MvPowerSeries_algHom_ext_of_apply_X_mem
+import P2M.Sol.S_IsLocalRing_isAdicComplete_of_module_finite
+import P2M.Sol.S_MvPowerSeries_isNoetherianRing_of_finite
 import P2M.Util
+import Mathlib.RingTheory.MvPowerSeries.Basic
+import Mathlib.RingTheory.AdicCompletion.Basic
+import Mathlib.RingTheory.Noetherian.Basic
+import Mathlib.Algebra.Polynomial.Basic
+import Mathlib.RingTheory.Ideal.Quotient.Operations
+
 namespace P2MW.S_MonoidAlgebra_exists_mvPowerSeries_algHom_surjective_ker_eq
 
 set_option autoImplicit false
@@ -290,3 +296,13 @@ theorem solution
         ((1 + MvPowerSeries.X i) ^ (p ^ k i) - 1 : MvPowerSeries (Fin r) 𝒪)) ∧
       ∀ f, Bialgebra.counitAlgHom 𝒪 _ (θ f) = MvPowerSeries.constantCoeff f :=
   M4cP4R2P.main k hp
+
+end S_MonoidAlgebra_exists_mvPowerSeries_algHom_surjective_ker_eq
+end P2MW
+
+-- merged from Theorems/Thm_MonoidAlgebra_exists_mvPowerSeries_algHom_surjective_ker_eq.lean
+section
+universe u v
+theorem MonoidAlgebra.exists_mvPowerSeries_algHom_surjective_ker_eq {𝒪 : Type u} [CommRing 𝒪] [IsLocalRing 𝒪] [IsNoetherianRing 𝒪] [IsAdicComplete (IsLocalRing.maximalIdeal 𝒪) 𝒪] {p : ℕ} [Fact p.Prime] (hp : (p : 𝒪) ∈ IsLocalRing.maximalIdeal 𝒪) {r : ℕ} (k : Fin r → ℕ) : ∃ θ : MvPowerSeries (Fin r) 𝒪 →ₐ[𝒪] MonoidAlgebra 𝒪 (Π i : Fin r, Multiplicative (ZMod (p ^ k i))), (∀ i, θ (MvPowerSeries.X i) = MonoidAlgebra.of 𝒪 _ (Pi.mulSingle i (Multiplicative.ofAdd 1)) - 1) ∧ Function.Surjective θ ∧ RingHom.ker θ = Ideal.span (Set.range fun i : Fin r => ((1 + MvPowerSeries.X i) ^ (p ^ k i) - 1 : MvPowerSeries (Fin r) 𝒪)) ∧ ∀ f, Bialgebra.counitAlgHom 𝒪 _ (θ f) = MvPowerSeries.constantCoeff f := by p2m_exact_reverting @_root_.P2MW.S_MonoidAlgebra_exists_mvPowerSeries_algHom_surjective_ker_eq.solution
+
+end

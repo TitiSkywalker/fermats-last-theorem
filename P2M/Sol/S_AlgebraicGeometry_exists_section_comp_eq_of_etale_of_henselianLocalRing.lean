@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_HenselianLocalRing_exists_algHom_lift_of_etale
+import P2M.Sol.S_HenselianLocalRing_exists_algHom_lift_of_etale
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_exists_section_comp_eq_of_etale_of_henselianLocalRing
 
 set_option autoImplicit false
@@ -85,3 +86,22 @@ theorem solution {R : Type u} [CommRing R] [HenselianLocalRing R] {X : Scheme.{u
     ∃ s : Spec (CommRingCat.of R) ⟶ X, s ≫ f = 𝟙 _ ∧
       Spec.map (CommRingCat.ofHom (IsLocalRing.residue R)) ≫ s = e :=
   F2Proof.general f e he
+
+end S_AlgebraicGeometry_exists_section_comp_eq_of_etale_of_henselianLocalRing
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_exists_section_comp_eq_of_etale_of_henselianLocalRing.lean
+section
+open CategoryTheory
+
+universe u
+
+theorem AlgebraicGeometry.exists_section_comp_eq_of_etale_of_henselianLocalRing
+    {R : Type u} [CommRing R] [HenselianLocalRing R] {X : Scheme.{u}}
+    (f : X ⟶ Spec (CommRingCat.of R)) [AlgebraicGeometry.Etale f]
+    (e : Spec (CommRingCat.of (IsLocalRing.ResidueField R)) ⟶ X)
+    (he : e ≫ f = Spec.map (CommRingCat.ofHom (IsLocalRing.residue R))) :
+    ∃ s : Spec (CommRingCat.of R) ⟶ X, s ≫ f = 𝟙 _ ∧
+      Spec.map (CommRingCat.ofHom (IsLocalRing.residue R)) ≫ s = e := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_exists_section_comp_eq_of_etale_of_henselianLocalRing.solution
+
+end

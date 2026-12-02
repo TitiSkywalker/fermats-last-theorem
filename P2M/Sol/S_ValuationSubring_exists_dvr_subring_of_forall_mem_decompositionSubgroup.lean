@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_ValuationSubring_exists_mem_decompositionSubgroup_restrictNormal_eq
-import Theorems.Thm_ValuationSubring_irreducible_natCast_comap_of_forall_smul_eq
+import P2M.Sol.S_ValuationSubring_exists_mem_decompositionSubgroup_restrictNormal_eq
+import P2M.Sol.S_ValuationSubring_irreducible_natCast_comap_of_forall_smul_eq
 import P2M.Util
+
 namespace P2MW.S_ValuationSubring_exists_dvr_subring_of_forall_mem_decompositionSubgroup
 
 open scoped Pointwise
@@ -436,3 +437,24 @@ theorem solution
             gcongr; exact (A.valuation_le_one_iff _).mpr hinv
         _ < 1 := by rwa [mul_one]
     simp at h1
+
+end S_ValuationSubring_exists_dvr_subring_of_forall_mem_decompositionSubgroup
+end P2MW
+
+-- merged from Theorems/Thm_ValuationSubring_exists_dvr_subring_of_forall_mem_decompositionSubgroup.lean
+section
+open scoped Pointwise
+
+theorem ValuationSubring.exists_dvr_subring_of_forall_mem_decompositionSubgroup
+    (ℓ : ℕ) [Fact ℓ.Prime] (A : ValuationSubring (AlgebraicClosure ℚ))
+    (hA : ((ℓ : ℕ) : AlgebraicClosure ℚ) ∈ A.nonunits)
+    (S : Finset (AlgebraicClosure ℚ))
+    (hS : ∀ x ∈ S, x ∈ A ∧ ∀ σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ,
+      σ ∈ A.decompositionSubgroup ℚ → σ x = x) :
+    ∃ O : Subring (AlgebraicClosure ℚ),
+      (↑S : Set (AlgebraicClosure ℚ)) ⊆ O ∧ (O : Set (AlgebraicClosure ℚ)) ⊆ A ∧
+      (∀ q : ℚ, q.den.Coprime ℓ → algebraMap ℚ (AlgebraicClosure ℚ) q ∈ O) ∧
+      IsDiscreteValuationRing O ∧ Irreducible ((ℓ : ℕ) : O) ∧
+      ∀ x : O, A.valuation (x : AlgebraicClosure ℚ) < 1 → ¬ IsUnit x := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_exists_dvr_subring_of_forall_mem_decompositionSubgroup.solution
+
+end

@@ -1,9 +1,10 @@
 import Mathlib
-import Theorems.Thm_HopfAlgebra_comul_finitePartIdempotent_mul
-import Theorems.Thm_HopfAlgebra_counit_finitePartIdempotent
-import Theorems.Thm_HopfAlgebra_antipode_finitePartIdempotent
-import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_of_hopfIdeal_of_commRing
+import P2M.Sol.S_HopfAlgebra_comul_finitePartIdempotent_mul
+import P2M.Sol.S_HopfAlgebra_counit_finitePartIdempotent
+import P2M.Sol.S_HopfAlgebra_antipode_finitePartIdempotent
+import P2M.Sol.S_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_of_hopfIdeal_of_commRing
 import P2M.Util
+
 namespace P2MW.S_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_span_one_sub_of_finitePartIdempotent
 set_option autoImplicit false
 set_option maxHeartbeats 800000
@@ -96,3 +97,26 @@ theorem solution
     rw [RingHom.mem_ker]
     change φ (h * (1 - e)) = 0
     rw [map_mul, map_sub, map_one, hφ, sub_self, mul_zero]
+
+end S_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_span_one_sub_of_finitePartIdempotent
+end P2MW
+
+-- merged from Theorems/Thm_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_span_one_sub_of_finitePartIdempotent.lean
+section
+set_option autoImplicit false
+
+theorem HopfAlgebra.exists_hopfAlgebra_bialgHom_surjective_ker_eq_span_one_sub_of_finitePartIdempotent
+    (R : Type) [CommRing R] [IsLocalRing R]
+    (H : Type) [CommRing H] [HopfAlgebra R H]
+    (e : H) (he : IsIdempotentElem e) (hfin : Module.Finite R (Localization.Away e))
+    (hgen : Ideal.map (algebraMap R (Localization.Away (1 - e))) (IsLocalRing.maximalIdeal R) = ⊤) :
+    ∃ (Hf : Type) (_ : CommRing Hf) (_ : HopfAlgebra R Hf) (πf : H →ₐc[R] Hf),
+      Function.Surjective πf ∧
+      RingHom.ker (πf : H →ₐ[R] Hf) = Ideal.span {1 - e} ∧
+      (Coalgebra.IsCocomm R H → Coalgebra.IsCocomm R Hf) ∧
+      Module.Finite R Hf ∧
+      (Module.Flat R H → Module.Flat R Hf) ∧
+      (∀ (T : Type) [CommRing T] [Algebra R T] (φ : H →ₐ[R] T), φ e = 1 →
+        ∃! φ' : Hf →ₐ[R] T, φ'.comp (πf : H →ₐ[R] Hf) = φ) := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_span_one_sub_of_finitePartIdempotent.solution
+
+end

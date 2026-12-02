@@ -1,5 +1,7 @@
 import Mathlib
 import P2M.Util
+import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
+
 namespace P2MW.S_AlgebraicGeometry_exists_idealSheafData_comap_eq_bot_iff_of_isClosedImmersion_of_isFinite_of_flat
 
 set_option autoImplicit false
@@ -438,3 +440,25 @@ theorem solution
   rw [KMKeyLemmaSol.comap_eq_bot_iff_forall_le_ker, KMKeyLemmaSol.ker_comap_eq_bot_iff_forall_le_ker]
   exact ⟨fun hJ V => KMKeyLemmaSol.forall_le_ker_fst i g h hJ V,
     fun hZ U => KMKeyLemmaSol.contentAt_le_ker i g h hZ U⟩
+
+end S_AlgebraicGeometry_exists_idealSheafData_comap_eq_bot_iff_of_isClosedImmersion_of_isFinite_of_flat
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_exists_idealSheafData_comap_eq_bot_iff_of_isClosedImmersion_of_isFinite_of_flat.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NeronModelInfra WeierstrassProjModel
+  WeierstrassCurve.DrinfeldGlobal
+
+attribute [local instance] MvPolynomial.gradedAlgebra
+
+theorem AlgebraicGeometry.exists_idealSheafData_comap_eq_bot_iff_of_isClosedImmersion_of_isFinite_of_flat
+    {Z D T : Scheme.{u}} (i : Z ⟶ D) [IsClosedImmersion i] (g : D ⟶ T) [IsFinite g] [Flat g]
+    [LocallyOfFinitePresentation g] :
+    ∃ J : T.IdealSheafData, ∀ {T' : Scheme.{u}} (h : T' ⟶ T),
+      J.comap h = ⊥ ↔ i.ker.comap (pullback.fst g h) = ⊥ := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_exists_idealSheafData_comap_eq_bot_iff_of_isClosedImmersion_of_isFinite_of_flat.solution
+
+end

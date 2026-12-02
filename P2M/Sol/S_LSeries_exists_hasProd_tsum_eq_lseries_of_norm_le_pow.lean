@@ -3,6 +3,7 @@ import Mathlib.NumberTheory.EulerProduct.Basic
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Data.Nat.Factorization.Induction
 import P2M.Util
+
 namespace P2MW.S_LSeries_exists_hasProd_tsum_eq_lseries_of_norm_le_pow
 
 set_option autoImplicit false
@@ -179,3 +180,26 @@ theorem solution
       exact tsum_term_N_pow hN hinj hE0 s i
     rw [h3] at h2
     exact h2
+
+end
+end S_LSeries_exists_hasProd_tsum_eq_lseries_of_norm_le_pow
+end P2MW
+
+-- merged from Theorems/Thm_LSeries_exists_hasProd_tsum_eq_lseries_of_norm_le_pow.lean
+section
+set_option autoImplicit false
+
+open scoped ComplexOrder
+
+theorem LSeries.exists_hasProd_tsum_eq_lseries_of_norm_le_pow
+    {ι : Type*} (N : ι → ℕ) (hN : ∀ i : ι, (N i).Prime) (hinj : Function.Injective N)
+    (E : ι → ℕ → ℂ) (hE0 : ∀ i : ι, E i 0 = 1) (A : ℝ)
+    (hEA : ∀ (i : ι) (k : ℕ), ‖E i k‖ ≤ (((N i : ℝ) ^ k) ^ A)) :
+    ∃ c : ℕ → ℂ,
+      (∀ (i : ι) (k : ℕ), c (N i ^ k) = E i k) ∧
+      ((∀ (i : ι) (k : ℕ), 0 ≤ E i k) → 0 ≤ c) ∧
+      LSeries.abscissaOfAbsConv c ≤ ((A + 1 : ℝ) : EReal) ∧
+      ∀ s : ℂ, A + 1 < s.re →
+        HasProd (fun i : ι => ∑' k : ℕ, E i k * (((N i : ℕ) : ℂ) ^ (-s)) ^ k) (LSeries c s) := by p2m_exact_reverting @_root_.P2MW.S_LSeries_exists_hasProd_tsum_eq_lseries_of_norm_le_pow.solution
+
+end

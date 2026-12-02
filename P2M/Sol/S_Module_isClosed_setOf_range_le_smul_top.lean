@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Module_isClosed_setOf_range_le_smul_top
 
 set_option autoImplicit false
@@ -31,3 +32,17 @@ theorem solution
     refine Submodule.sum_mem _ fun q _ => ?_
     refine Submodule.smul_mem_smul ?_ Submodule.mem_top
     exact hx ⟨(Finsupp.lapply q).comp sec, p, rfl⟩
+
+end S_Module_isClosed_setOf_range_le_smul_top
+end P2MW
+
+-- merged from Theorems/Thm_Module_isClosed_setOf_range_le_smul_top.lean
+section
+set_option autoImplicit false
+
+theorem Module.isClosed_setOf_range_le_smul_top
+    {R : Type*} [CommRing R] {P Q : Type*} [AddCommGroup P] [Module R P] [AddCommGroup Q] [Module R Q]
+    [Module.Finite R Q] [Module.Projective R Q] (f : P →ₗ[R] Q) :
+    IsClosed {x : PrimeSpectrum R | LinearMap.range f ≤ x.asIdeal • (⊤ : Submodule R Q)} := by p2m_exact_reverting @_root_.P2MW.S_Module_isClosed_setOf_range_le_smul_top.solution
+
+end

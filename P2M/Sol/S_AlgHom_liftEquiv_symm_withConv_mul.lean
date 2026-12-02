@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgHom_liftEquiv_symm_withConv_mul
 set_option maxHeartbeats 8000000
 set_option synthInstance.maxHeartbeats 1600000
@@ -43,3 +44,20 @@ theorem solution
     rfl
   | add x y hx hy =>
     rw [TensorProduct.tmul_add, map_add, map_add, map_add, map_add, map_add, hx, hy]
+
+end S_AlgHom_liftEquiv_symm_withConv_mul
+end P2MW
+
+-- merged from Theorems/Thm_AlgHom_liftEquiv_symm_withConv_mul.lean
+section
+open TensorProduct in
+theorem AlgHom.liftEquiv_symm_withConv_mul
+    (R : Type*) [CommRing R] (S : Type*) [CommRing S] [Algebra R S]
+    (A : Type*) [CommRing A] [Bialgebra R A]
+    (B : Type*) [CommRing B] [Algebra R B] [Algebra S B] [IsScalarTower R S B]
+    (f g : WithConv (S ⊗[R] A →ₐ[S] B)) :
+    WithConv.toConv ((AlgHom.liftEquiv R S A B).symm (f * g).ofConv)
+    = WithConv.toConv ((AlgHom.liftEquiv R S A B).symm f.ofConv)
+      * WithConv.toConv ((AlgHom.liftEquiv R S A B).symm g.ofConv) := by p2m_exact_reverting @_root_.P2MW.S_AlgHom_liftEquiv_symm_withConv_mul.solution
+
+end

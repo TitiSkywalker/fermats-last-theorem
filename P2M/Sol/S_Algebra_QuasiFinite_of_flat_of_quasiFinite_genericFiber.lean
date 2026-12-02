@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_Ideal_eq_of_le_of_mem_of_mem_minimalPrimes_iff_notMem
+import P2M.Sol.S_Ideal_eq_of_le_of_mem_of_mem_minimalPrimes_iff_notMem
 import P2M.Util
 namespace P2MW.S_Algebra_QuasiFinite_of_flat_of_quasiFinite_genericFiber
 

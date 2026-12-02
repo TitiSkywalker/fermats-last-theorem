@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_KaehlerDifferential_D_ne_zero_of_forall_pow_ne
+import P2M.Sol.S_KaehlerDifferential_D_ne_zero_of_forall_pow_ne
 import P2M.Util
 namespace P2MW.S_Algebra_FormallySmooth_linearIndepOn_pow_of_linearIndepOn_id
 

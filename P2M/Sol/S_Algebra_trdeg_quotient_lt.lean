@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Algebra_trdeg_quotient_lt
 
 universe u v
@@ -82,3 +83,16 @@ theorem solution {K : Type u} {R : Type v} [Field K] [CommRing R] [IsDomain R] [
   rw [hm] at h ⊢
   norm_cast at h ⊢
   omega
+
+end S_Algebra_trdeg_quotient_lt
+end P2MW
+
+-- merged from Theorems/Thm_Algebra_trdeg_quotient_lt.lean
+section
+universe u v
+
+theorem Algebra.trdeg_quotient_lt {K : Type u} {R : Type v} [Field K] [CommRing R] [IsDomain R]
+    [Algebra K R] [Algebra.FiniteType K R] (I : Ideal R) (hI : I ≠ ⊥) (hI' : I ≠ ⊤) :
+    Algebra.trdeg K (R ⧸ I) < Algebra.trdeg K R := by p2m_exact_reverting @_root_.P2MW.S_Algebra_trdeg_quotient_lt.solution
+
+end

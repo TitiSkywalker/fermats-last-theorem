@@ -1,5 +1,7 @@
 import Mathlib
 import P2M.Util
+import Definitions.Def_ModularForm_HeckeOperator
+
 namespace P2MW.S_CuspForm_eq_zero_of_forall_vadd_inv_pow_eq
 
 open CongruenceSubgroup ModularForm UpperHalfPlane
@@ -74,3 +76,18 @@ theorem solution
     ext m; rw [hcoeff m, map_zero]
   have hf : (⇑y : ℍ → ℂ) = 0 := (qExpansion_eq_zero_iff one_pos hper hmd hbd).1 hq0
   exact DFunLike.ext y 0 (fun τ => by simpa using congrFun hf τ)
+
+end S_CuspForm_eq_zero_of_forall_vadd_inv_pow_eq
+end P2MW
+
+-- merged from Theorems/Thm_CuspForm_eq_zero_of_forall_vadd_inv_pow_eq.lean
+section
+open CongruenceSubgroup ModularForm
+open scoped ModularForm UpperHalfPlane MatrixGroups
+theorem CuspForm.eq_zero_of_forall_vadd_inv_pow_eq
+    {R q' : ℕ} [NeZero R] (hq' : 1 < q') (k : ℤ)
+    (y : CuspForm ((Gamma0 R : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) k)
+    (h : ∀ (j : ℕ) (τ : ℍ), y ((((q' : ℝ) ^ j)⁻¹) +ᵥ τ) = y τ) :
+    y = 0 := by p2m_exact_reverting @_root_.P2MW.S_CuspForm_eq_zero_of_forall_vadd_inv_pow_eq.solution
+
+end

@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_UpperHalfPlane_periodic_comp_smul_of_conj_T_pow_mem
 
 open scoped UpperHalfPlane MatrixGroups
@@ -24,3 +25,17 @@ theorem solution {Γ : Subgroup SL(2, ℤ)} {F : ℍ → ℂ}
   · have hw' : (w + h).im ≤ 0 := by simpa using hw
     simp only [UpperHalfPlane.ofComplex_apply_of_im_nonpos hw',
       UpperHalfPlane.ofComplex_apply_of_im_nonpos (not_lt.mp hw)]
+
+end S_UpperHalfPlane_periodic_comp_smul_of_conj_T_pow_mem
+end P2MW
+
+-- merged from Theorems/Thm_UpperHalfPlane_periodic_comp_smul_of_conj_T_pow_mem.lean
+section
+open scoped UpperHalfPlane MatrixGroups
+
+theorem UpperHalfPlane.periodic_comp_smul_of_conj_T_pow_mem {Γ : Subgroup SL(2, ℤ)} {F : ℍ → ℂ}
+    (hF : ∀ γ ∈ Γ, ∀ τ : ℍ, F (γ • τ) = F τ) {σ : SL(2, ℤ)} {h : ℕ}
+    (hσ : σ * ModularGroup.T ^ h * σ⁻¹ ∈ Γ) :
+    Function.Periodic (fun z : ℂ => F (σ • UpperHalfPlane.ofComplex z)) h := by p2m_exact_reverting @_root_.P2MW.S_UpperHalfPlane_periodic_comp_smul_of_conj_T_pow_mem.solution
+
+end

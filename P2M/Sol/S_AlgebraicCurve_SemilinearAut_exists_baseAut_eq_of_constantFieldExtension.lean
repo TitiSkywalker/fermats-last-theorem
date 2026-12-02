@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Theorems.Thm_AlgebraicCurve_linearIndependent_of_constantFieldExtension
+import P2M.Sol.S_AlgebraicCurve_linearIndependent_of_constantFieldExtension
 import P2M.Util
 namespace P2MW.S_AlgebraicCurve_SemilinearAut_exists_baseAut_eq_of_constantFieldExtension
 

@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_SplitTorusMu
-import Theorems.Thm_Algebra_exists_faithfullyFlat_finitePresentation_forall_pow_eq
+import P2M.Sol.S_Algebra_exists_faithfullyFlat_finitePresentation_forall_pow_eq
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_SplitTorus_exists_flat_surjective_pow_eq_comp
 

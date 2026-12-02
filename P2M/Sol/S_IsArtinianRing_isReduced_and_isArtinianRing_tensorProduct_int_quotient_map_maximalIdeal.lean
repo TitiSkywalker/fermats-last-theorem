@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_IsArtinianRing_isReduced_and_isArtinianRing_tensorProduct_int_quotient_map_maximalIdeal
 
 set_option autoImplicit false
@@ -131,3 +132,22 @@ theorem solution
     (algebraMap O _) (Ideal.algebraMap_residueField_surjective _) (Ideal.ker_algebraMap_residueField _)
     (AlgebraicClosure (Ideal.span {((ℓ : ℕ) : O)}).ResidueField) (algebraMap _ _)
     ((C ⊗[ℤ] O) ⧸ (Ideal.map (algebraMap C (C ⊗[ℤ] O)) (maximalIdeal C))) (Ideal.Quotient.mk (Ideal.map (algebraMap C (C ⊗[ℤ] O)) (maximalIdeal C))) Ideal.Quotient.mk_surjective Ideal.mk_ker
+
+end S_IsArtinianRing_isReduced_and_isArtinianRing_tensorProduct_int_quotient_map_maximalIdeal
+end P2MW
+
+-- merged from Theorems/Thm_IsArtinianRing_isReduced_and_isArtinianRing_tensorProduct_int_quotient_map_maximalIdeal.lean
+section
+set_option autoImplicit false
+
+open IsLocalRing TensorProduct
+
+theorem IsArtinianRing.isReduced_and_isArtinianRing_tensorProduct_int_quotient_map_maximalIdeal
+    (ℓ : ℕ) [Fact ℓ.Prime]
+    (C : Type) [CommRing C] [IsLocalRing C] [IsArtinianRing C] [Finite (ResidueField C)] [CharP (ResidueField C) ℓ]
+    (O : Type) [CommRing O] (hℓ : (Ideal.span {((ℓ : ℕ) : O)}).IsMaximal) :
+    IsReduced ((C ⊗[ℤ] O) ⧸ Ideal.map (algebraMap C (C ⊗[ℤ] O)) (maximalIdeal C)) ∧
+      IsArtinianRing ((C ⊗[ℤ] O) ⧸ Ideal.map (algebraMap C (C ⊗[ℤ] O)) (maximalIdeal C)) ∧
+      Nontrivial ((C ⊗[ℤ] O) ⧸ Ideal.map (algebraMap C (C ⊗[ℤ] O)) (maximalIdeal C)) := by p2m_exact_reverting @_root_.P2MW.S_IsArtinianRing_isReduced_and_isArtinianRing_tensorProduct_int_quotient_map_maximalIdeal.solution
+
+end

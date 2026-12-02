@@ -9,7 +9,7 @@ import Mathlib.RingTheory.Etale.Field
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Definitions.Def_ModularCurve_QExpansionDiff
 import Theorems.Thm_AlgebraicCurve_traceDiff_apply
-import Theorems.Thm_Algebra_trace_inv_mul_derivation_eq_inv_norm_mul_derivation_norm
+import P2M.Sol.S_Algebra_trace_inv_mul_derivation_eq_inv_norm_mul_derivation_norm
 import P2M.Util
 namespace P2MW.S_AlgebraicCurve_traceDiff_inv_smul_D_eq_inv_norm_smul_D_norm
 

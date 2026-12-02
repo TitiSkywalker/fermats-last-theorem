@@ -3,7 +3,7 @@ import Definitions.Def_ModularForm_HeckeOperator
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_ModularForm_HeckeOperatorForms
 import Theorems.Thm_ModularFormClass_qCoeff_heckeT
-import Theorems.Thm_Matrix_exists_specialLinearGroup_mul_upperTriangular
+import P2M.Sol.S_Matrix_exists_specialLinearGroup_mul_upperTriangular
 import P2M.Util
 namespace P2MW.S_ModularForm_exists_cuspForm_coeffHeckeT_eq_of_modEq_one
 

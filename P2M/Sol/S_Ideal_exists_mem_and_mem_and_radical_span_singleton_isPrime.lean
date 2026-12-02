@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_IntermediateField_mem_adjoin_sum_mul_of_isSeparable_of_algebraicIndependent
-import Theorems.Thm_Ideal_exists_ne_zero_and_forall_isMaximal_radical_map_isPrime
+import P2M.Sol.S_IntermediateField_mem_adjoin_sum_mul_of_isSeparable_of_algebraicIndependent
+import P2M.Sol.S_Ideal_exists_ne_zero_and_forall_isMaximal_radical_map_isPrime
 import P2M.Util
+
 namespace P2MW.S_Ideal_exists_mem_and_mem_and_radical_span_singleton_isPrime
 
 set_option autoImplicit false
@@ -845,3 +846,20 @@ theorem solution
     (m₀ m₁ : Ideal A) [m₀.IsMaximal] [m₁.IsMaximal] (hne : m₀ ≠ m₁) :
     ∃ f : A, f ∈ m₀ ∧ f ∈ m₁ ∧ f ≠ 0 ∧ (Ideal.span {f}).radical.IsPrime :=
   P2mIrredHyp.irredHyp k hA m₀ m₁ hne
+
+end S_Ideal_exists_mem_and_mem_and_radical_span_singleton_isPrime
+end P2MW
+
+-- merged from Theorems/Thm_Ideal_exists_mem_and_mem_and_radical_span_singleton_isPrime.lean
+section
+set_option autoImplicit false
+
+universe u v
+
+theorem Ideal.exists_mem_and_mem_and_radical_span_singleton_isPrime
+    (k : Type u) [Field k] [IsAlgClosed k] {A : Type v} [CommRing A] [IsDomain A] [Algebra k A]
+    [Algebra.FiniteType k A] (hA : 2 ≤ ringKrullDim A)
+    (m₀ m₁ : Ideal A) [m₀.IsMaximal] [m₁.IsMaximal] (hne : m₀ ≠ m₁) :
+    ∃ f : A, f ∈ m₀ ∧ f ∈ m₁ ∧ f ≠ 0 ∧ (Ideal.span {f}).radical.IsPrime := by p2m_exact_reverting @_root_.P2MW.S_Ideal_exists_mem_and_mem_and_radical_span_singleton_isPrime.solution
+
+end

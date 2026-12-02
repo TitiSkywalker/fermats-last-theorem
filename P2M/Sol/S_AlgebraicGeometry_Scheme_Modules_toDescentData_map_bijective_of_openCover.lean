@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_toDescentData_map_bijective_of_openCover
 
 set_option autoImplicit false
@@ -661,3 +662,20 @@ theorem solution
     Function.Bijective
       ((((Scheme.Modules.pseudofunctor.{u}).comp Bicategory.Adj.forget₁).toDescentData g).map : (L₁ ⟶ L₂) → _) :=
   AlgebraicGeometry.Scheme.Modules.HomZar.main g L₁ L₂ hg
+
+end S_AlgebraicGeometry_Scheme_Modules_toDescentData_map_bijective_of_openCover
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_Modules_toDescentData_map_bijective_of_openCover.lean
+section
+universe v u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.Scheme.Modules.toDescentData_map_bijective_of_openCover
+    {Y : Scheme.{u}} {ι : Type v} {V : ι → Scheme.{u}} (g : ∀ i, V i ⟶ Y) [∀ i, IsOpenImmersion (g i)]
+    (hg : ∀ y : Y, ∃ i, y ∈ Set.range (g i).base) (L₁ L₂ : Y.Modules) :
+    Function.Bijective
+      ((((Scheme.Modules.pseudofunctor.{u}).comp Bicategory.Adj.forget₁).toDescentData g).map : (L₁ ⟶ L₂) → _) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_Modules_toDescentData_map_bijective_of_openCover.solution
+
+end

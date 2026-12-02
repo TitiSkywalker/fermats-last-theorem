@@ -2,6 +2,8 @@ import Mathlib.RingTheory.Valuation.ValuationSubring
 import Mathlib.Data.Int.GCD
 import Mathlib.Data.Nat.Prime.Basic
 import P2M.Util
+import Mathlib
+
 namespace P2MW.S_ValuationSubring_valuation_natCast_eq_one_of_not_dvd
 
 set_option autoImplicit false
@@ -42,3 +44,14 @@ theorem solution {K : Type*} [Field K]
       _ < 1 := hnlt
   rw [map_one] at h1
   exact absurd h1 (not_le.mpr (max_lt hterm1 hterm2))
+
+end S_ValuationSubring_valuation_natCast_eq_one_of_not_dvd
+end P2MW
+
+-- merged from Theorems/Thm_ValuationSubring_valuation_natCast_eq_one_of_not_dvd.lean
+section
+theorem ValuationSubring.valuation_natCast_eq_one_of_not_dvd {K : Type*} [Field K]
+    (A : ValuationSubring K) {q : ℕ} (hq : q.Prime) (hA : A.valuation (q : K) < 1)
+    {n : ℕ} (hqn : ¬ q ∣ n) : A.valuation (n : K) = 1 := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_valuation_natCast_eq_one_of_not_dvd.solution
+
+end

@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_ringKrullDim_le_of_ringHom_isIntegral
 
 set_option autoImplicit false
@@ -19,3 +20,18 @@ theorem solution
     exact hne (le_antisymm hle fun y hy => by_contra fun hy' => h ⟨y, hy, hy'⟩)
   change P.asIdeal.comap φ < Q.asIdeal.comap φ
   exact Ideal.comap_lt_comap_of_integral_mem_sdiff hle ⟨hxQ, hxP⟩ (hφ x)
+
+end S_ringKrullDim_le_of_ringHom_isIntegral
+end P2MW
+
+-- merged from Theorems/Thm_ringKrullDim_le_of_ringHom_isIntegral.lean
+section
+set_option autoImplicit false
+
+universe u v
+
+theorem ringKrullDim_le_of_ringHom_isIntegral
+    {R : Type u} {S : Type v} [CommRing R] [CommRing S] (φ : R →+* S) (hφ : φ.IsIntegral) :
+    ringKrullDim S ≤ ringKrullDim R := by p2m_exact_reverting @_root_.P2MW.S_ringKrullDim_le_of_ringHom_isIntegral.solution
+
+end

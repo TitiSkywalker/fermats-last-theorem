@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_isReduced_pullback_of_etale_of_forall_isReduced_pullback
 
 set_option autoImplicit false
@@ -98,3 +99,22 @@ theorem solution
     (fun x => by obtain ⟨a, ha⟩ := hye x; exact ⟨x, a, ha⟩) (fun e => hyo e)
   haveI : ∀ i, IsReduced ((Scheme.Pullback.openCoverOfRight 𝒰 f g).X i) := fun i => h (y i) (hyf i)
   exact IsReduced.of_openCover (X := pullback f g) (Scheme.Pullback.openCoverOfRight 𝒰 f g)
+
+end S_AlgebraicGeometry_isReduced_pullback_of_etale_of_forall_isReduced_pullback
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_isReduced_pullback_of_etale_of_forall_isReduced_pullback.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicGeometry.isReduced_pullback_of_etale_of_forall_isReduced_pullback
+    {κ : Type u} [Field κ] [IsAlgClosed κ] {X Y E : Scheme.{u}}
+    (f : X ⟶ Y) (g : E ⟶ Y) (fE : E ⟶ Spec (CommRingCat.of κ)) [Etale fE]
+    (h : ∀ y : Spec (CommRingCat.of κ) ⟶ E, y ≫ fE = 𝟙 _ → IsReduced (pullback f (y ≫ g))) :
+    IsReduced (pullback f g) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_isReduced_pullback_of_etale_of_forall_isReduced_pullback.solution
+
+end

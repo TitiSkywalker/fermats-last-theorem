@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_ProjSpace
 import Definitions.Def_AlgebraicGeometry_HilbertFunctor
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_ideal_comap_of_le
+import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_ideal_comap_of_le
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_ProjSpace_eq_comap_map_of_ideal_basicOpen_eq_span
 

@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_CuspForm_PeterssonOn
-import Definitions.Def_AutomorphicForm_FundamentalDomainVolume
+import Definitions.Def_AutomorphicForm_HyperbolicMeasure
 import P2M.Util
 namespace P2MW.S_CuspForm_peterssonOn_self_re_nonneg_im_eq_zero_eq_zero_iff
 

@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_GroupCohomology_LocallyConstantClasses
-import Theorems.Thm_groupCohomology_finrank_H1_add_finrank_range_norm
+import P2M.Sol.S_groupCohomology_finrank_H1_add_finrank_range_norm
 import P2M.Util
 namespace P2MW.S_groupCohomology_finrank_inflationImage_le_finrank_invariants
 

@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_MvPolynomial_finite_and_natCard_quotient_truncatedDieudonneRelations_le_pow
 
 set_option autoImplicit false
@@ -247,3 +248,21 @@ theorem solution
           MvPolynomial.X false ^ n, MvPolynomial.X true ^ b - MvPolynomial.X true ^ a} :
           Set (MvPolynomial Bool ℤ))) ≤ p ^ (n * b) :=
   TruncatedDieudonneCount.finite_and_card_E hp hab
+
+end S_MvPolynomial_finite_and_natCard_quotient_truncatedDieudonneRelations_le_pow
+end P2MW
+
+-- merged from Theorems/Thm_MvPolynomial_finite_and_natCard_quotient_truncatedDieudonneRelations_le_pow.lean
+section
+theorem MvPolynomial.finite_and_natCard_quotient_truncatedDieudonneRelations_le_pow
+    (p : ℕ) (hp : 0 < p) (n a b : ℕ) (hab : a < b) :
+    Finite (MvPolynomial Bool ℤ ⧸ Ideal.span
+        ({MvPolynomial.X true * MvPolynomial.X false - MvPolynomial.C (p : ℤ),
+          MvPolynomial.X false ^ n, MvPolynomial.X true ^ b - MvPolynomial.X true ^ a} :
+          Set (MvPolynomial Bool ℤ))) ∧
+      Nat.card (MvPolynomial Bool ℤ ⧸ Ideal.span
+        ({MvPolynomial.X true * MvPolynomial.X false - MvPolynomial.C (p : ℤ),
+          MvPolynomial.X false ^ n, MvPolynomial.X true ^ b - MvPolynomial.X true ^ a} :
+          Set (MvPolynomial Bool ℤ))) ≤ p ^ (n * b) := by p2m_exact_reverting @_root_.P2MW.S_MvPolynomial_finite_and_natCard_quotient_truncatedDieudonneRelations_le_pow.solution
+
+end

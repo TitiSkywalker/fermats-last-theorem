@@ -6,7 +6,7 @@ import Theorems.Thm_CuspForm_petersson_conj_symm
 import Theorems.Thm_CuspForm_petersson_self_re_nonneg
 import Theorems.Thm_CuspForm_petersson_self_eq_zero_iff
 import Theorems.Thm_CuspForm_petersson_heckeTLin
-import Theorems.Thm_CuspForm_finiteDimensional_Gamma0
+import P2M.Sol.S_CuspForm_finiteDimensional_Gamma0
 import Theorems.Thm_CuspForm_heckeTLin_comm
 import P2M.Util
 namespace P2MW.S_CuspForm_span_heckeTLin_eigen_eq_top

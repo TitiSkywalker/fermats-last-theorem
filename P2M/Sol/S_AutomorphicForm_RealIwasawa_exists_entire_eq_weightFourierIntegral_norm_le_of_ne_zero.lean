@@ -6,8 +6,9 @@ import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import Mathlib.Analysis.Complex.CauchyIntegral
-import Theorems.Thm_AutomorphicForm_RealIwasawa_continuousOn_differentiableOn_norm_le_polyDecay_weightFourierIntegral
+import P2M.Sol.S_AutomorphicForm_RealIwasawa_continuousOn_differentiableOn_norm_le_polyDecay_weightFourierIntegral
 import P2M.Util
+
 namespace P2MW.S_AutomorphicForm_RealIwasawa_exists_entire_eq_weightFourierIntegral_norm_le_of_ne_zero
 
 open Set MeasureTheory
@@ -552,3 +553,25 @@ theorem solution (k : ℤ) :
   intro w t hw ht
   rw [hj]
   exact Ws31.ArchR.clause_b k w t hw ht
+
+end
+end S_AutomorphicForm_RealIwasawa_exists_entire_eq_weightFourierIntegral_norm_le_of_ne_zero
+end P2MW
+
+-- merged from Theorems/Thm_AutomorphicForm_RealIwasawa_exists_entire_eq_weightFourierIntegral_norm_le_of_ne_zero.lean
+section
+open Set MeasureTheory
+set_option autoImplicit false
+
+theorem AutomorphicForm.RealIwasawa.exists_entire_eq_weightFourierIntegral_norm_le_of_ne_zero (k : ℤ) :
+    let j : ℂ → ℝ → ℂ := fun w t => ∫ x : ℝ, ((((x : ℝ) : ℂ) - Complex.I) / ((Real.sqrt (1 + x ^ 2) : ℝ) : ℂ)) ^ k
+          * (((1 + x ^ 2 : ℝ) : ℂ)) ^ (-w)
+          * Complex.exp (-(((2 * Real.pi * t * x : ℝ) : ℂ) * Complex.I))
+    ∃ J : ℂ → ℝ → ℂ,
+      (∀ t : ℝ, t ≠ 0 → AnalyticOnNhd ℂ (fun w : ℂ => J w t) Set.univ) ∧
+      (∀ (w : ℂ) (t : ℝ), 1 / 2 < w.re → t ≠ 0 → J w t = j w t) ∧
+      ContinuousOn (fun p : ℂ × ℝ => J p.1 p.2) (Set.univ ×ˢ {t : ℝ | t ≠ 0}) ∧
+      (∀ K : Set ℂ, IsCompact K → ∃ A : ℕ, ∀ N : ℕ, ∃ C : ℝ, 0 < C ∧
+        ∀ w ∈ K, ∀ t : ℝ, t ≠ 0 → ‖J w t‖ ≤ C * (max 1 |t|⁻¹) ^ A * (1 + |t|) ^ (-(N : ℝ))) := by p2m_exact_reverting @_root_.P2MW.S_AutomorphicForm_RealIwasawa_exists_entire_eq_weightFourierIntegral_norm_le_of_ne_zero.solution
+
+end

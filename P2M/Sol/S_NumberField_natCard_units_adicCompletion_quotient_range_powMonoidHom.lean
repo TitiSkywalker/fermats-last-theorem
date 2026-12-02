@@ -1,9 +1,10 @@
 import Mathlib
-import Theorems.Thm_MonoidHom_index_range_powMonoidHom_eq_mul_of_exact
-import Theorems.Thm_NumberField_natCard_units_adicCompletionIntegers_quotient_range_powMonoidHom
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_finite_residueField_adicCompletionIntegers
-import Theorems.Thm_IsDiscreteValuationRing_natCard_quotient_maximalIdeal_pow
+import P2M.Sol.S_MonoidHom_index_range_powMonoidHom_eq_mul_of_exact
+import P2M.Sol.S_NumberField_natCard_units_adicCompletionIntegers_quotient_range_powMonoidHom
+import P2M.Sol.S_IsDedekindDomain_HeightOneSpectrum_finite_residueField_adicCompletionIntegers
+import P2M.Sol.S_IsDiscreteValuationRing_natCard_quotient_maximalIdeal_pow
 import P2M.Util
+
 namespace P2MW.S_NumberField_natCard_units_adicCompletion_quotient_range_powMonoidHom
 attribute [-simp] IsLocalRing.principalUnits_zero
 
@@ -163,3 +164,20 @@ theorem solution {K : Type*} [Field K] [NumberField K]
       (powMonoidHom n : (v.adicCompletionIntegers K)ˣ →* (v.adicCompletionIntegers K)ˣ).range) = _
     rw [hC4u, ← mul_assoc, sq]
   exact ⟨key, key ▸ mul_ne_zero (pow_ne_zero 2 hn0.ne') (P2mS26C4.natCard_quotient_span_natCast_ne_zero hnR)⟩
+
+end S_NumberField_natCard_units_adicCompletion_quotient_range_powMonoidHom
+end P2MW
+
+-- merged from Theorems/Thm_NumberField_natCard_units_adicCompletion_quotient_range_powMonoidHom.lean
+section
+attribute [-simp] IsLocalRing.principalUnits_zero
+
+set_option autoImplicit false
+theorem NumberField.natCard_units_adicCompletion_quotient_range_powMonoidHom {K : Type*} [Field K] [NumberField K]
+    (v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K))
+    {n : ℕ} (hμ : (primitiveRoots n (v.adicCompletion K)).Nonempty) :
+    Nat.card ((v.adicCompletion K)ˣ ⧸ (powMonoidHom n : (v.adicCompletion K)ˣ →* (v.adicCompletion K)ˣ).range)
+        = n ^ 2 * Nat.card (v.adicCompletionIntegers K ⧸ Ideal.span {(n : v.adicCompletionIntegers K)}) ∧
+      Nat.card ((v.adicCompletion K)ˣ ⧸ (powMonoidHom n : (v.adicCompletion K)ˣ →* (v.adicCompletion K)ˣ).range) ≠ 0 := by p2m_exact_reverting @_root_.P2MW.S_NumberField_natCard_units_adicCompletion_quotient_range_powMonoidHom.solution
+
+end

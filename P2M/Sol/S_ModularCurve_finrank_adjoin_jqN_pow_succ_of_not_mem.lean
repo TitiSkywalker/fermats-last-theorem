@@ -5,7 +5,7 @@ import Theorems.Thm_ModularCurve_coeffMap_qExpand
 import Theorems.Thm_ModularCurve_PhiGen_splits_prime_at_slot
 import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import Mathlib.NumberTheory.Cyclotomic.Basic
-import Theorems.Thm_Polynomial_irreducible_of_transitive_ringAut
+import P2M.Sol.S_Polynomial_irreducible_of_transitive_ringAut
 import Theorems.Thm_ModularCurve_exists_phiIrreducible_evalSymm
 import Theorems.Thm_ModularCurve_dedekindPsi_prime
 import Mathlib.NumberTheory.Cyclotomic.Gal

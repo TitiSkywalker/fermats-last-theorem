@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_orderOf_unitOfCoprime_pow_sub_one
 
 set_option autoImplicit false
@@ -29,3 +30,16 @@ theorem solution (Q n : ℕ) (hQ : 1 < Q) (hn : 0 < n)
       omega
     have := Nat.le_of_dvd hkpos hdvd
     omega
+
+end S_orderOf_unitOfCoprime_pow_sub_one
+end P2MW
+
+-- merged from Theorems/Thm_orderOf_unitOfCoprime_pow_sub_one.lean
+section
+set_option autoImplicit false
+
+open Polynomial
+theorem orderOf_unitOfCoprime_pow_sub_one (Q n : ℕ) (hQ : 1 < Q) (hn : 0 < n)
+    (h : Q.Coprime (Q ^ n - 1)) : orderOf (ZMod.unitOfCoprime Q h) = n := by p2m_exact_reverting @_root_.P2MW.S_orderOf_unitOfCoprime_pow_sub_one.solution
+
+end

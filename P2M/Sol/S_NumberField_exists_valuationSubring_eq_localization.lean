@@ -7,6 +7,8 @@ import Mathlib.RingTheory.Ideal.GoingUp
 import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.Algebra.Algebra.Rat
 import P2M.Util
+import Mathlib.RingTheory.Valuation.ValuationSubring
+
 namespace P2MW.S_NumberField_exists_valuationSubring_eq_localization
 
 open scoped NumberField
@@ -104,3 +106,18 @@ theorem solution
     ∃ A : ValuationSubring (AlgebraicClosure ℚ), ∀ x : AlgebraicClosure ℚ,
       x ∈ A ↔ ∃ s : 𝓞 (AlgebraicClosure ℚ), s ∉ Qt ∧ ∃ a : 𝓞 (AlgebraicClosure ℚ), (s : AlgebraicClosure ℚ) * x = a :=
   ⟨C6P1T3a.valuationSubring Qt, fun _ => Iff.rfl⟩
+
+end S_NumberField_exists_valuationSubring_eq_localization
+end P2MW
+
+-- merged from Theorems/Thm_NumberField_exists_valuationSubring_eq_localization.lean
+section
+attribute [-instance] AlgebraicClosure.Rat.isGalois
+
+open scoped NumberField Pointwise
+theorem NumberField.exists_valuationSubring_eq_localization
+    (Qt : Ideal (𝓞 (AlgebraicClosure ℚ))) [Qt.IsMaximal] :
+    ∃ A : ValuationSubring (AlgebraicClosure ℚ), ∀ x : AlgebraicClosure ℚ,
+      x ∈ A ↔ ∃ s : 𝓞 (AlgebraicClosure ℚ), s ∉ Qt ∧ ∃ a : 𝓞 (AlgebraicClosure ℚ), (s : AlgebraicClosure ℚ) * x = a := by p2m_exact_reverting @_root_.P2MW.S_NumberField_exists_valuationSubring_eq_localization.solution
+
+end

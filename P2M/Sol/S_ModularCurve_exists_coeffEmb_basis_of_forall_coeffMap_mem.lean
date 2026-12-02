@@ -2,7 +2,7 @@ import Mathlib
 import Definitions.Def_ModularCurve_JqCoeff
 import Definitions.Def_ModularCurve_LaurentCoeff
 import Definitions.Def_ModularCurve_ModPFormFn
-import Theorems.Thm_Submodule_span_fixedPoints_semilinear_eq_top
+import P2M.Sol.S_Submodule_span_fixedPoints_semilinear_eq_top
 import P2M.Util
 namespace P2MW.S_ModularCurve_exists_coeffEmb_basis_of_forall_coeffMap_mem
 

@@ -5,6 +5,8 @@ import Mathlib.RingTheory.Jacobson.Ring
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.Tactic.LinearCombination
 import P2M.Util
+import Mathlib
+
 namespace P2MW.S_WeierstrassCurve_Affine_CoordinateRing_isDedekindDomain
 
 p2m_open "Polynomial WeierstrassCurve P2MW.S_WeierstrassCurve_Affine_CoordinateRing_isDedekindDomain.WeierstrassCurve WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_Affine_CoordinateRing_isDedekindDomain.WeierstrassCurve.Affine WeierstrassCurve.Affine.CoordinateRing P2MW.S_WeierstrassCurve_Affine_CoordinateRing_isDedekindDomain.WeierstrassCurve.Affine.CoordinateRing"
@@ -185,3 +187,14 @@ open WeierstrassCurve.Affine.CoordinateRing.DetInfra
 
 theorem solution {K : Type*} [Field K] [IsAlgClosed K] (W : WeierstrassCurve K) [W.IsElliptic] : IsDedekindDomain W.toAffine.CoordinateRing :=
   isDedekindDomain_of_isAlgClosed' (W := W.toAffine)
+
+end S_WeierstrassCurve_Affine_CoordinateRing_isDedekindDomain
+end P2MW
+
+-- merged from Theorems/Thm_WeierstrassCurve_Affine_CoordinateRing_isDedekindDomain.lean
+section
+open Polynomial WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.CoordinateRing
+open scoped Polynomial.Bivariate
+theorem WeierstrassCurve.Affine.CoordinateRing.isDedekindDomain {K : Type*} [Field K] [IsAlgClosed K] (W : WeierstrassCurve K) [W.IsElliptic] : IsDedekindDomain W.toAffine.CoordinateRing := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_Affine_CoordinateRing_isDedekindDomain.solution
+
+end

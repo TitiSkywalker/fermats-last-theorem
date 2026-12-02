@@ -7,6 +7,8 @@ import Mathlib.RingTheory.MvPolynomial.Localization
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
 import P2M.Util
+import Mathlib
+
 namespace P2MW.S_HopfAlgebra_nonempty_algEquiv_int_of_subsingleton_ringHom_algebraicClosure_rat
 
 set_option autoImplicit false
@@ -147,5 +149,17 @@ theorem solution
   have hsurj : Function.Surjective (Bialgebra.counitAlgHom ℤ R) := fun n =>
     ⟨algebraMap ℤ R n, (Bialgebra.counitAlgHom ℤ R).commutes n⟩
   exact ⟨AlgEquiv.ofBijective (Bialgebra.counitAlgHom ℤ R) ⟨hinj, hsurj⟩⟩
+
+end
+
+end S_HopfAlgebra_nonempty_algEquiv_int_of_subsingleton_ringHom_algebraicClosure_rat
+end P2MW
+
+-- merged from Theorems/Thm_HopfAlgebra_nonempty_algEquiv_int_of_subsingleton_ringHom_algebraicClosure_rat.lean
+section
+theorem HopfAlgebra.nonempty_algEquiv_int_of_subsingleton_ringHom_algebraicClosure_rat
+    (R : Type) [CommRing R] [HopfAlgebra ℤ R] [Module.Flat ℤ R] [Algebra.FiniteType ℤ R]
+    (huniq : ∀ f g : R →+* AlgebraicClosure ℚ, f = g) :
+    Nonempty (R ≃ₐ[ℤ] ℤ) := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_nonempty_algEquiv_int_of_subsingleton_ringHom_algebraicClosure_rat.solution
 
 end

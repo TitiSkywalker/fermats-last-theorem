@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_HopfOrder_counit_mem_range_sup
 
 set_option autoImplicit false
@@ -29,3 +30,18 @@ theorem solution
   have hmem := key hx
   rw [Subalgebra.mem_comap, Algebra.mem_bot] at hmem
   simpa using hmem
+
+end S_HopfOrder_counit_mem_range_sup
+end P2MW
+
+-- merged from Theorems/Thm_HopfOrder_counit_mem_range_sup.lean
+section
+universe u v w
+theorem HopfOrder.counit_mem_range_sup
+    {R : Type u} [CommRing R] {K : Type v} [Field K] [Algebra R K]
+    {A : Type w} [CommRing A] [HopfAlgebra K A] [Algebra R A] [IsScalarTower R K A] {S S' : Subalgebra R A}
+    (hS : ∀ x ∈ S, Coalgebra.counit (R := K) x ∈ (algebraMap R K).range)
+    (hS' : ∀ x ∈ S', Coalgebra.counit (R := K) x ∈ (algebraMap R K).range) :
+    ∀ x ∈ S ⊔ S', Coalgebra.counit (R := K) x ∈ (algebraMap R K).range := by p2m_exact_reverting @_root_.P2MW.S_HopfOrder_counit_mem_range_sup.solution
+
+end

@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_Algebra_FiniteType_exists_isMaximal_natCast_mem_of_ne_of_charZero
-import Theorems.Thm_Matrix_GeneralLinearGroup_eq_one_of_isOfFinOrder_of_forall_sub_one_mem_of_ne
+import P2M.Sol.S_Algebra_FiniteType_exists_isMaximal_natCast_mem_of_ne_of_charZero
+import P2M.Sol.S_Matrix_GeneralLinearGroup_eq_one_of_isOfFinOrder_of_forall_sub_one_mem_of_ne
 import P2M.Util
+
 namespace P2MW.S_Matrix_GeneralLinearGroup_exists_normal_relIndex_ne_zero_forall_isOfFinOrder_imp_eq_one_of_fg
 
 set_option autoImplicit false
@@ -180,3 +181,20 @@ theorem solution
   · simp only [E, Finset.coe_biUnion, Finset.mem_coe, Set.mem_iUnion, Finset.coe_union, Set.mem_union,
       Finset.coe_image, Set.mem_image, Finset.coe_univ, Set.mem_univ, true_and]
     exact ⟨s, hs, Or.inr ⟨(i, j), rfl⟩⟩
+
+end S_Matrix_GeneralLinearGroup_exists_normal_relIndex_ne_zero_forall_isOfFinOrder_imp_eq_one_of_fg
+end P2MW
+
+-- merged from Theorems/Thm_Matrix_GeneralLinearGroup_exists_normal_relIndex_ne_zero_forall_isOfFinOrder_imp_eq_one_of_fg.lean
+section
+set_option autoImplicit false
+
+open scoped MatrixGroups
+
+theorem Matrix.GeneralLinearGroup.exists_normal_relIndex_ne_zero_forall_isOfFinOrder_imp_eq_one_of_fg
+    (K : Type) [Field K] [CharZero K] (n : Type) [Fintype n] [DecidableEq n]
+    (Γ : Subgroup (Matrix.GeneralLinearGroup n K)) (hΓ : Γ.FG) :
+    ∃ N : Subgroup (Matrix.GeneralLinearGroup n K), N ≤ Γ ∧ (N.subgroupOf Γ).Normal ∧ N.relIndex Γ ≠ 0 ∧
+      ∀ g ∈ N, IsOfFinOrder g → g = 1 := by p2m_exact_reverting @_root_.P2MW.S_Matrix_GeneralLinearGroup_exists_normal_relIndex_ne_zero_forall_isOfFinOrder_imp_eq_one_of_fg.solution
+
+end

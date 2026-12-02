@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_ValuationSubring_exists_dvd_pow_of_mem_maximalIdeal
 
 set_option autoImplicit false
@@ -194,3 +195,16 @@ theorem solution
   obtain ⟨M, a, h⟩ :=
     Ws25.Archimedean.exists_pow_eq_mul_of_mem_maximalIdeal_algebraicClosure A hq c hc c' hc' hc'0
   exact ⟨M, a, Subtype.ext (by simpa using h)⟩
+
+end S_ValuationSubring_exists_dvd_pow_of_mem_maximalIdeal
+end P2MW
+
+-- merged from Theorems/Thm_ValuationSubring_exists_dvd_pow_of_mem_maximalIdeal.lean
+section
+theorem ValuationSubring.exists_dvd_pow_of_mem_maximalIdeal
+    (A : ValuationSubring (AlgebraicClosure ℚ)) {q : ℕ} [Fact q.Prime]
+    (hq : ((q : ℕ) : AlgebraicClosure ℚ) ∈ A.nonunits)
+    (c : A) (hc : c ≠ 0) (c' : A) (hc' : c' ∈ IsLocalRing.maximalIdeal A) (hc'0 : c' ≠ 0) :
+    ∃ M : ℕ, c ∣ c' ^ M := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_exists_dvd_pow_of_mem_maximalIdeal.solution
+
+end

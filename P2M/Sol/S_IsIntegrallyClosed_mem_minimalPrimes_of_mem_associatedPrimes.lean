@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_IsIntegrallyClosed_height_eq_one_of_mem_associatedPrimes
+import P2M.Sol.S_IsIntegrallyClosed_height_eq_one_of_mem_associatedPrimes
 import P2M.Util
+
 namespace P2MW.S_IsIntegrallyClosed_mem_minimalPrimes_of_mem_associatedPrimes
 
 theorem solution
@@ -30,3 +31,16 @@ theorem solution
     have hxq : x ∈ q := hq.2 (Ideal.subset_span rfl)
     simpa [hqbot] using hxq
   · exact le_rfl
+
+end S_IsIntegrallyClosed_mem_minimalPrimes_of_mem_associatedPrimes
+end P2MW
+
+-- merged from Theorems/Thm_IsIntegrallyClosed_mem_minimalPrimes_of_mem_associatedPrimes.lean
+section
+theorem IsIntegrallyClosed.mem_minimalPrimes_of_mem_associatedPrimes
+    {A : Type*} [CommRing A] [IsDomain A] [IsNoetherianRing A] [IsIntegrallyClosed A]
+    {x : A} (hx : x ≠ 0) (P : Ideal A) [P.IsPrime]
+    (hP : P ∈ associatedPrimes A (A ⧸ Ideal.span {x})) :
+    P ∈ (Ideal.span {x}).minimalPrimes := by p2m_exact_reverting @_root_.P2MW.S_IsIntegrallyClosed_mem_minimalPrimes_of_mem_associatedPrimes.solution
+
+end

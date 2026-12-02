@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Algebra_Etale_of_etale_adicCompletion_tensorProduct
 
 set_option autoImplicit false
@@ -33,3 +34,22 @@ theorem solution
     rw [pow_one, Ideal.smul_eq_mul, Ideal.mul_top] at h2
     exact (maximalIdeal.isMaximal R).ne_top ((Ideal.eq_top_iff_one _).mpr h2)
   exact Algebra.Etale.of_etale_tensorProduct_of_faithfullyFlat (AdicCompletion (maximalIdeal R) R)
+
+end S_Algebra_Etale_of_etale_adicCompletion_tensorProduct
+end P2MW
+
+-- merged from Theorems/Thm_Algebra_Etale_of_etale_adicCompletion_tensorProduct.lean
+section
+set_option autoImplicit false
+
+universe u v
+
+open scoped TensorProduct in
+
+theorem Algebra.Etale.of_etale_adicCompletion_tensorProduct
+    {R : Type u} {S : Type v} [CommRing R] [IsNoetherianRing R] [IsLocalRing R] [CommRing S] [Algebra R S]
+    (h : Algebra.Etale (AdicCompletion (IsLocalRing.maximalIdeal R) R)
+      ((AdicCompletion (IsLocalRing.maximalIdeal R) R) ⊗[R] S)) :
+    Algebra.Etale R S := by p2m_exact_reverting @_root_.P2MW.S_Algebra_Etale_of_etale_adicCompletion_tensorProduct.solution
+
+end

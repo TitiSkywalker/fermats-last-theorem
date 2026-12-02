@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_IsLocalRing_isField_of_isIntegrallyClosedIn_of_isArtinianRing_of_isReduced
 
 set_option autoImplicit false
@@ -97,3 +98,17 @@ theorem solution
     simpa using this
   obtain ⟨u, rfl⟩ := this
   exact ⟨↑u⁻¹, by simp⟩
+
+end S_IsLocalRing_isField_of_isIntegrallyClosedIn_of_isArtinianRing_of_isReduced
+end P2MW
+
+-- merged from Theorems/Thm_IsLocalRing_isField_of_isIntegrallyClosedIn_of_isArtinianRing_of_isReduced.lean
+section
+set_option autoImplicit false
+
+theorem IsLocalRing.isField_of_isIntegrallyClosedIn_of_isArtinianRing_of_isReduced
+    {B F : Type*} [CommRing B] [IsLocalRing B] [CommRing F] [Nontrivial F] [Algebra B F]
+    [IsArtinianRing F] [IsReduced F] (h : IsIntegrallyClosedIn B F) :
+    IsField F := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_isField_of_isIntegrallyClosedIn_of_isArtinianRing_of_isReduced.solution
+
+end

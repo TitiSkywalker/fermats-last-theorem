@@ -1,6 +1,6 @@
 import Mathlib.RepresentationTheory.Basic
 import Mathlib.RingTheory.Adjoin.Basic
-import Theorems.Thm_Representation_existsUnique_mem_centralizer_apply_eq_of_forall_commute
+import P2M.Sol.S_Representation_existsUnique_mem_centralizer_apply_eq_of_forall_commute
 import P2M.Util
 namespace P2MW.S_Representation_centralizer_eq_adjoin_and_isField_of_isSimple_of_forall_commute
 

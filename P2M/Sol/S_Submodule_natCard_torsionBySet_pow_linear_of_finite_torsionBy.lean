@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_Submodule_natCard_quotient_pow_smul_top_linear_of_finite_quotient
-import Theorems.Thm_CharacterModule_natCard_quotient_ideal_smul_top_eq_natCard_torsionBySet
+import P2M.Sol.S_Submodule_natCard_quotient_pow_smul_top_linear_of_finite_quotient
+import P2M.Sol.S_CharacterModule_natCard_quotient_ideal_smul_top_eq_natCard_torsionBySet
 import P2M.Util
+
 namespace P2MW.S_Submodule_natCard_torsionBySet_pow_linear_of_finite_torsionBy
 
 set_option autoImplicit false
@@ -673,3 +674,18 @@ theorem solution
       Nat.card ↥(Submodule.torsionBySet T G (↑(I ^ m) : Set T)) ≤ q ^ (m * e + C) ∧
         q ^ (m * e) ≤ Nat.card ↥(Submodule.torsionBySet T G (↑(I ^ m) : Set T)) * q ^ C :=
   P2MBrick.brick q hfin I hqI
+
+end S_Submodule_natCard_torsionBySet_pow_linear_of_finite_torsionBy
+end P2MW
+
+-- merged from Theorems/Thm_Submodule_natCard_torsionBySet_pow_linear_of_finite_torsionBy.lean
+section
+theorem Submodule.natCard_torsionBySet_pow_linear_of_finite_torsionBy
+    (T : Type*) [CommRing T] (G : Type*) [AddCommGroup G] [Module T G]
+    (q : ℕ) [Fact q.Prime] (hfin : Finite ↥(Submodule.torsionBy ℤ G (q : ℤ)))
+    (I : Ideal T) (hqI : (q : T) ∈ I) :
+    ∃ e C : ℕ, ∀ m : ℕ,
+      Nat.card ↥(Submodule.torsionBySet T G (↑(I ^ m) : Set T)) ≤ q ^ (m * e + C) ∧
+        q ^ (m * e) ≤ Nat.card ↥(Submodule.torsionBySet T G (↑(I ^ m) : Set T)) * q ^ C := by p2m_exact_reverting @_root_.P2MW.S_Submodule_natCard_torsionBySet_pow_linear_of_finite_torsionBy.solution
+
+end

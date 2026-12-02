@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_Algebra_DescentCofaces
-import Theorems.Thm_Module_Invertible_of_invertible_tensorProduct_of_faithfullyFlat
+import P2M.Sol.S_Module_Invertible_of_invertible_tensorProduct_of_faithfullyFlat
 import P2M.Util
 namespace P2MW.S_Module_FaithfullyFlat_exists_submodule_isBaseChange_of_cocycle
 

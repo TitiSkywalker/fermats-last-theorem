@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_Ideal_height_eq_one_of_ne_bot_of_not_isMaximal_of_ringKrullDim_le_two
-import Theorems.Thm_IsIntegrallyClosed_exists_valuationSubring_mem_iff_and_nonunits_iff_of_height_eq_one
+import P2M.Sol.S_Ideal_height_eq_one_of_ne_bot_of_not_isMaximal_of_ringKrullDim_le_two
+import P2M.Sol.S_IsIntegrallyClosed_exists_valuationSubring_mem_iff_and_nonunits_iff_of_height_eq_one
 import P2M.Util
+
 namespace P2MW.S_IsIntegrallyClosed_exists_notMem_and_mul_eq_of_mem_valuationSubring_of_ringKrullDim_le_two
 
 set_option autoImplicit false
@@ -85,3 +86,20 @@ theorem solution
       apply fromD hc
       calc x' * algebraMap B K c = x' * (x'⁻¹ * algebraMap B K s) := by rw [h]
         _ = algebraMap B K s := by rw [← mul_assoc, mul_inv_cancel₀ hx0, one_mul]
+
+end S_IsIntegrallyClosed_exists_notMem_and_mul_eq_of_mem_valuationSubring_of_ringKrullDim_le_two
+end P2MW
+
+-- merged from Theorems/Thm_IsIntegrallyClosed_exists_notMem_and_mul_eq_of_mem_valuationSubring_of_ringKrullDim_le_two.lean
+section
+set_option autoImplicit false
+
+theorem IsIntegrallyClosed.exists_notMem_and_mul_eq_of_mem_valuationSubring_of_ringKrullDim_le_two
+    {B : Type*} [CommRing B] [IsDomain B] [IsNoetherianRing B] [IsLocalRing B] [IsIntegrallyClosed B]
+    (hdim : ringKrullDim B ≤ 2)
+    {F : Type*} [Field F] (emb : B →+* F) (hemb : Function.Injective emb)
+    (V : ValuationSubring F) (hBV : ∀ b : B, emb b ∈ V)
+    (P : Ideal B) (hP : ∀ b : B, b ∈ P ↔ emb b ∈ V.nonunits) (hPm : P ≠ IsLocalRing.maximalIdeal B) :
+    ∀ x : F, x ∈ V → (∃ r₀ s₀ : B, s₀ ≠ 0 ∧ x * emb s₀ = emb r₀) → ∃ r s : B, s ∉ P ∧ x * emb s = emb r := by p2m_exact_reverting @_root_.P2MW.S_IsIntegrallyClosed_exists_notMem_and_mul_eq_of_mem_valuationSubring_of_ringKrullDim_le_two.solution
+
+end

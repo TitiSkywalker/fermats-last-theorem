@@ -1,12 +1,15 @@
 import Mathlib
-import Theorems.Thm_HopfOrder_comul_mem_range_sup
-import Theorems.Thm_HopfOrder_antipode_mem_sup
-import Theorems.Thm_HopfOrder_counit_mem_range_sup
-import Theorems.Thm_HopfOrder_finite_sup_and_span_sup_eq_top
-import Theorems.Thm_HopfOrder_le_integralClosure_of_finite
-import Theorems.Thm_HopfOrder_exists_greatest_of_sup_closed_of_le_noetherian
-import Theorems.Thm_HopfOrder_integralClosure_finite_of_etale
+import P2M.Sol.S_HopfOrder_comul_mem_range_sup
+import P2M.Sol.S_HopfOrder_antipode_mem_sup
+import P2M.Sol.S_HopfOrder_counit_mem_range_sup
+import P2M.Sol.S_HopfOrder_finite_sup_and_span_sup_eq_top
+import P2M.Sol.S_HopfOrder_le_integralClosure_of_finite
+import P2M.Sol.S_HopfOrder_exists_greatest_of_sup_closed_of_le_noetherian
+import P2M.Sol.S_HopfOrder_integralClosure_finite_of_etale
 import P2M.Util
+import Definitions.Def_HopfAlgebra_HopfOrderData
+import Definitions.Def_HopfAlgebra_FVectStructure
+
 namespace P2MW.S_HopfOrder_exists_isGreatest
 
 set_option autoImplicit false
@@ -62,3 +65,43 @@ theorem solution
       exact HopfOrder.le_integralClosure_of_finite T)
     ⟨S, hfin, hspan, hcomul, hanti, hcounit⟩
   exact ⟨Smax, hPmax, hmax⟩
+
+end S_HopfOrder_exists_isGreatest
+end P2MW
+
+-- merged from Theorems/Thm_HopfOrder_exists_isGreatest.lean
+section
+set_option autoImplicit false
+
+universe u v w
+
+open scoped TensorProduct
+
+theorem HopfOrder.exists_isGreatest
+    {R : Type*} [CommRing R] [IsDomain R] [IsIntegrallyClosed R] [IsNoetherianRing R]
+    {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
+    {A : Type*} [CommRing A] [HopfAlgebra K A] [Algebra R A] [IsScalarTower R K A] [Algebra.Etale K A]
+    (S : Subalgebra R A)
+    (hfin : Module.Finite R ↥S) (hspan : Submodule.span K (S : Set A) = ⊤)
+    (hcomul : ∀ x ∈ S, Coalgebra.comul (R := K) x ∈
+        (Algebra.TensorProduct.productMap
+          (((Algebra.TensorProduct.includeLeft : A →ₐ[K] A ⊗[K] A).restrictScalars R).comp S.val)
+          (((Algebra.TensorProduct.includeRight : A →ₐ[K] A ⊗[K] A).restrictScalars R).comp S.val)).range)
+    (hanti : ∀ x ∈ S, HopfAlgebra.antipode K (A := A) x ∈ S)
+    (hcounit : ∀ x ∈ S, Coalgebra.counit (R := K) (A := A) x ∈ (algebraMap R K).range) :
+    ∃ Smax : Subalgebra R A, (Module.Finite R ↥Smax ∧ Submodule.span K (Smax : Set A) = ⊤ ∧
+        (∀ x ∈ Smax, Coalgebra.comul (R := K) x ∈
+          (Algebra.TensorProduct.productMap
+            (((Algebra.TensorProduct.includeLeft : A →ₐ[K] A ⊗[K] A).restrictScalars R).comp Smax.val)
+            (((Algebra.TensorProduct.includeRight : A →ₐ[K] A ⊗[K] A).restrictScalars R).comp Smax.val)).range) ∧
+        (∀ x ∈ Smax, HopfAlgebra.antipode K (A := A) x ∈ Smax) ∧
+        (∀ x ∈ Smax, Coalgebra.counit (R := K) (A := A) x ∈ (algebraMap R K).range)) ∧
+      ∀ T : Subalgebra R A, (Module.Finite R ↥T ∧ Submodule.span K (T : Set A) = ⊤ ∧
+        (∀ x ∈ T, Coalgebra.comul (R := K) x ∈
+          (Algebra.TensorProduct.productMap
+            (((Algebra.TensorProduct.includeLeft : A →ₐ[K] A ⊗[K] A).restrictScalars R).comp T.val)
+            (((Algebra.TensorProduct.includeRight : A →ₐ[K] A ⊗[K] A).restrictScalars R).comp T.val)).range) ∧
+        (∀ x ∈ T, HopfAlgebra.antipode K (A := A) x ∈ T) ∧
+        (∀ x ∈ T, Coalgebra.counit (R := K) (A := A) x ∈ (algebraMap R K).range)) → T ≤ Smax := by p2m_exact_reverting @_root_.P2MW.S_HopfOrder_exists_isGreatest.solution
+
+end

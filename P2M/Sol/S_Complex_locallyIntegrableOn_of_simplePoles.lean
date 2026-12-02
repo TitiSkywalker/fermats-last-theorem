@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Complex_locallyIntegrableOn_of_simplePoles
 
 open MeasureTheory Filter Metric Set
@@ -72,3 +73,19 @@ theorem solution
       ∀ᶠ z in 𝓝[≠] a, F z = c a / (z - a) + g z) :
     LocallyIntegrableOn F U :=
   SimplePolesLocInt.main U hU F c hloc
+
+end S_Complex_locallyIntegrableOn_of_simplePoles
+end P2MW
+
+-- merged from Theorems/Thm_Complex_locallyIntegrableOn_of_simplePoles.lean
+section
+open Complex MeasureTheory
+open scoped Topology
+
+theorem Complex.locallyIntegrableOn_of_simplePoles
+    (U : Set ℂ) (hU : IsOpen U) (F c : ℂ → ℂ)
+    (hloc : ∀ a ∈ U, ∃ g : ℂ → ℂ, AnalyticAt ℂ g a ∧
+      ∀ᶠ z in 𝓝[≠] a, F z = c a / (z - a) + g z) :
+    LocallyIntegrableOn F U := by p2m_exact_reverting @_root_.P2MW.S_Complex_locallyIntegrableOn_of_simplePoles.solution
+
+end

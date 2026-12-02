@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_IsClosedImmersion_exists_comp_eq_iff_apply_closedPoint_mem_range
 
 set_option autoImplicit false
@@ -31,3 +32,22 @@ theorem solution
     have : IsIso (pullback.fst x i) := isIso_of_isClosedImmersion_of_surjective _
     refine ⟨inv (pullback.fst x i) ≫ pullback.snd x i, ?_⟩
     rw [Category.assoc, ← pullback.condition, IsIso.inv_hom_id_assoc]
+
+end S_AlgebraicGeometry_IsClosedImmersion_exists_comp_eq_iff_apply_closedPoint_mem_range
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_IsClosedImmersion_exists_comp_eq_iff_apply_closedPoint_mem_range.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicGeometry.IsClosedImmersion.exists_comp_eq_iff_apply_closedPoint_mem_range
+    {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
+    {K : Type u} [Field K] (x : Spec (CommRingCat.of K) ⟶ X) :
+    (∃ z : Spec (CommRingCat.of K) ⟶ Z, z ≫ i = x) ↔
+      x.base (IsLocalRing.closedPoint K) ∈ Set.range i.base := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_IsClosedImmersion_exists_comp_eq_iff_apply_closedPoint_mem_range.solution
+
+end

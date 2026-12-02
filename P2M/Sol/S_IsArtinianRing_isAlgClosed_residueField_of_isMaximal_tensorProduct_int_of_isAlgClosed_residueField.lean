@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_IsArtinianRing_finite_of_isLocalRing_of_finite_residueField
+import P2M.Sol.S_IsArtinianRing_finite_of_isLocalRing_of_finite_residueField
 import P2M.Util
 namespace P2MW.S_IsArtinianRing_isAlgClosed_residueField_of_isMaximal_tensorProduct_int_of_isAlgClosed_residueField
 

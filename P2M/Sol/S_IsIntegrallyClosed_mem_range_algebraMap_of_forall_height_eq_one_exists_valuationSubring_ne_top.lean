@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_IsIntegrallyClosed_mem_range_algebraMap_of_forall_height_eq_one
-import Theorems.Thm_IsIntegrallyClosed_exists_valuationSubring_mem_iff_of_height_eq_one
+import P2M.Sol.S_IsIntegrallyClosed_mem_range_algebraMap_of_forall_height_eq_one
+import P2M.Sol.S_IsIntegrallyClosed_exists_valuationSubring_mem_iff_of_height_eq_one
 import P2M.Util
+
 namespace P2MW.S_IsIntegrallyClosed_mem_range_algebraMap_of_forall_height_eq_one_exists_valuationSubring_ne_top
 
 set_option autoImplicit false
@@ -150,3 +151,23 @@ theorem solution
   have hSV : S ≤ V := le_of_le_of_ne_top_of_isPrincipalIdealRing V S hVpid hVS hStop
   have hxS : x ∈ S := ValuationSubring.mem_comap.mpr hWx
   exact (hVmem x).mp (hSV hxS)
+
+end S_IsIntegrallyClosed_mem_range_algebraMap_of_forall_height_eq_one_exists_valuationSubring_ne_top
+end P2MW
+
+-- merged from Theorems/Thm_IsIntegrallyClosed_mem_range_algebraMap_of_forall_height_eq_one_exists_valuationSubring_ne_top.lean
+section
+set_option autoImplicit false
+
+theorem IsIntegrallyClosed.mem_range_algebraMap_of_forall_height_eq_one_exists_valuationSubring_ne_top
+    {R : Type*} [CommRing R] [IsDomain R] [IsNoetherianRing R] [IsIntegrallyClosed R]
+    {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
+    {L : Type*} [Field L] [Algebra K L] [Algebra.IsAlgebraic K L]
+    (x : K)
+    (hx : ∀ P : Ideal R, P.IsPrime → P.height = 1 →
+      ∃ W : ValuationSubring L, W ≠ ⊤ ∧
+        (∀ y : K, (∃ a s : R, s ∉ P ∧ y * algebraMap R K s = algebraMap R K a) → algebraMap K L y ∈ W) ∧
+        algebraMap K L x ∈ W) :
+    x ∈ Set.range (algebraMap R K) := by p2m_exact_reverting @_root_.P2MW.S_IsIntegrallyClosed_mem_range_algebraMap_of_forall_height_eq_one_exists_valuationSubring_ne_top.solution
+
+end

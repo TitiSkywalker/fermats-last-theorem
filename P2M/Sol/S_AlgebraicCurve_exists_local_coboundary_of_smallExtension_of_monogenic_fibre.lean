@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_Algebra_exists_lift_basis_of_surjective_of_monogenic_specialFibre
+import P2M.Sol.S_Algebra_exists_lift_basis_of_surjective_of_monogenic_specialFibre
 import P2M.Util
 namespace P2MW.S_AlgebraicCurve_exists_local_coboundary_of_smallExtension_of_monogenic_fibre
 

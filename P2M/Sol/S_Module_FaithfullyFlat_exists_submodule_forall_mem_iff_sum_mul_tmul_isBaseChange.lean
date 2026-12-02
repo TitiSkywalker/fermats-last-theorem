@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_Algebra_DescentCofaces
-import Theorems.Thm_Module_FaithfullyFlat_isBaseChange_eqLocus_of_descentDatum
+import P2M.Sol.S_Module_FaithfullyFlat_isBaseChange_eqLocus_of_descentDatum
 import P2M.Util
 namespace P2MW.S_Module_FaithfullyFlat_exists_submodule_forall_mem_iff_sum_mul_tmul_isBaseChange
 

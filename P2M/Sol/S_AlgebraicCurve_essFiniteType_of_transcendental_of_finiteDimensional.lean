@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicCurve_essFiniteType_of_transcendental_of_finiteDimensional
 
 set_option autoImplicit false
@@ -19,3 +20,16 @@ theorem solution
   haveI : Algebra.EssFiniteType K ↥K⟮x⟯ := Algebra.EssFiniteType.of_surjective e.toAlgHom e.surjective
   haveI : Algebra.EssFiniteType ↥K⟮x⟯ F := Algebra.EssFiniteType.of_finiteType _ _
   exact Algebra.EssFiniteType.comp K ↥K⟮x⟯ F
+
+end S_AlgebraicCurve_essFiniteType_of_transcendental_of_finiteDimensional
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicCurve_essFiniteType_of_transcendental_of_finiteDimensional.lean
+section
+theorem AlgebraicCurve.essFiniteType_of_transcendental_of_finiteDimensional
+    {K F : Type*} [Field K] [Field F] [Algebra K F]
+    {x : F} (htr : Transcendental K x)
+    (hfd : FiniteDimensional (IntermediateField.adjoin K ({x} : Set F)) F) :
+    Algebra.EssFiniteType K F := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicCurve_essFiniteType_of_transcendental_of_finiteDimensional.solution
+
+end

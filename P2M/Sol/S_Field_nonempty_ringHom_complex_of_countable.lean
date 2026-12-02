@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Field_nonempty_ringHom_complex_of_countable
 
 open Cardinal
@@ -43,3 +44,15 @@ theorem solution
   haveI : Module.IsTorsionFree A K :=
     Module.isTorsionFree_iff_algebraMap_injective.mpr Subtype.val_injective
   exact ⟨(IsAlgClosed.lift (R := A) (S := K) (M := ℂ)).toRingHom⟩
+
+end S_Field_nonempty_ringHom_complex_of_countable
+end P2MW
+
+-- merged from Theorems/Thm_Field_nonempty_ringHom_complex_of_countable.lean
+section
+universe u
+
+theorem Field.nonempty_ringHom_complex_of_countable
+    (K : Type u) [Field K] [CharZero K] [Countable K] : Nonempty (K →+* ℂ) := by p2m_exact_reverting @_root_.P2MW.S_Field_nonempty_ringHom_complex_of_countable.solution
+
+end

@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_originChart_rel_unique_of_mem_maximalIdeal
 
 set_option autoImplicit false
@@ -32,3 +33,23 @@ theorem solution
       have := Ideal.sub_mem _ hBm h1; simpa using this
     exact (IsLocalRing.maximalIdeal.isMaximal S).ne_top (Ideal.eq_top_of_isUnit_mem _ this isUnit_one)
   exact sub_eq_zero.mp (hBunit.mul_left_eq_zero.mp hprod)
+
+end S_WeierstrassCurve_DrinfeldGlobal_originChart_rel_unique_of_mem_maximalIdeal
+end P2MW
+
+-- merged from Theorems/Thm_WeierstrassCurve_DrinfeldGlobal_originChart_rel_unique_of_mem_maximalIdeal.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open IsLocalRing
+
+theorem WeierstrassCurve.DrinfeldGlobal.originChart_rel_unique_of_mem_maximalIdeal
+    {S : Type u} [CommRing S] [IsLocalRing S] (a₁ a₂ a₃ a₄ a₆ x v v' : S)
+    (hx : x ∈ maximalIdeal S) (hv : v ∈ maximalIdeal S) (hv' : v' ∈ maximalIdeal S)
+    (h : v + a₁ * x * v + a₃ * v ^ 2 = x ^ 3 + a₂ * x ^ 2 * v + a₄ * x * v ^ 2 + a₆ * v ^ 3)
+    (h' : v' + a₁ * x * v' + a₃ * v' ^ 2 = x ^ 3 + a₂ * x ^ 2 * v' + a₄ * x * v' ^ 2 + a₆ * v' ^ 3) :
+    v = v' := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_DrinfeldGlobal_originChart_rel_unique_of_mem_maximalIdeal.solution
+
+end

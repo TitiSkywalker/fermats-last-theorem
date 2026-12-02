@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_MeasureTheory_exists_finset_forall_exists_eLpNorm_sub_lt_of_equicontinuous_of_forall_ae_norm_le
 
 set_option autoImplicit false
@@ -137,3 +138,27 @@ theorem solution
     _ ≤ μ Set.univ ^ q⁻¹ * ENNReal.ofReal d + μ Kᶜ ^ q⁻¹ * ENNReal.ofReal (C + C) := add_le_add h1 h2
     _ < ε / 2 + ε / 2 := ENNReal.add_lt_add hlt1 hlt2
     _ = ε := ENNReal.add_halves ε
+
+end S_MeasureTheory_exists_finset_forall_exists_eLpNorm_sub_lt_of_equicontinuous_of_forall_ae_norm_le
+end P2MW
+
+-- merged from Theorems/Thm_MeasureTheory_exists_finset_forall_exists_eLpNorm_sub_lt_of_equicontinuous_of_forall_ae_norm_le.lean
+section
+set_option autoImplicit false
+
+open MeasureTheory Topology Filter Set BoundedContinuousFunction
+open scoped ENNReal NNReal
+
+theorem MeasureTheory.exists_finset_forall_exists_eLpNorm_sub_lt_of_equicontinuous_of_forall_ae_norm_le
+    {X : Type*} [TopologicalSpace X] [T2Space X] [MeasurableSpace X] [OpensMeasurableSpace X]
+    {E : Type*} [NormedAddCommGroup E] [ProperSpace E]
+    {ι : Type*} (u : ι → X → E) (μ : Measure X) [IsFiniteMeasure μ]
+    (p : ℝ≥0∞) (hp₁ : 1 ≤ p) (hp : p ≠ ∞)
+    (htight : ∀ η : ℝ≥0∞, 0 < η → ∃ K : Set X, IsCompact K ∧ μ Kᶜ < η)
+    (hequi : Equicontinuous u)
+    (hpt : ∀ x, ∃ C₀ : ℝ, ∀ i, ‖u i x‖ ≤ C₀)
+    (C : ℝ) (hbound : ∀ i, ∀ᵐ x ∂μ, ‖u i x‖ ≤ C)
+    (ε : ℝ≥0∞) (hε : 0 < ε) :
+    ∃ s : Finset ι, ∀ i, ∃ j ∈ s, eLpNorm (u i - u j) p μ < ε := by p2m_exact_reverting @_root_.P2MW.S_MeasureTheory_exists_finset_forall_exists_eLpNorm_sub_lt_of_equicontinuous_of_forall_ae_norm_le.solution
+
+end

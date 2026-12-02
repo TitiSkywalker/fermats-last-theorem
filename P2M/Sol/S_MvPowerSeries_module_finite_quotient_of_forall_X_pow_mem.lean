@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_MvPowerSeries_module_finite_quotient_of_forall_X_pow_mem
 
 set_option autoImplicit false
@@ -248,3 +249,17 @@ theorem solution
     Module.Finite R (MvPowerSeries σ R ⧸ I) := by
   classical
   exact finite_quotient_of_forall_X_pow_mem N I hI
+
+end S_MvPowerSeries_module_finite_quotient_of_forall_X_pow_mem
+end P2MW
+
+-- merged from Theorems/Thm_MvPowerSeries_module_finite_quotient_of_forall_X_pow_mem.lean
+section
+set_option autoImplicit false
+
+theorem MvPowerSeries.module_finite_quotient_of_forall_X_pow_mem
+    {σ : Type} [Fintype σ] {R : Type} [CommRing R] (I : Ideal (MvPowerSeries σ R)) (N : ℕ)
+    (hI : ∀ s : σ, (MvPowerSeries.X s : MvPowerSeries σ R) ^ N ∈ I) :
+    Module.Finite R (MvPowerSeries σ R ⧸ I) := by p2m_exact_reverting @_root_.P2MW.S_MvPowerSeries_module_finite_quotient_of_forall_X_pow_mem.solution
+
+end

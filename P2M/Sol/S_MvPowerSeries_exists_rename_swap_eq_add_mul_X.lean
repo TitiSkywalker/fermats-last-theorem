@@ -3,6 +3,8 @@ import Theorems.Thm_ModularCurve_UVCrossingModel_chartHom_C
 import Theorems.Thm_ModularCurve_UVCrossingModel_range_chartHom_le_fixedSubring
 import Theorems.Thm_ModularCurve_UVCrossingModel_U_notMem_fixedSubring
 import P2M.Util
+import Mathlib
+
 namespace P2MW.S_MvPowerSeries_exists_rename_swap_eq_add_mul_X
 
 universe u
@@ -543,3 +545,12 @@ open _root_.ModularCurve _root_.P2MW.S_MvPowerSeries_exists_rename_swap_eq_add_m
 theorem solution {W : Type*} [CommRing W] (f : MvPowerSeries (Fin 2) W) :
     ∃ A B : MvPowerSeries (Fin 2) W, MvPowerSeries.rename (⇑(Equiv.swap (0 : Fin 2) 1)) A = A ∧ MvPowerSeries.rename (⇑(Equiv.swap (0 : Fin 2) 1)) B = B ∧ f = A + B * MvPowerSeries.X 0 :=
   ModularCurve.UVCrossingModel.exists_swapInvariant_rank_two_decomposition f
+
+end S_MvPowerSeries_exists_rename_swap_eq_add_mul_X
+end P2MW
+
+-- merged from Theorems/Thm_MvPowerSeries_exists_rename_swap_eq_add_mul_X.lean
+section
+theorem MvPowerSeries.exists_rename_swap_eq_add_mul_X {W : Type*} [CommRing W] (f : MvPowerSeries (Fin 2) W) : ∃ A B : MvPowerSeries (Fin 2) W, MvPowerSeries.rename (⇑(Equiv.swap (0 : Fin 2) 1)) A = A ∧ MvPowerSeries.rename (⇑(Equiv.swap (0 : Fin 2) 1)) B = B ∧ f = A + B * MvPowerSeries.X 0 := by p2m_exact_reverting @_root_.P2MW.S_MvPowerSeries_exists_rename_swap_eq_add_mul_X.solution
+
+end

@@ -1,6 +1,7 @@
 import Mathlib.RingTheory.Unramified.Field
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import P2M.Util
+
 namespace P2MW.S_AlgebraicCurve_exists_transcendental_isSeparable_of_finrank_kaehlerDifferential_eq_one
 
 set_option autoImplicit false
@@ -52,3 +53,20 @@ theorem solution
   have hKF : Algebra.IsAlgebraic K F := Algebra.IsAlgebraic.trans (R := K) (S := K⟮t⟯) (A := F)
   exact Algebra.transcendental_iff_not_isAlgebraic.mp ‹Algebra.Transcendental K F› hKF
 
+end S_AlgebraicCurve_exists_transcendental_isSeparable_of_finrank_kaehlerDifferential_eq_one
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicCurve_exists_transcendental_isSeparable_of_finrank_kaehlerDifferential_eq_one.lean
+section
+set_option autoImplicit false
+
+universe u v
+
+open IntermediateField
+
+theorem AlgebraicCurve.exists_transcendental_isSeparable_of_finrank_kaehlerDifferential_eq_one
+    {K : Type u} {F : Type v} [Field K] [Field F] [Algebra K F] [Algebra.EssFiniteType K F]
+    [Algebra.Transcendental K F] (hΩ : Module.finrank F Ω[F⁄K] = 1) :
+    ∃ t : F, Transcendental K t ∧ FiniteDimensional K⟮t⟯ F ∧ Algebra.IsSeparable K⟮t⟯ F := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicCurve_exists_transcendental_isSeparable_of_finrank_kaehlerDifferential_eq_one.solution
+
+end

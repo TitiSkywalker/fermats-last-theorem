@@ -1,9 +1,10 @@
 import Mathlib
-import Theorems.Thm_Rep_exists_hom_injective_finiteIndex_of_finrank_invariants_eq
-import Theorems.Thm_Rep_nonempty_tensor_trivial_zmod_iso_of_injective_of_finiteIndex
-import Theorems.Thm_Rep_eq_of_additive_of_forall_nonempty_res_iso
-import Theorems.Thm_Rep_finrank_hom_eq_add_of_shortExact_of_card_coprime
+import P2M.Sol.S_Rep_exists_hom_injective_finiteIndex_of_finrank_invariants_eq
+import P2M.Sol.S_Rep_nonempty_tensor_trivial_zmod_iso_of_injective_of_finiteIndex
+import P2M.Sol.S_Rep_eq_of_additive_of_forall_nonempty_res_iso
+import P2M.Sol.S_Rep_finrank_hom_eq_add_of_shortExact_of_card_coprime
 import P2M.Util
+
 namespace P2MW.S_Rep_nonempty_tensor_trivial_zmod_iso_of_finrank_invariants_eq
 
 set_option autoImplicit false
@@ -661,3 +662,22 @@ theorem solution
   simp only [E, LinearEquiv.trans_apply, tensorRedEquiv_apply]
   rw [toRed_natural, ← hnat', ← hE₀]
   rfl
+
+end S_Rep_nonempty_tensor_trivial_zmod_iso_of_finrank_invariants_eq
+end P2MW
+
+-- merged from Theorems/Thm_Rep_nonempty_tensor_trivial_zmod_iso_of_finrank_invariants_eq.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory MonoidalCategory Module
+open scoped Classical
+
+theorem Rep.nonempty_tensor_trivial_zmod_iso_of_finrank_invariants_eq
+    {G : Type} [Group G] [Finite G] {p : ℕ} [Fact p.Prime] (hG : (Nat.card G).Coprime p)
+    (L L' : Rep.{0} ℤ G) [Module.Finite ℤ L] [Module.Free ℤ L] [Module.Finite ℤ L'] [Module.Free ℤ L']
+    (h : ∀ H : Subgroup G, Module.finrank ℤ (groupCohomology (Rep.res H.subtype L) 0) =
+      Module.finrank ℤ (groupCohomology (Rep.res H.subtype L') 0)) :
+    Nonempty (L ⊗ Rep.trivial ℤ G (ZMod p) ≅ L' ⊗ Rep.trivial ℤ G (ZMod p)) := by p2m_exact_reverting @_root_.P2MW.S_Rep_nonempty_tensor_trivial_zmod_iso_of_finrank_invariants_eq.solution
+
+end

@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_Algebra_exists_forall_dual_quotient_eq_trace_of_mem_comap_one_div_traceDual
+import P2M.Sol.S_Algebra_exists_forall_dual_quotient_eq_trace_of_mem_comap_one_div_traceDual
 import P2M.Util
 namespace P2MW.S_Algebra_mk_mem_pow_ramificationIdx_sub_one_of_mem_comap_one_div_traceDual
 

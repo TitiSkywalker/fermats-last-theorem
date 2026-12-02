@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_WeierstrassCurve_exists_variableChange_smul_eq_nodeNormalForm_of_not_isElliptic_of_c4_ne_zero
 
 set_option maxHeartbeats 6400000
@@ -73,3 +74,16 @@ theorem solution
     · simp only [variableChange_a₆, ha1, ha2, ha3, hA_def, hB_def, Units.val_one,
         inv_one, one_pow, one_mul, mul_zero, zero_mul, sub_zero, add_zero, zero_add]
       linear_combination ha6'
+
+end S_WeierstrassCurve_exists_variableChange_smul_eq_nodeNormalForm_of_not_isElliptic_of_c4_ne_zero
+end P2MW
+
+-- merged from Theorems/Thm_WeierstrassCurve_exists_variableChange_smul_eq_nodeNormalForm_of_not_isElliptic_of_c4_ne_zero.lean
+section
+theorem WeierstrassCurve.exists_variableChange_smul_eq_nodeNormalForm_of_not_isElliptic_of_c4_ne_zero
+    {K : Type*} [Field K] [CharZero K] (W : WeierstrassCurve K)
+    (hW : ¬ W.IsElliptic) (hc4 : W.c₄ ≠ 0) :
+    ∃ (c : K) (_ : c ≠ 0) (C : WeierstrassCurve.VariableChange K),
+      C • W = (⟨0, c, 0, 0, 0⟩ : WeierstrassCurve K) := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_exists_variableChange_smul_eq_nodeNormalForm_of_not_isElliptic_of_c4_ne_zero.solution
+
+end

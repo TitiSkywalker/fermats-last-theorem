@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_MeasureTheory_exists_div_le_of_le_setAverage_of_nonpos
+import P2M.Sol.S_MeasureTheory_exists_div_le_of_le_setAverage_of_nonpos
 import P2M.Util
 namespace P2MW.S_MeasureTheory_exists_mem_le_of_setAverage_chain
 

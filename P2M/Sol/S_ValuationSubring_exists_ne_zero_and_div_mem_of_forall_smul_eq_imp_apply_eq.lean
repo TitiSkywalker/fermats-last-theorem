@@ -1,8 +1,9 @@
 import Mathlib
-import Theorems.Thm_Ideal_ramificationIdx_under_eq_one_and_inertiaDeg_under_eq_one_of_isGaloisGroup_stabilizer
-import Theorems.Thm_ValuationSubring_integralClosure_le_and_exists_ideal_mem_iff_mem_nonunits_and_mem_iff_exists_of_isDiscreteValuationRing
-import Theorems.Thm_IsDedekindDomain_exists_zpow_mul_div_of_ramificationIdx_eq_one
+import P2M.Sol.S_Ideal_ramificationIdx_under_eq_one_and_inertiaDeg_under_eq_one_of_isGaloisGroup_stabilizer
+import P2M.Sol.S_ValuationSubring_integralClosure_le_and_exists_ideal_mem_iff_mem_nonunits_and_mem_iff_exists_of_isDiscreteValuationRing
+import P2M.Sol.S_IsDedekindDomain_exists_zpow_mul_div_of_ramificationIdx_eq_one
 import P2M.Util
+
 namespace P2MW.S_ValuationSubring_exists_ne_zero_and_div_mem_of_forall_smul_eq_imp_apply_eq
 
 set_option autoImplicit false
@@ -230,3 +231,27 @@ theorem solution
         _ = S * Bb⁻¹ := by rw [mul_inv_cancel₀ hϖn, one_mul]
     rw [e2]
     exact mul_mem hSV (VALFINAux.inv_mem_of_not_mem_nonunits V hBbnu)
+
+end S_ValuationSubring_exists_ne_zero_and_div_mem_of_forall_smul_eq_imp_apply_eq
+end P2MW
+
+-- merged from Theorems/Thm_ValuationSubring_exists_ne_zero_and_div_mem_of_forall_smul_eq_imp_apply_eq.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open scoped Pointwise
+
+theorem ValuationSubring.exists_ne_zero_and_div_mem_of_forall_smul_eq_imp_apply_eq
+    {C : Type u} [CommRing C] [IsDomain C] [IsDiscreteValuationRing C]
+    (K : Type u) [Field K] [Algebra C K] [IsFractionRing C K]
+    {M : Type u} [Field M] [Algebra K M] [Algebra C M] [IsScalarTower C K M]
+    [FiniteDimensional K M] [IsGalois K M]
+    (V : ValuationSubring M) (hCV : ∀ c : C, algebraMap C M c ∈ V)
+    (hCVmax : ∀ c : C, algebraMap C M c ∈ V.nonunits ↔ c ∈ IsLocalRing.maximalIdeal C)
+    (z : M) (hz : z ≠ 0)
+    (hfix : ∀ σ : M ≃ₐ[K] M, σ • V = V → σ z = z) :
+    ∃ c : K, c ≠ 0 ∧ z * (algebraMap K M c)⁻¹ ∈ V ∧ algebraMap K M c * z⁻¹ ∈ V := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_exists_ne_zero_and_div_mem_of_forall_smul_eq_imp_apply_eq.solution
+
+end

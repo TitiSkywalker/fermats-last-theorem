@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicCurve_finite_intermediateField_of_transcendental_mem
 
 set_option autoImplicit false
@@ -62,3 +63,17 @@ theorem solution
   letI : Algebra K⟮t⟯ E := (IntermediateField.inclusion hle).toAlgebra
   haveI : IsScalarTower K⟮t⟯ E L := IsScalarTower.of_algebraMap_eq fun _ => rfl
   exact Module.Finite.of_restrictScalars_finite K⟮t⟯ E L
+
+end S_AlgebraicCurve_finite_intermediateField_of_transcendental_mem
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicCurve_finite_intermediateField_of_transcendental_mem.lean
+section
+set_option autoImplicit false
+theorem AlgebraicCurve.finite_intermediateField_of_transcendental_mem
+    (K L : Type) [Field K] [Field L] [Algebra K L]
+    (E : IntermediateField K L) (t : L) (htE : t ∈ E) (ht : Transcendental K t)
+    (hfg : ∃ x : L, Transcendental K x ∧ FiniteDimensional ↥(IntermediateField.adjoin K ({x} : Set L)) L) :
+    Module.Finite ↥E L := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicCurve_finite_intermediateField_of_transcendental_mem.solution
+
+end

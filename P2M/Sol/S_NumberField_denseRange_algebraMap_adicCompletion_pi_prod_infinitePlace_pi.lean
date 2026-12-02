@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_AbsoluteValue_exists_forall_sub_lt_of_pairwise_not_isEquiv
+import P2M.Sol.S_AbsoluteValue_exists_forall_sub_lt_of_pairwise_not_isEquiv
 import P2M.Util
 namespace P2MW.S_NumberField_denseRange_algebraMap_adicCompletion_pi_prod_infinitePlace_pi
 

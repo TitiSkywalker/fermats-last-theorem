@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_LaurentSeries_derivative_mul
+import P2M.Sol.S_LaurentSeries_derivative_mul
 import P2M.Util
+
 namespace P2MW.S_LaurentSeries_coeff_neg_one_inv_mul_derivative
 
 set_option autoImplicit false
@@ -107,3 +108,18 @@ theorem solution {R : Type*} [CommRing R]
     (hinv : f * g = 1) :
     (g * LaurentSeries.derivative R f).coeff (-1) = (k : R) :=
   LaurentSeries.R3.main f g k hk hlt hinv
+
+end S_LaurentSeries_coeff_neg_one_inv_mul_derivative
+end P2MW
+
+-- merged from Theorems/Thm_LaurentSeries_coeff_neg_one_inv_mul_derivative.lean
+section
+set_option synthInstance.maxHeartbeats 400000
+set_option autoImplicit false
+
+theorem LaurentSeries.coeff_neg_one_inv_mul_derivative {R : Type*} [CommRing R]
+    (f g : LaurentSeries R) (k : ℤ) (hk : f.coeff k = 1) (hlt : ∀ n < k, f.coeff n = 0)
+    (hinv : f * g = 1) :
+    (g * LaurentSeries.derivative R f).coeff (-1) = (k : R) := by p2m_exact_reverting @_root_.P2MW.S_LaurentSeries_coeff_neg_one_inv_mul_derivative.solution
+
+end

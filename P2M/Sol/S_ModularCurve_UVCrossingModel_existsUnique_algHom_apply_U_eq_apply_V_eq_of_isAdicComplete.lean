@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_MvPowerSeries_exists_algHom_apply_X_eq
-import Theorems.Thm_MvPowerSeries_algHom_ext_of_apply_X_mem
+import P2M.Sol.S_MvPowerSeries_exists_algHom_apply_X_eq
+import P2M.Sol.S_MvPowerSeries_algHom_ext_of_apply_X_mem
 import P2M.Util
 namespace P2MW.S_ModularCurve_UVCrossingModel_existsUnique_algHom_apply_U_eq_apply_V_eq_of_isAdicComplete
 

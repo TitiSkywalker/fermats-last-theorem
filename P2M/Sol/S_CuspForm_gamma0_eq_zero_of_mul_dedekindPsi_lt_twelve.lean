@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_X0
-import Theorems.Thm_ModularForm_sturm_bound_Gamma0
+import P2M.Sol.S_ModularForm_sturm_bound_Gamma0
 import Theorems.Thm_ModularCurve_Gamma0_index
 import P2M.Util
 namespace P2MW.S_CuspForm_gamma0_eq_zero_of_mul_dedekindPsi_lt_twelve

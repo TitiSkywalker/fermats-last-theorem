@@ -7,6 +7,7 @@ import Mathlib.RingTheory.Flat.Basic
 import Mathlib.RingTheory.TensorProduct.Free
 import Mathlib.LinearAlgebra.TensorProduct.Tower
 import P2M.Util
+
 namespace P2MW.S_TwoChartCech_finrank_ker_baseChange_eq_of_field_extension
 
 set_option autoImplicit false
@@ -107,5 +108,22 @@ theorem solution
     [IsScalarTower R K L] :
     Module.finrank K (LinearMap.ker (d.baseChange K)) = Module.finrank L (LinearMap.ker (d.baseChange L)) :=
   TwoChartCech.finrank_ker_baseChange_eq' d K L
+
+end
+
+end S_TwoChartCech_finrank_ker_baseChange_eq_of_field_extension
+end P2MW
+
+-- merged from Theorems/Thm_TwoChartCech_finrank_ker_baseChange_eq_of_field_extension.lean
+section
+universe u
+
+open scoped TensorProduct
+
+theorem TwoChartCech.finrank_ker_baseChange_eq_of_field_extension
+    {R : Type u} [CommRing R] {C0 C1 : Type u} [AddCommGroup C0] [Module R C0] [AddCommGroup C1] [Module R C1]
+    (d : C0 →ₗ[R] C1) (K L : Type u) [Field K] [Field L] [Algebra R K] [Algebra R L] [Algebra K L]
+    [IsScalarTower R K L] :
+    Module.finrank K (LinearMap.ker (d.baseChange K)) = Module.finrank L (LinearMap.ker (d.baseChange L)) := by p2m_exact_reverting @_root_.P2MW.S_TwoChartCech_finrank_ker_baseChange_eq_of_field_extension.solution
 
 end

@@ -1,9 +1,10 @@
 import Mathlib
-import Theorems.Thm_MvPolynomial_bijective_algHom_truncated_of_forall_exists_sub_mem_sq
-import Theorems.Thm_MvPolynomial_nonempty_truncated_quotient_span_singleton_algEquiv_truncated_of_not_mem_sq
-import Theorems.Thm_Ideal_exists_map_mk_span_singleton_eq_span_of_not_mem_smul
-import Theorems.Thm_Algebra_exists_algEquiv_comp_eq_of_surjective_of_ker_le_sq_truncated
+import P2M.Sol.S_MvPolynomial_bijective_algHom_truncated_of_forall_exists_sub_mem_sq
+import P2M.Sol.S_MvPolynomial_nonempty_truncated_quotient_span_singleton_algEquiv_truncated_of_not_mem_sq
+import P2M.Sol.S_Ideal_exists_map_mk_span_singleton_eq_span_of_not_mem_smul
+import P2M.Sol.S_Algebra_exists_algEquiv_comp_eq_of_surjective_of_ker_le_sq_truncated
 import P2M.Util
+
 namespace P2MW.S_Algebra_exists_ker_eq_span_of_surjective_truncated_of_ker_eq_span
 
 set_option autoImplicit false
@@ -582,3 +583,24 @@ theorem solution
   · have hM1 : 1 ≤ M := Nat.one_le_iff_ne_zero.mpr hM
     obtain ⟨m, δ, hδ, hδ2, gδ, hgδ⟩ := Algebra.DevTrunc.exists_minimal (k := k) r β hβ ⟨gβ, hgβ⟩
     exact Algebra.DevTrunc.exists_gen_of_minimal hM1 δ hδ hδ2 gδ hgδ N α hα
+
+end S_Algebra_exists_ker_eq_span_of_surjective_truncated_of_ker_eq_span
+end P2MW
+
+-- merged from Theorems/Thm_Algebra_exists_ker_eq_span_of_surjective_truncated_of_ker_eq_span.lean
+section
+set_option autoImplicit false
+
+theorem Algebra.exists_ker_eq_span_of_surjective_truncated_of_ker_eq_span
+    (k : Type*) [Field k] (C : Type*) [CommRing C] [Algebra k C] [IsLocalRing C] [Module.Finite k C]
+    (M : ℕ)
+    (r : ℕ) (β : (MvPolynomial (Fin r) k ⧸ (RingHom.ker (MvPolynomial.constantCoeff : MvPolynomial (Fin r) k →+* k)) ^ (M + 1)) →ₐ[k] C)
+    (hβ : Function.Surjective β)
+    (gβ : Fin r → (MvPolynomial (Fin r) k ⧸ (RingHom.ker (MvPolynomial.constantCoeff : MvPolynomial (Fin r) k →+* k)) ^ (M + 1)))
+    (hgβ : RingHom.ker β = Ideal.span (Set.range gβ))
+    (N : ℕ) (α : (MvPolynomial (Fin N) k ⧸ (RingHom.ker (MvPolynomial.constantCoeff : MvPolynomial (Fin N) k →+* k)) ^ (M + 1)) →ₐ[k] C)
+    (hα : Function.Surjective α) :
+    ∃ h : Fin N → (MvPolynomial (Fin N) k ⧸ (RingHom.ker (MvPolynomial.constantCoeff : MvPolynomial (Fin N) k →+* k)) ^ (M + 1)),
+      RingHom.ker α = Ideal.span (Set.range h) := by p2m_exact_reverting @_root_.P2MW.S_Algebra_exists_ker_eq_span_of_surjective_truncated_of_ker_eq_span.solution
+
+end

@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_NumberField_InfiniteAdeleRing_isEmbedding_units_val
 
 set_option autoImplicit false
@@ -22,3 +23,18 @@ theorem solution
 
     have h' : ((u⁻¹ : (InfiniteAdeleRing K)ˣ) : InfiniteAdeleRing K) w * ((u : (InfiniteAdeleRing K)ˣ) : InfiniteAdeleRing K) w = 1 := h
     exact (eq_inv_of_mul_eq_one_left h').symm
+
+end S_NumberField_InfiniteAdeleRing_isEmbedding_units_val
+end P2MW
+
+-- merged from Theorems/Thm_NumberField_InfiniteAdeleRing_isEmbedding_units_val.lean
+section
+set_option autoImplicit false
+
+open NumberField
+
+theorem NumberField.InfiniteAdeleRing.isEmbedding_units_val
+    (K : Type) [Field K] [NumberField K] :
+    Topology.IsEmbedding (Units.val : (InfiniteAdeleRing K)ˣ → InfiniteAdeleRing K) := by p2m_exact_reverting @_root_.P2MW.S_NumberField_InfiniteAdeleRing_isEmbedding_units_val.solution
+
+end

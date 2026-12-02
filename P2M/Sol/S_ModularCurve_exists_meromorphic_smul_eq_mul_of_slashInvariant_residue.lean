@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_ModularCurve_exists_meromorphic_logDeriv_eq_of_int_residue
+import P2M.Sol.S_ModularCurve_exists_meromorphic_logDeriv_eq_of_int_residue
 import P2M.Util
 namespace P2MW.S_ModularCurve_exists_meromorphic_smul_eq_mul_of_slashInvariant_residue
 

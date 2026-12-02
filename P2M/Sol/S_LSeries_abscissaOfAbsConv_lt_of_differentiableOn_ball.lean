@@ -36,6 +36,8 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.NumberTheory.LSeries.Dirichlet
 import Mathlib.NumberTheory.LSeries.Linearity
 import P2M.Util
+import Mathlib.NumberTheory.LSeries.Convergence
+
 namespace P2MW.S_LSeries_abscissaOfAbsConv_lt_of_differentiableOn_ball
 
 set_option autoImplicit false
@@ -735,3 +737,20 @@ theorem solution {a : ℕ → ℂ} (ha : 0 ≤ a) {x : ℝ}
     (hf : DifferentiableOn ℂ f (ball (x:ℂ) r))
     (hfa : ∀ s ∈ ball (x:ℂ) r, x < s.re → f s = LSeries a s) :
     abscissaOfAbsConv a < x := LSeries.abscissaOfAbsConv_lt_of_differentiableOn_ball' ha hx hr hf hfa
+
+end S_LSeries_abscissaOfAbsConv_lt_of_differentiableOn_ball
+end P2MW
+
+-- merged from Theorems/Thm_LSeries_abscissaOfAbsConv_lt_of_differentiableOn_ball.lean
+section
+open scoped ComplexOrder
+open Complex Set Metric LSeries
+namespace LSeries
+theorem abscissaOfAbsConv_lt_of_differentiableOn_ball {a : ℕ → ℂ} (ha : 0 ≤ a) {x : ℝ}
+    (hx : abscissaOfAbsConv a ≤ x) {f : ℂ → ℂ} {r : ℝ} (hr : 0 < r)
+    (hf : DifferentiableOn ℂ f (ball (x:ℂ) r))
+    (hfa : ∀ s ∈ ball (x:ℂ) r, x < s.re → f s = LSeries a s) :
+    abscissaOfAbsConv a < x := by p2m_exact_reverting @_root_.P2MW.S_LSeries_abscissaOfAbsConv_lt_of_differentiableOn_ball.solution
+end LSeries
+
+end

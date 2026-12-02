@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_Algebra_norm_one_tmul_eq_algebraMap_norm
+import P2M.Sol.S_Algebra_norm_one_tmul_eq_algebraMap_norm
 import P2M.Util
 namespace P2MW.S_Algebra_norm_algebraMap_eq_of_isPushout_of_isFractionRing
 

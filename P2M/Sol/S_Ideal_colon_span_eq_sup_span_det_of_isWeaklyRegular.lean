@@ -16,7 +16,6 @@ import Mathlib.Algebra.Module.Torsion.Basic
 import Mathlib.LinearAlgebra.Matrix.Adjugate
 import Mathlib.Algebra.FiveLemma
 import Mathlib.Order.Hom.Set
-
 import Mathlib.LinearAlgebra.Span.Basic
 import Mathlib.LinearAlgebra.Pi
 import Mathlib.LinearAlgebra.Quotient.Basic
@@ -28,6 +27,9 @@ import Mathlib.RingTheory.Ideal.Defs
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Tactic.Ring
 import P2M.Util
+import Mathlib.RingTheory.MvPowerSeries.Basic
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+
 namespace P2MW.S_Ideal_colon_span_eq_sup_span_det_of_isWeaklyRegular
 
 open Finset
@@ -2798,3 +2800,20 @@ theorem solution
         Ideal.span (Set.range f) ⊔ Ideal.span {g.det} ∧
       (Ideal.span (Set.range f)).colon (Ideal.span {g.det}) = Ideal.span (Set.range x) :=
   Koszul.colon_span_eq_sup_span_det_of_isWeaklyRegular x f g hf hy
+
+end S_Ideal_colon_span_eq_sup_span_det_of_isWeaklyRegular
+end P2MW
+
+-- merged from Theorems/Thm_Ideal_colon_span_eq_sup_span_det_of_isWeaklyRegular.lean
+section
+universe u
+theorem Ideal.colon_span_eq_sup_span_det_of_isWeaklyRegular
+    {P : Type u} [CommRing P] {n : ℕ} (x f : Fin n → P) (g : Matrix (Fin n) (Fin n) P)
+    (hf : ∀ i, f i = ∑ j, g i j * x j)
+    (hy : ∃ y : Fin n → P, RingTheory.Sequence.IsWeaklyRegular P (List.ofFn y) ∧
+      ∀ i, y i ∈ Ideal.span (Set.range f)) :
+    (Ideal.span (Set.range f)).colon (Ideal.span (Set.range x)) =
+        Ideal.span (Set.range f) ⊔ Ideal.span {g.det} ∧
+      (Ideal.span (Set.range f)).colon (Ideal.span {g.det}) = Ideal.span (Set.range x) := by p2m_exact_reverting @_root_.P2MW.S_Ideal_colon_span_eq_sup_span_det_of_isWeaklyRegular.solution
+
+end

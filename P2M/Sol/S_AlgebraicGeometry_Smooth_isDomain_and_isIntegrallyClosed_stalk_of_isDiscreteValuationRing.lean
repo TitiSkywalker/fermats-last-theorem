@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_Algebra_Smooth_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
+import P2M.Sol.S_Algebra_Smooth_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Smooth_isDomain_and_isIntegrallyClosed_stalk_of_isDiscreteValuationRing
 set_option autoImplicit false
 universe u
@@ -25,3 +26,21 @@ theorem solution
   haveI := hV.isLocalization_stalk ⟨x, hxV⟩
   exact Algebra.Smooth.isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime R Γ(T, V)
     (hV.primeIdealOf ⟨x, hxV⟩).asIdeal (T.presheaf.stalk x)
+
+end S_AlgebraicGeometry_Smooth_isDomain_and_isIntegrallyClosed_stalk_of_isDiscreteValuationRing
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Smooth_isDomain_and_isIntegrallyClosed_stalk_of_isDiscreteValuationRing.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.Smooth.isDomain_and_isIntegrallyClosed_stalk_of_isDiscreteValuationRing
+    (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
+    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) [Smooth t] (x : T) :
+    IsDomain (T.presheaf.stalk x) ∧ IsIntegrallyClosed (T.presheaf.stalk x) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Smooth_isDomain_and_isIntegrallyClosed_stalk_of_isDiscreteValuationRing.solution
+
+end

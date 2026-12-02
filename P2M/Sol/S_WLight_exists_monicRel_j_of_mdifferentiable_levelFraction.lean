@@ -3,9 +3,10 @@ import Mathlib.NumberTheory.ModularForms.Discriminant
 import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 import Mathlib.Analysis.Meromorphic.NormalForm
 import Mathlib.Geometry.Manifold.Notation
-import Theorems.Thm_WLight_levelOne_hauptmodul_package
-import Theorems.Thm_WLight_frickeFunction_modularity_package
+import P2M.Sol.S_WLight_levelOne_hauptmodul_package
+import P2M.Sol.S_WLight_frickeFunction_modularity_package
 import P2M.Util
+
 namespace P2MW.S_WLight_exists_monicRel_j_of_mdifferentiable_levelFraction
 
 set_option autoImplicit false
@@ -564,3 +565,38 @@ theorem solution
       fun w => funext fun τ' => by rw [hfricke, hW]
     rw [hfeq, hfeq]
     exact (frickeFunction_modularity_package N L hL).1 v γ τ
+
+end
+end S_WLight_exists_monicRel_j_of_mdifferentiable_levelFraction
+end P2MW
+
+-- merged from Theorems/Thm_WLight_exists_monicRel_j_of_mdifferentiable_levelFraction.lean
+section
+set_option autoImplicit false
+open Complex Real UpperHalfPlane
+open scoped Manifold MatrixGroups ModularForm
+
+theorem WLight.exists_monicRel_j_of_mdifferentiable_levelFraction
+    (N : ℕ) [NeZero N]
+    (L : ℍ → PeriodPair) (hL : ∀ τ : ℍ, (L τ).ω₁ = (τ : ℂ) ∧ (L τ).ω₂ = 1)
+    (W : (Fin 2 → ZMod N) → ℍ → ℂ)
+    (hW : ∀ (v : Fin 2 → ZMod N) (τ : ℍ), W v τ = ((2 * (Real.pi : ℂ) * Complex.I) ^ 2)⁻¹ *
+      PeriodPair.weierstrassP (L τ) ((((v 0).val : ℂ) * (τ : ℂ) + ((v 1).val : ℂ)) / (N : ℂ)))
+    (fricke : (Fin 2 → ZMod N) → ℍ → ℂ)
+    (hfricke : ∀ (v : Fin 2 → ZMod N) (τ : ℍ), fricke v τ =
+      -(ModularForm.E₄ τ * ModularForm.E₆ τ / ModularForm.discriminant τ) / 2592 * W v τ)
+    (jf : ℍ → ℂ)
+    (hjf : ∀ τ : ℍ, jf τ = ModularForm.E₄ τ ^ 3 / ModularForm.discriminant τ)
+    {a b F : ℍ → ℂ}
+    (ha : a ∈ Algebra.adjoin ℂ
+      (insert jf {g : ℍ → ℂ | ∃ v : Fin 2 → ZMod N, v ≠ 0 ∧ g = fricke v}))
+    (hb : b ∈ Algebra.adjoin ℂ
+      (insert jf {g : ℍ → ℂ | ∃ v : Fin 2 → ZMod N, v ≠ 0 ∧ g = fricke v}))
+    (hb0 : b ≠ 0)
+    (hF : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) F) (hFb : F * b = a)
+    (hpb : ∀ γ : SL(2, ℤ), ∃ m : ℕ,
+      IsBoundedAtImInfty ((F ∘ (γ • ·)) * ModularForm.discriminant ^ m)) :
+    ∃ (d : ℕ) (p : Fin d → Polynomial ℂ), ∀ τ : ℍ,
+      F τ ^ d + ∑ i : Fin d, (p i).eval (jf τ) * F τ ^ (i : ℕ) = 0 := by p2m_exact_reverting @_root_.P2MW.S_WLight_exists_monicRel_j_of_mdifferentiable_levelFraction.solution
+
+end

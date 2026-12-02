@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Ideal_existsUnique_sub_mem_and_eval_eq_zero_of_isUnit_derivative
 
 set_option autoImplicit false
@@ -144,3 +145,20 @@ theorem solution
     (hG' : IsUnit ((Polynomial.derivative G).eval y₀)) :
     ∃! y : W, y - y₀ ∈ I ∧ G.eval y = 0 :=
   P2MHI.main I G y₀ hG hG'
+
+end S_Ideal_existsUnique_sub_mem_and_eval_eq_zero_of_isUnit_derivative
+end P2MW
+
+-- merged from Theorems/Thm_Ideal_existsUnique_sub_mem_and_eval_eq_zero_of_isUnit_derivative.lean
+section
+set_option autoImplicit false
+
+open Polynomial
+
+theorem Ideal.existsUnique_sub_mem_and_eval_eq_zero_of_isUnit_derivative
+    {W : Type*} [CommRing W] (I : Ideal W) [IsAdicComplete I W]
+    (G : Polynomial W) (y₀ : W) (hG : G.eval y₀ ∈ I)
+    (hG' : IsUnit ((Polynomial.derivative G).eval y₀)) :
+    ∃! y : W, y - y₀ ∈ I ∧ G.eval y = 0 := by p2m_exact_reverting @_root_.P2MW.S_Ideal_existsUnique_sub_mem_and_eval_eq_zero_of_isUnit_derivative.solution
+
+end

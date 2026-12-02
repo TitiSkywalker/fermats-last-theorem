@@ -2,7 +2,7 @@ import Mathlib
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_TwoCocycle
 import Definitions.Def_FormalGroup_NSeries
-import Theorems.Thm_MvPowerSeries_coeff_sumElim_single_subst_add_sum_X_mul_eq
+import P2M.Sol.S_MvPowerSeries_coeff_sumElim_single_subst_add_sum_X_mul_eq
 import P2M.Util
 namespace P2MW.S_MvFormalGroup_exists_eq_subst_X_pow_of_linearPart_eq_zero
 

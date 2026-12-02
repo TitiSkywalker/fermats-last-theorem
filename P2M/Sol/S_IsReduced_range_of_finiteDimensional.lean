@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_IsReduced_range_of_finiteDimensional
 set_option autoImplicit false
 theorem solution
@@ -60,3 +61,16 @@ theorem solution
     exact Subsingleton.elim _ _
   | succ m =>
     rw [hk m, map_mul, map_pow, map_pow, hm', zero_mul]
+
+end S_IsReduced_range_of_finiteDimensional
+end P2MW
+
+-- merged from Theorems/Thm_IsReduced_range_of_finiteDimensional.lean
+section
+set_option autoImplicit false
+
+theorem IsReduced.range_of_finiteDimensional
+    {K A B : Type*} [Field K] [CommRing A] [Algebra K A] [FiniteDimensional K A] [IsReduced A] [Ring B] [Algebra K B]
+    (f : A →ₐ[K] B) : IsReduced ↥f.range := by p2m_exact_reverting @_root_.P2MW.S_IsReduced_range_of_finiteDimensional.solution
+
+end

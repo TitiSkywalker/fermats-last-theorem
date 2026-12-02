@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Ideal_IsMaximal_exists_adicCompletion_localization_ringEquiv
 
 set_option autoImplicit false
@@ -118,3 +119,20 @@ theorem solution
   rw [RingEquiv.apply_symm_apply, AdicCompletion.algebraMap_apply, AdicCompletion.algebraMap_apply,
     Algebra.algebraMap_self, Algebra.algebraMap_self, RingHom.id_apply, RingHom.id_apply]
   exact (apply_of_eq_of _ _ d E hE (algebraMap C (Localization.AtPrime 𝔪)) hd_mk c).symm
+
+end S_Ideal_IsMaximal_exists_adicCompletion_localization_ringEquiv
+end P2MW
+
+-- merged from Theorems/Thm_Ideal_IsMaximal_exists_adicCompletion_localization_ringEquiv.lean
+section
+set_option autoImplicit false
+universe u
+
+theorem Ideal.IsMaximal.exists_adicCompletion_localization_ringEquiv
+    {C : Type u} [CommRing C] (𝔪 : Ideal C) [𝔪.IsMaximal] :
+    ∃ e : AdicCompletion (IsLocalRing.maximalIdeal (Localization.AtPrime 𝔪)) (Localization.AtPrime 𝔪) ≃+*
+        AdicCompletion 𝔪 C,
+      ∀ c : C, e (algebraMap (Localization.AtPrime 𝔪) _ (algebraMap C (Localization.AtPrime 𝔪) c)) =
+        algebraMap C (AdicCompletion 𝔪 C) c := by p2m_exact_reverting @_root_.P2MW.S_Ideal_IsMaximal_exists_adicCompletion_localization_ringEquiv.solution
+
+end

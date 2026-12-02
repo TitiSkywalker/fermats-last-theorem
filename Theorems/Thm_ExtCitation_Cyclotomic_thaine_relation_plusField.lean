@@ -1,4 +1,4 @@
-import Definitions.Def_ClassGroup_GaloisAction
+import Definitions.Def_ClassGroup_ModP
 import Definitions.Def_Stickelberger_Basic
 import P2M.Util
 import P2M.Sol.S_ExtCitation_Cyclotomic_thaine_relation_plusField

@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
 import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_DedekindDomain_IntegralClosure
+import Definitions.Def_Mathlib_RingTheory_Localization_BaseChange
 import P2M.Util
 import P2M.Sol.S_LanglandsTunnell_TateLocal_hasConductorExponentAt_comp_norm_zero
 

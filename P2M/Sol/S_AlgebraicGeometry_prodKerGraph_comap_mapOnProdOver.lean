@@ -1,7 +1,7 @@
 import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSum
 import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_pullbackAlong_ofPoint
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
+import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_prodKerGraph_comap_mapOnProdOver
 

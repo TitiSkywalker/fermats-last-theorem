@@ -1,6 +1,8 @@
 import Mathlib.NumberTheory.ModularForms.Basic
 import Definitions.Def_ModularForm_HeckeOperator
 import P2M.Util
+import Mathlib
+
 namespace P2MW.S_ModularFormClass_isBoundedAt_slash_ratCast
 
 namespace ModularForm
@@ -41,3 +43,14 @@ end ModularForm.S06W2
 
 theorem solution {F : Type*} [FunLike F UpperHalfPlane ℂ] {Γ : Subgroup (Matrix.GeneralLinearGroup (Fin 2) ℝ)} [Γ.IsArithmetic] {k : ℤ} [ModularFormClass F Γ k] (f : F) (g : Matrix.GeneralLinearGroup (Fin 2) ℚ) {c : OnePoint ℝ} (hc : IsCusp c Γ) : OnePoint.IsBoundedAt c (SlashAction.map k (Matrix.GeneralLinearGroup.map (Rat.castHom ℝ) g) ⇑f) k :=
   ModularForm.S06W2.isBoundedAt_slash_ratCast f g hc
+
+end S_ModularFormClass_isBoundedAt_slash_ratCast
+end P2MW
+
+-- merged from Theorems/Thm_ModularFormClass_isBoundedAt_slash_ratCast.lean
+section
+attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
+
+theorem ModularFormClass.isBoundedAt_slash_ratCast {F : Type*} [FunLike F UpperHalfPlane ℂ] {Γ : Subgroup (Matrix.GeneralLinearGroup (Fin 2) ℝ)} [Γ.IsArithmetic] {k : ℤ} [ModularFormClass F Γ k] (f : F) (g : Matrix.GeneralLinearGroup (Fin 2) ℚ) {c : OnePoint ℝ} (hc : IsCusp c Γ) : OnePoint.IsBoundedAt c (SlashAction.map k (Matrix.GeneralLinearGroup.map (Rat.castHom ℝ) g) ⇑f) k := by p2m_exact_reverting @_root_.P2MW.S_ModularFormClass_isBoundedAt_slash_ratCast.solution
+
+end

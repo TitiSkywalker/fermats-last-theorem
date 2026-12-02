@@ -1,8 +1,8 @@
 import Mathlib
 import Definitions.Def_ModularCurve_KatzLevelP
 import Definitions.Def_ModularCurve_KatzLevelPQuotient
-import Theorems.Thm_WeierstrassCurve_eval_Phi_variableChange
-import Theorems.Thm_WeierstrassCurve_eval_PsiSq_variableChange
+import P2M.Sol.S_WeierstrassCurve_eval_Phi_variableChange
+import P2M.Sol.S_WeierstrassCurve_eval_PsiSq_variableChange
 import P2M.Util
 namespace P2MW.S_ModularCurve_LevelP_quotientByLine_variableChange
 

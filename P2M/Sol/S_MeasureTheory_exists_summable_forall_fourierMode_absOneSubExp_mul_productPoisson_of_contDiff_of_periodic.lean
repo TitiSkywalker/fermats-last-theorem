@@ -1,10 +1,11 @@
 import Mathlib
-import Theorems.Thm_MeasureTheory_exists_forall_contDiff_norm_iteratedFDeriv_setIntegral_mul_cexp_le_mul_prod_of_contDiff_of_periodic
-import Theorems.Thm_MeasureTheory_exists_forall_contDiff_norm_iteratedDeriv_integral_cexp_mul_le_prod_of_contDiff
-import Theorems.Thm_Real_norm_le_and_norm_integral_cexp_mul_le_mul_inv_one_add_abs_sq_of_piecewise_contDiff_two
-import Theorems.Thm_Real_norm_le_and_norm_integral_cexp_sum_mul_le_mul_prod_inv_one_add_abs_sq_of_contDiff
-import Theorems.Thm_Summable_exists_forall_tsum_prod_inv_one_add_abs_linearMap_intCast_sub_sq_le_of_injective
+import P2M.Sol.S_MeasureTheory_exists_forall_contDiff_norm_iteratedFDeriv_setIntegral_mul_cexp_le_mul_prod_of_contDiff_of_periodic
+import P2M.Sol.S_MeasureTheory_exists_forall_contDiff_norm_iteratedDeriv_integral_cexp_mul_le_prod_of_contDiff
+import P2M.Sol.S_Real_norm_le_and_norm_integral_cexp_mul_le_mul_inv_one_add_abs_sq_of_piecewise_contDiff_two
+import P2M.Sol.S_Real_norm_le_and_norm_integral_cexp_sum_mul_le_mul_prod_inv_one_add_abs_sq_of_contDiff
+import P2M.Sol.S_Summable_exists_forall_tsum_prod_inv_one_add_abs_linearMap_intCast_sub_sq_le_of_injective
 import P2M.Util
+
 namespace P2MW.S_MeasureTheory_exists_summable_forall_fourierMode_absOneSubExp_mul_productPoisson_of_contDiff_of_periodic
 
 set_option autoImplicit false
@@ -371,3 +372,29 @@ theorem solution
       _ ≤ (((Real.exp R + 1) * ((1 + R) ^ (2 * (n + 1)) + (8 * R) ^ (n + 1))) + K * ((Real.exp R + 1) * ((1 + R) ^ 2 + 8 * R) + (8 * R * Real.exp R + 2) / Real.pi ^ 2)) * ((M * ∏ j, (1 + |(m j : ℝ)|)⁻¹ ^ 2) * ((1 + |ξ k|)⁻¹ ^ 2 * ∏ i, (1 + |ξ (k.succAbove i)|)⁻¹ ^ 2)) :=
           mul_le_mul_of_nonneg_right (le_add_of_nonneg_left (by positivity)) (mul_nonneg hMm (mul_nonneg hPk hP'))
       _ = (((Real.exp R + 1) * ((1 + R) ^ (2 * (n + 1)) + (8 * R) ^ (n + 1))) + K * ((Real.exp R + 1) * ((1 + R) ^ 2 + 8 * R) + (8 * R * Real.exp R + 2) / Real.pi ^ 2)) * (M * ∏ j, (1 + |(m j : ℝ)|)⁻¹ ^ 2) * ((1 + |ξ k|)⁻¹ ^ 2 * ∏ i, (1 + |ξ (k.succAbove i)|)⁻¹ ^ 2) := by ring
+
+end S_MeasureTheory_exists_summable_forall_fourierMode_absOneSubExp_mul_productPoisson_of_contDiff_of_periodic
+end P2MW
+
+-- merged from Theorems/Thm_MeasureTheory_exists_summable_forall_fourierMode_absOneSubExp_mul_productPoisson_of_contDiff_of_periodic.lean
+section
+set_option autoImplicit false
+
+open MeasureTheory
+
+theorem MeasureTheory.exists_summable_forall_fourierMode_absOneSubExp_mul_productPoisson_of_contDiff_of_periodic
+    {r c : ℕ} (W : (Fin r → ℝ) × (Fin c → ℝ) → ℂ) (hW : ContDiff ℝ (⊤ : ℕ∞) W)
+    (R : ℝ) (hR : 0 ≤ R) (hsupp : ∀ p : (Fin r → ℝ) × (Fin c → ℝ), (∃ k, R < |p.1 k|) → W p = 0)
+    (hper : ∀ (p : (Fin r → ℝ) × (Fin c → ℝ)) (j : Fin c), W (p.1, p.2 + Pi.single j 1) = W p)
+    (k : Fin r) :
+    let Ψ : (Fin c → ℤ) → (Fin r → ℝ) → ℂ := fun m x =>
+      ∫ θ in Set.pi Set.univ (fun _ : Fin c => Set.Ico (0 : ℝ) 1),
+        ((|1 - Real.exp (x k)| : ℝ) : ℂ) * W (x, θ) * Complex.exp (-(2 * Real.pi * Complex.I * ((∑ j', (m j' : ℝ) * θ j' : ℝ) : ℂ)))
+    ∃ C : (Fin c → ℤ) → ℝ, (∀ m, 0 ≤ C m) ∧ Summable C ∧
+      ∀ m : Fin c → ℤ, Continuous (Ψ m) ∧ Integrable (Ψ m) ∧
+        (∀ x : Fin r → ℝ, ‖Ψ m x‖ ≤ C m * ∏ i, (1 + |x i|)⁻¹ ^ 2) ∧
+        (∀ ξ : Fin r → ℝ,
+          ‖∫ x : Fin r → ℝ, Complex.exp (-(2 * Real.pi * Complex.I * ((∑ i, ξ i * x i : ℝ) : ℂ))) * Ψ m x‖ ≤
+            C m * ∏ i, (1 + |ξ i|)⁻¹ ^ 2) := by p2m_exact_reverting @_root_.P2MW.S_MeasureTheory_exists_summable_forall_fourierMode_absOneSubExp_mul_productPoisson_of_contDiff_of_periodic.solution
+
+end

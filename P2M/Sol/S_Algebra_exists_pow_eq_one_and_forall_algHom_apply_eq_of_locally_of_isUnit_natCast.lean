@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_eq_one_of_isNilpotent_sub_one_of_pow_eq_one
+import P2M.Sol.S_eq_one_of_isNilpotent_sub_one_of_pow_eq_one
 import P2M.Util
 namespace P2MW.S_Algebra_exists_pow_eq_one_and_forall_algHom_apply_eq_of_locally_of_isUnit_natCast
 

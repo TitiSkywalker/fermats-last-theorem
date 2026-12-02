@@ -3,6 +3,9 @@ import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
 import Mathlib.Geometry.Manifold.Notation
 import Mathlib.FieldTheory.IntermediateField.Basic
 import P2M.Util
+import Mathlib.NumberTheory.ModularForms.QExpansion
+import Mathlib.NumberTheory.ModularForms.Discriminant
+
 namespace P2MW.S_UpperHalfPlane_linearIndependent_complex_of_qExpansion_coeff_mem
 
 set_option autoImplicit false
@@ -544,5 +547,22 @@ theorem solution (N : ℕ) [NeZero N]
     (fun i => ⟨(hf i).1, by
       obtain ⟨m, hm⟩ := (hf i).2
       exact ⟨m, by simpa only [WLight.KPoleAt, CuspForm.coe_discriminant] using hm⟩⟩) hli
+
+end
+
+end S_UpperHalfPlane_linearIndependent_complex_of_qExpansion_coeff_mem
+end P2MW
+
+-- merged from Theorems/Thm_UpperHalfPlane_linearIndependent_complex_of_qExpansion_coeff_mem.lean
+section
+open scoped Manifold
+
+theorem UpperHalfPlane.linearIndependent_complex_of_qExpansion_coeff_mem (N : ℕ) [NeZero N]
+    (K : IntermediateField ℚ ℂ) {ι : Type*} (f : ι → UpperHalfPlane → ℂ)
+    (hf : ∀ i, MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (f i) ∧ ∃ m : ℕ,
+      Function.Periodic ((f i * ModularForm.discriminant ^ m) ∘ UpperHalfPlane.ofComplex) N ∧
+      UpperHalfPlane.IsBoundedAtImInfty (f i * ModularForm.discriminant ^ m) ∧
+      ∀ n : ℕ, (UpperHalfPlane.qExpansion N (f i * ModularForm.discriminant ^ m)).coeff n ∈ K)
+    (hli : LinearIndependent ↥K f) : LinearIndependent ℂ f := by p2m_exact_reverting @_root_.P2MW.S_UpperHalfPlane_linearIndependent_complex_of_qExpansion_coeff_mem.solution
 
 end

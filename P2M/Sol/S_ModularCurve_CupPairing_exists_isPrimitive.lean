@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_CupPairing
-import Theorems.Thm_ModularCurve_PDPairing_isFreeGroup_Gamma_four
+import P2M.Sol.S_ModularCurve_PDPairing_isFreeGroup_Gamma_four
 import P2M.Util
 namespace P2MW.S_ModularCurve_CupPairing_exists_isPrimitive
 

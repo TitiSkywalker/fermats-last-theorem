@@ -2,7 +2,7 @@ import Mathlib
 import Definitions.Def_GaloisRep_CompletionBridge
 import Definitions.Def_HopfAlgebra_CartierDual
 import Theorems.Thm_FinFlatHopf_dualPoints_equiv_monoidHom
-import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
+import P2M.Sol.S_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
 import P2M.Util
 namespace P2MW.S_CartierDual_exists_equiv_algHom_padicAlgCl_monoidHom_units
 

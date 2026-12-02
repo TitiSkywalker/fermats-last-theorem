@@ -7,6 +7,7 @@ import Mathlib.LinearAlgebra.TensorProduct.Basis
 import Mathlib.RingTheory.Flat.Basic
 import Mathlib.RingTheory.Finiteness.Basic
 import P2M.Util
+
 namespace P2MW.S_HopfAlgebra_exists_finite_free_quotient_bialgHom
 
 namespace A3F
@@ -245,3 +246,21 @@ theorem solution
     fun h => by haveI := h; exact A3F.isCocomm R A,
     A3F.mkBialgHom_surjective R A,
     fun L _ _ _ => A3F.bijective_comp_mk R A⟩
+
+end S_HopfAlgebra_exists_finite_free_quotient_bialgHom
+end P2MW
+
+-- merged from Theorems/Thm_HopfAlgebra_exists_finite_free_quotient_bialgHom.lean
+section
+universe u v w
+theorem HopfAlgebra.exists_finite_free_quotient_bialgHom
+    (R : Type u) (A : Type v) [CommRing R] [IsDomain R] [IsPrincipalIdealRing R]
+    [CommRing A] [HopfAlgebra R A] [Module.Finite R A] :
+    ∃ (B : Type v) (_ : CommRing B) (_ : HopfAlgebra R B) (π : A →ₐc[R] B),
+      Module.Finite R B ∧ Module.Free R B ∧ Module.Flat R B ∧
+      (Coalgebra.IsCocomm R A → Coalgebra.IsCocomm R B) ∧
+      Function.Surjective ⇑π ∧
+      ∀ (L : Type w) [CommRing L] [Algebra R L] [Module.IsTorsionFree R L],
+        Function.Bijective (fun f : B →ₐ[R] L => f.comp (π : A →ₐ[R] B)) := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_exists_finite_free_quotient_bialgHom.solution
+
+end

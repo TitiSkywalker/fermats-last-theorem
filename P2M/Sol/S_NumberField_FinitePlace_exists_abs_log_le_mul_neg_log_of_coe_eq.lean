@@ -3,6 +3,7 @@ import Mathlib.FieldTheory.IntermediateField.Basic
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 import P2M.Util
+
 namespace P2MW.S_NumberField_FinitePlace_exists_abs_log_le_mul_neg_log_of_coe_eq
 
 set_option autoImplicit false
@@ -142,3 +143,17 @@ theorem solution (z : AlgebraicClosure ℚ) :
   have hC₂ : (n' : ℝ) * (-Real.log (ν (p : ↥L))) ≤ max (n : ℝ) (n' : ℝ) * (-Real.log (ν (p : ↥L))) :=
     mul_le_mul_of_nonneg_right (le_max_right _ _) hX
   exact abs_le.mpr ⟨by linarith, h₁.trans hC₁⟩
+
+end S_NumberField_FinitePlace_exists_abs_log_le_mul_neg_log_of_coe_eq
+end P2MW
+
+-- merged from Theorems/Thm_NumberField_FinitePlace_exists_abs_log_le_mul_neg_log_of_coe_eq.lean
+section
+set_option autoImplicit false
+
+theorem NumberField.FinitePlace.exists_abs_log_le_mul_neg_log_of_coe_eq (z : AlgebraicClosure ℚ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (L : IntermediateField ℚ (AlgebraicClosure ℚ)) [NumberField ↥L]
+      (ν : NumberField.FinitePlace ↥L) (p : ℕ), p.Prime → ν (p : ↥L) < 1 →
+      ∀ a : ↥L, (a : AlgebraicClosure ℚ) = z → |Real.log (ν a)| ≤ C * (-Real.log (ν (p : ↥L))) := by p2m_exact_reverting @_root_.P2MW.S_NumberField_FinitePlace_exists_abs_log_le_mul_neg_log_of_coe_eq.solution
+
+end

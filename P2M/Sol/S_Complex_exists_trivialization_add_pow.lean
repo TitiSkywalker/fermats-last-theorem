@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Complex_exists_trivialization_add_pow
 
 set_option autoImplicit false
@@ -206,3 +207,15 @@ theorem solution {b : ℂ} {θ : ℝ} {e : ℕ} (he : e ≠ 0) {U : Set ℂ}
     ∃ H : ((fun ζ : ℂ => b + ζ ^ e) ⁻¹' U) ≃ₜ U × Fin e,
       ∀ ζ, ((H ζ).1 : ℂ) = b + (ζ : ℂ) ^ e := by
   exact PowTrivialization.exists_evenlyCovered_data (he := he) (hray := hray)
+
+end S_Complex_exists_trivialization_add_pow
+end P2MW
+
+-- merged from Theorems/Thm_Complex_exists_trivialization_add_pow.lean
+section
+theorem Complex.exists_trivialization_add_pow {b : ℂ} {θ : ℝ} {e : ℕ} (he : e ≠ 0) {U : Set ℂ}
+    (hray : ∀ z ∈ U, ∀ t : ℝ, 0 ≤ t → b + t * Complex.exp (θ * Complex.I) ≠ z) :
+    ∃ H : ((fun ζ : ℂ => b + ζ ^ e) ⁻¹' U) ≃ₜ U × Fin e,
+      ∀ ζ, ((H ζ).1 : ℂ) = b + (ζ : ℂ) ^ e := by p2m_exact_reverting @_root_.P2MW.S_Complex_exists_trivialization_add_pow.solution
+
+end

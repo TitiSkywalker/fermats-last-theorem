@@ -26,6 +26,7 @@ import Mathlib.Tactic.Group
 import Mathlib.Data.Nat.Find
 import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import P2M.Util
+
 namespace P2MW.S_ModularCurve_PDPairing_isFreeGroup_Gamma_four
 
 set_option autoImplicit false
@@ -2251,3 +2252,16 @@ p2m_reactivate "P2MW.S_ModularCurve_PDPairing_isFreeGroup_Gamma_four.ModularCurv
 theorem solution :
     IsFreeGroup ↥(CongruenceSubgroup.Gamma 4) :=
   ModularCurve.PDPairing.TD.isFreeGroup_Gamma_four
+
+end S_ModularCurve_PDPairing_isFreeGroup_Gamma_four
+end P2MW
+
+-- merged from Theorems/Thm_ModularCurve_PDPairing_isFreeGroup_Gamma_four.lean
+section
+attribute [-instance] ModularCurve.PDPairing.isFreeGroup_inf ModularCurve.PDPairing.instFintypeCusp ModularCurve.PDPairing.iotaDeg0_range_finiteIndex ModularCurve.PDPairing.CentralExt.instInv ModularCurve.PDPairing.CentralExt.instGroup ModularCurve.PDPairing.CentralExt.instMul ModularCurve.PDPairing.CentralExt.instOne ModularCurve.PDPairing.Gamma0Upper_finiteIndex
+attribute [-simp] ModularCurve.PDPairing.CentralExt.lift_apply ModularCurve.PDPairing.mem_Gamma0Upper ModularCurve.PDPairing.CentralExt.snd_apply ModularCurve.PDPairing.pairZ_apply ModularCurve.PDPairing.conjUpperMat_apply_11 ModularCurve.PDPairing.sect_snd ModularCurve.PDPairing.conjUpperMat_apply_10 ModularCurve.Period.IsEquivariantPrimitive.periodHom_apply ModularCurve.Period.IsEquivariantPrimitive.period_one
+
+theorem ModularCurve.PDPairing.isFreeGroup_Gamma_four :
+    IsFreeGroup ↥(CongruenceSubgroup.Gamma 4) := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_PDPairing_isFreeGroup_Gamma_four.solution
+
+end

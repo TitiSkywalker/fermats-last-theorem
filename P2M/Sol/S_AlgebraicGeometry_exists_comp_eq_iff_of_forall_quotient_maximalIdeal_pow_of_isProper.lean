@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_AlgebraicGeometry_IsFinite_of_isProper_of_finite_preimage_closedPoint
+import P2M.Sol.S_AlgebraicGeometry_IsFinite_of_isProper_of_finite_preimage_closedPoint
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_exists_comp_eq_iff_of_forall_quotient_maximalIdeal_pow_of_isProper
 

@@ -2,6 +2,7 @@ import Mathlib
 import Theorems.Thm_Padic_exists_eq_prime_pow_mul_one_add_prime_pow_mul_pow
 import Theorems.Thm_Padic_dvd_of_prime_zpow_mul_one_add_prime_zpow_eq_pow
 import P2M.Util
+
 namespace P2MW.S_Padic_index_range_powMonoidHom_units_of_ne_two
 
 open Polynomial
@@ -138,3 +139,13 @@ theorem solution {p : ℕ} [hp : Fact p.Prime] (hp2 : p ≠ 2) :
     ⟨kummerEnum_injective, kummerEnum_surjective hp2⟩
   rw [Subgroup.index_eq_card, ← Nat.card_eq_of_bijective _ hbij, Nat.card_prod, Nat.card_fin,
     pow_two]
+
+end S_Padic_index_range_powMonoidHom_units_of_ne_two
+end P2MW
+
+-- merged from Theorems/Thm_Padic_index_range_powMonoidHom_units_of_ne_two.lean
+section
+theorem Padic.index_range_powMonoidHom_units_of_ne_two {p : ℕ} [hp : Fact p.Prime] (hp2 : p ≠ 2) :
+    ((powMonoidHom p : (ℚ_[p])ˣ →* (ℚ_[p])ˣ).range).index = p ^ 2 := by p2m_exact_reverting @_root_.P2MW.S_Padic_index_range_powMonoidHom_units_of_ne_two.solution
+
+end

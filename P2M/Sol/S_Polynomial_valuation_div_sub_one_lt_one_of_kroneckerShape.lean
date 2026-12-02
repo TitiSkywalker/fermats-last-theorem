@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_Polynomial_valuation_root_dichotomy_of_kroneckerShape
+import P2M.Sol.S_Polynomial_valuation_root_dichotomy_of_kroneckerShape
 import P2M.Util
+
 namespace P2MW.S_Polynomial_valuation_div_sub_one_lt_one_of_kroneckerShape
 
 set_option autoImplicit false
@@ -40,3 +41,21 @@ theorem solution
     calc v c * v y ^ (q - 1) ≤ 1 * v y ^ (q - 1) := mul_le_mul_of_nonneg_right hc zero_le'
       _ < v y * v y ^ (q - 1) := mul_lt_mul_of_pos_right hs1 (pow_pos hs0 _)
       _ = v y ^ q := by conv_rhs => rw [hqq, pow_succ]; rw [mul_comm]
+
+end S_Polynomial_valuation_div_sub_one_lt_one_of_kroneckerShape
+end P2MW
+
+-- merged from Theorems/Thm_Polynomial_valuation_div_sub_one_lt_one_of_kroneckerShape.lean
+section
+set_option autoImplicit false
+
+open Polynomial
+theorem Polynomial.valuation_div_sub_one_lt_one_of_kroneckerShape
+    {K : Type*} [Field K] {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation K Γ₀)
+    {q : ℕ} (hq : 1 < q) (x₀ c : K) (hx : 1 < v x₀) (hc : v c ≤ 1)
+    (H : K[X]) (hHdeg : H.natDegree ≤ q)
+    (hHb : ∀ b < q, v (H.coeff b) ≤ v x₀ ^ q) (hHq : v (H.coeff q) ≤ v x₀ ^ (q - 1))
+    (y : K) (hy : ((C (x₀ ^ q) - X) * (C x₀ - X ^ q) + C c * H).IsRoot y) :
+    v (y / x₀ ^ q - 1) < 1 ∨ (1 < v y ∧ v (x₀ / y ^ q - 1) < 1) := by p2m_exact_reverting @_root_.P2MW.S_Polynomial_valuation_div_sub_one_lt_one_of_kroneckerShape.solution
+
+end

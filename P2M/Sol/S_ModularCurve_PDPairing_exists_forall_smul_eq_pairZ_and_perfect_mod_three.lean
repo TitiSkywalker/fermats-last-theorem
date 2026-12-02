@@ -48,8 +48,8 @@ import Mathlib.Algebra.Group.TypeTags.Hom
 import Mathlib.Tactic.Group
 import Mathlib.Data.Nat.Find
 import Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import Theorems.Thm_ModularGroup_exists_mulEquiv_freeProduct_quotient_center
-import Theorems.Thm_ModularCurve_PDPairing_index_Gamma_four
+import P2M.Sol.S_ModularGroup_exists_mulEquiv_freeProduct_quotient_center
+import P2M.Sol.S_ModularCurve_PDPairing_index_Gamma_four
 import P2M.Util
 namespace P2MW.S_ModularCurve_PDPairing_exists_forall_smul_eq_pairZ_and_perfect_mod_three
 

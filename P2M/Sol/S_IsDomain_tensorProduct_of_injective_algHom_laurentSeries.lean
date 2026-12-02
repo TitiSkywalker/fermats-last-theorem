@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_IntermediateField_isDomain_tensorProduct_of_le_laurentSeries
+import P2M.Sol.S_IntermediateField_isDomain_tensorProduct_of_le_laurentSeries
 import P2M.Util
+
 namespace P2MW.S_IsDomain_tensorProduct_of_injective_algHom_laurentSeries
 attribute [-simp] ModularCurve.coeffEmb_coeff ModularCurve.coeffMap_coeff ModularCurve.coeffMap_id ModularCurve.coeffMap_single
 
@@ -62,3 +63,24 @@ theorem solution
       | add x y hx hy => simp only [map_add, hx, hy]
     rw [hfun]; exact h
   exact Function.Injective.isDomain g.toRingHom hg
+
+end S_IsDomain_tensorProduct_of_injective_algHom_laurentSeries
+end P2MW
+
+-- merged from Theorems/Thm_IsDomain_tensorProduct_of_injective_algHom_laurentSeries.lean
+section
+attribute [-simp] ModularCurve.coeffEmb_coeff ModularCurve.coeffMap_coeff ModularCurve.coeffMap_id ModularCurve.coeffMap_single
+
+set_option autoImplicit false
+
+open scoped TensorProduct
+
+theorem IsDomain.tensorProduct_of_injective_algHom_laurentSeries
+    (A : Type*) [CommRing A] [IsDomain A]
+    (K : Type*) [Field K] [Algebra A K] [IsFractionRing A K]
+    (D : Type*) [CommRing D] [Nontrivial D] [Algebra A D]
+    (φ : D →ₐ[A] LaurentSeries K) (hφ : Function.Injective φ)
+    (L : Type*) [Field L] [Algebra K L] [Algebra A L] [IsScalarTower A K L] :
+    IsDomain (L ⊗[A] D) := by p2m_exact_reverting @_root_.P2MW.S_IsDomain_tensorProduct_of_injective_algHom_laurentSeries.solution
+
+end

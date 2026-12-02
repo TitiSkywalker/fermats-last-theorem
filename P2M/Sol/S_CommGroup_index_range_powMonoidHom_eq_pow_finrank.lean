@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_CommGroup_index_range_powMonoidHom_eq_pow_finrank
 
 set_option autoImplicit false
@@ -61,3 +62,15 @@ theorem solution {F : Type*} [CommGroup F] [Group.FG F]
       rw [Pi.smul_apply, nsmul_eq_mul, hc i]
   rw [← Subgroup.index_toAddSubgroup, hker, ← AddMonoidHom.comap_bot, AddSubgroup.index_comap_of_surjective _ hsurj,
     AddSubgroup.index_bot, Nat.card_eq_fintype_card, Fintype.card_fun, ZMod.card, Fintype.card_fin]
+
+end S_CommGroup_index_range_powMonoidHom_eq_pow_finrank
+end P2MW
+
+-- merged from Theorems/Thm_CommGroup_index_range_powMonoidHom_eq_pow_finrank.lean
+section
+set_option autoImplicit false
+theorem CommGroup.index_range_powMonoidHom_eq_pow_finrank {F : Type*} [CommGroup F] [Group.FG F]
+    (htf : ∀ (x : F) (m : ℕ), 0 < m → x ^ m = 1 → x = 1) {n : ℕ} (hn : 0 < n) :
+    (powMonoidHom n : F →* F).range.index = n ^ Module.finrank ℤ (Additive F) := by p2m_exact_reverting @_root_.P2MW.S_CommGroup_index_range_powMonoidHom_eq_pow_finrank.solution
+
+end

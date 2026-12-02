@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_LaurentSeries_exists_eq_C_of_isAlgebraic
 
 universe u
@@ -80,3 +81,16 @@ theorem solution
     {K : Type u} [Field K] (x : LaurentSeries K) (hx : IsAlgebraic K x) :
     ∃ c : K, x = HahnSeries.C c :=
   LaurentSeries.exists_eq_C_of_isAlgebraic x hx
+
+end S_LaurentSeries_exists_eq_C_of_isAlgebraic
+end P2MW
+
+-- merged from Theorems/Thm_LaurentSeries_exists_eq_C_of_isAlgebraic.lean
+section
+universe u
+
+theorem LaurentSeries.exists_eq_C_of_isAlgebraic
+    {K : Type u} [Field K] (x : LaurentSeries K) (hx : IsAlgebraic K x) :
+    ∃ c : K, x = HahnSeries.C c := by p2m_exact_reverting @_root_.P2MW.S_LaurentSeries_exists_eq_C_of_isAlgebraic.solution
+
+end

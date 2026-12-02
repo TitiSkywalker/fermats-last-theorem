@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_IsCyclotomicExtension_exists_isUnit_pow_sub_one_eq_mul_natCast_of_isDiscreteValuationRing
 
 set_option autoImplicit false
@@ -172,3 +173,20 @@ theorem solution
     exact h
   obtain ⟨u, hu⟩ := Ideal.span_singleton_eq_span_singleton.mp hqA
   exact ⟨u, u.isUnit, by rw [← hu, mul_comm]⟩
+
+end S_IsCyclotomicExtension_exists_isUnit_pow_sub_one_eq_mul_natCast_of_isDiscreteValuationRing
+end P2MW
+
+-- merged from Theorems/Thm_IsCyclotomicExtension_exists_isUnit_pow_sub_one_eq_mul_natCast_of_isDiscreteValuationRing.lean
+section
+set_option autoImplicit false
+
+theorem IsCyclotomicExtension.exists_isUnit_pow_sub_one_eq_mul_natCast_of_isDiscreteValuationRing
+    (q ℓ : ℕ) [Fact q.Prime] [Fact ℓ.Prime] (hqℓ : q ≠ ℓ)
+    (L : Type) [Field L] [CharZero L] [IsCyclotomicExtension {q * ℓ} ℚ L]
+    (A : Type) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] [Algebra A L] [IsFractionRing A L]
+    (hAq : (q : A) ∈ IsLocalRing.maximalIdeal A)
+    (ϖ : A) (hϖ : IsLocalRing.maximalIdeal A = Ideal.span {ϖ}) :
+    ∃ ε : A, IsUnit ε ∧ ϖ ^ (q - 1) = ε * (q : A) := by p2m_exact_reverting @_root_.P2MW.S_IsCyclotomicExtension_exists_isUnit_pow_sub_one_eq_mul_natCast_of_isDiscreteValuationRing.solution
+
+end

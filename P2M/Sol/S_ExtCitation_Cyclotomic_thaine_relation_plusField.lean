@@ -1,4 +1,4 @@
-import Definitions.Def_ClassGroup_GaloisAction
+import Definitions.Def_ClassGroup_ModP
 import Definitions.Def_Stickelberger_Basic
 import Definitions.Def_ExtCitation_CyclotomicUnits
 import Theorems.Thm_ExtCitation_Cyclotomic_finrank_unitsOmegaEigenspace_two

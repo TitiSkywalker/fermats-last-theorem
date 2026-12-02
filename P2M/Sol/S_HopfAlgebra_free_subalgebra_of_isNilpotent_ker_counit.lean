@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_HopfAlgebra_exists_algEquiv_subalgebraTensor_tensorQuotient_of_comul_mem_span
+import P2M.Sol.S_HopfAlgebra_exists_algEquiv_subalgebraTensor_tensorQuotient_of_comul_mem_span
 import P2M.Util
+
 namespace P2MW.S_HopfAlgebra_free_subalgebra_of_isNilpotent_ker_counit
 
 set_option autoImplicit false
@@ -274,3 +275,25 @@ theorem solution
   have hbij : Function.Bijective (Λ K e) :=
     ⟨Λ_injective K e hΔ hnil b he, LinearMap.range_eq_top.mp (range_Λ_eq_top K e hnil b he)⟩
   exact Module.Free.of_equiv (LinearEquiv.ofBijective (Λ K e) hbij)
+
+end S_HopfAlgebra_free_subalgebra_of_isNilpotent_ker_counit
+end P2MW
+
+-- merged from Theorems/Thm_HopfAlgebra_free_subalgebra_of_isNilpotent_ker_counit.lean
+section
+set_option autoImplicit false
+
+open scoped TensorProduct
+
+universe u v w
+
+theorem HopfAlgebra.free_subalgebra_of_isNilpotent_ker_counit
+    {k : Type u} [Field k] {H : Type v} [CommRing H] [HopfAlgebra k H]
+    (K : Subalgebra k H)
+    (hΔ : ∀ x ∈ K, Coalgebra.comul (R := k) x ∈
+      Submodule.span k {t : H ⊗[k] H | ∃ a ∈ K, ∃ b ∈ K, t = a ⊗ₜ[k] b})
+    (hS : ∀ x ∈ K, HopfAlgebra.antipode k x ∈ K)
+    (hnil : IsNilpotent (RingHom.ker ((Bialgebra.counitAlgHom k H).comp K.val))) :
+    Module.Free ↥K H := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_free_subalgebra_of_isNilpotent_ker_counit.solution
+
+end

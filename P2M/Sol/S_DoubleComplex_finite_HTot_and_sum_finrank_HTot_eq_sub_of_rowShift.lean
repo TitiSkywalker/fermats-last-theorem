@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_DoubleComplex
-import Theorems.Thm_LinearMap_finite_and_sum_finrank_eq_of_exact_of_exact_of_exact
+import P2M.Sol.S_LinearMap_finite_and_sum_finrank_eq_of_exact_of_exact_of_exact
 import P2M.Util
 namespace P2MW.S_DoubleComplex_finite_HTot_and_sum_finrank_HTot_eq_sub_of_rowShift
 

@@ -1,5 +1,5 @@
 import Definitions.Def_TaylorWiles_Primes
-import Theorems.Thm_Matrix_trace_pow_eq_sum_pow
+import P2M.Sol.S_Matrix_trace_pow_eq_sum_pow
 import Mathlib.Tactic.LinearCombination
 import P2M.Util
 namespace P2MW.S_Matrix_hasDistinctRationalEigenvalues_pow

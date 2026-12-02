@@ -1,8 +1,9 @@
 import Mathlib
-import Theorems.Thm_M4aHerbrand_finrank_sUnit_eq_univ
-import Theorems.Thm_MonoidHom_index_range_powMonoidHom_eq_mul_of_exact
-import Theorems.Thm_CommGroup_index_range_powMonoidHom_eq_pow_finrank
+import P2M.Sol.S_M4aHerbrand_finrank_sUnit_eq_univ
+import P2M.Sol.S_MonoidHom_index_range_powMonoidHom_eq_mul_of_exact
+import P2M.Sol.S_CommGroup_index_range_powMonoidHom_eq_pow_finrank
 import P2M.Util
+
 namespace P2MW.S_NumberField_natCard_sUnit_quotient_range_powMonoidHom
 
 set_option autoImplicit false
@@ -134,3 +135,17 @@ theorem solution (K : Type*) [Field K] [NumberField K]
 
   show (powMonoidHom n : ↥(S.unit K) →* ↥(S.unit K)).range.index = _
   rw [hsplit, hfree, hrk, hrank, htors, pow_succ]
+
+end S_NumberField_natCard_sUnit_quotient_range_powMonoidHom
+end P2MW
+
+-- merged from Theorems/Thm_NumberField_natCard_sUnit_quotient_range_powMonoidHom.lean
+section
+set_option autoImplicit false
+theorem NumberField.natCard_sUnit_quotient_range_powMonoidHom (K : Type*) [Field K] [NumberField K]
+    (S : Set (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K))) [Finite S]
+    {n : ℕ} (hμ : (primitiveRoots n K).Nonempty) :
+    Nat.card (↥(S.unit K) ⧸ (powMonoidHom n : ↥(S.unit K) →* ↥(S.unit K)).range)
+      = n ^ (Nat.card S + NumberField.Units.rank K + 1) := by p2m_exact_reverting @_root_.P2MW.S_NumberField_natCard_sUnit_quotient_range_powMonoidHom.solution
+
+end

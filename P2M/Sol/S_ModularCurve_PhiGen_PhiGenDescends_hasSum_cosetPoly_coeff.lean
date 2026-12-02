@@ -8,7 +8,7 @@ import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Basic
 import Mathlib.NumberTheory.ModularForms.Discriminant
 import Theorems.Thm_ModularCurve_coeffMap_qExpand
 import Theorems.Thm_ModularCurve_hasSum_jq_qParam
-import Theorems.Thm_ModularCurve_hasSum_qParam_mul_laurent
+import P2M.Sol.S_ModularCurve_hasSum_qParam_mul_laurent
 import Theorems.Thm_ModularCurve_hasSum_qParam_heckeMatrix_smul
 import Theorems.Thm_ModularCurve_hasSum_qParam_heckeDiagMatrix_smul
 import P2M.Util

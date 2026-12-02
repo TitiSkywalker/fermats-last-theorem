@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_LinearMap_existsUnique_sub_eq_comp_comp_of_extension
 
 set_option autoImplicit false
@@ -78,3 +79,25 @@ theorem solution
       change δ' (θ m) = δ m
       exact congrArg (fun f : M →ₗ[R] M' => f m) hδ'
     rw [h1, h2]
+
+end S_LinearMap_existsUnique_sub_eq_comp_comp_of_extension
+end P2MW
+
+-- merged from Theorems/Thm_LinearMap_existsUnique_sub_eq_comp_comp_of_extension.lean
+section
+set_option autoImplicit false
+
+universe u v w w' x
+
+theorem LinearMap.existsUnique_sub_eq_comp_comp_of_extension
+    {R : Type u} [CommRing R]
+    {K : Type v} {M : Type w} {M' : Type w'} {E : Type x}
+    [AddCommGroup K] [Module R K] [AddCommGroup M] [Module R M] [AddCommGroup M'] [Module R M']
+    [AddCommGroup E] [Module R E]
+    (ϑ : K →ₗ[R] M) (θ : M →ₗ[R] E) (ϑ' : K →ₗ[R] M') (θ' : M' →ₗ[R] E)
+    (hθ : Function.Surjective θ) (hex : LinearMap.range ϑ = LinearMap.ker θ)
+    (hϑ' : Function.Injective ϑ') (hex' : LinearMap.range ϑ' = LinearMap.ker θ')
+    (α β : M →ₗ[R] M') (hK : α ∘ₗ ϑ = β ∘ₗ ϑ) (hE : θ' ∘ₗ α = θ' ∘ₗ β) :
+    ∃! γ : E →ₗ[R] K, α - β = ϑ' ∘ₗ γ ∘ₗ θ := by p2m_exact_reverting @_root_.P2MW.S_LinearMap_existsUnique_sub_eq_comp_comp_of_extension.solution
+
+end

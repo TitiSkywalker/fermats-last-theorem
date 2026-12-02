@@ -12,7 +12,7 @@ import Definitions.Def_AutomorphicForm_TruncationOperator
 import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
 import Definitions.Def_NumberField_AdelicHeight
 import Definitions.Def_AutomorphicForm_AdelicTracePushforward
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+import P2M.Sol.S_NumberField_AdeleRing_secondCountableTopology
 import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
 import P2M.Util
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext

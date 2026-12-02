@@ -2,7 +2,7 @@ import Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
 import Mathlib.AlgebraicGeometry.Modules.Sheaf
 import Mathlib.AlgebraicGeometry.AffineScheme
 import Mathlib.RingTheory.Finiteness.Defs
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_finite_sections_of_locallyTrivial
+import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_finite_sections_of_locallyTrivial
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_isCoherent_ofModules_of_locallyTrivial
 

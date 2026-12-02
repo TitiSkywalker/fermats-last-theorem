@@ -1,6 +1,7 @@
 import Mathlib
 import Definitions.Def_Patching_SystemTypes
 import P2M.Util
+
 namespace P2MW.S_MvPowerSeries_ringKrullDim_fin_eq_of_isDiscreteValuationRing
 
 open IsLocalRing RingTheory
@@ -1833,3 +1834,16 @@ theorem solution
     (𝓞 : Type*) [CommRing 𝓞] [IsDomain 𝓞] [IsDiscreteValuationRing 𝓞] (n : ℕ) :
     ringKrullDim (MvPowerSeries (Fin n) 𝓞) = ((n + 1 : ℕ) : WithBot ℕ∞) :=
   Ws14Port.MvPowerSeries.ringKrullDim_fin 𝓞 n
+
+end S_MvPowerSeries_ringKrullDim_fin_eq_of_isDiscreteValuationRing
+end P2MW
+
+-- merged from Theorems/Thm_MvPowerSeries_ringKrullDim_fin_eq_of_isDiscreteValuationRing.lean
+section
+attribute [-instance] instTopologicallyFGOfFiniteType
+
+theorem MvPowerSeries.ringKrullDim_fin_eq_of_isDiscreteValuationRing
+    (𝓞 : Type*) [CommRing 𝓞] [IsDomain 𝓞] [IsDiscreteValuationRing 𝓞] (n : ℕ) :
+    ringKrullDim (MvPowerSeries (Fin n) 𝓞) = ((n + 1 : ℕ) : WithBot ℕ∞) := by p2m_exact_reverting @_root_.P2MW.S_MvPowerSeries_ringKrullDim_fin_eq_of_isDiscreteValuationRing.solution
+
+end

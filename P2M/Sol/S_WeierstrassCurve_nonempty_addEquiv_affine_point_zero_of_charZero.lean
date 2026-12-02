@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_WeierstrassCurve_nonempty_addEquiv_affine_point_zero_of_charZero
 
 set_option maxHeartbeats 12800000
@@ -193,3 +194,14 @@ theorem solution
   exact ⟨(AddEquiv.mk'
     ⟨CuspAddEquiv.psi, CuspAddEquiv.phi, CuspAddEquiv.phi_psi, CuspAddEquiv.psi_phi⟩
     CuspAddEquiv.psi_add).symm⟩
+
+end S_WeierstrassCurve_nonempty_addEquiv_affine_point_zero_of_charZero
+end P2MW
+
+-- merged from Theorems/Thm_WeierstrassCurve_nonempty_addEquiv_affine_point_zero_of_charZero.lean
+section
+theorem WeierstrassCurve.nonempty_addEquiv_affine_point_zero_of_charZero
+    (L : Type*) [Field L] [CharZero L] [DecidableEq L] :
+    Nonempty ((⟨0, 0, 0, 0, 0⟩ : WeierstrassCurve L).toAffine.Point ≃+ L) := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_nonempty_addEquiv_affine_point_zero_of_charZero.solution
+
+end

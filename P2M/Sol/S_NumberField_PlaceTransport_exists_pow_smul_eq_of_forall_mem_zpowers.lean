@@ -1,4 +1,4 @@
-import Definitions.Def_DedekindDomain_IntegralClosure
+import Definitions.Def_Mathlib_RingTheory_Localization_BaseChange
 import Definitions.Def_NumberField_PlaceTransport
 import P2M.Util
 namespace P2MW.S_NumberField_PlaceTransport_exists_pow_smul_eq_of_forall_mem_zpowers

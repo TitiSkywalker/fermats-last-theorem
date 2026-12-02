@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_HopfAlgebra_HopfKer
 import Definitions.Def_HopfAlgebra_HopfKerHopf
-import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
+import P2M.Sol.S_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
 import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_mul_of_surjective
 import Theorems.Thm_HopfAlgebra_finite_free_hopfKer_of_isPrincipalIdealRing
 import P2M.Util

@@ -1,6 +1,7 @@
 import Mathlib
 import Definitions.Def_ModularCurve_LaurentCoeff
 import P2M.Util
+
 namespace P2MW.S_LaurentSeries_exists_fg_subalgebra_isUnit_map_of_isUnit_map
 
 set_option autoImplicit false
@@ -511,3 +512,19 @@ theorem solution
     (Subring.mul_mem _ (single_mem_CB _ (Subalgebra.one_mem _)) hz) ?_
   show xR * (single (-xR.order) 1 * z) = 1
   rw [← mul_assoc, mul_comm xR, ← LaurentSeries.ofPowerSeries_powerSeriesPart, ← hFdef, hFz]
+
+end S_LaurentSeries_exists_fg_subalgebra_isUnit_map_of_isUnit_map
+end P2MW
+
+-- merged from Theorems/Thm_LaurentSeries_exists_fg_subalgebra_isUnit_map_of_isUnit_map.lean
+section
+attribute [-simp] ModularCurve.coeffEmb_coeff ModularCurve.coeffMap_coeff ModularCurve.coeffMap_id ModularCurve.coeffMap_single
+
+universe u v
+
+theorem LaurentSeries.exists_fg_subalgebra_isUnit_map_of_isUnit_map
+    {A : Type u} {R : Type v} [CommRing A] [CommRing R] [Algebra A R]
+    (x : LaurentSeries A) (hx : IsUnit (x.map (algebraMap A R))) :
+    ∃ B : Subalgebra A R, B.FG ∧ IsUnit (x.map (algebraMap A B)) := by p2m_exact_reverting @_root_.P2MW.S_LaurentSeries_exists_fg_subalgebra_isUnit_map_of_isUnit_map.solution
+
+end

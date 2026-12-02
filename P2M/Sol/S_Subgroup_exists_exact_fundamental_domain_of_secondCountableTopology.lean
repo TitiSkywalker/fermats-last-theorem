@@ -1,5 +1,6 @@
 import Mathlib.Topology.Algebra.Group.Basic
 import P2M.Util
+
 namespace P2MW.S_Subgroup_exists_exact_fundamental_domain_of_secondCountableTopology
 
 open Set
@@ -206,3 +207,19 @@ theorem solution
       (∃ U C : ℕ → Set G, (∀ n, IsOpen (U n)) ∧ (∀ n, IsOpen (C n)) ∧ F = ⋃ n, U n \ C n) ∧
       ∀ x : G, ∃! γ : ↥Γ, (γ : G) * x ∈ F :=
   exists_exact_fundamental_domain Γ inferInstance hdisc
+
+end S_Subgroup_exists_exact_fundamental_domain_of_secondCountableTopology
+end P2MW
+
+-- merged from Theorems/Thm_Subgroup_exists_exact_fundamental_domain_of_secondCountableTopology.lean
+section
+set_option autoImplicit false
+
+theorem Subgroup.exists_exact_fundamental_domain_of_secondCountableTopology
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [SecondCountableTopology G]
+    (Γ : Subgroup G) (hdisc : ∃ V : Set G, IsOpen V ∧ V ∩ (Γ : Set G) = {1}) :
+    ∃ F : Set G,
+      (∃ U C : ℕ → Set G, (∀ n, IsOpen (U n)) ∧ (∀ n, IsOpen (C n)) ∧ F = ⋃ n, U n \ C n) ∧
+      ∀ x : G, ∃! γ : ↥Γ, (γ : G) * x ∈ F := by p2m_exact_reverting @_root_.P2MW.S_Subgroup_exists_exact_fundamental_domain_of_secondCountableTopology.solution
+
+end

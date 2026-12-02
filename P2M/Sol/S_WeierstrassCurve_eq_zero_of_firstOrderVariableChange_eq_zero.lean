@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_WeierstrassCurve_eq_zero_of_firstOrderVariableChange_eq_zero
 
 set_option autoImplicit false
@@ -42,3 +43,21 @@ theorem solution
       + (E.a₁^5 * E.a₆ - E.a₁^4 * E.a₃ * E.a₄ + E.a₁^3 * E.a₂ * E.a₃^2 + 8 * E.a₁^3 * E.a₂ * E.a₆ - E.a₁^3 * E.a₄^2 - 4 * E.a₁^2 * E.a₂ * E.a₃ * E.a₄ - 24 * E.a₁^2 * E.a₃ * E.a₆ + 4 * E.a₁ * E.a₂^2 * E.a₃^2 + 16 * E.a₁ * E.a₂^2 * E.a₆ - 4 * E.a₁ * E.a₂ * E.a₄^2 + 21 * E.a₁ * E.a₃^2 * E.a₄ - 12 * E.a₁ * E.a₄ * E.a₆ - 18 * E.a₂ * E.a₃^3 - 72 * E.a₂ * E.a₃ * E.a₆ + 24 * E.a₃ * E.a₄^2) * h₄
       + (-E.a₁^3 * E.a₃^2 - 6 * E.a₁^3 * E.a₆ + 5 * E.a₁^2 * E.a₃ * E.a₄ - 12 * E.a₁ * E.a₂ * E.a₃^2 - 24 * E.a₁ * E.a₂ * E.a₆ + 8 * E.a₁ * E.a₄^2 - 12 * E.a₂ * E.a₃ * E.a₄ + 27 * E.a₃^3 + 108 * E.a₃ * E.a₆) * h₆
   exact ⟨hΔ.mul_right_eq_zero.mp eμ, hΔ.mul_right_eq_zero.mp eρ, hΔ.mul_right_eq_zero.mp eς, hΔ.mul_right_eq_zero.mp eτ⟩
+
+end S_WeierstrassCurve_eq_zero_of_firstOrderVariableChange_eq_zero
+end P2MW
+
+-- merged from Theorems/Thm_WeierstrassCurve_eq_zero_of_firstOrderVariableChange_eq_zero.lean
+section
+set_option autoImplicit false
+
+theorem WeierstrassCurve.eq_zero_of_firstOrderVariableChange_eq_zero
+    (R : Type) [CommRing R] (E : WeierstrassCurve R) [E.IsElliptic] (μ ρ ς τ : R)
+    (h₁ : E.a₁ * μ + 2 * ς = 0)
+    (h₂ : 2 * E.a₂ * μ + 3 * ρ - E.a₁ * ς = 0)
+    (h₃ : 3 * E.a₃ * μ + E.a₁ * ρ + 2 * τ = 0)
+    (h₄ : 4 * E.a₄ * μ + 2 * E.a₂ * ρ - E.a₃ * ς - E.a₁ * τ = 0)
+    (h₆ : 6 * E.a₆ * μ + E.a₄ * ρ - E.a₃ * τ = 0) :
+    μ = 0 ∧ ρ = 0 ∧ ς = 0 ∧ τ = 0 := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_eq_zero_of_firstOrderVariableChange_eq_zero.solution
+
+end

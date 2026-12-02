@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_HopfAlgebra_forall_withConv_pow_eq_one_iff_toConv_id_pow_eq_one
 
 set_option autoImplicit false
@@ -62,3 +63,17 @@ theorem solution
     have h0 := toConv_comp_pow f.ofConv (WithConv.toConv (AlgHom.id R H)) 0
     rw [pow_zero, pow_zero] at h0
     exact h0.symm
+
+end S_HopfAlgebra_forall_withConv_pow_eq_one_iff_toConv_id_pow_eq_one
+end P2MW
+
+-- merged from Theorems/Thm_HopfAlgebra_forall_withConv_pow_eq_one_iff_toConv_id_pow_eq_one.lean
+section
+universe u v w
+
+theorem HopfAlgebra.forall_withConv_pow_eq_one_iff_toConv_id_pow_eq_one
+    {R : Type u} [CommRing R] {H : Type v} [CommRing H] [HopfAlgebra R H] (m : ℕ) :
+    (∀ (T : Type v) [CommRing T] [Algebra R T] (f : WithConv (H →ₐ[R] T)), f ^ m = 1) ↔
+      (WithConv.toConv (AlgHom.id R H)) ^ m = 1 := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_forall_withConv_pow_eq_one_iff_toConv_id_pow_eq_one.solution
+
+end

@@ -1,7 +1,7 @@
 import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_ModularForm_HeckeOperator
 import Definitions.Def_CuspForm_IntegralStructure
-import Theorems.Thm_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
+import P2M.Sol.S_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
 import Theorems.Thm_ModularFormClass_qCoeff_heckeU
 import Theorems.Thm_ModularForm_coeffHeckeU_int
 import P2M.Util

@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Theorems.Thm_CuspidalType_pow_add_one_eq_one_iff_forall_theta_scalarUnit_eq_one
+import P2M.Sol.S_CuspidalType_pow_add_one_eq_one_iff_forall_theta_scalarUnit_eq_one
 import Theorems.Thm_CuspidalType_theta_scalarUnit_eq_one_of_isCuspidalOfType
 import P2M.Util
 import Definitions.Def_Compat_Mathlib430

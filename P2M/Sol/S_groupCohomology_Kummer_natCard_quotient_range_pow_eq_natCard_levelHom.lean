@@ -6,6 +6,7 @@ import Theorems.Thm_groupCohomology_Kummer_exists_pow_eq_iff_forall_kummerCocycl
 import Theorems.Thm_groupCohomology_Kummer_exists_kummerCocycle_eq_of_monoidHom_fixingSubgroup
 import Theorems.Thm_groupCohomology_Kummer_kummerCocycle_pow_eq_one_of_mem_fixingSubgroup
 import P2M.Util
+
 namespace P2MW.S_groupCohomology_Kummer_natCard_quotient_range_pow_eq_natCard_levelHom
 
 set_option autoImplicit false
@@ -96,3 +97,25 @@ theorem solution
       = Nat.card (Kˣ ⧸ Φ.ker) := by rw [hker]
     _ = Nat.card Φ.range := Nat.card_congr (QuotientGroup.quotientKerEquivRange Φ).toEquiv
     _ = _ := Nat.card_congr (Equiv.subtypeEquivRight hrange)
+
+end S_groupCohomology_Kummer_natCard_quotient_range_pow_eq_natCard_levelHom
+end P2MW
+
+-- merged from Theorems/Thm_groupCohomology_Kummer_natCard_quotient_range_pow_eq_natCard_levelHom.lean
+section
+set_option autoImplicit false
+
+universe u v
+
+open groupCohomology groupCohomology.Kummer
+theorem groupCohomology.Kummer.natCard_quotient_range_pow_eq_natCard_levelHom
+    {k Ω : Type} [Field k] [Field Ω] [Algebra k Ω] [IsGalois k Ω]
+    (K : IntermediateField k Ω) [FiniteDimensional k K] {p : ℕ} [NeZero p]
+    (hμ : ∀ ζ : Ω, ζ ^ p = 1 → ζ ∈ K)
+    (hroot : ∀ a : Kˣ, ∃ α : Ωˣ, algebraMap K Ω (a : K) = (α : Ω) ^ p) :
+    Nat.card (Kˣ ⧸ (powMonoidHom p : Kˣ →* Kˣ).range)
+      = Nat.card {χ : K.fixingSubgroup →* Ωˣ // (∀ σ, χ σ ^ p = 1) ∧
+          ∃ L : IntermediateField k Ω, FiniteDimensional k L ∧
+            ∀ τ : K.fixingSubgroup, (τ : Ω ≃ₐ[k] Ω) ∈ L.fixingSubgroup → χ τ = 1} := by p2m_exact_reverting @_root_.P2MW.S_groupCohomology_Kummer_natCard_quotient_range_pow_eq_natCard_levelHom.solution
+
+end

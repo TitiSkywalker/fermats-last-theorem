@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
 import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
-import Theorems.Thm_Module_Invertible_of_localization_maximal
+import P2M.Sol.S_Module_Invertible_of_localization_maximal
 import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_Omega_existsUnique_glue_of_span_eq_top
 

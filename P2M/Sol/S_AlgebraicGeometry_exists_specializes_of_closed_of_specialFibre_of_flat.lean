@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_exists_specializes_of_closed_of_specialFibre_of_flat
 
 set_option autoImplicit false
@@ -335,3 +336,23 @@ theorem solution
   haveI : pη.asIdeal.IsPrime := pη.isPrime
   exact false_of_mem_forall_prime_of_lt_of_lt (ψ ϖ) hψϖ hall pη.asIdeal (maximalIdeal R)
     hpηne0 hpηlt
+
+end S_AlgebraicGeometry_exists_specializes_of_closed_of_specialFibre_of_flat
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_exists_specializes_of_closed_of_specialFibre_of_flat.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory AlgebraicGeometry IsLocalRing
+
+theorem AlgebraicGeometry.exists_specializes_of_closed_of_specialFibre_of_flat
+    (A₀ : Type) [CommRing A₀] [IsDomain A₀] [IsDiscreteValuationRing A₀]
+    (X₀ : Scheme.{0}) (toBase₀ : X₀ ⟶ Spec (CommRingCat.of A₀))
+    [IsIntegral X₀] [IsProper toBase₀] [Flat toBase₀] [LocallyOfFinitePresentation toBase₀]
+
+    (hpos : ∃ η : X₀, toBase₀.base η = closedPoint A₀ ∧ ∃ y : X₀, η ⤳ y ∧ y ≠ η)
+    (x₀ : X₀) (hx₀ : toBase₀.base x₀ = closedPoint A₀) (hcl : ∀ y : X₀, x₀ ⤳ y → y = x₀) :
+    ∃ η : X₀, toBase₀.base η = closedPoint A₀ ∧ (∃ y : X₀, η ⤳ y ∧ y ≠ η) ∧ η ⤳ x₀ := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_exists_specializes_of_closed_of_specialFibre_of_flat.solution
+
+end

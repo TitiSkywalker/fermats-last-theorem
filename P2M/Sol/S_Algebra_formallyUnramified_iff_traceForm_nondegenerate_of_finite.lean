@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Algebra_formallyUnramified_iff_traceForm_nondegenerate_of_finite
 
 set_option autoImplicit false
@@ -132,3 +133,18 @@ theorem solution
   · intro h
     haveI : IsReduced B := isReduced_of_nondeg K B h
     exact (main_of_isReduced K B).mpr h
+
+end S_Algebra_formallyUnramified_iff_traceForm_nondegenerate_of_finite
+end P2MW
+
+-- merged from Theorems/Thm_Algebra_formallyUnramified_iff_traceForm_nondegenerate_of_finite.lean
+section
+set_option autoImplicit false
+
+universe u
+
+theorem Algebra.formallyUnramified_iff_traceForm_nondegenerate_of_finite
+    (K : Type u) [Field K] (B : Type u) [CommRing B] [Algebra K B] [Module.Finite K B] :
+    Algebra.FormallyUnramified K B ↔ (Algebra.traceForm K B).Nondegenerate := by p2m_exact_reverting @_root_.P2MW.S_Algebra_formallyUnramified_iff_traceForm_nondegenerate_of_finite.solution
+
+end

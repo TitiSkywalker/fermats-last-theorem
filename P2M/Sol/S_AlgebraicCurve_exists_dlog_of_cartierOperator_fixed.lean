@@ -1,7 +1,7 @@
 import Theorems.Thm_AlgebraicCurve_exists_D_ne_zero
 import Theorems.Thm_AlgebraicCurve_pDigits_existsUnique
 import Mathlib.NumberTheory.Wilson
-import Theorems.Thm_Derivation_add_mulLeft_pow_char
+import P2M.Sol.S_Derivation_add_mulLeft_pow_char
 import P2M.Util
 namespace P2MW.S_AlgebraicCurve_exists_dlog_of_cartierOperator_fixed
 

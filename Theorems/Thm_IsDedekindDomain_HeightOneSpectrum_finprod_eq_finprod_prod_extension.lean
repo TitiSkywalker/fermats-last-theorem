@@ -1,5 +1,5 @@
 import Mathlib
-import Definitions.Def_DedekindDomain_IntegralClosure
+import Definitions.Def_Mathlib_RingTheory_Localization_BaseChange
 import P2M.Util
 import P2M.Sol.S_IsDedekindDomain_HeightOneSpectrum_finprod_eq_finprod_prod_extension
 

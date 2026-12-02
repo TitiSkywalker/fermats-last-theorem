@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_exists_forall_eq_pow_smul_of_forall_smul_mem_of_faithful
 
 set_option maxHeartbeats 1600000
@@ -99,3 +100,20 @@ theorem solution
   obtain ⟨t₁, ht₁⟩ := hcls
   refine ⟨t₁, hφinj _ _ ?_⟩
   rw [← hu, map_smul, ht₁, pow_add, mul_smul]
+
+end S_exists_forall_eq_pow_smul_of_forall_smul_mem_of_faithful
+end P2MW
+
+-- merged from Theorems/Thm_exists_forall_eq_pow_smul_of_forall_smul_mem_of_faithful.lean
+section
+theorem exists_forall_eq_pow_smul_of_forall_smul_mem_of_faithful
+    {R : Type} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
+    (ϖ : R) (hϖ : Irreducible ϖ)
+    {A : Type} [CommRing A] [Algebra R A]
+    {M : Type} [AddCommGroup M] [Module R M] [Module A M] [IsScalarTower R A M]
+    [Module.Finite R M] [NoZeroSMulDivisors R M]
+    (hfaith : ∀ t : A, (∀ x : M, t • x = 0) → t = 0) :
+    ∃ b : ℕ, ∀ (m : ℕ) (t : A), (∀ x : M, ∃ y : M, t • x = ϖ ^ (m + b) • y) →
+      ∃ t' : A, t = ϖ ^ m • t' := by p2m_exact_reverting @_root_.P2MW.S_exists_forall_eq_pow_smul_of_forall_smul_mem_of_faithful.solution
+
+end

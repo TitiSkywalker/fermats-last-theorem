@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_LinearMap_trace_sub_mul_sq_sub_eq_zero_of_finrank_eq_two
 
 set_option autoImplicit false
@@ -31,3 +32,17 @@ theorem solution
   rw [htr]
   linear_combination (-(M 0 0 - M 1 1) + 2 * (M 0 0 + M 1 1 - t)) * e00 + ((M 0 0 - M 1 1) + 2 * (M 0 0 + M 1 1 - t)) * e11
     - 4 * M 0 1 * e10
+
+end S_LinearMap_trace_sub_mul_sq_sub_eq_zero_of_finrank_eq_two
+end P2MW
+
+-- merged from Theorems/Thm_LinearMap_trace_sub_mul_sq_sub_eq_zero_of_finrank_eq_two.lean
+section
+set_option autoImplicit false
+
+theorem LinearMap.trace_sub_mul_sq_sub_eq_zero_of_finrank_eq_two
+    {k : Type*} [Field k] {V : Type*} [AddCommGroup V] [Module k V] [FiniteDimensional k V]
+    (hV : Module.finrank k V = 2) (Φ : V →ₗ[k] V) (t n : k) (hΦ : Φ * Φ - t • Φ + n • (1 : V →ₗ[k] V) = 0) :
+    (LinearMap.trace k V Φ - t) * ((LinearMap.trace k V Φ - t) ^ 2 - (t ^ 2 - 4 * n)) = 0 := by p2m_exact_reverting @_root_.P2MW.S_LinearMap_trace_sub_mul_sq_sub_eq_zero_of_finrank_eq_two.solution
+
+end

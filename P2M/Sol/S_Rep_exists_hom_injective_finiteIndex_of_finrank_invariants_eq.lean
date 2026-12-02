@@ -1,8 +1,9 @@
 import Mathlib
-import Theorems.Thm_Rep_finrank_invariants_comp_eq_of_rat
-import Theorems.Thm_Representation_exists_linearEquiv_of_finrank_invariants_eq
-import Theorems.Thm_Rep_exists_hom_injective_finiteIndex_of_rat
+import P2M.Sol.S_Rep_finrank_invariants_comp_eq_of_rat
+import P2M.Sol.S_Representation_exists_linearEquiv_of_finrank_invariants_eq
+import P2M.Sol.S_Rep_exists_hom_injective_finiteIndex_of_rat
 import P2M.Util
+
 namespace P2MW.S_Rep_exists_hom_injective_finiteIndex_of_finrank_invariants_eq
 
 set_option autoImplicit false
@@ -88,3 +89,22 @@ theorem solution
       rw [Submodule.span_image, ι_full, Submodule.map_top]
       exact LinearMap.range_eq_top.2 e.surjective)
     (ι_full L')
+
+end S_Rep_exists_hom_injective_finiteIndex_of_finrank_invariants_eq
+end P2MW
+
+-- merged from Theorems/Thm_Rep_exists_hom_injective_finiteIndex_of_finrank_invariants_eq.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory MonoidalCategory Module
+open scoped Classical
+
+theorem Rep.exists_hom_injective_finiteIndex_of_finrank_invariants_eq
+    {G : Type} [Group G] [Finite G] [IsCyclic G]
+    (L L' : Rep ℤ G) [Module.Finite ℤ L] [Module.Free ℤ L] [Module.Finite ℤ L'] [Module.Free ℤ L']
+    (h : ∀ H : Subgroup G, Module.finrank ℤ (groupCohomology (Rep.res H.subtype L) 0) =
+      Module.finrank ℤ (groupCohomology (Rep.res H.subtype L') 0)) :
+    ∃ f : L ⟶ L', Function.Injective f.hom ∧ (f.hom : L →+ L').range.FiniteIndex := by p2m_exact_reverting @_root_.P2MW.S_Rep_exists_hom_injective_finiteIndex_of_finrank_invariants_eq.solution
+
+end

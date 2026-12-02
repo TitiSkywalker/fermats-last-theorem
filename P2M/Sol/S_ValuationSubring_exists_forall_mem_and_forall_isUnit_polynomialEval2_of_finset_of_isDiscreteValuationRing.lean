@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_ValuationSubring_exists_forall_mem_and_sub_mem_nonunits
+import P2M.Sol.S_ValuationSubring_exists_forall_mem_and_sub_mem_nonunits
 import P2M.Util
+
 namespace P2MW.S_ValuationSubring_exists_forall_mem_and_forall_isUnit_polynomialEval2_of_finset_of_isDiscreteValuationRing
 
 set_option autoImplicit false
@@ -119,3 +120,23 @@ theorem solution
   refine ⟨z, fun O hO => ?_⟩
   obtain ⟨hzO, hzf⟩ := hz ⟨O, hO⟩
   exact geometric_of_sub_mem_nonunits j₀ (hf O hO) hzO hzf
+
+end S_ValuationSubring_exists_forall_mem_and_forall_isUnit_polynomialEval2_of_finset_of_isDiscreteValuationRing
+end P2MW
+
+-- merged from Theorems/Thm_ValuationSubring_exists_forall_mem_and_forall_isUnit_polynomialEval2_of_finset_of_isDiscreteValuationRing.lean
+section
+set_option autoImplicit false
+
+open IsLocalRing
+
+theorem ValuationSubring.exists_forall_mem_and_forall_isUnit_polynomialEval2_of_finset_of_isDiscreteValuationRing
+    {A₀ : Type} [CommRing A₀] {F₀ : Type} [Field F₀] (j₀ : A₀ →+* F₀)
+    (V : Finset (ValuationSubring F₀))
+    (hdvr : ∀ O ∈ V, IsDiscreteValuationRing ↥O)
+    (hgeo : ∀ O ∈ V, ∃ f : F₀, f ∈ O ∧ ∀ p : Polynomial A₀, (∃ i, IsUnit (p.coeff i)) →
+      ∃ hO : Polynomial.eval₂ j₀ f p ∈ O, IsUnit (⟨_, hO⟩ : ↥O)) :
+    ∃ f : F₀, ∀ O ∈ V, f ∈ O ∧ ∀ p : Polynomial A₀, (∃ i, IsUnit (p.coeff i)) →
+      ∃ hO : Polynomial.eval₂ j₀ f p ∈ O, IsUnit (⟨_, hO⟩ : ↥O) := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_exists_forall_mem_and_forall_isUnit_polynomialEval2_of_finset_of_isDiscreteValuationRing.solution
+
+end

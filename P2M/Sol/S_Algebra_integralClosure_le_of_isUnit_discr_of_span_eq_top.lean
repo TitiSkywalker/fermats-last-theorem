@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_Algebra_isIntegral_trace_of_finiteDimensional
+import P2M.Sol.S_Algebra_isIntegral_trace_of_finiteDimensional
 import P2M.Util
 namespace P2MW.S_Algebra_integralClosure_le_of_isUnit_discr_of_span_eq_top
 

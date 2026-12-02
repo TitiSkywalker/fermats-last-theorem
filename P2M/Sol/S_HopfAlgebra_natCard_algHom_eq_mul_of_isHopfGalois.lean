@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_HopfAlgebra_HopfKer
-import Theorems.Thm_Subalgebra_exists_algHom_comp_val_eq_of_isAlgClosed
+import P2M.Sol.S_Subalgebra_exists_algHom_comp_val_eq_of_isAlgClosed
 import P2M.Util
 namespace P2MW.S_HopfAlgebra_natCard_algHom_eq_mul_of_isHopfGalois
 

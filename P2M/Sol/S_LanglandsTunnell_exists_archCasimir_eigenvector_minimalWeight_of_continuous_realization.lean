@@ -20,7 +20,7 @@ import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
 import Definitions.Def_AutomorphicForm_ConstantTerm
 import Definitions.Def_NumberField_AdelicLevel
 import Definitions.Def_NumberField_AdelicBox
-import Theorems.Thm_NumberField_denseRange_specialLinearGroup_map_finiteAdeleRing
+import P2M.Sol.S_NumberField_denseRange_specialLinearGroup_map_finiteAdeleRing
 import Mathlib.Data.Int.Basic
 import Mathlib.Data.Nat.Find
 import Mathlib.Topology.Algebra.Module.FiniteDimension

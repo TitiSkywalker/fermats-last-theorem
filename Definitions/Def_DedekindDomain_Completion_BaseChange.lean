@@ -1,7 +1,7 @@
 import Definitions.Def_DedekindDomain_AdicValuation_InlineSpecific
-import Definitions.Def_DedekindDomain_IntegralClosure
+import Definitions.Def_Mathlib_RingTheory_Localization_BaseChange
 import Definitions.Def_Mathlib_IsModuleTopology
-import Definitions.Def_Mathlib_Topology_Algebra_UniformRing
+import Definitions.Def_Mathlib_Algebra_Algebra_Hom
 import Definitions.Def_Mathlib_RightActionInstances
 
 set_option maxHeartbeats 1200000

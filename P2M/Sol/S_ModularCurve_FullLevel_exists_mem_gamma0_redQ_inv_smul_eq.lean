@@ -1,5 +1,5 @@
 import Definitions.Def_ModularCurve_FullLevelJacobian
-import Theorems.Thm_CongruenceSubgroup_exists_mem_Gamma_map_eq_of_not_dvd
+import P2M.Sol.S_CongruenceSubgroup_exists_mem_Gamma_map_eq_of_not_dvd
 import P2M.Util
 namespace P2MW.S_ModularCurve_FullLevel_exists_mem_gamma0_redQ_inv_smul_eq
 

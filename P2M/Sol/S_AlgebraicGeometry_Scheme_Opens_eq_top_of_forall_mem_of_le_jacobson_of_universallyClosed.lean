@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Scheme_Opens_eq_top_of_forall_mem_of_le_jacobson_of_universallyClosed
 
 set_option autoImplicit false
@@ -53,3 +54,21 @@ theorem solution {R : Type u} [CommRing R] (I : Ideal R) (hI : I ≤ (⊥ : Idea
     {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) [UniversallyClosed f]
     (W : X.Opens) (hW : ∀ x : X, I ≤ (f.base x).asIdeal → x ∈ W) : W = ⊤ :=
   P2mJacNbhd.main I hI f W hW
+
+end S_AlgebraicGeometry_Scheme_Opens_eq_top_of_forall_mem_of_le_jacobson_of_universallyClosed
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_Opens_eq_top_of_forall_mem_of_le_jacobson_of_universallyClosed.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.Scheme.Opens.eq_top_of_forall_mem_of_le_jacobson_of_universallyClosed
+    {R : Type u} [CommRing R] (I : Ideal R) (hI : I ≤ (⊥ : Ideal R).jacobson)
+    {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) [UniversallyClosed f]
+    (W : X.Opens) (hW : ∀ x : X, I ≤ (f.base x).asIdeal → x ∈ W) : W = ⊤ := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_Opens_eq_top_of_forall_mem_of_le_jacobson_of_universallyClosed.solution
+
+end

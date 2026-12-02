@@ -1,7 +1,7 @@
 import Definitions.Def_ModularCurve_JZeroHeightForm
 import Mathlib.NumberTheory.Height.NumberField
 import Mathlib.Algebra.Polynomial.FieldDivision
-import Theorems.Thm_Height_inv_finrank_mul_logHeight_inclusion
+import P2M.Sol.S_Height_inv_finrank_mul_logHeight_inclusion
 import Theorems.Thm_AlgebraicCurve_sum_absLogHeight_roots_le_coeff
 import P2M.Util
 namespace P2MW.S_AlgebraicCurve_absLogHeight_root_le_coeff

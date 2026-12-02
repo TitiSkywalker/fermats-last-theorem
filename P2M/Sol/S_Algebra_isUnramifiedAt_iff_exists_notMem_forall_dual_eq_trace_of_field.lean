@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_Algebra_formallyUnramified_iff_traceForm_nondegenerate_of_finite
+import P2M.Sol.S_Algebra_formallyUnramified_iff_traceForm_nondegenerate_of_finite
 import P2M.Util
 namespace P2MW.S_Algebra_isUnramifiedAt_iff_exists_notMem_forall_dual_eq_trace_of_field
 

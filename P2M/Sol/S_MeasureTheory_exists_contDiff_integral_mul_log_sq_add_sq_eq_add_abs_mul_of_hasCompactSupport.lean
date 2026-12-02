@@ -1,9 +1,10 @@
 import Mathlib
-import Theorems.Thm_MeasureTheory_exists_contDiff_iteratedFDeriv_eq_iteratedFDerivWithin_halfSpace
-import Theorems.Thm_MeasureTheory_contDiff_comp_abs_of_contDiffOn_halfSpace_of_iteratedFDerivWithin_eq_zero
-import Theorems.Thm_MeasureTheory_contDiffOn_integral_mul_log_sq_add_sq_halfSpace
-import Theorems.Thm_exists_contDiff_even_sub_comp_neg_eq_two_mul_smul
+import P2M.Sol.S_MeasureTheory_exists_contDiff_iteratedFDeriv_eq_iteratedFDerivWithin_halfSpace
+import P2M.Sol.S_MeasureTheory_contDiff_comp_abs_of_contDiffOn_halfSpace_of_iteratedFDerivWithin_eq_zero
+import P2M.Sol.S_MeasureTheory_contDiffOn_integral_mul_log_sq_add_sq_halfSpace
+import P2M.Sol.S_exists_contDiff_even_sub_comp_neg_eq_two_mul_smul
 import P2M.Util
+
 namespace P2MW.S_MeasureTheory_exists_contDiff_integral_mul_log_sq_add_sq_eq_add_abs_mul_of_hasCompactSupport
 
 set_option autoImplicit false
@@ -88,3 +89,21 @@ theorem solution
     conv_lhs => rw [← hFeven e ρ, hFH' (-ρ) hρ', hBt_split (-ρ), neg_neg, hQev e ρ,
       add_comm (Bt (e, -ρ)) (Bt (e, ρ))]
     abel
+
+end S_MeasureTheory_exists_contDiff_integral_mul_log_sq_add_sq_eq_add_abs_mul_of_hasCompactSupport
+end P2MW
+
+-- merged from Theorems/Thm_MeasureTheory_exists_contDiff_integral_mul_log_sq_add_sq_eq_add_abs_mul_of_hasCompactSupport.lean
+section
+set_option autoImplicit false
+
+open MeasureTheory
+
+theorem MeasureTheory.exists_contDiff_integral_mul_log_sq_add_sq_eq_add_abs_mul_of_hasCompactSupport
+    {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    (g : E × ℝ → ℂ) (hg : ContDiff ℝ (⊤ : ℕ∞) g) (hgc : HasCompactSupport g) :
+    ∃ A B : E × ℝ → ℂ, ContDiff ℝ (⊤ : ℕ∞) A ∧ ContDiff ℝ (⊤ : ℕ∞) B ∧
+      ∀ (e : E) (ρ : ℝ),
+        ∫ s : ℝ, g (e, s) * (Real.log (s ^ 2 + ρ ^ 2) : ℂ) = A (e, ρ) + ((|ρ| : ℝ) : ℂ) * B (e, ρ) := by p2m_exact_reverting @_root_.P2MW.S_MeasureTheory_exists_contDiff_integral_mul_log_sq_add_sq_eq_add_abs_mul_of_hasCompactSupport.solution
+
+end

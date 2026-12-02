@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_AlgebraicGeometry_isPushout_appTop_pullback_fst_appTop_pullback_snd_of_flat
+import P2M.Sol.S_AlgebraicGeometry_isPushout_appTop_pullback_fst_appTop_pullback_snd_of_flat
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_bijective_appTop_of_forall_isMaximal
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
@@ -110,3 +111,20 @@ theorem solution
   haveI : IsIso (pullback.snd q (P2LocAux.ι P)).appTop := (ConcreteCategory.isIso_iff_bijective _).mpr (h P)
   exact (ConcreteCategory.isIso_iff_bijective
     ((Scheme.ΓSpecIso (CommRingCat.of (P2LocAux.A P))).inv ≫ (pullback.snd q (P2LocAux.ι P)).appTop)).mp inferInstance
+
+end S_AlgebraicGeometry_bijective_appTop_of_forall_isMaximal
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_bijective_appTop_of_forall_isMaximal.lean
+section
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+
+universe u
+
+theorem AlgebraicGeometry.bijective_appTop_of_forall_isMaximal
+    {X : Scheme.{u}} {R : CommRingCat.{u}} (q : X ⟶ Spec R) [CompactSpace X] [QuasiSeparatedSpace X]
+    (h : ∀ (P : Ideal R) [P.IsMaximal],
+      Function.Bijective (pullback.snd q (Spec.map (CommRingCat.ofHom (algebraMap R (Localization.AtPrime P))))).appTop) :
+    Function.Bijective q.appTop := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_bijective_appTop_of_forall_isMaximal.solution
+
+end

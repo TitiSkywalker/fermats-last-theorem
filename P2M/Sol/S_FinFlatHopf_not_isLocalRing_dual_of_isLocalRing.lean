@@ -14,7 +14,7 @@ import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 import Mathlib.RingTheory.LocalRing.ResidueField.Defs
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.LinearAlgebra.Dimension.Free
-import Theorems.Thm_FinFlatHopf_exists_left_integral_frobenius
+import P2M.Sol.S_FinFlatHopf_exists_left_integral_frobenius
 import P2M.Util
 namespace P2MW.S_FinFlatHopf_not_isLocalRing_dual_of_isLocalRing
 

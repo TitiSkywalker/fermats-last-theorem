@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgHom_eq_of_forall_sub_mem_of_le_jacobson_of_formallyUnramified
 
 universe u v w
@@ -44,3 +45,19 @@ theorem solution
   rw [hunit.mul_left_eq_zero, sub_eq_zero] at this
   exact this.symm
 
+end S_AlgHom_eq_of_forall_sub_mem_of_le_jacobson_of_formallyUnramified
+end P2MW
+
+-- merged from Theorems/Thm_AlgHom_eq_of_forall_sub_mem_of_le_jacobson_of_formallyUnramified.lean
+section
+universe u v w
+
+theorem AlgHom.eq_of_forall_sub_mem_of_le_jacobson_of_formallyUnramified
+    {R : Type u} [CommRing R] {A : Type v} [CommRing A] [Algebra R A]
+    [Algebra.EssFiniteType R A] [Algebra.FormallyUnramified R A]
+    {B : Type w} [CommRing B] [Algebra R B]
+    (I : Ideal B) (hI : I ≤ Ideal.jacobson ⊥)
+    (f g : A →ₐ[R] B) (hfg : ∀ a : A, f a - g a ∈ I) :
+    f = g := by p2m_exact_reverting @_root_.P2MW.S_AlgHom_eq_of_forall_sub_mem_of_le_jacobson_of_formallyUnramified.solution
+
+end

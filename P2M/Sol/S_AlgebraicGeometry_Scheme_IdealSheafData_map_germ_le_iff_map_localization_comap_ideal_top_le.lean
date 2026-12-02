@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_map_germ_comap_ideal_eq_map_stalkMap_of_isOpenImmersion
-import Theorems.Thm_AlgebraicGeometry_Spec_map_germ_le_iff_map_algebraMap_localization_le
+import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_map_germ_comap_ideal_eq_map_stalkMap_of_isOpenImmersion
+import P2M.Sol.S_AlgebraicGeometry_Spec_map_germ_le_iff_map_algebraMap_localization_le
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_map_germ_le_iff_map_localization_comap_ideal_top_le
 
 set_option autoImplicit false
@@ -35,3 +36,27 @@ theorem solution
     ι J x U hU ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ trivial
   rw [← g3_map_le_map_iff_of_bijective _ hbij, ← hI, ← hJ]
   exact AlgebraicGeometry.Spec.map_germ_le_iff_map_algebraMap_localization_le A 𝔭 _ _
+
+end S_AlgebraicGeometry_Scheme_IdealSheafData_map_germ_le_iff_map_localization_comap_ideal_top_le
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_IdealSheafData_map_germ_le_iff_map_localization_comap_ideal_top_le.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open AlgebraicGeometry CategoryTheory
+
+theorem AlgebraicGeometry.Scheme.IdealSheafData.map_germ_le_iff_map_localization_comap_ideal_top_le
+    {Y : Scheme.{u}} (A : Type u) [CommRing A] (ι : Spec (CommRingCat.of A) ⟶ Y) [IsOpenImmersion ι]
+    (𝔭 : Ideal A) [𝔭.IsPrime] (I J : Y.IdealSheafData)
+    (U : Y.affineOpens) (hU : ι.base (⟨𝔭, inferInstance⟩ : PrimeSpectrum A) ∈ (U : Y.Opens)) :
+    Ideal.map (Y.presheaf.germ (U : Y.Opens) _ hU).hom (I.ideal U) ≤
+        Ideal.map (Y.presheaf.germ (U : Y.Opens) _ hU).hom (J.ideal U) ↔
+      Ideal.map ((algebraMap A (Localization.AtPrime 𝔭)).comp (Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom)
+          ((I.comap ι).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩) ≤
+        Ideal.map ((algebraMap A (Localization.AtPrime 𝔭)).comp (Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom)
+          ((J.comap ι).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_map_germ_le_iff_map_localization_comap_ideal_top_le.solution
+
+end

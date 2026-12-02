@@ -3,9 +3,10 @@ import Definitions.Def_LocalRing_PrincipalUnits
 import Theorems.Thm_IsDiscreteValuationRing_exists_mem_principalUnits_pow_eq
 import Theorems.Thm_IsDiscreteValuationRing_eq_one_of_pow_eq_one_of_mem_principalUnits
 import Theorems.Thm_IsDiscreteValuationRing_relIndex_principalUnits_add
-import Theorems.Thm_IsDiscreteValuationRing_natCard_quotient_maximalIdeal_pow
+import P2M.Sol.S_IsDiscreteValuationRing_natCard_quotient_maximalIdeal_pow
 import Theorems.Thm_IsLocalRing_index_principalUnits_one
 import P2M.Util
+
 namespace P2MW.S_IsDiscreteValuationRing_index_range_powMonoidHom_units_eq
 
 set_option autoImplicit false
@@ -123,3 +124,19 @@ theorem solution {R : Type*} [CommRing R] [IsDomain R]
     ext ζ
     rw [MonoidHom.mem_ker, powMonoidHom_apply, mem_rootsOfUnity]
   rw [hG, hne, IsDiscreteValuationRing.natCard_quotient_maximalIdeal_pow, hker]
+
+end S_IsDiscreteValuationRing_index_range_powMonoidHom_units_eq
+end P2MW
+
+-- merged from Theorems/Thm_IsDiscreteValuationRing_index_range_powMonoidHom_units_eq.lean
+section
+attribute [-simp] IsLocalRing.principalUnits_zero
+
+set_option autoImplicit false
+theorem IsDiscreteValuationRing.index_range_powMonoidHom_units_eq {R : Type*} [CommRing R] [IsDomain R]
+    [IsDiscreteValuationRing R] [IsAdicComplete (IsLocalRing.maximalIdeal R) R]
+    [Finite (IsLocalRing.ResidueField R)] {n : ℕ} (hn : (n : R) ≠ 0) :
+    (powMonoidHom n : Rˣ →* Rˣ).range.index
+      = Nat.card (rootsOfUnity n R) * Nat.card (R ⧸ Ideal.span {(n : R)}) := by p2m_exact_reverting @_root_.P2MW.S_IsDiscreteValuationRing_index_range_powMonoidHom_units_eq.solution
+
+end

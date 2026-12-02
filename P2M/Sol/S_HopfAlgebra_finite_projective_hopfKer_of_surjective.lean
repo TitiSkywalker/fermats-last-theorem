@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_HopfAlgebra_HopfKer
-import Theorems.Thm_HopfAlgebra_exists_leftIntegral_sum_apply_mul_eq_counit
+import P2M.Sol.S_HopfAlgebra_exists_leftIntegral_sum_apply_mul_eq_counit
 import Theorems.Thm_HopfAlgebra_canMap_surjective_of_surjective
 import P2M.Util
 namespace P2MW.S_HopfAlgebra_finite_projective_hopfKer_of_surjective

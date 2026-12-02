@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_IsDiscreteValuationRing_subalgebra_eq_bot_or_eq_top
 
 set_option autoImplicit false
@@ -78,3 +79,15 @@ theorem solution
           rw [← map_mul, Units.inv_mul, map_one, mul_one, inv_mul_cancel₀ (pow_ne_zero _ hϖ0), mul_one]
   rw [this]
   exact S.mul_mem (S.algebraMap_mem _) (S.pow_mem hinv e)
+
+end S_IsDiscreteValuationRing_subalgebra_eq_bot_or_eq_top
+end P2MW
+
+-- merged from Theorems/Thm_IsDiscreteValuationRing_subalgebra_eq_bot_or_eq_top.lean
+section
+theorem IsDiscreteValuationRing.subalgebra_eq_bot_or_eq_top
+    {R K : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
+    [Field K] [Algebra R K] [IsFractionRing R K] (S : Subalgebra R K) :
+    S = ⊥ ∨ S = ⊤ := by p2m_exact_reverting @_root_.P2MW.S_IsDiscreteValuationRing_subalgebra_eq_bot_or_eq_top.solution
+
+end

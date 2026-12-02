@@ -1,6 +1,6 @@
 import Definitions.Def_WeierstrassCurve_Velu
 import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
-import Theorems.Thm_WeierstrassCurve_exists_addEquiv_point_variableChange
+import P2M.Sol.S_WeierstrassCurve_exists_addEquiv_point_variableChange
 import P2M.Util
 namespace P2MW.S_WeierstrassCurve_veluQuotient_oddOrderSummingSet_c4_c6_discriminant_of_nodal
 

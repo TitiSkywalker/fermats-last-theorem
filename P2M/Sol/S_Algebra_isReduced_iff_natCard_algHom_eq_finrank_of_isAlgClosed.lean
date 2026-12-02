@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_AlgHom_natCard_eq_finrank_of_isReduced_of_isAlgClosed
+import P2M.Sol.S_AlgHom_natCard_eq_finrank_of_isReduced_of_isAlgClosed
 import P2M.Util
+
 namespace P2MW.S_Algebra_isReduced_iff_natCard_algHom_eq_finrank_of_isAlgClosed
 
 set_option autoImplicit false
@@ -86,3 +87,18 @@ theorem solution
     rw [← nilradical_eq_bot_iff]
     have h4 : (nilradical A).restrictScalars k = ⊥ := Submodule.finrank_eq_zero.1 h2
     exact (Submodule.restrictScalars_eq_bot_iff k A A).1 h4
+
+end S_Algebra_isReduced_iff_natCard_algHom_eq_finrank_of_isAlgClosed
+end P2MW
+
+-- merged from Theorems/Thm_Algebra_isReduced_iff_natCard_algHom_eq_finrank_of_isAlgClosed.lean
+section
+universe u v w
+
+theorem Algebra.isReduced_iff_natCard_algHom_eq_finrank_of_isAlgClosed
+    (k : Type u) [Field k] [PerfectField k]
+    (K : Type v) [Field K] [Algebra k K] [IsAlgClosed K]
+    (A : Type w) [CommRing A] [Algebra k A] [Module.Finite k A] :
+    IsReduced A ↔ Nat.card (A →ₐ[k] K) = Module.finrank k A := by p2m_exact_reverting @_root_.P2MW.S_Algebra_isReduced_iff_natCard_algHom_eq_finrank_of_isAlgClosed.solution
+
+end

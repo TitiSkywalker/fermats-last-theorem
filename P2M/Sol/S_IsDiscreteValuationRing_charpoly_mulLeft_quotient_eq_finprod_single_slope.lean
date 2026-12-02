@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_IsDiscreteValuationRing_charpoly_mulLeft_single_slope_of_isAdicComplete
+import P2M.Sol.S_IsDiscreteValuationRing_charpoly_mulLeft_single_slope_of_isAdicComplete
 import P2M.Util
 namespace P2MW.S_IsDiscreteValuationRing_charpoly_mulLeft_quotient_eq_finprod_single_slope
 

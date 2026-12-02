@@ -1,6 +1,7 @@
 import Mathlib
 import Theorems.Thm_AlgebraicGeometry_GeometricallyReduced_of_isReduced_of_perfectField
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_isReduced_pullback_of_isReduced_pullback_of_perfectField
 
 set_option autoImplicit false
@@ -24,3 +25,23 @@ theorem solution
       (Spec.map (CommRingCat.ofHom ι))
   exact isReduced_of_isOpenImmersion (pullbackLeftPullbackSndIso f x₀ (Spec.map (CommRingCat.ofHom ι))).inv
 
+end S_AlgebraicGeometry_isReduced_pullback_of_isReduced_pullback_of_perfectField
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_isReduced_pullback_of_isReduced_pullback_of_perfectField.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicGeometry.isReduced_pullback_of_isReduced_pullback_of_perfectField
+    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
+    {κ₀ : Type u} [Field κ₀] [PerfectField κ₀] (x₀ : Spec (CommRingCat.of κ₀) ⟶ S)
+    [IsReduced (pullback f x₀)]
+    {k : Type u} [Field k] (ι : κ₀ →+* k) (x : Spec (CommRingCat.of k) ⟶ S)
+    (hx : x = Spec.map (CommRingCat.ofHom ι) ≫ x₀) :
+    IsReduced (pullback f x) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_isReduced_pullback_of_isReduced_pullback_of_perfectField.solution
+
+end

@@ -9,7 +9,7 @@ import Theorems.Thm_AlgebraicCurve_Place_ordDiff_smul
 import Theorems.Thm_AlgebraicCurve_Place_ordDiff_D_nonneg
 import Theorems.Thm_AlgebraicCurve_Place_ordDiff_zero
 import Theorems.Thm_AlgebraicCurve_Place_ord_nonneg_of_mem
-import Theorems.Thm_KaehlerDifferential_D_ne_zero_of_transcendental
+import P2M.Sol.S_KaehlerDifferential_D_ne_zero_of_transcendental
 import Theorems.Thm_ModularCurve_transcendental_coeffEmb_jq
 import Mathlib.Analysis.Complex.Basic
 import P2M.Util

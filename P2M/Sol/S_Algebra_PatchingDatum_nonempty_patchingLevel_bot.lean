@@ -41,15 +41,15 @@ import Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected
 import Mathlib.Topology.Compactness.Paracompact
 import Mathlib.RingTheory.Length
 import Definitions.Def_Algebra_PatchingDatum
-import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
-import Theorems.Thm_MvPowerSeries_isAdicComplete_maximalIdeal
-import Theorems.Thm_MvPowerSeries_residue_comp_C_surjective
-import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
+import P2M.Sol.S_MvPowerSeries_isNoetherianRing_of_finite
+import P2M.Sol.S_MvPowerSeries_isAdicComplete_maximalIdeal
+import P2M.Sol.S_MvPowerSeries_residue_comp_C_surjective
+import P2M.Sol.S_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
 import Mathlib.RingTheory.MvPowerSeries.Inverse
 import Mathlib.Order.Filter.Ultrafilter.Basic
 import Mathlib.RingTheory.Nakayama
 import Mathlib.LinearAlgebra.Dimension.Constructions
-import Theorems.Thm_IsAdicComplete_map_of_surjective
+import P2M.Sol.S_IsAdicComplete_map_of_surjective
 import P2M.Util
 namespace P2MW.S_Algebra_PatchingDatum_nonempty_patchingLevel_bot
 

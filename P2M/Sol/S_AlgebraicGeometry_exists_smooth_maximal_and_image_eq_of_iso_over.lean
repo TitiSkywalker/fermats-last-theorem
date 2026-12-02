@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_exists_smooth_maximal_and_image_eq_of_iso_over
 
 set_option autoImplicit false
@@ -79,3 +80,24 @@ theorem solution
     have ht : ε.base t ∈ U := hε ⟨t, rfl⟩
     have h2 : ε.base t ∈ w.hom ⁻¹ᵁ U := by rw [hpre w hw]; exact ht
     exact h2
+
+end S_AlgebraicGeometry_exists_smooth_maximal_and_image_eq_of_iso_over
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_exists_smooth_maximal_and_image_eq_of_iso_over.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+universe u in
+
+theorem AlgebraicGeometry.exists_smooth_maximal_and_image_eq_of_iso_over
+    {X S : Scheme.{u}} (f : X ⟶ S) (n : ℕ)
+    (hdim : ∀ V : X.Opens, Smooth (V.ι ≫ f) → SmoothOfRelativeDimension n (V.ι ≫ f)) :
+    ∃ U : X.Opens, SmoothOfRelativeDimension n (U.ι ≫ f) ∧
+      (∀ V : X.Opens, Smooth (V.ι ≫ f) → V ≤ U) ∧
+      (∀ w : X ≅ X, w.hom ≫ f = f → w.hom ''ᵁ U = U) ∧
+      (∀ w : X ≅ X, w.hom ≫ f = f → ∀ (T : Scheme.{u}) (ε : T ⟶ X),
+        Set.range ε.base ⊆ (U : Set X) → Set.range (ε ≫ w.hom).base ⊆ (U : Set X)) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_exists_smooth_maximal_and_image_eq_of_iso_over.solution
+
+end

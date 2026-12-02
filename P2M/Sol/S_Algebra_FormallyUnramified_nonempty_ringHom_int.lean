@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_NumberField_finrank_eq_one_of_forall_isUnramifiedAt
+import P2M.Sol.S_NumberField_finrank_eq_one_of_forall_isUnramifiedAt
 import P2M.Util
 namespace P2MW.S_Algebra_FormallyUnramified_nonempty_ringHom_int
 

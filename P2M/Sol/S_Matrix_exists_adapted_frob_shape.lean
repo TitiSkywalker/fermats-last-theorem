@@ -3,6 +3,8 @@ import Mathlib.Data.Fin.VecNotation
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import P2M.Util
+import Mathlib.LinearAlgebra.Matrix.Trace
+
 namespace P2MW.S_Matrix_exists_adapted_frob_shape
 
 set_option autoImplicit false
@@ -58,3 +60,18 @@ theorem solution {R : Type} [CommRing R] [IsDomain R]
     rw [Matrix.mul_smul, Matrix.smul_mul]
   obtain ⟨h10, h00⟩ := frob_shape_of_line (⅟P * F * P) t q ht' hF'tE
   exact ⟨⅟P * F * P, hFP, h10, h00⟩
+
+end S_Matrix_exists_adapted_frob_shape
+end P2MW
+
+-- merged from Theorems/Thm_Matrix_exists_adapted_frob_shape.lean
+section
+theorem Matrix.exists_adapted_frob_shape
+    {R : Type} [CommRing R] [IsDomain R]
+    (N₀ P F : Matrix (Fin 2) (Fin 2) R) (hP : IsUnit P.det)
+    (t : R) (ht : t ≠ 0) (hN₀P : N₀ * P = P * Matrix.of ![![0, t], ![0, 0]])
+    (q : R) (hFN : F * N₀ = q • (N₀ * F)) :
+    ∃ F' : Matrix (Fin 2) (Fin 2) R,
+      F * P = P * F' ∧ F' 1 0 = 0 ∧ F' 0 0 = q * F' 1 1 := by p2m_exact_reverting @_root_.P2MW.S_Matrix_exists_adapted_frob_shape.solution
+
+end

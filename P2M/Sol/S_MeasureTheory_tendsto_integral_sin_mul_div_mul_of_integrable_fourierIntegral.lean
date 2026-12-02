@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_MeasureTheory_tendsto_integral_sin_mul_div_mul_of_integrable_fourierIntegral
 
 set_option autoImplicit false
@@ -148,3 +149,20 @@ theorem solution
     Filter.Tendsto (fun R : ℝ => ∫ t : ℝ, ((Real.sin (R * t) / t : ℝ) : ℂ) * h t)
       Filter.atTop (nhds ((Real.pi : ℂ) * h 0)) :=
   R1Dirichlet.main h hh hFh h0
+
+end S_MeasureTheory_tendsto_integral_sin_mul_div_mul_of_integrable_fourierIntegral
+end P2MW
+
+-- merged from Theorems/Thm_MeasureTheory_tendsto_integral_sin_mul_div_mul_of_integrable_fourierIntegral.lean
+section
+set_option autoImplicit false
+
+open scoped FourierTransform
+
+theorem MeasureTheory.tendsto_integral_sin_mul_div_mul_of_integrable_fourierIntegral
+    (h : ℝ → ℂ) (hh : MeasureTheory.Integrable h)
+    (hFh : MeasureTheory.Integrable (𝓕 h)) (h0 : ContinuousAt h 0) :
+    Filter.Tendsto (fun R : ℝ => ∫ t : ℝ, ((Real.sin (R * t) / t : ℝ) : ℂ) * h t)
+      Filter.atTop (nhds ((Real.pi : ℂ) * h 0)) := by p2m_exact_reverting @_root_.P2MW.S_MeasureTheory_tendsto_integral_sin_mul_div_mul_of_integrable_fourierIntegral.solution
+
+end

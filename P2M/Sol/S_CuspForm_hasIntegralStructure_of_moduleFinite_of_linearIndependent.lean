@@ -2,7 +2,7 @@ import Definitions.Def_CuspForm_IntegralStructure
 import Definitions.Def_CuspForm_HeckeAlgebra
 import Theorems.Thm_ModularFormClass_qCoeff_heckeT
 import Theorems.Thm_ModularFormClass_qCoeff_heckeU
-import Theorems.Thm_CuspForm_finiteDimensional_Gamma0
+import P2M.Sol.S_CuspForm_finiteDimensional_Gamma0
 import P2M.Util
 namespace P2MW.S_CuspForm_hasIntegralStructure_of_moduleFinite_of_linearIndependent
 

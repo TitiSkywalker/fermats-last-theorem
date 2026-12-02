@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_isSMulRegular_iff_of_free
 
 theorem solution {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] [Module.Free R M] [Nontrivial M] {r : R} :
@@ -17,3 +18,13 @@ theorem solution {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] [Modul
     replace h := congr(b.repr $h i)
     simp only [map_smul] at h
     exact H h
+
+end S_isSMulRegular_iff_of_free
+end P2MW
+
+-- merged from Theorems/Thm_isSMulRegular_iff_of_free.lean
+section
+theorem isSMulRegular_iff_of_free {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] [Module.Free R M] [Nontrivial M] {r : R} :
+    IsSMulRegular M r ↔ IsSMulRegular R r := by p2m_exact_reverting @_root_.P2MW.S_isSMulRegular_iff_of_free.solution
+
+end

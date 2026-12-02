@@ -2,7 +2,7 @@ import Mathlib
 import Definitions.Def_MvFormalGroup_BasicV2
 import Definitions.Def_MvFormalGroup_EndRingV2
 import Theorems.Thm_MvPowerSeries_span_range_X_eq_ker_constantCoeff
-import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
+import P2M.Sol.S_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
 import P2M.Util
 namespace P2MW.S_MvFormalGroup_charP_of_finrank_quotient_span_nthSeries_eq_pow
 

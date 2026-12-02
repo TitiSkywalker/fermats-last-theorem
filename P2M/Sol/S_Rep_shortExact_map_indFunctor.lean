@@ -5,6 +5,7 @@ import Definitions.Def_GroupCohomology_RelationModule
 import Definitions.Def_M4aHerbrand_IdeleClassVocab
 import Definitions.Def_M4aHerbrand_SIdeleClassGroup
 import P2M.Util
+
 namespace P2MW.S_Rep_shortExact_map_indFunctor
 
 set_option autoImplicit false
@@ -20,3 +21,17 @@ theorem solution
   haveI : PreservesLimitsOfSize.{0, 0} (Rep.indFunctor ℤ H.subtype) := (Rep.resIndAdjunction ℤ H).rightAdjoint_preservesLimits
   haveI : PreservesColimitsOfSize.{0, 0} (Rep.indFunctor ℤ H.subtype) := (Rep.indResAdjunction ℤ H.subtype).leftAdjoint_preservesColimits
   exact hT₀.map_of_exact (Rep.indFunctor ℤ H.subtype)
+
+end S_Rep_shortExact_map_indFunctor
+end P2MW
+
+-- merged from Theorems/Thm_Rep_shortExact_map_indFunctor.lean
+section
+set_option autoImplicit false
+open CategoryTheory NumberField IsDedekindDomain M4aHerbrand ExtCitation
+
+theorem Rep.shortExact_map_indFunctor
+    {G : Type} [Group G] [Fintype G] (H : Subgroup G) {T₀ : ShortComplex (Rep ℤ ↥H)} (hT₀ : T₀.ShortExact) :
+    (T₀.map (Rep.indFunctor ℤ H.subtype)).ShortExact := by p2m_exact_reverting @_root_.P2MW.S_Rep_shortExact_map_indFunctor.solution
+
+end

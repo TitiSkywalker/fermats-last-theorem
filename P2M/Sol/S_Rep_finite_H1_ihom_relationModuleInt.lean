@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_GroupCohomology_RelationModule
-import Theorems.Thm_groupCohomology_finite_groupCohomology_succ_of_moduleFinite_int
+import P2M.Sol.S_groupCohomology_finite_groupCohomology_succ_of_moduleFinite_int
 import Theorems.Thm_Rep_moduleFinite_relationCarrier
 import Theorems.Thm_Rep_moduleFree_relationCarrier
 import P2M.Util

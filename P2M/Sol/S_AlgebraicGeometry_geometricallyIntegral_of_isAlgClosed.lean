@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed
 
 universe u
@@ -175,3 +176,18 @@ theorem solution
     rw [irreducibleSpace_def, Set.top_eq_univ, ← hdense.closure_eq]
     exact hirr.closure
   exact isIntegral_of_irreducibleSpace_of_isReduced _
+
+end S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed.lean
+section
+universe u
+open AlgebraicGeometry CategoryTheory
+
+theorem AlgebraicGeometry.geometricallyIntegral_of_isAlgClosed
+    {K : Type u} [Field K] [IsAlgClosed K] {X : Scheme.{u}}
+    (f : X ⟶ Spec (CommRingCat.of K)) [IsIntegral X] [LocallyOfFiniteType f] :
+    GeometricallyIntegral f := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed.solution
+
+end

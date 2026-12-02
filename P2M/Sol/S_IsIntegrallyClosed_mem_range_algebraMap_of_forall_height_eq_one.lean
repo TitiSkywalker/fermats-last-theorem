@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_IsIntegrallyClosed_height_eq_one_of_mem_associatedPrimes
+import P2M.Sol.S_IsIntegrallyClosed_height_eq_one_of_mem_associatedPrimes
 import P2M.Util
+
 namespace P2MW.S_IsIntegrallyClosed_mem_range_algebraMap_of_forall_height_eq_one
 set_option autoImplicit false
 
@@ -38,3 +39,20 @@ theorem solution
     field_simp
   have hR : s * a = a' * b := hinj hK
   exact Ideal.mem_span_singleton'.mpr ⟨a', hR.symm⟩
+
+end S_IsIntegrallyClosed_mem_range_algebraMap_of_forall_height_eq_one
+end P2MW
+
+-- merged from Theorems/Thm_IsIntegrallyClosed_mem_range_algebraMap_of_forall_height_eq_one.lean
+section
+set_option autoImplicit false
+
+theorem IsIntegrallyClosed.mem_range_algebraMap_of_forall_height_eq_one
+    {R : Type*} [CommRing R] [IsDomain R] [IsNoetherianRing R] [IsIntegrallyClosed R]
+    {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
+    (x : K)
+    (hx : ∀ P : Ideal R, P.IsPrime → P.height = 1 →
+      ∃ a s : R, s ∉ P ∧ x * algebraMap R K s = algebraMap R K a) :
+    x ∈ Set.range (algebraMap R K) := by p2m_exact_reverting @_root_.P2MW.S_IsIntegrallyClosed_mem_range_algebraMap_of_forall_height_eq_one.solution
+
+end

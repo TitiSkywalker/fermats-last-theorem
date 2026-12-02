@@ -8,6 +8,7 @@ import Mathlib.RingTheory.Ideal.GoingUp
 import Mathlib.RingTheory.Localization.FractionRing
 import Mathlib.Tactic.ComputeDegree
 import P2M.Util
+
 namespace P2MW.S_InertiaOrderTransport_exists_localDomain_splits
 
 set_option autoImplicit false
@@ -101,3 +102,18 @@ theorem solution (O' : Type) [CommRing O'] [IsDomain O'] [IsLocalRing O'] :
       RingHom.comp_apply]
   rw [h1, hR]
   simp only [Polynomial.map_mul, Polynomial.map_sub, map_X, map_C]
+
+end S_InertiaOrderTransport_exists_localDomain_splits
+end P2MW
+
+-- merged from Theorems/Thm_InertiaOrderTransport_exists_localDomain_splits.lean
+section
+set_option autoImplicit false
+open Polynomial
+
+theorem InertiaOrderTransport.exists_localDomain_splits (O' : Type) [CommRing O'] [IsDomain O'] [IsLocalRing O'] :
+    ∃ (O'' : Type) (_ : CommRing O'') (_ : IsDomain O'') (_ : IsLocalRing O'') (j : O' →+* O'')
+      (_ : IsLocalHom j) (_ : Function.Injective j),
+      ∀ t d : O', ∃ r s : O'', (X ^ 2 - C t * X + C d).map j = (X - C r) * (X - C s) := by p2m_exact_reverting @_root_.P2MW.S_InertiaOrderTransport_exists_localDomain_splits.solution
+
+end

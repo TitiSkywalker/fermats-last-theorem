@@ -6,8 +6,9 @@ import Mathlib.RingTheory.MvPowerSeries.Inverse
 import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 import Mathlib.RingTheory.Noetherian.Nilpotent
 import Mathlib.Algebra.Polynomial.Div
-import Theorems.Thm_Ideal_colon_span_eq_sup_span_det_of_isWeaklyRegular
+import P2M.Sol.S_Ideal_colon_span_eq_sup_span_det_of_isWeaklyRegular
 import P2M.Util
+
 namespace P2MW.S_MvPowerSeries_quotient_mk_det_mem_of_ne_bot
 
 universe u
@@ -329,3 +330,19 @@ theorem solution
       ∀ J : Ideal (MvPowerSeries (Fin n) k ⧸ Ideal.span (Set.range f)), J ≠ ⊥ →
         Ideal.Quotient.mk (Ideal.span (Set.range f)) g.det ∈ J := by
   exact TateK.main g f hf
+
+end S_MvPowerSeries_quotient_mk_det_mem_of_ne_bot
+end P2MW
+
+-- merged from Theorems/Thm_MvPowerSeries_quotient_mk_det_mem_of_ne_bot.lean
+section
+universe u
+theorem MvPowerSeries.quotient_mk_det_mem_of_ne_bot
+    {k : Type u} [Field k] {n : ℕ} (g : Matrix (Fin n) (Fin n) (MvPowerSeries (Fin n) k))
+    (f : Fin n → MvPowerSeries (Fin n) k) (hf : ∀ i, f i = ∑ j, g i j * MvPowerSeries.X j)
+    [Module.Finite k (MvPowerSeries (Fin n) k ⧸ Ideal.span (Set.range f))] :
+    Ideal.Quotient.mk (Ideal.span (Set.range f)) g.det ≠ 0 ∧
+      ∀ J : Ideal (MvPowerSeries (Fin n) k ⧸ Ideal.span (Set.range f)), J ≠ ⊥ →
+        Ideal.Quotient.mk (Ideal.span (Set.range f)) g.det ∈ J := by p2m_exact_reverting @_root_.P2MW.S_MvPowerSeries_quotient_mk_det_mem_of_ne_bot.solution
+
+end

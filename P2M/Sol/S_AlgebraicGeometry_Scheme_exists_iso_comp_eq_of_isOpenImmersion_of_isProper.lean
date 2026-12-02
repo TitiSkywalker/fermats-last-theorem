@@ -1,8 +1,9 @@
 import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Scheme_PartialMap_mem_domain_toRationalMap_of_valuationRing_stalk
-import Theorems.Thm_AlgebraicGeometry_valuationRing_stalk_of_smoothOfRelativeDimension_one
-import Theorems.Thm_AlgebraicGeometry_smoothOfRelativeDimension_of_irreducibleSpace
+import P2M.Sol.S_AlgebraicGeometry_Scheme_PartialMap_mem_domain_toRationalMap_of_valuationRing_stalk
+import P2M.Sol.S_AlgebraicGeometry_valuationRing_stalk_of_smoothOfRelativeDimension_one
+import P2M.Sol.S_AlgebraicGeometry_smoothOfRelativeDimension_of_irreducibleSpace
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_iso_comp_eq_of_isOpenImmersion_of_isProper
 
 universe u
@@ -114,5 +115,25 @@ theorem solution {K : Type u} [Field K] {C C' : Scheme.{u}}
     refine ext_of_isDominant V.ι ?_
     rw [Category.comp_id, reassoc_of% h₂, h₁, Scheme.Hom.isoOpensRange_inv_comp]
   exact ⟨⟨fwd, bwd, hfb, hbf⟩, extend_over c c' hvalC ⟨U, hUd, j⟩ hj, h₁⟩
+
+end
+
+end S_AlgebraicGeometry_Scheme_exists_iso_comp_eq_of_isOpenImmersion_of_isProper
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_exists_iso_comp_eq_of_isOpenImmersion_of_isProper.lean
+section
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.Scheme.exists_iso_comp_eq_of_isOpenImmersion_of_isProper
+    {K : Type u} [Field K] {C C' : Scheme.{u}}
+    (c : C ⟶ Spec (CommRingCat.of K)) (c' : C' ⟶ Spec (CommRingCat.of K))
+    [IsIntegral C] [IsProper c] [SmoothOfRelativeDimension 1 c]
+    [IsIntegral C'] [IsProper c'] [Smooth c']
+    (U : C.Opens) (hU : (U : Set C).Nonempty)
+    (j : (U : Scheme.{u}) ⟶ C') [IsOpenImmersion j] (hj : j ≫ c' = U.ι ≫ c) :
+    ∃ e : C ≅ C', e.hom ≫ c' = c ∧ U.ι ≫ e.hom = j := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_exists_iso_comp_eq_of_isOpenImmersion_of_isProper.solution
 
 end

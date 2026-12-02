@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_Algebra_ker_algebraMap_eq_bot_of_formallySmooth_of_finrank_le
+import P2M.Sol.S_Algebra_ker_algebraMap_eq_bot_of_formallySmooth_of_finrank_le
 import P2M.Util
 namespace P2MW.S_Algebra_exists_notMem_map_ker_eq_bot_of_surjective_of_isSmoothAt_of_finrank_le
 

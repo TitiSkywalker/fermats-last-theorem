@@ -2,7 +2,7 @@ import Mathlib
 import Definitions.Def_AlgebraicCurve_Differentials
 import Definitions.Def_AlgebraicCurve_CanonicalDivisor
 import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_AlgebraicCurve_isAlgebraic_adjoin_of_transcendental
+import P2M.Sol.S_AlgebraicCurve_isAlgebraic_adjoin_of_transcendental
 import Theorems.Thm_AlgebraicCurve_Place_transcendental_of_ord_ne_zero
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import Mathlib.FieldTheory.Perfect

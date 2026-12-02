@@ -9,6 +9,8 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.Data.ZMod.Units
 import Mathlib.Tactic
 import P2M.Util
+import Mathlib
+
 namespace P2MW.S_ModularCurve_SiegelUnit_mem_span_levelBernoulliWeight_dilate_iff_even
 
 set_option autoImplicit false
@@ -492,3 +494,18 @@ theorem solution (N : ℕ) [NeZero N]
         ((6 * (((s * r).val : ℕ) : ℤ) ^ 2 - 6 * (N : ℤ) * (((s * r).val : ℕ) : ℤ) + (N : ℤ) ^ 2 : ℤ) : ℚ)) ↔
       ∀ r : ZMod N, φ (-r) = φ r :=
   Ws47.BSpan.mem_span_iff_even φ
+
+end S_ModularCurve_SiegelUnit_mem_span_levelBernoulliWeight_dilate_iff_even
+end P2MW
+
+-- merged from Theorems/Thm_ModularCurve_SiegelUnit_mem_span_levelBernoulliWeight_dilate_iff_even.lean
+section
+set_option autoImplicit false
+
+theorem ModularCurve.SiegelUnit.mem_span_levelBernoulliWeight_dilate_iff_even (N : ℕ) [NeZero N]
+    (φ : ZMod N → ℚ) :
+    φ ∈ Submodule.span ℚ (Set.range fun s : ZMod N => fun r : ZMod N =>
+        ((6 * (((s * r).val : ℕ) : ℤ) ^ 2 - 6 * (N : ℤ) * (((s * r).val : ℕ) : ℤ) + (N : ℤ) ^ 2 : ℤ) : ℚ)) ↔
+      ∀ r : ZMod N, φ (-r) = φ r := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_SiegelUnit_mem_span_levelBernoulliWeight_dilate_iff_even.solution
+
+end

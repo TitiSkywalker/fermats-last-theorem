@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_HopfAlgebra_CartierDual
-import Theorems.Thm_HopfAlgebra_convPow_finrank_eq_one_of_isCocomm
+import P2M.Sol.S_HopfAlgebra_convPow_finrank_eq_one_of_isCocomm
 import P2M.Util
 namespace P2MW.S_HopfAlgebra_algHom_eq_of_forall_sub_mem_span_of_isLocalRing_cartierDual
 

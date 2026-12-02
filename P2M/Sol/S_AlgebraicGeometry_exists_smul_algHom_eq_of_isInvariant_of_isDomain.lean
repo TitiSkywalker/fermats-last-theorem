@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_exists_smul_algHom_eq_of_isInvariant_of_isDomain
 
 set_option autoImplicit false
@@ -98,3 +99,19 @@ theorem solution
     rfl
   obtain ⟨g₁, hg₁⟩ := SecModG12.core (G := G) s₀ s' hker
   exact ⟨g₀⁻¹ * g₁, fun d => by rw [hg₁, hs₀, mul_smul]⟩
+
+end S_AlgebraicGeometry_exists_smul_algHom_eq_of_isInvariant_of_isDomain
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_exists_smul_algHom_eq_of_isInvariant_of_isDomain.lean
+section
+set_option autoImplicit false
+
+theorem AlgebraicGeometry.exists_smul_algHom_eq_of_isInvariant_of_isDomain
+    (A : Type) [CommRing A] (D : Type) [CommRing D] [Algebra A D]
+    (G : Type) [Group G] [Finite G] [MulSemiringAction G D] [SMulCommClass G A D] [Algebra.IsInvariant A D G]
+    (R : Type) [CommRing R] [IsDomain R] [Algebra A R]
+    (s s' : D →ₐ[A] R) :
+    ∃ g : G, ∀ d : D, s' d = s (g • d) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_exists_smul_algHom_eq_of_isInvariant_of_isDomain.solution
+
+end

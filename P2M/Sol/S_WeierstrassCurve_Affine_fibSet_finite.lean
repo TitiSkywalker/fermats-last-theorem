@@ -3,7 +3,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 import Definitions.Def_EllipticCurve_WeilPairingFun
-import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
+import P2M.Sol.S_WeierstrassCurve_card_torsion_of_isAlgClosed
 import P2M.Util
 namespace P2MW.S_WeierstrassCurve_Affine_fibSet_finite
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly

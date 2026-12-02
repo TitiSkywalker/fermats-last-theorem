@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_LinearMap_BilinForm_orthogonal_le_of_similitude_of_forall_map_sub_mem
+import P2M.Sol.S_LinearMap_BilinForm_orthogonal_le_of_similitude_of_forall_map_sub_mem
 import P2M.Util
 namespace P2MW.S_PadicInt_two_mul_finrank_iInf_ker_eq_finrank_of_isBaseChange_of_bilinForm_similitude
 

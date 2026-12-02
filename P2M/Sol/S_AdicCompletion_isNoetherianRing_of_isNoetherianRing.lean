@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
+import P2M.Sol.S_MvPowerSeries_isNoetherianRing_of_finite
 import P2M.Util
+
 namespace P2MW.S_AdicCompletion_isNoetherianRing_of_isNoetherianRing
 
 set_option autoImplicit false
@@ -130,3 +131,15 @@ theorem solution {R : Type u} [CommRing R]
   haveI : IsNoetherianRing (MvPowerSeries (Fin n) R) := MvPowerSeries.isNoetherianRing_of_finite
   exact isNoetherianRing_of_surjective _ _ (AdicCompletionNoetherian.Phi I f hf)
     (AdicCompletionNoetherian.Phi_surjective I f hf)
+
+end S_AdicCompletion_isNoetherianRing_of_isNoetherianRing
+end P2MW
+
+-- merged from Theorems/Thm_AdicCompletion_isNoetherianRing_of_isNoetherianRing.lean
+section
+universe u
+
+theorem AdicCompletion.isNoetherianRing_of_isNoetherianRing {R : Type u} [CommRing R]
+    [IsNoetherianRing R] (I : Ideal R) : IsNoetherianRing (AdicCompletion I R) := by p2m_exact_reverting @_root_.P2MW.S_AdicCompletion_isNoetherianRing_of_isNoetherianRing.solution
+
+end

@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_HopfOrder_le_integralClosure_of_finite
 
 set_option autoImplicit false
@@ -17,3 +18,15 @@ theorem solution
   haveI : Algebra.IsIntegral R S := Algebra.IsIntegral.of_finite R S
   have h : IsIntegral R (⟨x, hx⟩ : S) := Algebra.IsIntegral.isIntegral _
   exact h.map S.val
+
+end S_HopfOrder_le_integralClosure_of_finite
+end P2MW
+
+-- merged from Theorems/Thm_HopfOrder_le_integralClosure_of_finite.lean
+section
+universe u w
+theorem HopfOrder.le_integralClosure_of_finite
+    {R : Type u} [CommRing R] {A : Type w} [CommRing A] [Algebra R A]
+    (S : Subalgebra R A) [Module.Finite R S] : S ≤ integralClosure R A := by p2m_exact_reverting @_root_.P2MW.S_HopfOrder_le_integralClosure_of_finite.solution
+
+end

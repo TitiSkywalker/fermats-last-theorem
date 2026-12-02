@@ -1,15 +1,16 @@
 import Mathlib
 import Definitions.Def_ExtCitation_LocalLevelResidues
 import Definitions.Def_GroupCohomology_CyclicCarry
-import Theorems.Thm_groupCohomology_map_two_injective_and_range_eq_ker_of_isZero_H1
-import Theorems.Thm_ExtCitation_LocalLevel_isZero_groupCohomology_one_res_units
-import Theorems.Thm_ExtCitation_LocalLevel_exists_intermediateField_forall_mem_iff_smul_eq
+import P2M.Sol.S_groupCohomology_map_two_injective_and_range_eq_ker_of_isZero_H1
+import P2M.Sol.S_ExtCitation_LocalLevel_isZero_groupCohomology_one_res_units
+import P2M.Sol.S_ExtCitation_LocalLevel_exists_intermediateField_forall_mem_iff_smul_eq
 import Theorems.Thm_ExtCitation_LocalLevel_exists_frobenius_uniformiser_inf_level
 import Theorems.Thm_ExtCitation_LocalLevel_exists_addEquiv_H2_quotientToInvariants_units_zmod_forall_carryFun
-import Theorems.Thm_ExtCitation_LocalLevel_exists_fixedLevel_quotientToInvariants_iso
-import Theorems.Thm_ExtCitation_LocalLevel_finite_H2_units_and_natCard_le_of_isSolvable
+import P2M.Sol.S_ExtCitation_LocalLevel_exists_fixedLevel_quotientToInvariants_iso
+import P2M.Sol.S_ExtCitation_LocalLevel_finite_H2_units_and_natCard_le_of_isSolvable
 import Theorems.Thm_ExtCitation_LocalLevel_inv_res_inf_eq_index_smul_inv
 import P2M.Util
+
 namespace P2MW.S_ExtCitation_LocalLevel_range_infNatTrans_eq_of_unramified_level
 attribute [-simp] IsLocalRing.principalUnits_zero
 
@@ -230,3 +231,29 @@ theorem solution (q : ℕ) [Fact q.Prime]
   refine Set.eq_of_subset_of_ncard_le hle ?_ (Set.toFinite _)
   rw [← Nat.card_coe_set_eq, ← Nat.card_coe_set_eq]
   exact hcardRL.trans (le_of_eq hcardRn.symm)
+
+end S_ExtCitation_LocalLevel_range_infNatTrans_eq_of_unramified_level
+end P2MW
+
+-- merged from Theorems/Thm_ExtCitation_LocalLevel_range_infNatTrans_eq_of_unramified_level.lean
+section
+attribute [-simp] IsLocalRing.principalUnits_zero
+
+set_option autoImplicit false
+set_option synthInstance.maxHeartbeats 400000
+open CategoryTheory groupCohomology ExtCitation.LocalLevel
+
+theorem ExtCitation.LocalLevel.range_infNatTrans_eq_of_unramified_level (q : ℕ) [Fact q.Prime]
+    (L : IntermediateField ℚ_[q] (PadicAlgCl q)) [FiniteDimensional ℚ_[q] L]
+    (G : Type) [Group G] [Finite G] [MulSemiringAction G L] [FaithfulSMul G L]
+    (hG : ∀ (g : G) (x : ℚ_[q]), g • algebraMap ℚ_[q] L x = algebraMap ℚ_[q] L x)
+    [MulDistribMulAction G (↥L)ˣ]
+    (hcompat : ∀ (g : G) (u : (↥L)ˣ), ((g • u : (↥L)ˣ) : L) = g • (u : L))
+    (NL : Subgroup G) [NL.Normal] (hsolv : Group.IsSolvable (G ⧸ NL))
+    (Nn : Subgroup G) [Nn.Normal] (hcard : Nat.card (G ⧸ Nn) = Nat.card (G ⧸ NL))
+    (π : (↥L)ˣ) (hπG : ∀ g : G, g • π = π) (hπ1 : ‖((π : L) : PadicAlgCl q)‖ < 1)
+    (hπmax : ∀ y : L, (∀ h ∈ Nn, h • y = y) → ‖(y : PadicAlgCl q)‖ < 1 → ‖(y : PadicAlgCl q)‖ ≤ ‖((π : L) : PadicAlgCl q)‖) :
+    LinearMap.range (ModuleCat.Hom.hom ((infNatTrans ℤ NL 2).app (Rep.ofMulDistribMulAction G (↥L)ˣ))) =
+      LinearMap.range (ModuleCat.Hom.hom ((infNatTrans ℤ Nn 2).app (Rep.ofMulDistribMulAction G (↥L)ˣ))) := by p2m_exact_reverting @_root_.P2MW.S_ExtCitation_LocalLevel_range_infNatTrans_eq_of_unramified_level.solution
+
+end

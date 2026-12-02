@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_NumberField_finrank_le_two_of_isGalois_of_isUnramifiedAt_of_finrank_dvd_sixteen
 
 set_option autoImplicit false
@@ -1957,3 +1958,17 @@ theorem solution
       exact P.add_mem (P.mul_mem_left _ (by exact_mod_cast hqP)) (P.mul_mem_left _ (by exact_mod_cast h3))
     exact (Ideal.IsMaximal.ne_top ‹_›) ((Ideal.eq_top_iff_one P).mpr h1)
   exact gapsw7_x2d_finrank_le_two_of_isUnramifiedOutside F hunr' hdvd
+
+end S_NumberField_finrank_le_two_of_isGalois_of_isUnramifiedAt_of_finrank_dvd_sixteen
+end P2MW
+
+-- merged from Theorems/Thm_NumberField_finrank_le_two_of_isGalois_of_isUnramifiedAt_of_finrank_dvd_sixteen.lean
+section
+theorem NumberField.finrank_le_two_of_isGalois_of_isUnramifiedAt_of_finrank_dvd_sixteen
+    (F : IntermediateField ℚ (AlgebraicClosure ℚ)) [FiniteDimensional ℚ F] [IsGalois ℚ F]
+    (hunr : ∀ (P : Ideal (NumberField.RingOfIntegers F)) [P.IsMaximal],
+      (3 : NumberField.RingOfIntegers F) ∉ P → Algebra.IsUnramifiedAt ℤ P)
+    (hdvd : Module.finrank ℚ F ∣ 16) :
+    Module.finrank ℚ F ≤ 2 := by p2m_exact_reverting @_root_.P2MW.S_NumberField_finrank_le_two_of_isGalois_of_isUnramifiedAt_of_finrank_dvd_sixteen.solution
+
+end

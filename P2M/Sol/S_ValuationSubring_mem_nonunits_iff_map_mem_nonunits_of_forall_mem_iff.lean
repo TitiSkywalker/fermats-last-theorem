@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_ValuationSubring_mem_nonunits_iff_map_mem_nonunits_of_forall_mem_iff
 
 namespace G4GaussS
@@ -47,3 +48,15 @@ theorem solution
   rw [mem_nonunits_iff_mem_and W f, mem_nonunits_iff_mem_and W' (ι f), h f, h f⁻¹, map_inv₀,
     map_eq_zero_iff ι ι.injective]
 
+end S_ValuationSubring_mem_nonunits_iff_map_mem_nonunits_of_forall_mem_iff
+end P2MW
+
+-- merged from Theorems/Thm_ValuationSubring_mem_nonunits_iff_map_mem_nonunits_of_forall_mem_iff.lean
+section
+theorem ValuationSubring.mem_nonunits_iff_map_mem_nonunits_of_forall_mem_iff
+    (K K' : Type) [Field K] [Field K'] (ι : K →+* K')
+    (W : ValuationSubring K) (W' : ValuationSubring K')
+    (h : ∀ f : K, f ∈ W ↔ ι f ∈ W') (f : K) :
+    f ∈ W.nonunits ↔ ι f ∈ W'.nonunits := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_mem_nonunits_iff_map_mem_nonunits_of_forall_mem_iff.solution
+
+end

@@ -1,6 +1,7 @@
-import Theorems.Thm_Complex_differentiableOn_integral_of_continuousOn_of_forall_differentiableOn
+import P2M.Sol.S_Complex_differentiableOn_integral_of_continuousOn_of_forall_differentiableOn
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_MellinPaleyWiener_differentiable_and_forall_decay_and_inversion_of_contDiff_of_hasCompactSupport
 
 set_option autoImplicit false
@@ -312,3 +313,23 @@ theorem solution
       ∫ t : ℝ, (∫ v : ℝ, h v * Complex.exp (((σ' : ℂ) + (t : ℂ) * Complex.I) * (v : ℂ))) *
         Complex.exp (-(((σ' : ℂ) + (t : ℂ) * Complex.I) * (u : ℂ)))) :=
   ⟨MPW.differentiable_M _hh _hhc, fun n σ₀ => MPW.decay _hh _hhc n σ₀, fun σ' u => MPW.inversion _hh _hhc σ' u⟩
+
+end S_MellinPaleyWiener_differentiable_and_forall_decay_and_inversion_of_contDiff_of_hasCompactSupport
+end P2MW
+
+-- merged from Theorems/Thm_MellinPaleyWiener_differentiable_and_forall_decay_and_inversion_of_contDiff_of_hasCompactSupport.lean
+section
+set_option autoImplicit false
+
+open MeasureTheory
+
+theorem MellinPaleyWiener.differentiable_and_forall_decay_and_inversion_of_contDiff_of_hasCompactSupport
+    (h : ℝ → ℂ) (_hh : ContDiff ℝ (⊤ : ℕ∞) h) (_hhc : HasCompactSupport h) :
+    Differentiable ℂ (fun s : ℂ => ∫ u : ℝ, h u * Complex.exp (s * (u : ℂ))) ∧
+    (∀ (n : ℕ) (σ₀ : ℝ), ∃ C : ℝ, 0 ≤ C ∧ ∀ σ' : ℝ, |σ'| ≤ σ₀ → ∀ t : ℝ,
+      (1 + |t|) ^ n * ‖∫ u : ℝ, h u * Complex.exp (((σ' : ℂ) + (t : ℂ) * Complex.I) * (u : ℂ))‖ ≤ C) ∧
+    (∀ (σ' u : ℝ), h u = (((2 * Real.pi)⁻¹ : ℝ) : ℂ) *
+      ∫ t : ℝ, (∫ v : ℝ, h v * Complex.exp (((σ' : ℂ) + (t : ℂ) * Complex.I) * (v : ℂ))) *
+        Complex.exp (-(((σ' : ℂ) + (t : ℂ) * Complex.I) * (u : ℂ)))) := by p2m_exact_reverting @_root_.P2MW.S_MellinPaleyWiener_differentiable_and_forall_decay_and_inversion_of_contDiff_of_hasCompactSupport.solution
+
+end

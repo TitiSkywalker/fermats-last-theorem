@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_HopfAlgebra_exists_finiteFlat_cocomm_withConvEquiv_of_ringEquiv
+import P2M.Sol.S_HopfAlgebra_exists_finiteFlat_cocomm_withConvEquiv_of_ringEquiv
 import P2M.Util
 namespace P2MW.S_HopfAlgebra_exists_finiteFlat_of_ratLocalizedAt_of_algebraMap_range_eq
 

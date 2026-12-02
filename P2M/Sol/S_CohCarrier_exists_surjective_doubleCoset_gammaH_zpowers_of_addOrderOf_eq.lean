@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_CohCarrier_Level
-import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
+import P2M.Sol.S_ModularCurve_surjective_specialLinearGroup_map_zmod
 import P2M.Util
 namespace P2MW.S_CohCarrier_exists_surjective_doubleCoset_gammaH_zpowers_of_addOrderOf_eq
 

@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_ValuationSubring_exists_pow_valuation_eq_valuation_natCast_zpow_of_isAlgebraic
+import P2M.Sol.S_ValuationSubring_exists_pow_valuation_eq_valuation_natCast_zpow_of_isAlgebraic
 import P2M.Util
+
 namespace P2MW.S_ValuationSubring_mulArchimedean_valueGroup_of_isAlgebraic_of_valuation_natCast_lt_one
 
 open scoped Classical
@@ -69,3 +70,15 @@ theorem solution
     (A : ValuationSubring K) {p : ℕ} (hp : p.Prime) (hAp : A.valuation (p : K) < 1) :
     MulArchimedean A.ValueGroup :=
   P2mR1W0arch.mulArchimedean_valueGroup A hp hAp
+
+end S_ValuationSubring_mulArchimedean_valueGroup_of_isAlgebraic_of_valuation_natCast_lt_one
+end P2MW
+
+-- merged from Theorems/Thm_ValuationSubring_mulArchimedean_valueGroup_of_isAlgebraic_of_valuation_natCast_lt_one.lean
+section
+theorem ValuationSubring.mulArchimedean_valueGroup_of_isAlgebraic_of_valuation_natCast_lt_one
+    {K : Type*} [Field K] [Algebra ℚ K] [Algebra.IsAlgebraic ℚ K]
+    (A : ValuationSubring K) {p : ℕ} (hp : p.Prime) (hAp : A.valuation (p : K) < 1) :
+    MulArchimedean A.ValueGroup := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_mulArchimedean_valueGroup_of_isAlgebraic_of_valuation_natCast_lt_one.solution
+
+end

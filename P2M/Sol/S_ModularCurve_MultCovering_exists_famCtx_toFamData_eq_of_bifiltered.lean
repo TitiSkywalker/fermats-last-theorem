@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_ModularCurve_MultCoveringCharts
 import Definitions.Def_ModularCurve_MultCoveringFamily
-import Theorems.Thm_ValuationSubring_ratCast_mem_iff_padicValRat_nonneg
+import P2M.Sol.S_ValuationSubring_ratCast_mem_iff_padicValRat_nonneg
 import Theorems.Thm_ModularCurve_MultCovering_hasseExp_zero
 import Theorems.Thm_ModularCurve_MultCovering_one_le_hasseExp
 import P2M.Util

@@ -1,8 +1,9 @@
 import Mathlib
-import Theorems.Thm_Module_Flat_of_forall_flat_quotient_pow_tensor_of_map_le_jacobson
-import Theorems.Thm_AlgebraicGeometry_flat_quotient_tensor_stalk_of_flat_pullback_snd_specMap_quotientMk
-import Theorems.Thm_AlgebraicGeometry_Flat_of_forall_isClosed_flat_stalk
+import P2M.Sol.S_Module_Flat_of_forall_flat_quotient_pow_tensor_of_map_le_jacobson
+import P2M.Sol.S_AlgebraicGeometry_flat_quotient_tensor_stalk_of_flat_pullback_snd_specMap_quotientMk
+import P2M.Sol.S_AlgebraicGeometry_Flat_of_forall_isClosed_flat_stalk
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_flat_of_forall_flat_pullback_snd_specMap_quotient_maximalIdeal_pow_of_isProper
 
 set_option autoImplicit false
@@ -58,3 +59,23 @@ theorem solution
       haveI := hflat n
       exact AlgebraicGeometry.flat_quotient_tensor_stalk_of_flat_pullback_snd_specMap_quotientMk
         (IsLocalRing.maximalIdeal R ^ (n + 1)) f x
+
+end S_AlgebraicGeometry_flat_of_forall_flat_pullback_snd_specMap_quotient_maximalIdeal_pow_of_isProper
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_flat_of_forall_flat_pullback_snd_specMap_quotient_maximalIdeal_pow_of_isProper.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicGeometry.flat_of_forall_flat_pullback_snd_specMap_quotient_maximalIdeal_pow_of_isProper
+    (R : Type u) [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
+    {Z : Scheme.{u}} (f : Z ⟶ Spec (CommRingCat.of R)) [IsProper f]
+    (hflat : ∀ n : ℕ,
+      Flat (pullback.snd f (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (IsLocalRing.maximalIdeal R ^ (n + 1))))))) :
+    Flat f := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_flat_of_forall_flat_pullback_snd_specMap_quotient_maximalIdeal_pow_of_isProper.solution
+
+end

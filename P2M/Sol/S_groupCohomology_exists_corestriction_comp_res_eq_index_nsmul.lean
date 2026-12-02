@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_Rep_exists_hom_coind_res_comp_eq_index_smul
-import Theorems.Thm_groupCohomology_coindIso_hom_eq_map_subtype_comp_map_eval_one
+import P2M.Sol.S_Rep_exists_hom_coind_res_comp_eq_index_smul
+import P2M.Sol.S_groupCohomology_coindIso_hom_eq_map_subtype_comp_map_eval_one
 import P2M.Util
+
 namespace P2MW.S_groupCohomology_exists_corestriction_comp_res_eq_index_nsmul
 
 set_option autoImplicit false
@@ -54,3 +55,19 @@ theorem solution {G : Type} [Group G] (H : Subgroup G) [H.FiniteIndex] (M : Rep 
     change τ.hom (ι.hom (((groupCohomology.iCocycles M n).hom c) g)) = (H.index • (groupCohomology.iCocycles M n).hom c) g
     rw [hιτ, Nat.cast_smul_eq_nsmul]
     rfl
+
+end S_groupCohomology_exists_corestriction_comp_res_eq_index_nsmul
+end P2MW
+
+-- merged from Theorems/Thm_groupCohomology_exists_corestriction_comp_res_eq_index_nsmul.lean
+section
+set_option autoImplicit false
+open CategoryTheory
+
+theorem groupCohomology.exists_corestriction_comp_res_eq_index_nsmul
+    {G : Type} [Group G] (H : Subgroup G) [H.FiniteIndex] (M : Rep ℤ G) (n : ℕ) :
+    ∃ cor : groupCohomology (Rep.res H.subtype M) n →+ groupCohomology M n,
+      ∀ x : groupCohomology M n,
+        cor ((groupCohomology.map H.subtype (𝟙 (Rep.res H.subtype M)) n).hom x) = H.index • x := by p2m_exact_reverting @_root_.P2MW.S_groupCohomology_exists_corestriction_comp_res_eq_index_nsmul.solution
+
+end

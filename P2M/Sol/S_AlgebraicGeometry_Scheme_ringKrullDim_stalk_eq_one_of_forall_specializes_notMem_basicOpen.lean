@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_Ideal_height_eq_one_iff_mem_minimalPrimes_span_singleton_of_mem
+import P2M.Sol.S_Ideal_height_eq_one_iff_mem_minimalPrimes_span_singleton_of_mem
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Scheme_ringKrullDim_stalk_eq_one_of_forall_specializes_notMem_basicOpen
 
 set_option autoImplicit false
@@ -74,3 +75,21 @@ theorem solution
     (Ideal.height_eq_one_iff_mem_minimalPrimes_span_singleton_of_mem htU0 𝔮 htU𝔮).mpr hmin
   rw [IsLocalization.AtPrime.ringKrullDim_eq_height 𝔮 (Y.presheaf.stalk η), hq1]
   rfl
+
+end S_AlgebraicGeometry_Scheme_ringKrullDim_stalk_eq_one_of_forall_specializes_notMem_basicOpen
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_ringKrullDim_stalk_eq_one_of_forall_specializes_notMem_basicOpen.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory AlgebraicGeometry TopologicalSpace
+
+theorem AlgebraicGeometry.Scheme.ringKrullDim_stalk_eq_one_of_forall_specializes_notMem_basicOpen
+    {Y : Scheme.{u}} [IsIntegral Y] [IsLocallyNoetherian Y] (t : Γ(Y, ⊤)) (ht : t ≠ 0) (η : Y)
+    (hηt : η ∉ Y.basicOpen t) (hmax : ∀ y : Y, y ⤳ η → y ∉ Y.basicOpen t → y = η) :
+    ringKrullDim (Y.presheaf.stalk η) = 1 := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_ringKrullDim_stalk_eq_one_of_forall_specializes_notMem_basicOpen.solution
+
+end

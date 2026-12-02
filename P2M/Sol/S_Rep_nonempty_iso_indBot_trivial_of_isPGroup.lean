@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_GroupCohomology_TateCohomology
 import Definitions.Def_GroupCohomology_TateDimensionShift
-import Theorems.Thm_Representation_exists_ne_zero_forall_apply_eq_of_isPGroup
+import P2M.Sol.S_Representation_exists_ne_zero_forall_apply_eq_of_isPGroup
 import P2M.Util
 import Definitions.Def_Compat_Mathlib430
 namespace P2MW.S_Rep_nonempty_iso_indBot_trivial_of_isPGroup

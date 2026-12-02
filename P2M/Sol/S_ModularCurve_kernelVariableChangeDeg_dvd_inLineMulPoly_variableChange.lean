@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_ModularCurve_WeierstrassH1Pow
-import Theorems.Thm_WeierstrassCurve_eval_PsiSq_variableChange
-import Theorems.Thm_WeierstrassCurve_eval_Phi_variableChange
+import P2M.Sol.S_WeierstrassCurve_eval_PsiSq_variableChange
+import P2M.Sol.S_WeierstrassCurve_eval_Phi_variableChange
 import P2M.Util
 namespace P2MW.S_ModularCurve_kernelVariableChangeDeg_dvd_inLineMulPoly_variableChange
 

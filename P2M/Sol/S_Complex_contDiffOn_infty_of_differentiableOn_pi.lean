@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_Complex_contDiffOn_one_of_differentiableOn_pi
+import P2M.Sol.S_Complex_contDiffOn_one_of_differentiableOn_pi
 import P2M.Util
+
 namespace P2MW.S_Complex_contDiffOn_infty_of_differentiableOn_pi
 
 set_option autoImplicit false
@@ -148,3 +149,19 @@ theorem solution {n : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E
     intro E' _ _ _ g hg
     rw [show ((m + 1 : ℕ) : WithTop ℕ∞) = (m : WithTop ℕ∞) + 1 by push_cast; rfl, contDiffOn_succ_iff_fderiv_of_isOpen hU]
     exact ⟨hg, by simp, ih _ (fun y => fderiv ℂ g y) (differentiableOn_fderiv hU hg)⟩
+
+end S_Complex_contDiffOn_infty_of_differentiableOn_pi
+end P2MW
+
+-- merged from Theorems/Thm_Complex_contDiffOn_infty_of_differentiableOn_pi.lean
+section
+set_option autoImplicit false
+
+open Topology
+open scoped ContDiff
+
+theorem Complex.contDiffOn_infty_of_differentiableOn_pi {n : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [CompleteSpace E] {f : (Fin n → ℂ) → E} {U : Set (Fin n → ℂ)} (hU : IsOpen U)
+    (hf : DifferentiableOn ℂ f U) : ContDiffOn ℂ ∞ f U := by p2m_exact_reverting @_root_.P2MW.S_Complex_contDiffOn_infty_of_differentiableOn_pi.solution
+
+end

@@ -6,8 +6,9 @@ import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
 import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
 import Definitions.Def_NumberField_LevelArithmeticModP
 import Definitions.Def_NumberField_SelmerRepModP
-import Theorems.Thm_Rep_nonempty_iso_biprod_of_shortExact_of_trivial_of_coprime
+import P2M.Sol.S_Rep_nonempty_iso_biprod_of_shortExact_of_trivial_of_coprime
 import P2M.Util
+
 namespace P2MW.S_Rep_finrank_invariants_tensor_eq_add_of_shortExact_of_trivial_of_coprime
 
 set_option autoImplicit false
@@ -78,3 +79,25 @@ theorem solution
     Module.Finite.of_surjective (e.hom ≫ biprod.snd : X.X₂ ⟶ X.X₃).hom.toLinearMap
       (K4Aux.surjective_of_comp_eq_id (biprod.inr ≫ e.inv) (e.hom ≫ biprod.snd) (by simp))
   exact K4Aux.finrank_invariants_tensor_of_iso_biprod N X.X₁ X.X₃ X.X₂ e
+
+end S_Rep_finrank_invariants_tensor_eq_add_of_shortExact_of_trivial_of_coprime
+end P2MW
+
+-- merged from Theorems/Thm_Rep_finrank_invariants_tensor_eq_add_of_shortExact_of_trivial_of_coprime.lean
+section
+set_option autoImplicit false
+set_option synthInstance.maxHeartbeats 400000
+open CategoryTheory MonoidalCategory Module groupCohomology ExtCitation NumberField.LevelArith
+open scoped Classical NumberField.LevelArith
+
+theorem Rep.finrank_invariants_tensor_eq_add_of_shortExact_of_trivial_of_coprime
+    {p : ℕ} [Fact p.Prime] {Γ : Type} [Group Γ] (Λ : Subgroup Γ) [Λ.Normal] [Finite (Γ ⧸ Λ)]
+    (hcop : (Nat.card (Γ ⧸ Λ)).Coprime p)
+    (X : ShortComplex (Rep.{0} (ZMod p) Γ)) (hX : X.ShortExact) [FiniteDimensional (ZMod p) X.X₂]
+    (h₂ : ∀ s ∈ Λ, X.X₂.ρ s = 1)
+    (N : Rep.{0} (ZMod p) Γ) [FiniteDimensional (ZMod p) N] :
+    Module.finrank (ZMod p) (X.X₂ ⊗ N : Rep.{0} (ZMod p) Γ).ρ.invariants =
+      Module.finrank (ZMod p) (X.X₁ ⊗ N : Rep.{0} (ZMod p) Γ).ρ.invariants +
+      Module.finrank (ZMod p) (X.X₃ ⊗ N : Rep.{0} (ZMod p) Γ).ρ.invariants := by p2m_exact_reverting @_root_.P2MW.S_Rep_finrank_invariants_tensor_eq_add_of_shortExact_of_trivial_of_coprime.solution
+
+end

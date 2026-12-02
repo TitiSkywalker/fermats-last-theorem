@@ -6,6 +6,8 @@ import Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings
 import Mathlib.RingTheory.DedekindDomain.Factorization
 import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 import P2M.Util
+import Mathlib.Order.Northcott
+
 namespace P2MW.S_northcott_projMulHeight_numberField
 
 set_option autoImplicit false
@@ -500,3 +502,13 @@ theorem solution (K : Type) [Field K] [NumberField K] (ι : Type) [Finite ι] :
 
 end
 p2m_reactivate "P2MW.S_northcott_projMulHeight_numberField.NorthcottPort P2MW.S_northcott_projMulHeight_numberField.Projectivization"
+
+end S_northcott_projMulHeight_numberField
+end P2MW
+
+-- merged from Theorems/Thm_northcott_projMulHeight_numberField.lean
+section
+theorem northcott_projMulHeight_numberField (K : Type) [Field K] [NumberField K] (ι : Type) [Finite ι] :
+    Northcott (Projectivization.mulHeight : Projectivization K (ι → K) → ℝ) := by p2m_exact_reverting @_root_.P2MW.S_northcott_projMulHeight_numberField.solution
+
+end

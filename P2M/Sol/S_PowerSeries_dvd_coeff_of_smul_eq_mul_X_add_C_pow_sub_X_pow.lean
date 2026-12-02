@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_PowerSeries_dvd_coeff_of_smul_eq_mul_X_add_C_pow_sub_X_pow
 
 set_option autoImplicit false
@@ -103,3 +104,20 @@ theorem solution
     calc coeff j F = ↑eu⁻¹ * (↑eu * coeff j F) := (Units.inv_mul_cancel_left _ _).symm
       _ = ↑eu⁻¹ * (d ^ 2 * coeff j (u * R)) := by rw [heu, ej]
       _ = d * (↑eu⁻¹ * d * coeff j (u * R)) := by ring
+
+end S_PowerSeries_dvd_coeff_of_smul_eq_mul_X_add_C_pow_sub_X_pow
+end P2MW
+
+-- merged from Theorems/Thm_PowerSeries_dvd_coeff_of_smul_eq_mul_X_add_C_pow_sub_X_pow.lean
+section
+set_option autoImplicit false
+
+open IsLocalRing PowerSeries
+
+theorem PowerSeries.dvd_coeff_of_smul_eq_mul_X_add_C_pow_sub_X_pow
+    {A : Type*} [CommRing A] [IsLocalRing A] [IsDomain A]
+    {n : ℕ} (hn : IsUnit (n : A)) {d e : A} (hd : d ∈ maximalIdeal A) (he : e ≠ 0)
+    {u F : A⟦X⟧} (hF : e • F = u * (X + C d) ^ n - X ^ n) {j : ℕ} (hj : j + 2 ≤ n) :
+    d ∣ coeff j F := by p2m_exact_reverting @_root_.P2MW.S_PowerSeries_dvd_coeff_of_smul_eq_mul_X_add_C_pow_sub_X_pow.solution
+
+end

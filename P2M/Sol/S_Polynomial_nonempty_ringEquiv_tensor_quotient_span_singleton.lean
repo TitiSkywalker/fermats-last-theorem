@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Polynomial_nonempty_ringEquiv_tensor_quotient_span_singleton
 
 p2m_open "Polynomial P2MW.S_Polynomial_nonempty_ringEquiv_tensor_quotient_span_singleton.Polynomial"
@@ -67,3 +68,19 @@ theorem solution
     (κ : Type u₁) (D : Type u₂) [CommRing κ] [CommRing D] [Algebra κ D] (f : κ[X]) :
     Nonempty (D ⊗[κ] (κ[X] ⧸ Ideal.span {f}) ≃+* D[X] ⧸ Ideal.span {f.map (algebraMap κ D)}) :=
   Polynomial.nonempty_ringEquiv_tensor_quotient_span_singleton κ D f
+
+end S_Polynomial_nonempty_ringEquiv_tensor_quotient_span_singleton
+end P2MW
+
+-- merged from Theorems/Thm_Polynomial_nonempty_ringEquiv_tensor_quotient_span_singleton.lean
+section
+open Polynomial
+open scoped TensorProduct
+
+universe u₁ u₂
+
+theorem Polynomial.nonempty_ringEquiv_tensor_quotient_span_singleton
+    (κ : Type u₁) (D : Type u₂) [CommRing κ] [CommRing D] [Algebra κ D] (f : κ[X]) :
+    Nonempty (D ⊗[κ] (κ[X] ⧸ Ideal.span {f}) ≃+* D[X] ⧸ Ideal.span {f.map (algebraMap κ D)}) := by p2m_exact_reverting @_root_.P2MW.S_Polynomial_nonempty_ringEquiv_tensor_quotient_span_singleton.solution
+
+end

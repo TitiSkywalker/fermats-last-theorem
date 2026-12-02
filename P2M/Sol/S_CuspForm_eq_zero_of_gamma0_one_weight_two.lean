@@ -1,6 +1,8 @@
 import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
 import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 import P2M.Util
+import Mathlib.NumberTheory.ModularForms.Basic
+
 namespace P2MW.S_CuspForm_eq_zero_of_gamma0_one_weight_two
 
 set_option autoImplicit false
@@ -24,3 +26,12 @@ theorem cuspForm_eq_zero_of_eq_SL {Γ : Subgroup (GL (Fin 2) ℝ)} (hΓ : Γ = �
 
 theorem solution (f : CuspForm (CongruenceSubgroup.Gamma0 1) 2) : f = 0 :=
   cuspForm_eq_zero_of_eq_SL Gamma0_one_coe_eq_SL (by norm_num) f
+
+end S_CuspForm_eq_zero_of_gamma0_one_weight_two
+end P2MW
+
+-- merged from Theorems/Thm_CuspForm_eq_zero_of_gamma0_one_weight_two.lean
+section
+theorem CuspForm.eq_zero_of_gamma0_one_weight_two (f : CuspForm (CongruenceSubgroup.Gamma0 1) 2) : f = 0 := by p2m_exact_reverting @_root_.P2MW.S_CuspForm_eq_zero_of_gamma0_one_weight_two.solution
+
+end

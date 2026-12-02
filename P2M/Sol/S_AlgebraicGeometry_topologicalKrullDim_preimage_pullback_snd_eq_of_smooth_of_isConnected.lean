@@ -1,8 +1,9 @@
 import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Smooth_exists_smoothOfRelativeDimension_of_preconnectedSpace
-import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_le_topologicalKrullDim
-import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_le
+import P2M.Sol.S_AlgebraicGeometry_Smooth_exists_smoothOfRelativeDimension_of_preconnectedSpace
+import P2M.Sol.S_AlgebraicGeometry_SmoothOfRelativeDimension_le_topologicalKrullDim
+import P2M.Sol.S_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_le
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_topologicalKrullDim_preimage_pullback_snd_eq_of_smooth_of_isConnected
 
 set_option autoImplicit false
@@ -85,3 +86,24 @@ theorem solution
     exact ⟨x'⟩
   rw [← IsHomeomorph.topologicalKrullDim_eq _ ((pullback.snd f (Spec.map (CommRingCat.ofHom φ))).fiberHomeo s').isHomeomorph]
   exact @topologicalKrullDim_eq _ _ _ ((pullback.snd f (Spec.map (CommRingCat.ofHom φ))).fiberToSpecResidueField s') n hsm' hne'
+
+end S_AlgebraicGeometry_topologicalKrullDim_preimage_pullback_snd_eq_of_smooth_of_isConnected
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_topologicalKrullDim_preimage_pullback_snd_eq_of_smooth_of_isConnected.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.topologicalKrullDim_preimage_pullback_snd_eq_of_smooth_of_isConnected
+    {S S' : Type u} [CommRing S] [CommRing S'] (φ : S →+* S')
+    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of S)) [Smooth f]
+    (hconn : ∀ s : ↥(Spec (CommRingCat.of S)), _root_.IsConnected (f.base ⁻¹' {s}))
+    (n : ℕ) (hdim : ∀ s : ↥(Spec (CommRingCat.of S)), topologicalKrullDim ↥(f.base ⁻¹' {s}) = n)
+    (s' : ↥(Spec (CommRingCat.of S'))) :
+    topologicalKrullDim ↥((pullback.snd f (Spec.map (CommRingCat.ofHom φ))).base ⁻¹' {s'}) = n := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_topologicalKrullDim_preimage_pullback_snd_eq_of_smooth_of_isConnected.solution
+
+end

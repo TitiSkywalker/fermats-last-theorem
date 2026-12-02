@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_WeierstrassCurve_Velu
-import Theorems.Thm_WeierstrassCurve_j_mem_of_a_mem
+import P2M.Sol.S_WeierstrassCurve_j_mem_of_a_mem
 import P2M.Util
 namespace P2MW.S_WeierstrassCurve_veluQuotient_j_mem_of_mem
 

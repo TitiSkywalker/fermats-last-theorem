@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Subring_mem_centralizer_of_mul_eq_of_mul_eq_of_forall_mul_eq_mul
 
 set_option autoImplicit false
@@ -17,3 +18,18 @@ theorem solution
     _ = ε' * g * (ε * ε') := by simp only [mul_assoc]
     _ = ε' * g * δ := by rw [h₁]
     _ = δ * (ε' * g) := by rw [hδ]
+
+end S_Subring_mem_centralizer_of_mul_eq_of_mul_eq_of_forall_mul_eq_mul
+end P2MW
+
+-- merged from Theorems/Thm_Subring_mem_centralizer_of_mul_eq_of_mul_eq_of_forall_mul_eq_mul.lean
+section
+set_option autoImplicit false
+
+theorem Subring.mem_centralizer_of_mul_eq_of_mul_eq_of_forall_mul_eq_mul
+    {R : Type*} [Ring R] (S : Set R) (ε ε' δ : R)
+    (hε : ε ∈ Subring.centralizer S) (h₁ : ε * ε' = δ) (h₂ : ε' * ε = δ)
+    (hδ : ∀ x : R, δ * x = x * δ) (hcanc : ∀ x y : R, δ * x = δ * y → x = y) :
+    ε' ∈ Subring.centralizer S := by p2m_exact_reverting @_root_.P2MW.S_Subring_mem_centralizer_of_mul_eq_of_mul_eq_of_forall_mul_eq_mul.solution
+
+end

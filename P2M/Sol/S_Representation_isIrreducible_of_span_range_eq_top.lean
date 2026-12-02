@@ -1,5 +1,8 @@
 import Mathlib
 import P2M.Util
+import Mathlib.RepresentationTheory.Irreducible
+import Mathlib.RepresentationTheory.Intertwining
+
 namespace P2MW.S_Representation_isIrreducible_of_span_range_eq_top
 
 open Module LinearMap
@@ -40,3 +43,16 @@ theorem solution
   have hfw : (LinearMap.smulRight φ v) w = v := by
     rw [LinearMap.smulRight_apply, hφ, one_smul]
   exact hfw ▸ hstable W (LinearMap.smulRight φ v) hwW
+
+end S_Representation_isIrreducible_of_span_range_eq_top
+end P2MW
+
+-- merged from Theorems/Thm_Representation_isIrreducible_of_span_range_eq_top.lean
+section
+theorem Representation.isIrreducible_of_span_range_eq_top
+    {k : Type*} [Field k] {G : Type*} [Monoid G]
+    {V : Type*} [AddCommGroup V] [Module k V]
+    (ρ : Representation k G V) [Nontrivial V]
+    (hspan : Submodule.span k (Set.range ⇑ρ) = ⊤) : ρ.IsIrreducible := by p2m_exact_reverting @_root_.P2MW.S_Representation_isIrreducible_of_span_range_eq_top.solution
+
+end

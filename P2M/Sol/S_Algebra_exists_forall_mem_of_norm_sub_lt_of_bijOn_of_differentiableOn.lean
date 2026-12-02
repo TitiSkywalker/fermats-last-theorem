@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_Algebra_exists_bijOn_eval_differentiableOn_of_smooth_of_kaehlerDifferential
+import P2M.Sol.S_Algebra_exists_bijOn_eval_differentiableOn_of_smooth_of_kaehlerDifferential
 import P2M.Util
+
 namespace P2MW.S_Algebra_exists_forall_mem_of_norm_sub_lt_of_bijOn_of_differentiableOn
 
 set_option autoImplicit false
@@ -175,3 +176,26 @@ theorem solution
         τ ∈ 𝒰 ∧ ∀ σ ∈ 𝒰, σ t = τ t → σ = τ := by
   obtain ⟨fs, δ, hδ, h⟩ := AptAnalysis.mem_branch_of_near Sc hSc hΩ t σ₀ r 𝒰 hr hσ₀ hbij hhol σ₁ hσ₁
   exact ⟨fs, δ, hδ, fun τ hτ => ⟨h τ hτ, fun σ hσ hσt => hbij.injOn hσ (h τ hτ) hσt⟩⟩
+
+end
+end S_Algebra_exists_forall_mem_of_norm_sub_lt_of_bijOn_of_differentiableOn
+end P2MW
+
+-- merged from Theorems/Thm_Algebra_exists_forall_mem_of_norm_sub_lt_of_bijOn_of_differentiableOn.lean
+section
+set_option autoImplicit false
+
+open Topology
+
+theorem Algebra.exists_forall_mem_of_norm_sub_lt_of_bijOn_of_differentiableOn
+    (Sc : Type) [CommRing Sc] [IsDomain Sc] [Algebra ℂ Sc] [Algebra.FiniteType ℂ Sc]
+    (hSc : Algebra.Smooth ℂ Sc) (hΩ : Module.rank Sc (KaehlerDifferential ℂ Sc) = 1)
+    (t : Sc) (σ₀ : Sc →ₐ[ℂ] ℂ) (r : ℝ) (𝒰 : Set (Sc →ₐ[ℂ] ℂ)) (hr : 0 < r) (hσ₀ : σ₀ ∈ 𝒰)
+    (hbij : Set.BijOn (fun σ : Sc →ₐ[ℂ] ℂ => σ t) 𝒰 (Metric.ball (σ₀ t) r))
+    (hhol : ∀ s : Sc, ∃ F : ℂ → ℂ, DifferentiableOn ℂ F (Metric.ball (σ₀ t) r) ∧ ∀ σ ∈ 𝒰, σ s = F (σ t))
+    (σ₁ : Sc →ₐ[ℂ] ℂ) (hσ₁ : σ₁ ∈ 𝒰) :
+    ∃ (fs : Finset Sc) (δ : ℝ), 0 < δ ∧
+      ∀ τ : Sc →ₐ[ℂ] ℂ, (∀ s ∈ fs, ‖τ s - σ₁ s‖ < δ) →
+        τ ∈ 𝒰 ∧ ∀ σ ∈ 𝒰, σ t = τ t → σ = τ := by p2m_exact_reverting @_root_.P2MW.S_Algebra_exists_forall_mem_of_norm_sub_lt_of_bijOn_of_differentiableOn.solution
+
+end

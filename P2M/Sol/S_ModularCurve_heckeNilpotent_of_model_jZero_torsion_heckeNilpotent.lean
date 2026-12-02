@@ -1,7 +1,7 @@
 import Definitions.Def_GaloisRep_Flat
 import Definitions.Def_ModularCurve_HeckeModule
 import Definitions.Def_HopfAlgebra_CartierDualInstances
-import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
+import P2M.Sol.S_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
 import P2M.Util
 namespace P2MW.S_ModularCurve_heckeNilpotent_of_model_jZero_torsion_heckeNilpotent
 

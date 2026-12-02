@@ -1,4 +1,4 @@
-import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
+import P2M.Sol.S_WeierstrassCurve_card_torsion_of_isAlgClosed
 import Theorems.Thm_WeierstrassCurve_exists_pairing_torsionBy
 import Definitions.Def_FLTPrelim_GaloisRep
 import P2M.Util

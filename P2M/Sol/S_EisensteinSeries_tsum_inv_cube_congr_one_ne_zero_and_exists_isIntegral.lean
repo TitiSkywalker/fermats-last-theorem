@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_ZMod_tsum_intCast_pow_inv_eq_sum_bernoulliFun
+import P2M.Sol.S_ZMod_tsum_intCast_pow_inv_eq_sum_bernoulliFun
 import P2M.Util
 namespace P2MW.S_EisensteinSeries_tsum_inv_cube_congr_one_ne_zero_and_exists_isIntegral
 

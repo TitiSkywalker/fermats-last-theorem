@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_IsNoetherianRing_exists_completeOrthogonalIdempotents_forall_mul_eq_zero_or_eq
 
 set_option autoImplicit false
@@ -114,3 +115,19 @@ theorem solution
       (fun h => hij (s.equivFin.symm.injective (Subtype.ext h)))
   · rw [← hs.sum, ← Finset.sum_coe_sort s (fun e => e)]
     exact Fintype.sum_equiv s.equivFin.symm _ _ (fun i => rfl)
+
+end S_IsNoetherianRing_exists_completeOrthogonalIdempotents_forall_mul_eq_zero_or_eq
+end P2MW
+
+-- merged from Theorems/Thm_IsNoetherianRing_exists_completeOrthogonalIdempotents_forall_mul_eq_zero_or_eq.lean
+section
+set_option autoImplicit false
+
+universe u
+
+theorem IsNoetherianRing.exists_completeOrthogonalIdempotents_forall_mul_eq_zero_or_eq
+    (B : Type u) [CommRing B] [IsNoetherianRing B] :
+    ∃ (n : ℕ) (e : Fin n → B), CompleteOrthogonalIdempotents e ∧
+      ∀ i : Fin n, e i ≠ 0 ∧ ∀ x : B, IsIdempotentElem x → x * e i = 0 ∨ x * e i = e i := by p2m_exact_reverting @_root_.P2MW.S_IsNoetherianRing_exists_completeOrthogonalIdempotents_forall_mul_eq_zero_or_eq.solution
+
+end

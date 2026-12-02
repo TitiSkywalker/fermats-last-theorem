@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_GaloisRep_CompletionBridge
-import Theorems.Thm_HopfAlgebra_bijective_withConv_algHomComp_of_finite_of_isAlgClosed
+import P2M.Sol.S_HopfAlgebra_bijective_withConv_algHomComp_of_finite_of_isAlgClosed
 import P2M.Util
 namespace P2MW.S_HopfAlgebra_exists_withConv_equiv_padic_of_withConv_equiv_algebraicClosure
 

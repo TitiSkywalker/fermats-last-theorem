@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_GaloisRep_CompletionBridge
 import Theorems.Thm_PadicAlgCl_fixingSubgroup_adjoin_rootsOfUnity_coprime
-import Theorems.Thm_PadicAlgCl_isIntegral_padicInt_iff_norm_le_one
+import P2M.Sol.S_PadicAlgCl_isIntegral_padicInt_iff_norm_le_one
 import P2M.Util
 namespace P2MW.S_IntermediateField_exists_etale_padicInt_integers_of_inertia_le_fixingSubgroup
 

@@ -1,9 +1,9 @@
 import Mathlib
 import Definitions.Def_ModularCurve_LevelNFunctionField
 import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Theorems.Thm_WLight_levelN_structure_package
-import Theorems.Thm_WLight_frickeFunction_orbit_package
-import Theorems.Thm_WLight_frickeFunction_modularity_package
+import P2M.Sol.S_WLight_levelN_structure_package
+import P2M.Sol.S_WLight_frickeFunction_orbit_package
+import P2M.Sol.S_WLight_frickeFunction_modularity_package
 import P2M.Util
 namespace P2MW.S_ModularCurve_LevelN_exists_place_ord_neg_forall_smul_eq
 

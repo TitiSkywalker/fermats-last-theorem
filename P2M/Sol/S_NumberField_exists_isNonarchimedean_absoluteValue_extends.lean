@@ -1,5 +1,7 @@
 import Mathlib
 import P2M.Util
+import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
+
 namespace P2MW.S_NumberField_exists_isNonarchimedean_absoluteValue_extends
 
 set_option Elab.async false
@@ -93,3 +95,16 @@ theorem solution
         = algebraMap (v.adicCompletion ↥L) (AlgebraicClosure (v.adicCompletion ↥L)) (FinitePlace.embedding v a) := rfl
     rw [hφa, halgM, spectralMulAlgNorm_def, spectralNorm_extends, ← hv, FinitePlace.mk_apply]
 
+end S_NumberField_exists_isNonarchimedean_absoluteValue_extends
+end P2MW
+
+-- merged from Theorems/Thm_NumberField_exists_isNonarchimedean_absoluteValue_extends.lean
+section
+set_option autoImplicit false
+
+theorem NumberField.exists_isNonarchimedean_absoluteValue_extends
+    (L : IntermediateField ℚ (AlgebraicClosure ℚ)) [NumberField ↥L] (ν : NumberField.FinitePlace ↥L) :
+    ∃ μ : AbsoluteValue (AlgebraicClosure ℚ) ℝ, IsNonarchimedean μ ∧
+      ∀ a : ↥L, μ (a : AlgebraicClosure ℚ) = ν a := by p2m_exact_reverting @_root_.P2MW.S_NumberField_exists_isNonarchimedean_absoluteValue_extends.solution
+
+end

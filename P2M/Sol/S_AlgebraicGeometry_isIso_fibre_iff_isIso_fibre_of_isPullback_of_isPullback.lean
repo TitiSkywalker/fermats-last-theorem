@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_AlgebraicGeometry_isIso_of_isIso_of_isPullback_of_flat_of_surjective
+import P2M.Sol.S_AlgebraicGeometry_isIso_of_isIso_of_isPullback_of_flat_of_surjective
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_isIso_fibre_iff_isIso_fibre_of_isPullback_of_isPullback
 

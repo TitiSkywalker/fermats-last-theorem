@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_HopfAlgebra_withConv_algHom_eq_one_of_pow_eq_one_of_forall_isGroupLikeElem
 
 set_option autoImplicit false
@@ -371,3 +372,21 @@ theorem solution
     (h1 : ∀ g : H, IsGroupLikeElem k g → φ g = 1) :
     φ = 1 :=
   P2mAffineTorsionUnip.main φ m hm hφ h1
+
+end S_HopfAlgebra_withConv_algHom_eq_one_of_pow_eq_one_of_forall_isGroupLikeElem
+end P2MW
+
+-- merged from Theorems/Thm_HopfAlgebra_withConv_algHom_eq_one_of_pow_eq_one_of_forall_isGroupLikeElem.lean
+section
+set_option autoImplicit false
+
+universe u v
+
+theorem HopfAlgebra.withConv_algHom_eq_one_of_pow_eq_one_of_forall_isGroupLikeElem
+    (k : Type u) [Field k] [IsAlgClosed k] (H : Type v) [CommRing H] [HopfAlgebra k H]
+    [Coalgebra.IsCocomm k H]
+    (φ : WithConv (H →ₐ[k] k)) (m : ℕ) (hm : (m : k) ≠ 0) (hφ : φ ^ m = 1)
+    (h1 : ∀ g : H, IsGroupLikeElem k g → φ g = 1) :
+    φ = 1 := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_withConv_algHom_eq_one_of_pow_eq_one_of_forall_isGroupLikeElem.solution
+
+end

@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicClosure_exists_ratAlgEquiv_of_padicAlgEquiv_comp
 
 theorem solution
@@ -45,3 +46,17 @@ theorem solution
         rw [ιR.apply_symm_apply]
     _ = ι (ιR.symm (σιR x)) := h2 _
     _ = ι (σ'hom x) := rfl
+
+end S_AlgebraicClosure_exists_ratAlgEquiv_of_padicAlgEquiv_comp
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicClosure_exists_ratAlgEquiv_of_padicAlgEquiv_comp.lean
+section
+theorem AlgebraicClosure.exists_ratAlgEquiv_of_padicAlgEquiv_comp
+    (p : ℕ) [Fact p.Prime]
+    (ι : AlgebraicClosure ℚ →ₐ[ℚ] AlgebraicClosure ℚ_[p])
+    (σ : AlgebraicClosure ℚ_[p] ≃ₐ[ℚ_[p]] AlgebraicClosure ℚ_[p]) :
+    ∃ σ' : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ,
+      ∀ x : AlgebraicClosure ℚ, σ (ι x) = ι (σ' x) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicClosure_exists_ratAlgEquiv_of_padicAlgEquiv_comp.solution
+
+end

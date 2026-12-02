@@ -1,8 +1,9 @@
 import Mathlib
-import Theorems.Thm_ValuationSubring_exists_mulSemiringAction_integralClosure_inf_fixedPoints_of_isDiscreteValuationRing
-import Theorems.Thm_ValuationSubring_smul_eq_and_forall_smul_sub_mem_nonunits_iff_mem_inertia_and_card_eq_ramificationIdxIn
-import Theorems.Thm_Ideal_map_valuationSubring_eq_maximalIdeal_pow_ramificationIdx
+import P2M.Sol.S_ValuationSubring_exists_mulSemiringAction_integralClosure_inf_fixedPoints_of_isDiscreteValuationRing
+import P2M.Sol.S_ValuationSubring_smul_eq_and_forall_smul_sub_mem_nonunits_iff_mem_inertia_and_card_eq_ramificationIdxIn
+import P2M.Sol.S_Ideal_map_valuationSubring_eq_maximalIdeal_pow_ramificationIdx
 import P2M.Util
+
 namespace P2MW.S_ValuationSubring_isDiscreteValuationRing_comap_fixedPoints_and_exists_uniformizer_and_residue_descent
 
 set_option autoImplicit false
@@ -326,3 +327,30 @@ theorem solution
         ring
       rw [hK]
       exact sub_mem (smul_mem_nonunits W g hg hf) hf
+
+end S_ValuationSubring_isDiscreteValuationRing_comap_fixedPoints_and_exists_uniformizer_and_residue_descent
+end P2MW
+
+-- merged from Theorems/Thm_ValuationSubring_isDiscreteValuationRing_comap_fixedPoints_and_exists_uniformizer_and_residue_descent.lean
+section
+set_option autoImplicit false
+namespace ValuationSubring
+
+theorem isDiscreteValuationRing_comap_fixedPoints_and_exists_uniformizer_and_residue_descent
+    (K : Type) [Field K] (G : Type) [Group G] [Finite G] [MulSemiringAction G K]
+    (W : ValuationSubring K) [IsDiscreteValuationRing W]
+    (hfaith : ∀ (g : G) (hg : ∀ x : K, g • x ∈ W ↔ x ∈ W), g ≠ 1 → ∃ x : W,
+      (⟨g • (x : K), (hg x).mpr x.2⟩ - x : W) ∉ IsLocalRing.maximalIdeal W) :
+    IsDiscreteValuationRing (W.comap (FixedPoints.subfield G K).subtype) ∧
+    (∃ π : W.comap (FixedPoints.subfield G K).subtype,
+      IsLocalRing.maximalIdeal W =
+        Ideal.span {(⟨((π : FixedPoints.subfield G K) : K), π.2⟩ : W)}) ∧
+    (∀ w : W,
+      (∀ (g : G) (hg : ∀ x : K, g • x ∈ W ↔ x ∈ W),
+          (⟨g • (w : K), (hg w).mpr w.2⟩ - w : W) ∈ IsLocalRing.maximalIdeal W) ↔
+      ∃ f : W.comap (FixedPoints.subfield G K).subtype,
+        w - ⟨((f : FixedPoints.subfield G K) : K), f.2⟩ ∈ IsLocalRing.maximalIdeal W) := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_isDiscreteValuationRing_comap_fixedPoints_and_exists_uniformizer_and_residue_descent.solution
+
+end ValuationSubring
+
+end

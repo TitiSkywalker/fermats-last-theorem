@@ -1,6 +1,7 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_ProjSpace
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_ProjSpace_topologicalKrullDim_le_of_isClosedImmersion
 
 set_option autoImplicit false
@@ -87,3 +88,23 @@ theorem solution
     (ι : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k)) [IsClosedImmersion ι] :
     topologicalKrullDim Z ≤ n :=
   (Topology.IsInducing.topologicalKrullDim_le ι.isClosedEmbedding.isInducing).trans (topologicalKrullDim_proj_le k n)
+
+end S_AlgebraicGeometry_ProjSpace_topologicalKrullDim_le_of_isClosedImmersion
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_ProjSpace_topologicalKrullDim_le_of_isClosedImmersion.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MvPolynomial
+
+attribute [local instance] MvPolynomial.gradedAlgebra
+
+theorem AlgebraicGeometry.ProjSpace.topologicalKrullDim_le_of_isClosedImmersion
+    {k : Type u} [Field k] {n : ℕ} {Z : Scheme.{u}}
+    (ι : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k)) [IsClosedImmersion ι] :
+    topologicalKrullDim Z ≤ n := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_ProjSpace_topologicalKrullDim_le_of_isClosedImmersion.solution
+
+end

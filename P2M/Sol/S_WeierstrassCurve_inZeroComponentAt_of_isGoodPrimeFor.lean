@@ -2,7 +2,7 @@ import Definitions.Def_FLTPrelim_Modularity
 import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_EllipticCurve_ZeroComponentAt
 import Theorems.Thm_WeierstrassCurve_nonsingular_residue_of_isGoodPrimeFor
-import Theorems.Thm_WeierstrassCurve_mem_valuationSubring_of_equation
+import P2M.Sol.S_WeierstrassCurve_mem_valuationSubring_of_equation
 import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.Algebra.Algebra.Rat
 import P2M.Util

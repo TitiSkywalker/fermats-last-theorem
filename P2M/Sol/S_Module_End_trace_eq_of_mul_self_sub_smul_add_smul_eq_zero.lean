@@ -4,6 +4,7 @@ import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.Tactic.LinearCombination
 import P2M.Util
+
 namespace P2MW.S_Module_End_trace_eq_of_mul_self_sub_smul_add_smul_eq_zero
 
 open Matrix
@@ -42,3 +43,12 @@ theorem solution {k : Type*} [Field k] {V : Type*} [AddCommGroup V] [Module k V]
   have z00 : M 0 0 = 0 := (mul_eq_zero.mp k00).resolve_right hta
   have z01 : M 0 1 = 0 := (mul_eq_zero.mp k01).resolve_right hta
   exact hc (by linear_combination -hd + M 1 1 * z00 - M 1 0 * z01)
+
+end S_Module_End_trace_eq_of_mul_self_sub_smul_add_smul_eq_zero
+end P2MW
+
+-- merged from Theorems/Thm_Module_End_trace_eq_of_mul_self_sub_smul_add_smul_eq_zero.lean
+section
+theorem Module.End.trace_eq_of_mul_self_sub_smul_add_smul_eq_zero {k : Type*} [Field k] {V : Type*} [AddCommGroup V] [Module k V] (b : Module.Basis (Fin 2) k V) {f : Module.End k V} {a c : k} (hrel : f * f - a • f + c • 1 = 0) (hdet : LinearMap.det f = c) (hc : c ≠ 0) : LinearMap.trace k V f = a := by p2m_exact_reverting @_root_.P2MW.S_Module_End_trace_eq_of_mul_self_sub_smul_add_smul_eq_zero.solution
+
+end

@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AddMonoidHom_natCard_sq_le_of_isotropic
 
 set_option autoImplicit false
@@ -176,3 +177,19 @@ theorem solution
     (K : AddSubgroup V) (hK : ∀ k ∈ K, ∀ k' ∈ K, β k k' = 0) :
     Nat.card K ^ 2 ≤ Nat.card V := by
   exact IsotropicCard.natCard_sq_le_of_isotropic hQ β hβ K hK
+
+end S_AddMonoidHom_natCard_sq_le_of_isotropic
+end P2MW
+
+-- merged from Theorems/Thm_AddMonoidHom_natCard_sq_le_of_isotropic.lean
+section
+set_option autoImplicit false
+
+theorem AddMonoidHom.natCard_sq_le_of_isotropic
+    {V Q : Type*} [AddCommGroup V] [Finite V] [AddCommGroup Q]
+    (β : V →+ V →+ Q) (hβ : ∀ v, β v = 0 → v = 0)
+    (hQ : ∀ n : ℕ, n ≠ 0 → {x : Q | n • x = 0}.encard ≤ n)
+    (K : AddSubgroup V) (hK : ∀ k ∈ K, ∀ k' ∈ K, β k k' = 0) :
+    Nat.card K ^ 2 ≤ Nat.card V := by p2m_exact_reverting @_root_.P2MW.S_AddMonoidHom_natCard_sq_le_of_isotropic.solution
+
+end

@@ -1,5 +1,5 @@
 import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
+import P2M.Sol.S_MvPowerSeries_isNoetherianRing_of_finite
 import P2M.Util
 namespace P2MW.S_ModularCurve_UVCrossingModel_isNoetherianRing
 

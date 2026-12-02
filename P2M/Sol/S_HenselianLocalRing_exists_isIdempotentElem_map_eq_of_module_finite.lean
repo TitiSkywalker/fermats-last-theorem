@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_HenselianLocalRing_exists_algHom_lift_of_etale
+import P2M.Sol.S_HenselianLocalRing_exists_algHom_lift_of_etale
 import P2M.Util
+
 namespace P2MW.S_HenselianLocalRing_exists_isIdempotentElem_map_eq_of_module_finite
 
 set_option autoImplicit false
@@ -180,3 +181,21 @@ theorem solution
         rw [hwg, map_sub, map_one, map_mul, hfε, sub_mul, one_mul, mul_assoc, ha', pow_succ, mul_assoc,
           sub_mul, one_mul, hεi.eq, sub_self, mul_zero, mul_zero, sub_zero]
     rw [hsplit, hA, hB, add_zero]
+
+end S_HenselianLocalRing_exists_isIdempotentElem_map_eq_of_module_finite
+end P2MW
+
+-- merged from Theorems/Thm_HenselianLocalRing_exists_isIdempotentElem_map_eq_of_module_finite.lean
+section
+set_option autoImplicit false
+
+universe u v
+
+theorem HenselianLocalRing.exists_isIdempotentElem_map_eq_of_module_finite
+    {R : Type u} [CommRing R] [HenselianLocalRing R]
+    {B : Type v} [CommRing B] [Algebra R B] [Module.Finite R B]
+    (e₀ : B ⧸ Ideal.map (algebraMap R B) (IsLocalRing.maximalIdeal R)) (he₀ : IsIdempotentElem e₀) :
+    ∃ e : B, IsIdempotentElem e ∧
+      Ideal.Quotient.mk (Ideal.map (algebraMap R B) (IsLocalRing.maximalIdeal R)) e = e₀ := by p2m_exact_reverting @_root_.P2MW.S_HenselianLocalRing_exists_isIdempotentElem_map_eq_of_module_finite.solution
+
+end

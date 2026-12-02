@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_exists_abs_log_abv_le_mul_neg_log_of_isAlgebraic
 
 set_option autoImplicit false
@@ -135,3 +136,18 @@ theorem solution {K : Type*} [Field K] [CharZero K] (x : K) (hx0 : x ≠ 0) (hx 
     ∃ c : ℝ, 0 ≤ c ∧ ∀ μ : AbsoluteValue K ℝ, IsNonarchimedean μ → μ (p : K) < 1 →
       |Real.log (μ x)| ≤ c * (-Real.log (μ (p : K))) :=
   P2MC26.main x hx0 hx p hp
+
+end S_exists_abs_log_abv_le_mul_neg_log_of_isAlgebraic
+end P2MW
+
+-- merged from Theorems/Thm_exists_abs_log_abv_le_mul_neg_log_of_isAlgebraic.lean
+section
+set_option autoImplicit false
+
+theorem exists_abs_log_abv_le_mul_neg_log_of_isAlgebraic
+    {K : Type*} [Field K] [CharZero K] (x : K) (hx0 : x ≠ 0) (hx : IsAlgebraic ℚ x)
+    (p : ℕ) (hp : p.Prime) :
+    ∃ c : ℝ, 0 ≤ c ∧ ∀ μ : AbsoluteValue K ℝ, IsNonarchimedean μ → μ (p : K) < 1 →
+      |Real.log (μ x)| ≤ c * (-Real.log (μ (p : K))) := by p2m_exact_reverting @_root_.P2MW.S_exists_abs_log_abv_le_mul_neg_log_of_isAlgebraic.solution
+
+end

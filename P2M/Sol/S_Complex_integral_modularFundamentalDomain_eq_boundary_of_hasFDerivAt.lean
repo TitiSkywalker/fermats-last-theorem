@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Complex_integral_modularFundamentalDomain_eq_boundary_of_hasFDerivAt
 
 open MeasureTheory Set Filter Topology
@@ -634,3 +635,24 @@ theorem solution
         - ∫ θ in (Real.pi / 3)..(2 * Real.pi / 3),
             Φ (Complex.exp (θ * Complex.I)) * (Complex.I * Complex.exp (θ * Complex.I)) :=
   Complex.GreenFD.main Φ Φ' U δ hδ hDU hd hc hΦ hΦ'
+
+end S_Complex_integral_modularFundamentalDomain_eq_boundary_of_hasFDerivAt
+end P2MW
+
+-- merged from Theorems/Thm_Complex_integral_modularFundamentalDomain_eq_boundary_of_hasFDerivAt.lean
+section
+open MeasureTheory
+
+theorem Complex.integral_modularFundamentalDomain_eq_boundary_of_hasFDerivAt
+    (Φ : ℂ → ℂ) (Φ' : ℂ → ℂ →L[ℝ] ℂ) (U : Set ℂ) (δ : ℝ) (hδ : 0 < δ) (hU : IsOpen U)
+    (hDU : {z : ℂ | |z.re| ≤ 1 / 2 ∧ 1 ≤ ‖z‖ ∧ 0 < z.im} ⊆ U)
+    (hd : ∀ z ∈ U, HasFDerivAt Φ (Φ' z) z) (hc : ContinuousOn Φ' U)
+    (hΦ : ∃ C : ℝ, ∀ z ∈ U, ‖Φ z‖ ≤ C * Real.exp (-δ * z.im))
+    (hΦ' : ∃ C : ℝ, ∀ z ∈ U, ‖Φ' z‖ ≤ C * Real.exp (-δ * z.im)) :
+    (∫ z in {z : ℂ | |z.re| ≤ 1 / 2 ∧ 1 ≤ ‖z‖ ∧ 0 < z.im}, (Complex.I • Φ' z 1 - Φ' z Complex.I)) =
+      Complex.I • (∫ y in Set.Ioi (Real.sqrt 3 / 2), Φ (1 / 2 + y * Complex.I))
+        - Complex.I • (∫ y in Set.Ioi (Real.sqrt 3 / 2), Φ (-(1 / 2) + y * Complex.I))
+        - ∫ θ in (Real.pi / 3)..(2 * Real.pi / 3),
+            Φ (Complex.exp (θ * Complex.I)) * (Complex.I * Complex.exp (θ * Complex.I)) := by p2m_exact_reverting @_root_.P2MW.S_Complex_integral_modularFundamentalDomain_eq_boundary_of_hasFDerivAt.solution
+
+end

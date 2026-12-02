@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_isHomeomorph_of_isPullback_of_surjective_of_isNilpotent_ker
 
 set_option autoImplicit false
@@ -38,3 +39,23 @@ theorem solution
   have h3 : IsHomeomorph g.base :=
     isHomeomorph_iff_isEmbedding_surjective.mpr ⟨g.isClosedEmbedding.isEmbedding, g.surjective⟩
   exact ⟨h1, h2, h3⟩
+
+end S_AlgebraicGeometry_isHomeomorph_of_isPullback_of_surjective_of_isNilpotent_ker
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_isHomeomorph_of_isPullback_of_surjective_of_isNilpotent_ker.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicGeometry.isHomeomorph_of_isPullback_of_surjective_of_isNilpotent_ker
+    {B B₀ : Type u} [CommRing B] [CommRing B₀] (φ : B →+* B₀)
+    (hφ : Function.Surjective φ) (hker : IsNilpotent (RingHom.ker φ))
+    {X X₀ : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of B)) (f₀ : X₀ ⟶ Spec (CommRingCat.of B₀))
+    (g : X₀ ⟶ X) (hg : IsPullback g f₀ f (Spec.map (CommRingCat.ofHom φ))) :
+    IsClosedImmersion g ∧ Surjective g ∧ IsHomeomorph g.base := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_isHomeomorph_of_isPullback_of_surjective_of_isNilpotent_ker.solution
+
+end

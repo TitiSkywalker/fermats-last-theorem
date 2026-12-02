@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_CohCarrier_Level
-import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
+import P2M.Sol.S_ModularCurve_surjective_specialLinearGroup_map_zmod
 import Theorems.Thm_CohCarrier_coresAdd_comp_subtype
 import Theorems.Thm_CohCarrier_index_GammaHUpper_of_prime
 import P2M.Util

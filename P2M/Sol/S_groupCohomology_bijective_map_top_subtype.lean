@@ -1,6 +1,7 @@
 import Mathlib
 import Definitions.Def_GroupCohomology_TateCohomology
 import P2M.Util
+
 namespace P2MW.S_groupCohomology_bijective_map_top_subtype
 
 set_option autoImplicit false
@@ -33,3 +34,16 @@ theorem solution {k G : Type} [CommRing k] [Group G] (A : Rep k G) (n : ℕ) :
   haveI : IsIso (cochainsMap T.subtype (𝟙 (Rep.res T.subtype A))) := HomologicalComplex.Hom.isIso_of_components _
   haveI : IsIso (HomologicalComplex.homologyMap (cochainsMap T.subtype (𝟙 (Rep.res T.subtype A))) n) := inferInstance
   exact ConcreteCategory.bijective_of_isIso (HomologicalComplex.homologyMap (cochainsMap T.subtype (𝟙 (Rep.res T.subtype A))) n)
+
+end S_groupCohomology_bijective_map_top_subtype
+end P2MW
+
+-- merged from Theorems/Thm_groupCohomology_bijective_map_top_subtype.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory
+theorem groupCohomology.bijective_map_top_subtype {k G : Type} [CommRing k] [Group G] (A : Rep k G) (n : ℕ) :
+    Function.Bijective (groupCohomology.map (⊤ : Subgroup G).subtype (𝟙 (Rep.res (⊤ : Subgroup G).subtype A)) n).hom := by p2m_exact_reverting @_root_.P2MW.S_groupCohomology_bijective_map_top_subtype.solution
+
+end

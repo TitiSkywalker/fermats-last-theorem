@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_AlgebraicGeometry_ThetaAdaptedFrame
 import Definitions.Def_AlgebraicGeometry_ProjSpace
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_isAffineOpen_forall_mem_forall_preimage_eq_of_isSeparated_of_finset
 
 set_option autoImplicit false
@@ -70,3 +71,23 @@ theorem solution
         rw [← Scheme.Hom.comp_preimage, e]
       rw [hmul]
       exact Finset.inf_le (Finset.mem_univ (g * h))
+
+end S_AlgebraicGeometry_Scheme_exists_isAffineOpen_forall_mem_forall_preimage_eq_of_isSeparated_of_finset
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_exists_isAffineOpen_forall_mem_forall_preimage_eq_of_isSeparated_of_finset.lean
+section
+set_option autoImplicit false
+
+attribute [local instance] MvPolynomial.gradedAlgebra
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian AlgebraicGeometry.Polarisation
+open scoped BigOperators TensorProduct
+
+theorem AlgebraicGeometry.Scheme.exists_isAffineOpen_forall_mem_forall_preimage_eq_of_isSeparated_of_finset
+    {B : Type} [CommRing B] {X : Scheme.{0}} (πX : X ⟶ Spec (CommRingCat.of B)) (hsep : IsSeparated πX)
+    (hAF : ∀ F : Finset X, ∃ U : X.Opens, IsAffineOpen U ∧ ∀ x ∈ F, x ∈ U)
+    {G : Type} [Group G] [Finite G] (ρ : G →* Aut X) (F : Finset X) :
+    ∃ U : X.Opens, IsAffineOpen U ∧ (∀ x ∈ F, x ∈ U) ∧ ∀ g : G, (ρ g).hom ⁻¹ᵁ U = U := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_exists_isAffineOpen_forall_mem_forall_preimage_eq_of_isSeparated_of_finset.solution
+
+end

@@ -6,6 +6,14 @@ import Mathlib.GroupTheory.Index
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.FinCases
 import P2M.Util
+import Mathlib
+import Definitions.Def_FLTPrelim_FreyPackage
+import Definitions.Def_FLTPrelim_GaloisRep
+import Definitions.Def_FLTPrelim_Modularity
+import Definitions.Def_FLTPrelim_ModularRep
+import Definitions.Def_FLTPrelim_Ramification
+import Definitions.Def_FLTPrelim_CofixedLine
+
 namespace P2MW.S_ModularForm_S2_Gamma0_2_eq_zero
 
 set_option autoImplicit false
@@ -212,3 +220,14 @@ theorem solution (f : CuspForm (CongruenceSubgroup.Gamma0 2) 2) : f = 0 :=
 
 end
 p2m_reactivate "P2MW.S_ModularForm_S2_Gamma0_2_eq_zero.CuspForm P2MW.S_ModularForm_S2_Gamma0_2_eq_zero.ModularForm"
+
+end S_ModularForm_S2_Gamma0_2_eq_zero
+end P2MW
+
+-- merged from Theorems/Thm_ModularForm_S2_Gamma0_2_eq_zero.lean
+section
+open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point
+open CuspForm ModularFormClass UpperHalfPlane
+theorem ModularForm.S2_Gamma0_2_eq_zero (f : CuspForm (CongruenceSubgroup.Gamma0 2) 2) : f = 0 := by p2m_exact_reverting @_root_.P2MW.S_ModularForm_S2_Gamma0_2_eq_zero.solution
+
+end

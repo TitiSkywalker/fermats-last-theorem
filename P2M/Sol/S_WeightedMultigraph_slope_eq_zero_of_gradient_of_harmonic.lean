@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_WeightedMultigraph_slope_eq_zero_of_gradient_of_harmonic
 
 set_option autoImplicit false
@@ -68,3 +69,22 @@ theorem solution
   rcases mul_eq_zero.mp this with h0 | h0
   · exact absurd h0 (by exact_mod_cast (hw e).ne')
   · exact mul_self_eq_zero.mp h0
+
+end S_WeightedMultigraph_slope_eq_zero_of_gradient_of_harmonic
+end P2MW
+
+-- merged from Theorems/Thm_WeightedMultigraph_slope_eq_zero_of_gradient_of_harmonic.lean
+section
+set_option autoImplicit false
+
+theorem WeightedMultigraph.slope_eq_zero_of_gradient_of_harmonic
+    {V E : Type*} [Fintype V] [Fintype E] [DecidableEq V]
+    {Γ : Type*} [AddCommGroup Γ] [LinearOrder Γ] [IsOrderedAddMonoid Γ]
+    (src tgt : E → V) (w : E → ℕ) (hw : ∀ e, 0 < w e)
+    (vπ : Γ) (hvπ : vπ ≠ 0) (h : V → Γ) (s : E → ℤ)
+    (hgrad : ∀ e, h (tgt e) - h (src e) = ((w e : ℤ) * s e) • vπ)
+    (hharm : ∀ i, (∑ e ∈ Finset.univ.filter (fun e => tgt e = i), s e) =
+                   ∑ e ∈ Finset.univ.filter (fun e => src e = i), s e) :
+    ∀ e, s e = 0 := by p2m_exact_reverting @_root_.P2MW.S_WeightedMultigraph_slope_eq_zero_of_gradient_of_harmonic.solution
+
+end

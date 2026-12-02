@@ -1,7 +1,8 @@
 import Mathlib
 import Theorems.Thm_IsLocalRing_comap_map_adicCompletion_eq
-import Theorems.Thm_IsLocalRing_isPrincipal_of_isPrincipal_map_adicCompletion
+import P2M.Sol.S_IsLocalRing_isPrincipal_of_isPrincipal_map_adicCompletion
 import P2M.Util
+
 namespace P2MW.S_IsLocalRing_isDiscreteValuationRing_of_nonempty_adicCompletion_ringEquiv_powerSeries
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
 
@@ -115,3 +116,24 @@ theorem solution
     rw [h1, Ideal.mem_bot, map_eq_zero_iff _ e.symm.injective] at hmem
     exact PowerSeries.X_ne_zero hmem
   exact ⟨hAdom, ((IsDiscreteValuationRing.TFAE A hnf).out 0 4).mpr hprinc⟩
+
+end
+end S_IsLocalRing_isDiscreteValuationRing_of_nonempty_adicCompletion_ringEquiv_powerSeries
+end P2MW
+
+-- merged from Theorems/Thm_IsLocalRing_isDiscreteValuationRing_of_nonempty_adicCompletion_ringEquiv_powerSeries.lean
+section
+attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
+
+set_option autoImplicit false
+
+universe u v
+
+open IsLocalRing
+
+theorem IsLocalRing.isDiscreteValuationRing_of_nonempty_adicCompletion_ringEquiv_powerSeries
+    (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A] (k : Type v) [Field k]
+    (e : Nonempty (AdicCompletion (maximalIdeal A) A ≃+* PowerSeries k)) :
+    ∃ _ : IsDomain A, IsDiscreteValuationRing A := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_isDiscreteValuationRing_of_nonempty_adicCompletion_ringEquiv_powerSeries.solution
+
+end

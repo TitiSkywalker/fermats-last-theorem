@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_QuaternionAlgebra_nonempty_algEquiv_matrix_of_eq_mul_self_sub
+import P2M.Sol.S_QuaternionAlgebra_nonempty_algEquiv_matrix_of_eq_mul_self_sub
 import P2M.Util
 namespace P2MW.S_QuaternionAlgebra_nonempty_algEquiv_matrix_of_ne_zero_of_not_isUnit
 

@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_isReduced_subscheme_vanishingIdeal
 
 set_option autoImplicit false
@@ -37,3 +38,20 @@ theorem solution
     IsReduced (Scheme.IdealSheafData.vanishingIdeal Z).subscheme :=
   AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_of_forall_isRadical' _ fun U => by
     rw [AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_ideal]; exact PrimeSpectrum.isRadical_vanishingIdeal _
+
+end S_AlgebraicGeometry_Scheme_IdealSheafData_isReduced_subscheme_vanishingIdeal
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_IdealSheafData_isReduced_subscheme_vanishingIdeal.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal
+    {X : Scheme.{u}} (Z : TopologicalSpace.Closeds X) :
+    IsReduced (Scheme.IdealSheafData.vanishingIdeal Z).subscheme := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_isReduced_subscheme_vanishingIdeal.solution
+
+end

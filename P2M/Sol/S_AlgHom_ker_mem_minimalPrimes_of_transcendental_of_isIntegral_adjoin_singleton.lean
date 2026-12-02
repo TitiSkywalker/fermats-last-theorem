@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgHom_ker_mem_minimalPrimes_of_transcendental_of_isIntegral_adjoin_singleton
 
 set_option autoImplicit false
@@ -39,3 +40,18 @@ theorem solution
   have hlt := Ideal.comap_lt_comap_of_integral_mem_sdiff (R := ↥R0) hle ⟨hxp, hxq⟩ (hint.isIntegral x)
   rw [hcomap] at hlt
   exact not_lt_bot hlt
+
+end S_AlgHom_ker_mem_minimalPrimes_of_transcendental_of_isIntegral_adjoin_singleton
+end P2MW
+
+-- merged from Theorems/Thm_AlgHom_ker_mem_minimalPrimes_of_transcendental_of_isIntegral_adjoin_singleton.lean
+section
+set_option autoImplicit false
+
+theorem AlgHom.ker_mem_minimalPrimes_of_transcendental_of_isIntegral_adjoin_singleton
+    (A₀ R K : Type) [CommRing A₀] [CommRing R] [Field K] [Algebra A₀ R] [Algebra A₀ K]
+    (j₀ : R) (ι : R →ₐ[A₀] K) (htr : Transcendental A₀ (ι j₀))
+    (hint : Algebra.IsIntegral ↥(Algebra.adjoin A₀ {j₀}) R) :
+    RingHom.ker ι.toRingHom ∈ (⊥ : Ideal R).minimalPrimes := by p2m_exact_reverting @_root_.P2MW.S_AlgHom_ker_mem_minimalPrimes_of_transcendental_of_isIntegral_adjoin_singleton.solution
+
+end

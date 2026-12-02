@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Module_FaithfullyFlat_of_forall_isMaximal_exists_flat_algebra
 
 set_option maxHeartbeats 1600000
@@ -150,3 +151,19 @@ theorem solution
     ⟨hflat, fun I hI hIH => by
       obtain ⟨M, hM, hIM⟩ := Ideal.exists_le_maximal I hI
       exact key M hM (eq_top_iff.2 (hIH.symm.le.trans (Submodule.smul_mono_left hIM)))⟩
+
+end S_Module_FaithfullyFlat_of_forall_isMaximal_exists_flat_algebra
+end P2MW
+
+-- merged from Theorems/Thm_Module_FaithfullyFlat_of_forall_isMaximal_exists_flat_algebra.lean
+section
+universe u v
+
+theorem Module.FaithfullyFlat.of_forall_isMaximal_exists_flat_algebra
+    (B : Type u) [CommRing B] (H : Type v) [AddCommGroup H] [Module B H]
+    (h : ∀ (M : Ideal B), M.IsMaximal →
+      ∃ (C : Type u) (_ : CommRing C) (_ : Algebra B C) (_ : Module.Flat B C),
+        M.map (algebraMap B C) ≠ ⊤ ∧ Module.FaithfullyFlat C (TensorProduct B C H)) :
+    Module.FaithfullyFlat B H := by p2m_exact_reverting @_root_.P2MW.S_Module_FaithfullyFlat_of_forall_isMaximal_exists_flat_algebra.solution
+
+end

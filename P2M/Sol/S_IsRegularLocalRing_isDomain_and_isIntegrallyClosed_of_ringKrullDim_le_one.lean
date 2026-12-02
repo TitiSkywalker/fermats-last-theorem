@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_IsRegularLocalRing_isDomain_and_isIntegrallyClosed_of_ringKrullDim_le_one
 
 set_option autoImplicit false
@@ -64,3 +65,16 @@ theorem solution
     have hprinc : (maximalIdeal A).IsPrincipal := ⟨⟨π, hmax⟩⟩
     haveI : IsDiscreteValuationRing A := ((IsDiscreteValuationRing.TFAE A hnf).out 0 4).2 hprinc
     exact ⟨inferInstance, inferInstance⟩
+
+end S_IsRegularLocalRing_isDomain_and_isIntegrallyClosed_of_ringKrullDim_le_one
+end P2MW
+
+-- merged from Theorems/Thm_IsRegularLocalRing_isDomain_and_isIntegrallyClosed_of_ringKrullDim_le_one.lean
+section
+set_option autoImplicit false
+
+theorem IsRegularLocalRing.isDomain_and_isIntegrallyClosed_of_ringKrullDim_le_one
+    (A : Type*) [CommRing A] [IsRegularLocalRing A] (h : ringKrullDim A ≤ 1) :
+    IsDomain A ∧ IsIntegrallyClosed A := by p2m_exact_reverting @_root_.P2MW.S_IsRegularLocalRing_isDomain_and_isIntegrallyClosed_of_ringKrullDim_le_one.solution
+
+end

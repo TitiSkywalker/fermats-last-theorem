@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_bijective_appTop_of_universallyClosed_of_geometricallyReduced_of_geometricallyConnected
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
@@ -252,3 +253,19 @@ theorem solution
     [UniversallyClosed f] [GeometricallyReduced f] [GeometricallyConnected f] :
     Function.Bijective f.appTop :=
   SolFieldCaseH0.main f
+
+end S_AlgebraicGeometry_bijective_appTop_of_universallyClosed_of_geometricallyReduced_of_geometricallyConnected
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_bijective_appTop_of_universallyClosed_of_geometricallyReduced_of_geometricallyConnected.lean
+section
+open AlgebraicGeometry CategoryTheory
+
+universe u
+
+theorem AlgebraicGeometry.bijective_appTop_of_universallyClosed_of_geometricallyReduced_of_geometricallyConnected
+    {K : Type u} [Field K] {X : Scheme.{u}} (f : X ⟶ Spec (.of K))
+    [UniversallyClosed f] [GeometricallyReduced f] [GeometricallyConnected f] :
+    Function.Bijective f.appTop := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_bijective_appTop_of_universallyClosed_of_geometricallyReduced_of_geometricallyConnected.solution
+
+end

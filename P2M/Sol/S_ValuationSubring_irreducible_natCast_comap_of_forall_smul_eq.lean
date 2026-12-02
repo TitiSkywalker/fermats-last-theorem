@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_ValuationSubring_exists_eq_valuationSubringAtPrime_of_forall_algebraMap_mem
-import Theorems.Thm_Ideal_ramificationIdx_and_inertiaDeg_under_eq_one_of_isGaloisGroup_stabilizer
+import P2M.Sol.S_ValuationSubring_exists_eq_valuationSubringAtPrime_of_forall_algebraMap_mem
+import P2M.Sol.S_Ideal_ramificationIdx_and_inertiaDeg_under_eq_one_of_isGaloisGroup_stabilizer
 import P2M.Util
+
 namespace P2MW.S_ValuationSubring_irreducible_natCast_comap_of_forall_smul_eq
 
 set_option autoImplicit false
@@ -245,3 +246,17 @@ theorem solution (N : Type*) [Field N] [NumberField N] [IsGalois ℚ N]
     (hE : ∀ τ : N ≃ₐ[ℚ] N, τ • V = V → ∀ x ∈ E, τ x = x) :
     Irreducible ((ℓ : ℕ) : V.comap (algebraMap E N)) :=
   Ws25B3.irreducible_natCast_comap N V ℓ hℓ E hE
+
+end S_ValuationSubring_irreducible_natCast_comap_of_forall_smul_eq
+end P2MW
+
+-- merged from Theorems/Thm_ValuationSubring_irreducible_natCast_comap_of_forall_smul_eq.lean
+section
+open scoped Pointwise
+theorem ValuationSubring.irreducible_natCast_comap_of_forall_smul_eq (N : Type*) [Field N] [NumberField N] [IsGalois ℚ N]
+    (V : ValuationSubring N) (ℓ : ℕ) [Fact ℓ.Prime] (hℓ : ((ℓ : ℕ) : N) ∈ V.nonunits)
+    (E : IntermediateField ℚ N)
+    (hE : ∀ τ : N ≃ₐ[ℚ] N, τ • V = V → ∀ x ∈ E, τ x = x) :
+    Irreducible ((ℓ : ℕ) : V.comap (algebraMap E N)) := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_irreducible_natCast_comap_of_forall_smul_eq.solution
+
+end

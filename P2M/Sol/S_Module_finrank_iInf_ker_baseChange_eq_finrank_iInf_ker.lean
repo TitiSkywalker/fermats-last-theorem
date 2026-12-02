@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Module_finrank_iInf_ker_baseChange_eq_finrank_iInf_ker
 
 open scoped TensorProduct
@@ -95,3 +96,19 @@ theorem solution
   rw [key]
 
   rw [← (Submodule.toBaseChange.toLinearEquiv K W).finrank_eq, Module.finrank_baseChange]
+
+end S_Module_finrank_iInf_ker_baseChange_eq_finrank_iInf_ker
+end P2MW
+
+-- merged from Theorems/Thm_Module_finrank_iInf_ker_baseChange_eq_finrank_iInf_ker.lean
+section
+open scoped TensorProduct
+
+theorem Module.finrank_iInf_ker_baseChange_eq_finrank_iInf_ker
+    (F : Type) [Field F] (K : Type) [Field K] [Algebra F K]
+    (V : Type) [AddCommGroup V] [Module F V] [Module.Finite F V]
+    {ι : Type} (T : ι → (V →ₗ[F] V)) :
+    Module.finrank K ↥(⨅ i, LinearMap.ker ((T i).baseChange K)) =
+      Module.finrank F ↥(⨅ i, LinearMap.ker (T i)) := by p2m_exact_reverting @_root_.P2MW.S_Module_finrank_iInf_ker_baseChange_eq_finrank_iInf_ker.solution
+
+end

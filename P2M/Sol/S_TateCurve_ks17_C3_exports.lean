@@ -15,7 +15,7 @@ import Theorems.Thm_TateCurve_pointY_qExpansion
 import Theorems.Thm_TateCurve_pointY_q_mul
 import Theorems.Thm_TateCurve_pointY_inv
 import Theorems.Thm_TateCurve_pointY_zpow_mul
-import Theorems.Thm_TateCurve_exists_zpow_mul_mem_annulus
+import P2M.Sol.S_TateCurve_exists_zpow_mul_mem_annulus
 import Theorems.Thm_TateCurve_equation_pointX_pointY_of_defectCoeff_eq_zero
 import P2M.Util
 namespace P2MW.S_TateCurve_ks17_C3_exports

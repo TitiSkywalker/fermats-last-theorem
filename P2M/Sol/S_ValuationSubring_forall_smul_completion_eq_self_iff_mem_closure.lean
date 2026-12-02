@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_ValuationSubring_CompletionDecompositionAction
-import Theorems.Thm_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup
+import P2M.Sol.S_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup
 import P2M.Util
 namespace P2MW.S_ValuationSubring_forall_smul_completion_eq_self_iff_mem_closure
 

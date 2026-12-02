@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AdicCompletion_exists_linearMap_forall_val_apply_eq_mk_apply
 
 set_option autoImplicit false
@@ -60,3 +61,22 @@ theorem solution
   · intro x n g hg m
     show (θfun x m).val n = _
     rw [hθfun, ← hg, hα]
+
+end S_AdicCompletion_exists_linearMap_forall_val_apply_eq_mk_apply
+end P2MW
+
+-- merged from Theorems/Thm_AdicCompletion_exists_linearMap_forall_val_apply_eq_mk_apply.lean
+section
+set_option autoImplicit false
+
+universe u
+
+theorem AdicCompletion.exists_linearMap_forall_val_apply_eq_mk_apply
+    {A : Type u} [CommRing A] (I : Ideal A)
+    (M N : Type u) [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N] :
+    ∃ θ : AdicCompletion I (M →ₗ[A] N) →ₗ[A] (M →ₗ[A] AdicCompletion I N),
+      ∀ (x : AdicCompletion I (M →ₗ[A] N)) (n : ℕ) (g : M →ₗ[A] N),
+        Submodule.Quotient.mk g = x.val n →
+          ∀ m : M, (θ x m).val n = Submodule.Quotient.mk (g m) := by p2m_exact_reverting @_root_.P2MW.S_AdicCompletion_exists_linearMap_forall_val_apply_eq_mk_apply.solution
+
+end

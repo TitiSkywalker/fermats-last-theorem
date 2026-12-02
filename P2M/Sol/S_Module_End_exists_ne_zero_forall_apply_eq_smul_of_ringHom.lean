@@ -12,6 +12,10 @@ import Mathlib.RingTheory.TensorProduct.Maps
 import Mathlib.LinearAlgebra.FreeModule.PID
 import Mathlib.RingTheory.Noetherian.Basic
 import P2M.Util
+import Mathlib.RingTheory.Finiteness.Defs
+import Mathlib.LinearAlgebra.LinearIndependent.Defs
+import Mathlib.Algebra.Module.LinearMap.End
+
 namespace P2MW.S_Module_End_exists_ne_zero_forall_apply_eq_smul_of_ringHom
 
 open Ideal
@@ -244,3 +248,12 @@ theorem solution {K V T : Type*} [Field K] [CharZero K] [AddCommGroup V] [Module
     have hker : LinearMap.ker (e.restrictScalars ℤ) = ⊥ := LinearMap.ker_eq_bot.mpr he_inj
     exact hd.map' (e.restrictScalars ℤ) hker
   exact hfree n _ (fun i => he_memL _) h1
+
+end S_Module_End_exists_ne_zero_forall_apply_eq_smul_of_ringHom
+end P2MW
+
+-- merged from Theorems/Thm_Module_End_exists_ne_zero_forall_apply_eq_smul_of_ringHom.lean
+section
+theorem Module.End.exists_ne_zero_forall_apply_eq_smul_of_ringHom {K V T : Type*} [Field K] [CharZero K] [AddCommGroup V] [Module K V] [CommRing T] (ρ : T →+* Module.End K V) (L : Submodule ℤ V) (hL : L.FG) (hstab : ∀ (t : T), ∀ x ∈ L, ρ t x ∈ L) (hfaith : ∀ t : T, (∀ x ∈ L, ρ t x = 0) → t = 0) (hfree : ∀ (n : ℕ) (y : Fin n → V), (∀ i, y i ∈ L) → LinearIndependent ℤ y → LinearIndependent K y) (χ : T →+* K) : ∃ v : V, v ≠ 0 ∧ ∀ t : T, ρ t v = χ t • v := by p2m_exact_reverting @_root_.P2MW.S_Module_End_exists_ne_zero_forall_apply_eq_smul_of_ringHom.solution
+
+end

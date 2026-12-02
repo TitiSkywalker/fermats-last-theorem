@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_EMD
-import Theorems.Thm_WeierstrassCurve_finite_torsionBy_of_natCast_ne_zero
+import P2M.Sol.S_WeierstrassCurve_finite_torsionBy_of_natCast_ne_zero
 import P2M.Util
 namespace P2MW.S_ModularCurve_finite_cycSub
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly

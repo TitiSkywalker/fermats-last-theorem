@@ -1,6 +1,6 @@
 import Definitions.Def_NumberField_AdelicHaar
 import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_M4aHerbrand_OpenMappingBridge
+import Definitions.Def_M4aHerbrand_ModuleTopologyBridge
 
 namespace M4aHerbrand.Bridge
 

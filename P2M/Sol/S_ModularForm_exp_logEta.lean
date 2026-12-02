@@ -4,6 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 import Mathlib.Analysis.Normed.Group.FunctionSeries
 import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
 import P2M.Util
+
 namespace P2MW.S_ModularForm_exp_logEta
 
 set_option autoImplicit false
@@ -39,3 +40,12 @@ end
 
 theorem solution (z : UpperHalfPlane) : Complex.exp (Real.pi * Complex.I * (z : ℂ) / 12 + ∑' n : ℕ, Complex.log (1 - ModularForm.eta_q n (z : ℂ))) = ModularForm.eta z :=
   DedekindEtaLog.exp_logEta z
+
+end S_ModularForm_exp_logEta
+end P2MW
+
+-- merged from Theorems/Thm_ModularForm_exp_logEta.lean
+section
+theorem ModularForm.exp_logEta (z : UpperHalfPlane) : Complex.exp (Real.pi * Complex.I * (z : ℂ) / 12 + ∑' n : ℕ, Complex.log (1 - ModularForm.eta_q n (z : ℂ))) = ModularForm.eta z := by p2m_exact_reverting @_root_.P2MW.S_ModularForm_exp_logEta.solution
+
+end

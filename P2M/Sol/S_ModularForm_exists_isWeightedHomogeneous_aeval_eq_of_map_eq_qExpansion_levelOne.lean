@@ -1,8 +1,9 @@
 import Mathlib
 import Definitions.Def_ModularCurve_X0
 import Theorems.Thm_ModularCurve_qExpansion_E4_eq_map_eisenstein4
-import Theorems.Thm_ModularCurve_qExpansion_E6_eq_map_mk
+import P2M.Sol.S_ModularCurve_qExpansion_E6_eq_map_mk
 import P2M.Util
+
 namespace P2MW.S_ModularForm_exists_isWeightedHomogeneous_aeval_eq_of_map_eq_qExpansion_levelOne
 
 set_option autoImplicit false
@@ -329,3 +330,25 @@ theorem solution {k : ℤ} (f : ModularForm 𝒮ℒ k) (T : PowerSeries ℚ)
                 (Int.castRingHom ℚ)] : Fin 2 → PowerSeries ℚ) Φ = T :=
   main f hT
 
+end S_ModularForm_exists_isWeightedHomogeneous_aeval_eq_of_map_eq_qExpansion_levelOne
+end P2MW
+
+-- merged from Theorems/Thm_ModularForm_exists_isWeightedHomogeneous_aeval_eq_of_map_eq_qExpansion_levelOne.lean
+section
+attribute [-simp] ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ
+
+open UpperHalfPlane
+open scoped MatrixGroups
+
+theorem ModularForm.exists_isWeightedHomogeneous_aeval_eq_of_map_eq_qExpansion_levelOne
+    {k : ℤ} (f : ModularForm 𝒮ℒ k) (T : PowerSeries ℚ)
+    (hT : T.map (algebraMap ℚ ℂ) = qExpansion 1 ⇑f) :
+    ∃ Φ : MvPolynomial (Fin 2) ℚ,
+      Φ.IsWeightedHomogeneous (![4, 6] : Fin 2 → ℕ) k.toNat ∧
+        MvPolynomial.aeval
+            (![(PowerSeries.mk fun n => if n = 0 then 1 else 240 * ∑ d ∈ n.divisors, (d : ℤ) ^ 3).map
+                (Int.castRingHom ℚ),
+              (PowerSeries.mk fun n => if n = 0 then 1 else -504 * ∑ d ∈ n.divisors, (d : ℤ) ^ 5).map
+                (Int.castRingHom ℚ)] : Fin 2 → PowerSeries ℚ) Φ = T := by p2m_exact_reverting @_root_.P2MW.S_ModularForm_exists_isWeightedHomogeneous_aeval_eq_of_map_eq_qExpansion_levelOne.solution
+
+end

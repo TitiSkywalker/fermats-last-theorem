@@ -1,8 +1,8 @@
 import Mathlib
 import Definitions.Def_ModularCurve_QExpansionDiff
 import Definitions.Def_ModularCurve_LaurentCoeff
-import Theorems.Thm_ModularCurve_theta_coeff
-import Theorems.Thm_ModularCurve_theta_mul
+import P2M.Sol.S_ModularCurve_theta_coeff
+import P2M.Sol.S_ModularCurve_theta_mul
 import Theorems.Thm_ModularCurve_coeff_inv_mul_thetaL_eq_zero_and_coeff_zero_eq_order
 import P2M.Util
 namespace P2MW.S_ModularCurve_coeff_inv_mul_thetaL_mul_char_eq_pow

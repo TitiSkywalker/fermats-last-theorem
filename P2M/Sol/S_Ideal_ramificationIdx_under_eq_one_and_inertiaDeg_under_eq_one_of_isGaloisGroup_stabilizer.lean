@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Ideal_ramificationIdx_under_eq_one_and_inertiaDeg_under_eq_one_of_isGaloisGroup_stabilizer
 
 set_option autoImplicit false
@@ -86,3 +87,26 @@ theorem solution
       _ = 1 * (Ideal.ramificationIdx' q P * Ideal.inertiaDeg' q P) := by rw [h3, one_mul]
   have h11 := Nat.eq_of_mul_eq_mul_right (Nat.pos_of_ne_zero hne) hprod
   exact ⟨Nat.eq_one_of_mul_eq_one_right h11, Nat.eq_one_of_mul_eq_one_left h11⟩
+
+end S_Ideal_ramificationIdx_under_eq_one_and_inertiaDeg_under_eq_one_of_isGaloisGroup_stabilizer
+end P2MW
+
+-- merged from Theorems/Thm_Ideal_ramificationIdx_under_eq_one_and_inertiaDeg_under_eq_one_of_isGaloisGroup_stabilizer.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open scoped Pointwise
+
+theorem Ideal.ramificationIdx_under_eq_one_and_inertiaDeg_under_eq_one_of_isGaloisGroup_stabilizer
+    {A : Type u} {B : Type u} {C : Type u}
+    [CommRing A] [IsDedekindDomain A] [CommRing B] [IsDedekindDomain B] [CommRing C] [IsDedekindDomain C]
+    [Algebra A C] [Module.Finite A C] [Module.IsTorsionFree A C]
+    [Algebra A B] [Algebra B C] [IsScalarTower A B C] [Module.Finite B C] [Module.IsTorsionFree B C]
+    (G : Type u) [Group G] [Finite G] [MulSemiringAction G C] [IsGaloisGroup G A C]
+    (p : Ideal A) [p.IsMaximal] (hp : p ≠ ⊥) (P : Ideal C) [P.IsMaximal] [P.LiesOver p]
+    [IsGaloisGroup ↥(MulAction.stabilizer G P) B C] :
+    Ideal.ramificationIdx' p (P.under B) = 1 ∧ Ideal.inertiaDeg' p (P.under B) = 1 := by p2m_exact_reverting @_root_.P2MW.S_Ideal_ramificationIdx_under_eq_one_and_inertiaDeg_under_eq_one_of_isGaloisGroup_stabilizer.solution
+
+end

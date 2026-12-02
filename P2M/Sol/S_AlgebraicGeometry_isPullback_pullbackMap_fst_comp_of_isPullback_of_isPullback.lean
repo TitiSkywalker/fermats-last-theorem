@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_isPullback_pullbackMap_fst_comp_of_isPullback_of_isPullback
 
 set_option autoImplicit false
@@ -24,3 +25,23 @@ theorem solution
   have h2 := IsPullback.paste_vert h1 hu
   rw [pullback.condition (f := f) (g := g), pullback.condition (f := f₁) (g := g₁)]
   exact h2
+
+end S_AlgebraicGeometry_isPullback_pullbackMap_fst_comp_of_isPullback_of_isPullback
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_isPullback_pullbackMap_fst_comp_of_isPullback_of_isPullback.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicGeometry.isPullback_pullbackMap_fst_comp_of_isPullback_of_isPullback
+    {S S' A₁ X₁ A U : Scheme.{u}} (f₁ : A₁ ⟶ S) (g₁ : X₁ ⟶ S) (ι : S' ⟶ S)
+    (f : A ⟶ S') (g : U ⟶ S') (a : A ⟶ A₁) (u : U ⟶ X₁)
+    (ha : IsPullback a f f₁ ι) (hu : IsPullback u g g₁ ι) :
+    IsPullback (pullback.map f g f₁ g₁ a u ι ha.w.symm hu.w.symm)
+      (pullback.fst f g ≫ f) (pullback.fst f₁ g₁ ≫ f₁) ι := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_isPullback_pullbackMap_fst_comp_of_isPullback_of_isPullback.solution
+
+end

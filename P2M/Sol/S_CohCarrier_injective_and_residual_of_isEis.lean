@@ -1,8 +1,8 @@
 import Definitions.Def_CohCarrier_Tower
 import Theorems.Thm_CohCarrier_threeCopy_injective_of_isEis
-import Theorems.Thm_IharaLemma_resInj_of_reduction
-import Theorems.Thm_IharaLemma_resKer_localized
-import Theorems.Thm_IharaLemma_square_localized
+import P2M.Sol.S_IharaLemma_resInj_of_reduction
+import P2M.Sol.S_IharaLemma_resKer_localized
+import P2M.Sol.S_IharaLemma_square_localized
 import Mathlib.Algebra.Module.LocalizedModule.Basic
 import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
 import P2M.Util

@@ -5,6 +5,7 @@ import Mathlib.RingTheory.Localization.BaseChange
 import Mathlib.LinearAlgebra.TensorProduct.Pi
 import Mathlib.RingTheory.Artinian.Module
 import P2M.Util
+
 namespace P2MW.S_Module_rankAtStalk_eq_of_forall_localizedModule_equiv
 
 set_option autoImplicit false
@@ -144,3 +145,24 @@ theorem solution
     tensorLocalizedModuleEquiv (.powers h) T N hT
   let e₅ : T ⊗[B] (B ⊗[A] N) ≃ₗ[T] T ⊗[A] N := AlgebraTensorModule.cancelBaseChange A B T T N
   exact ⟨(e₁ ≪≫ₗ e₂ ≪≫ₗ e₃ ≪≫ₗ e₄.symm ≪≫ₗ e₅.symm).restrictScalars k⟩
+
+end S_Module_rankAtStalk_eq_of_forall_localizedModule_equiv
+end P2MW
+
+-- merged from Theorems/Thm_Module_rankAtStalk_eq_of_forall_localizedModule_equiv.lean
+section
+set_option autoImplicit false
+
+universe u
+
+theorem Module.rankAtStalk_eq_of_forall_localizedModule_equiv
+    {R A : Type u} [CommRing R] [CommRing A] [Algebra R A] [Module.Finite R A]
+    (M N : Type u) [AddCommGroup M] [Module R M] [Module A M] [IsScalarTower R A M]
+    [Module.Finite R M] [Module.Flat R M]
+    [AddCommGroup N] [Module R N] [Module A N] [IsScalarTower R A N]
+    [Module.Finite R N] [Module.Flat R N] (s : Set A) (hs : Ideal.span s = ⊤)
+    (H : ∀ h ∈ s, Nonempty
+      (LocalizedModule (Submonoid.powers h) M ≃ₗ[A] LocalizedModule (Submonoid.powers h) N)) :
+    Module.rankAtStalk (R := R) M = Module.rankAtStalk N := by p2m_exact_reverting @_root_.P2MW.S_Module_rankAtStalk_eq_of_forall_localizedModule_equiv.solution
+
+end

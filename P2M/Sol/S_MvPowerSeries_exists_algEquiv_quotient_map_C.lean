@@ -3,6 +3,9 @@ import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.RingTheory.Ideal.Operations
 import Mathlib.RingTheory.Finiteness.Defs
 import P2M.Util
+import Mathlib.RingTheory.MvPowerSeries.Inverse
+import Mathlib.RingTheory.AdicCompletion.Noetherian
+
 namespace P2MW.S_MvPowerSeries_exists_algEquiv_quotient_map_C
 
 universe u v w
@@ -97,3 +100,13 @@ theorem solution {σ : Type u} {R : Type v} [CommRing R]
         e (Ideal.Quotient.mk (I.map (MvPowerSeries.C (σ := σ) (R := R))) p) =
           MvPowerSeries.map (Ideal.Quotient.mk I) p :=
   ⟨M4cP1PS.quotMapCAlgEquiv I hI, M4cP1PS.quotMapCAlgEquiv_mk I hI⟩
+
+end S_MvPowerSeries_exists_algEquiv_quotient_map_C
+end P2MW
+
+-- merged from Theorems/Thm_MvPowerSeries_exists_algEquiv_quotient_map_C.lean
+section
+universe u v w
+theorem MvPowerSeries.exists_algEquiv_quotient_map_C {σ : Type u} {R : Type v} [CommRing R] (I : Ideal R) (hI : I.FG) : ∃ e : (MvPowerSeries σ R ⧸ I.map (MvPowerSeries.C (σ := σ) (R := R))) ≃ₐ[R] MvPowerSeries σ (R ⧸ I), ∀ p : MvPowerSeries σ R, e (Ideal.Quotient.mk (I.map (MvPowerSeries.C (σ := σ) (R := R))) p) = MvPowerSeries.map (Ideal.Quotient.mk I) p := by p2m_exact_reverting @_root_.P2MW.S_MvPowerSeries_exists_algEquiv_quotient_map_C.solution
+
+end

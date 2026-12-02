@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_WittVector_coeff_mem_span_of_ghostComponent_mem_span_pow_of_isReduced
 
 set_option autoImplicit false
@@ -93,3 +94,21 @@ theorem solution
   rw [WittVector.ghostComponent_apply, wittPolynomial_eq_sum_C_mul_X_pow, map_sum, hN] at h
   simp only [map_mul, map_pow, MvPolynomial.aeval_C, MvPolynomial.aeval_X, map_natCast] at h
   exact h
+
+end S_WittVector_coeff_mem_span_of_ghostComponent_mem_span_pow_of_isReduced
+end P2MW
+
+-- merged from Theorems/Thm_WittVector_coeff_mem_span_of_ghostComponent_mem_span_pow_of_isReduced.lean
+section
+set_option autoImplicit false
+
+universe u
+
+theorem WittVector.coeff_mem_span_of_ghostComponent_mem_span_pow_of_isReduced
+    {S : Type u} [CommRing S] (p : ℕ) [Fact p.Prime] (hp : (p : S) ∈ nonZeroDivisors S)
+    (hred : IsReduced (S ⧸ Ideal.span {(p : S)}))
+    (z : WittVector p S) (N : ℕ)
+    (hz : WittVector.ghostComponent (N - 1) z ∈ Ideal.span {(p : S) ^ N}) :
+    ∀ j : ℕ, j < N → z.coeff j ∈ Ideal.span {(p : S)} := by p2m_exact_reverting @_root_.P2MW.S_WittVector_coeff_mem_span_of_ghostComponent_mem_span_pow_of_isReduced.solution
+
+end

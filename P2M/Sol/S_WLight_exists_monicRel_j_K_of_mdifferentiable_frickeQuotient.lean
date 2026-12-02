@@ -13,11 +13,13 @@ import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import Mathlib.RingTheory.MvPolynomial.Tower
 import Mathlib.Analysis.Analytic.IsolatedZeros
-import Theorems.Thm_WLight_exists_monicRel_j_of_mdifferentiable_levelFraction
-import Theorems.Thm_UpperHalfPlane_linearIndependent_complex_of_qExpansion_coeff_mem
-import Theorems.Thm_WLight_frickeFunction_modularity_package
-import Theorems.Thm_WLight_frickeFunction_orbit_package
+import P2M.Sol.S_WLight_exists_monicRel_j_of_mdifferentiable_levelFraction
+import P2M.Sol.S_UpperHalfPlane_linearIndependent_complex_of_qExpansion_coeff_mem
+import P2M.Sol.S_WLight_frickeFunction_modularity_package
+import P2M.Sol.S_WLight_frickeFunction_orbit_package
 import P2M.Util
+import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Basic
+
 namespace P2MW.S_WLight_exists_monicRel_j_K_of_mdifferentiable_frickeQuotient
 
 set_option autoImplicit false
@@ -1386,3 +1388,40 @@ theorem solution
     simp only [Pi.pow_apply, Pi.zero_apply] at h1
     have h2 := pow_eq_zero_iff hdpos.ne' |>.mp h1
     simpa using h2
+
+end
+end S_WLight_exists_monicRel_j_K_of_mdifferentiable_frickeQuotient
+end P2MW
+
+-- merged from Theorems/Thm_WLight_exists_monicRel_j_K_of_mdifferentiable_frickeQuotient.lean
+section
+set_option autoImplicit false
+open Complex Real UpperHalfPlane
+open scoped Manifold MatrixGroups ModularForm
+
+theorem WLight.exists_monicRel_j_K_of_mdifferentiable_frickeQuotient
+    (N : ℕ) [NeZero N]
+    (L : ℍ → PeriodPair) (hL : ∀ τ : ℍ, (L τ).ω₁ = (τ : ℂ) ∧ (L τ).ω₂ = 1)
+    (W : (Fin 2 → ZMod N) → ℍ → ℂ)
+    (hW : ∀ (v : Fin 2 → ZMod N) (τ : ℍ), W v τ = ((2 * (Real.pi : ℂ) * Complex.I) ^ 2)⁻¹ *
+      PeriodPair.weierstrassP (L τ) ((((v 0).val : ℂ) * (τ : ℂ) + ((v 1).val : ℂ)) / (N : ℂ)))
+    (fricke : (Fin 2 → ZMod N) → ℍ → ℂ)
+    (hfricke : ∀ (v : Fin 2 → ZMod N) (τ : ℍ), fricke v τ =
+      -(ModularForm.E₄ τ * ModularForm.E₆ τ / ModularForm.discriminant τ) / 2592 * W v τ)
+    (jf : ℍ → ℂ)
+    (hjf : ∀ τ : ℍ, jf τ = ModularForm.E₄ τ ^ 3 / ModularForm.discriminant τ)
+    (K : IntermediateField ℚ ℂ)
+    (hK : K = IntermediateField.adjoin ℚ
+      {Complex.exp (2 * (Real.pi : ℂ) * Complex.I / (N : ℂ))})
+    (G : ℍ → ℂ) (hG : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) G)
+    (P₀ Q₀ : MvPolynomial (Option {v : Fin 2 → ZMod N // v ≠ 0}) ↥K)
+    (hQ0 : MvPolynomial.aeval (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} =>
+      o.elim jf fun v => fricke v.1) (Q₀.map (algebraMap ↥K ℂ)) ≠ 0)
+    (hGQ : G * MvPolynomial.aeval (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} =>
+        o.elim jf fun v => fricke v.1) (Q₀.map (algebraMap ↥K ℂ)) =
+      MvPolynomial.aeval (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} =>
+        o.elim jf fun v => fricke v.1) (P₀.map (algebraMap ↥K ℂ))) :
+    ∃ (d : ℕ) (p : Fin d → Polynomial ℂ), (∀ (i : Fin d) (n : ℕ), (p i).coeff n ∈ K) ∧
+      ∀ τ : ℍ, G τ ^ d + ∑ i : Fin d, (p i).eval (jf τ) * G τ ^ (i : ℕ) = 0 := by p2m_exact_reverting @_root_.P2MW.S_WLight_exists_monicRel_j_K_of_mdifferentiable_frickeQuotient.solution
+
+end

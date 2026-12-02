@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_CongruenceSubgroup_isCusp_infty_gamma1_mapGL
 
 open Matrix Matrix.SpecialLinearGroup Matrix.GeneralLinearGroup CongruenceSubgroup
@@ -24,3 +25,14 @@ theorem solution (M : ℕ) :
     IsCusp OnePoint.infty (Subgroup.map (Matrix.SpecialLinearGroup.mapGL ℝ)
       (CongruenceSubgroup.Gamma1 M)) :=
   Subgroup.isCusp_of_mem_strictPeriods one_pos (IsCuspInftyGamma1.one_mem_strictPeriods M)
+
+end S_CongruenceSubgroup_isCusp_infty_gamma1_mapGL
+end P2MW
+
+-- merged from Theorems/Thm_CongruenceSubgroup_isCusp_infty_gamma1_mapGL.lean
+section
+theorem CongruenceSubgroup.isCusp_infty_gamma1_mapGL (M : ℕ) :
+    IsCusp OnePoint.infty (Subgroup.map (Matrix.SpecialLinearGroup.mapGL ℝ)
+      (CongruenceSubgroup.Gamma1 M)) := by p2m_exact_reverting @_root_.P2MW.S_CongruenceSubgroup_isCusp_infty_gamma1_mapGL.solution
+
+end

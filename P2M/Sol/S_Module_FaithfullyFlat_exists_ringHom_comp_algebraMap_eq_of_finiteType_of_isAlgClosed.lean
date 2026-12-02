@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Module_FaithfullyFlat_exists_ringHom_comp_algebraMap_eq_of_finiteType_of_isAlgClosed
 
 set_option autoImplicit false
@@ -42,3 +43,20 @@ theorem solution
   show ψ (Ideal.Quotient.mk 𝔪 ((Algebra.TensorProduct.includeRight (R := S) (A := k) (B := S')) (algebraMap S S' s))) = sk s
   rw [h1]
   exact ψ.commutes (sk s)
+
+end S_Module_FaithfullyFlat_exists_ringHom_comp_algebraMap_eq_of_finiteType_of_isAlgClosed
+end P2MW
+
+-- merged from Theorems/Thm_Module_FaithfullyFlat_exists_ringHom_comp_algebraMap_eq_of_finiteType_of_isAlgClosed.lean
+section
+set_option autoImplicit false
+
+universe u
+
+theorem Module.FaithfullyFlat.exists_ringHom_comp_algebraMap_eq_of_finiteType_of_isAlgClosed
+    {S : Type u} [CommRing S] (S' : Type u) [CommRing S'] [Algebra S S']
+    [Module.FaithfullyFlat S S'] [Algebra.FiniteType S S']
+    (k : Type u) [Field k] [IsAlgClosed k] (sk : S →+* k) :
+    ∃ σ : S' →+* k, σ.comp (algebraMap S S') = sk := by p2m_exact_reverting @_root_.P2MW.S_Module_FaithfullyFlat_exists_ringHom_comp_algebraMap_eq_of_finiteType_of_isAlgClosed.solution
+
+end

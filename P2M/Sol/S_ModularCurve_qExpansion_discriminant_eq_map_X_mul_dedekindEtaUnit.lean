@@ -1,5 +1,5 @@
 import Definitions.Def_ModularCurve_X0
-import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_X_mul_tprod
+import P2M.Sol.S_ModularCurve_qExpansion_discriminant_eq_X_mul_tprod
 import Mathlib.RingTheory.PowerSeries.PiTopology
 import P2M.Util
 namespace P2MW.S_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit

@@ -1,8 +1,9 @@
 import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Smooth_exists_mem_and_smoothOfRelativeDimension_opensInclusion_comp
-import Theorems.Thm_topologicalKrullDim_eq_iSup_of_isOpen_of_iUnion_eq_univ
-import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_preimage_singleton_eq
+import P2M.Sol.S_AlgebraicGeometry_Smooth_exists_mem_and_smoothOfRelativeDimension_opensInclusion_comp
+import P2M.Sol.S_topologicalKrullDim_eq_iSup_of_isOpen_of_iUnion_eq_univ
+import P2M.Sol.S_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_preimage_singleton_eq
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_isClopen_setOf_topologicalKrullDim_preimage_eq_of_smooth_of_isProper
 
 set_option autoImplicit false
@@ -195,3 +196,18 @@ theorem solution
               le_iSup (fun c : Chart f => topologicalKrullDim ↥((Subtype.val : ↥(f.base ⁻¹' {s}) → ↥X) ⁻¹' (c.V : Set ↥X))) c
   rw [hE]
   exact hA.diff hB
+
+end S_AlgebraicGeometry_isClopen_setOf_topologicalKrullDim_preimage_eq_of_smooth_of_isProper
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_isClopen_setOf_topologicalKrullDim_preimage_eq_of_smooth_of_isProper.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.isClopen_setOf_topologicalKrullDim_preimage_eq_of_smooth_of_isProper
+    {X S : Scheme.{0}} (f : X ⟶ S) (hs : Smooth f) (hp : IsProper f) (d : ℕ) :
+    IsClopen {s : ↥S | topologicalKrullDim ↥(f.base ⁻¹' {s}) = d} := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_isClopen_setOf_topologicalKrullDim_preimage_eq_of_smooth_of_isProper.solution
+
+end

@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
-import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
+import P2M.Sol.S_MvPowerSeries_isNoetherianRing_of_finite
 import P2M.Util
 namespace P2MW.S_MvFormalGroup_mem_span_of_forall_nilEval_eq_zero
 

@@ -2,6 +2,7 @@ import Mathlib.RingTheory.HopkinsLevitzki
 import Mathlib.RingTheory.Ideal.Quotient.Index
 import Mathlib.RingTheory.LocalRing.ResidueField.Defs
 import P2M.Util
+
 namespace P2MW.S_IsArtinianRing_finite_of_finite_residueField
 
 theorem solution (R : Type*) [CommRing R] [IsArtinianRing R] [IsLocalRing R] [Finite (IsLocalRing.ResidueField R)] :
@@ -13,3 +14,13 @@ theorem solution (R : Type*) [CommRing R] [IsArtinianRing R] [IsLocalRing R] [Fi
     Ideal.finite_quotient_pow (IsNoetherian.noetherian _) n
   rw [hn, Ideal.zero_eq_bot] at h2
   exact .of_equiv _ (RingEquiv.quotientBot R).toEquiv
+
+end S_IsArtinianRing_finite_of_finite_residueField
+end P2MW
+
+-- merged from Theorems/Thm_IsArtinianRing_finite_of_finite_residueField.lean
+section
+theorem IsArtinianRing.finite_of_finite_residueField (R : Type*) [CommRing R] [IsArtinianRing R] [IsLocalRing R] [Finite (IsLocalRing.ResidueField R)] :
+    Finite R := by p2m_exact_reverting @_root_.P2MW.S_IsArtinianRing_finite_of_finite_residueField.solution
+
+end

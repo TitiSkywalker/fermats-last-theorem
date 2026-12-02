@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_of_hopfIdeal_of_commRing
+import P2M.Sol.S_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_of_hopfIdeal_of_commRing
 import P2M.Util
+
 namespace P2MW.S_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_map_ker_counit
 
 universe u v w
@@ -107,3 +108,22 @@ theorem solution
   obtain ⟨H, _, _, q, hq, hker, hcc, hfin, -⟩ :=
     HopfAlgebra.exists_hopfAlgebra_bialgHom_surjective_ker_eq_of_hopfIdeal_of_commRing I hcomul hcounit hanti
   exact ⟨H, inferInstance, inferInstance, q, hq, hker, hcc, hfin⟩
+
+end S_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_map_ker_counit
+end P2MW
+
+-- merged from Theorems/Thm_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_map_ker_counit.lean
+section
+universe u v w
+
+theorem HopfAlgebra.exists_hopfAlgebra_bialgHom_surjective_ker_eq_map_ker_counit
+    {R : Type u} [CommRing R] {A : Type v} [CommRing A] [HopfAlgebra R A]
+    {B : Type w} [CommRing B] [HopfAlgebra R B] (φ : A →ₐc[R] B) :
+    ∃ (H : Type w) (_ : CommRing H) (_ : HopfAlgebra R H) (q : B →ₐc[R] H),
+      Function.Surjective q ∧
+      RingHom.ker (q : B →+* H) =
+        Ideal.map (φ : A →ₐ[R] B) (RingHom.ker (Bialgebra.counitAlgHom R A)) ∧
+      (Coalgebra.IsCocomm R B → Coalgebra.IsCocomm R H) ∧
+      (Module.Finite R B → Module.Finite R H) := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_map_ker_counit.solution
+
+end

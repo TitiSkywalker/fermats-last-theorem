@@ -8,6 +8,7 @@ import Mathlib.Algebra.Category.Ring.Constructions
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 import Mathlib.RingTheory.IsTensorProduct
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_comap_injective_of_flat_of_surjective
 
 set_option autoImplicit false
@@ -187,3 +188,20 @@ theorem solution
     RingHom.ext fun x => Localization.localRingHom_to_map P 𝔮.asIdeal _ h𝔮 x
   rw [Ideal.map_map, Ideal.map_map, RingHom.algebraMap_toAlgebra, hcomm, ← Ideal.map_map,
     ← Ideal.map_map, hIJ]
+
+end S_AlgebraicGeometry_Scheme_IdealSheafData_comap_injective_of_flat_of_surjective
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_injective_of_flat_of_surjective.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.Scheme.IdealSheafData.comap_injective_of_flat_of_surjective
+    {X Y : Scheme.{u}} (π : Y ⟶ X) [Flat π] [Surjective π] :
+    Function.Injective fun I : X.IdealSheafData => I.comap π := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_comap_injective_of_flat_of_surjective.solution
+
+end

@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_AlgebraicGeometry_isAffine_of_isClosedImmersion_of_ker_mul_ker_eq_bot
+import P2M.Sol.S_AlgebraicGeometry_isAffine_of_isClosedImmersion_of_ker_mul_ker_eq_bot
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_isAffine_of_isClosedImmersion_of_isNilpotent_ker
 

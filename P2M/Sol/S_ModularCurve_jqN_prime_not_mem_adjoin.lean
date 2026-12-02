@@ -8,7 +8,7 @@ import Theorems.Thm_ModularCurve_finrank_adjoin_jqN_eq_of_prime
 import Theorems.Thm_ModularCurve_dedekindPsi_prime
 import Theorems.Thm_ModularCurve_exists_phiIrreducible_evalSymm
 import Theorems.Thm_ModularCurve_coeffMap_injective
-import Theorems.Thm_Polynomial_mem_range_of_eval_eq_const
+import P2M.Sol.S_Polynomial_mem_range_of_eval_eq_const
 import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import Mathlib.NumberTheory.Cyclotomic.Basic
 import Mathlib.FieldTheory.Minpoly.Field

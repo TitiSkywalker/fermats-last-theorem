@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_IsRegularLocalRing_isDomain
 
 open IsLocalRing RingTheory
@@ -387,3 +388,14 @@ open IsLocalRing
 theorem solution (R : Type*) [CommRing R] [IsRegularLocalRing R] :
     IsDomain R :=
   W2RLR.No4PatchingCore.isDomain_of_isRegularLocalRing R
+
+end S_IsRegularLocalRing_isDomain
+end P2MW
+
+-- merged from Theorems/Thm_IsRegularLocalRing_isDomain.lean
+section
+open IsLocalRing
+theorem IsRegularLocalRing.isDomain (R : Type*) [CommRing R] [IsRegularLocalRing R] :
+    IsDomain R := by p2m_exact_reverting @_root_.P2MW.S_IsRegularLocalRing_isDomain.solution
+
+end

@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_groupCohomology_isCoboundary2_of_addEquiv_pi
 
 set_option autoImplicit false
@@ -22,3 +23,17 @@ theorem solution
   have := congrArg (fun p => e p 1) hc'
   simp only [map_add, map_sub, Pi.add_apply, Pi.sub_apply, he, inv_inv, mul_one] at this
   exact this
+
+end S_groupCohomology_isCoboundary2_of_addEquiv_pi
+end P2MW
+
+-- merged from Theorems/Thm_groupCohomology_isCoboundary2_of_addEquiv_pi.lean
+section
+set_option autoImplicit false
+open groupCohomology
+theorem groupCohomology.isCoboundary2_of_addEquiv_pi
+    {G P P₀ : Type*} [Group G] [AddCommGroup P] [AddCommGroup P₀] [SMul G P]
+    (e : P ≃+ (G → P₀)) (he : ∀ (h : G) (p : P) (x : G), e (h • p) x = e p (h⁻¹ * x))
+    (f : G × G → P) (hf : IsCocycle₂ f) : IsCoboundary₂ f := by p2m_exact_reverting @_root_.P2MW.S_groupCohomology_isCoboundary2_of_addEquiv_pi.solution
+
+end

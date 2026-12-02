@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_NumberField_SUnitsModule
 import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_ClassGroup_GaloisAction
+import Definitions.Def_ClassGroup_ModP
 import Definitions.Def_Compat_Mathlib430
 
 set_option autoImplicit false

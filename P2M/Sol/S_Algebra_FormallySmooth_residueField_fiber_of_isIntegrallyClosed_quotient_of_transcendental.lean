@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_IsNoetherianRing_of_ringKrullDim_le_one_of_finiteDimensional_subalgebra
-import Theorems.Thm_Algebra_Smooth_of_isIntegrallyClosed_of_krullDimLE_one_of_perfectField
+import P2M.Sol.S_IsNoetherianRing_of_ringKrullDim_le_one_of_finiteDimensional_subalgebra
+import P2M.Sol.S_Algebra_Smooth_of_isIntegrallyClosed_of_krullDimLE_one_of_perfectField
 import P2M.Util
+
 namespace P2MW.S_Algebra_FormallySmooth_residueField_fiber_of_isIntegrallyClosed_quotient_of_transcendental
 
 set_option autoImplicit false
@@ -175,3 +176,29 @@ theorem solution
   · exact C3M4aGen.formallySmooth_fiber_of_eq_bot O A L K hAK x hx hfin 𝔭 hbot
   · have hmax : 𝔭.IsMaximal := Ideal.IsPrime.isMaximal h𝔭 hbot
     exact C3M4aGen.formallySmooth_fiber_maximalIdeal O π hπ halg A hdom hnorm hdim 𝔭 (IsLocalRing.eq_maximalIdeal hmax)
+
+end S_Algebra_FormallySmooth_residueField_fiber_of_isIntegrallyClosed_quotient_of_transcendental
+end P2MW
+
+-- merged from Theorems/Thm_Algebra_FormallySmooth_residueField_fiber_of_isIntegrallyClosed_quotient_of_transcendental.lean
+section
+set_option autoImplicit false
+
+theorem Algebra.FormallySmooth.residueField_fiber_of_isIntegrallyClosed_quotient_of_transcendental
+    (O : Type) [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [CharZero O]
+    (π : O) (hπ : IsLocalRing.maximalIdeal O = Ideal.span {π})
+    (halg : IsAlgClosed (IsLocalRing.ResidueField O))
+    (A : Type) [CommRing A] [IsDomain A] [Algebra O A] [FaithfulSMul O A] [Algebra.FiniteType O A] [IsIntegrallyClosed A]
+
+    (L : Type) [Field L] [Algebra O L] [IsFractionRing O L]
+    (K : Type) [Field K] [Algebra L K] [Algebra O K] [IsScalarTower O L K] [Algebra A K] [IsScalarTower O A K]
+    (hAK : Function.Injective (algebraMap A K))
+    (x : A) (hx : Transcendental L (algebraMap A K x))
+    (hfin : FiniteDimensional ↥(IntermediateField.adjoin L {algebraMap A K x}) K)
+
+    (hdom : IsDomain (A ⧸ Ideal.span {algebraMap O A π}))
+    (hnorm : IsIntegrallyClosed (A ⧸ Ideal.span {algebraMap O A π}))
+    (hdim : Ring.KrullDimLE 1 (A ⧸ Ideal.span {algebraMap O A π})) :
+    ∀ (𝔭 : Ideal O) [𝔭.IsPrime], Algebra.FormallySmooth 𝔭.ResidueField (𝔭.Fiber A) := by p2m_exact_reverting @_root_.P2MW.S_Algebra_FormallySmooth_residueField_fiber_of_isIntegrallyClosed_quotient_of_transcendental.solution
+
+end

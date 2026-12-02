@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_IsReduced_of_finrank_le_natCard_algHom
 
 namespace B7
@@ -59,3 +60,12 @@ end B7
 
 theorem solution (K B : Type*) [Field K] [CommRing B] [Algebra K B] [Module.Finite K B] (h : Module.finrank K B ≤ Nat.card (B →ₐ[K] K)) : IsReduced B :=
   B7.isReduced_of_finrank_le K B h
+
+end S_IsReduced_of_finrank_le_natCard_algHom
+end P2MW
+
+-- merged from Theorems/Thm_IsReduced_of_finrank_le_natCard_algHom.lean
+section
+theorem IsReduced.of_finrank_le_natCard_algHom (K B : Type*) [Field K] [CommRing B] [Algebra K B] [Module.Finite K B] (h : Module.finrank K B ≤ Nat.card (B →ₐ[K] K)) : IsReduced B := by p2m_exact_reverting @_root_.P2MW.S_IsReduced_of_finrank_le_natCard_algHom.solution
+
+end

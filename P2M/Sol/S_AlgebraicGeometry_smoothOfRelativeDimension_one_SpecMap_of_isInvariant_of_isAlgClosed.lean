@@ -1,9 +1,10 @@
 import Mathlib
-import Theorems.Thm_Algebra_IsInvariant_isDiscreteValuationRing_localization_atPrime_of_forall_isMaximal
-import Theorems.Thm_Algebra_IsInvariant_moduleFinite_and_finiteType_of_finiteType
-import Theorems.Thm_Algebra_IsStandardSmoothOfRelativeDimension_isDiscreteValuationRing_localization_atPrime
+import P2M.Sol.S_Algebra_IsInvariant_isDiscreteValuationRing_localization_atPrime_of_forall_isMaximal
+import P2M.Sol.S_Algebra_IsInvariant_moduleFinite_and_finiteType_of_finiteType
+import P2M.Sol.S_Algebra_IsStandardSmoothOfRelativeDimension_isDiscreteValuationRing_localization_atPrime
 import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_of_forall_isRegularLocalRing_of_isAlgClosed
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_smoothOfRelativeDimension_one_SpecMap_of_isInvariant_of_isAlgClosed
 
 set_option autoImplicit false
@@ -103,3 +104,24 @@ theorem solution
   refine ⟨inferInstance, ?_⟩
   rw [IsDiscreteValuationRing.ringKrullDim_eq_one]
   norm_num
+
+end S_AlgebraicGeometry_smoothOfRelativeDimension_one_SpecMap_of_isInvariant_of_isAlgClosed
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_smoothOfRelativeDimension_one_SpecMap_of_isInvariant_of_isAlgClosed.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.smoothOfRelativeDimension_one_SpecMap_of_isInvariant_of_isAlgClosed
+    {k S A : Type u} [Field k] [IsAlgClosed k] [CommRing S] [CommRing A]
+    [Algebra k S] [Algebra k A] [Algebra S A] [IsScalarTower k S A] [FaithfulSMul S A]
+    (G : Type u) [Group G] [Fintype G] [MulSemiringAction G A] [SMulCommClass G k A] [SMulCommClass G S A]
+    [Algebra.IsInvariant S A G]
+    [SmoothOfRelativeDimension 1 (Spec.map (CommRingCat.ofHom (algebraMap k A)))] :
+    SmoothOfRelativeDimension 1 (Spec.map (CommRingCat.ofHom (algebraMap k S))) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_smoothOfRelativeDimension_one_SpecMap_of_isInvariant_of_isAlgClosed.solution
+
+end

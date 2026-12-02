@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_groupCohomology_isMulCoboundary1_of_isMulCocycle1_of_level
+import P2M.Sol.S_groupCohomology_isMulCoboundary1_of_isMulCocycle1_of_level
 import P2M.Util
+
 namespace P2MW.S_groupCohomology_exists_eq_smul_div_of_isMulCocycle1_fixingSubgroup
 
 set_option autoImplicit false
@@ -55,3 +56,23 @@ theorem solution
   rw [← fixingSubgroupEquiv_smul_units', hα (e σ)]
   show f (e.symm (e σ)) = f σ
   rw [MulEquiv.symm_apply_apply]
+
+end S_groupCohomology_exists_eq_smul_div_of_isMulCocycle1_fixingSubgroup
+end P2MW
+
+-- merged from Theorems/Thm_groupCohomology_exists_eq_smul_div_of_isMulCocycle1_fixingSubgroup.lean
+section
+set_option autoImplicit false
+
+universe u v
+
+open groupCohomology
+theorem groupCohomology.exists_eq_smul_div_of_isMulCocycle1_fixingSubgroup
+    {k : Type u} {Ω : Type v} [Field k] [Field Ω] [Algebra k Ω] [IsGalois k Ω]
+    (K : IntermediateField k Ω) [FiniteDimensional k K]
+    {f : K.fixingSubgroup → Ωˣ} (hf : IsMulCocycle₁ f)
+    (hlc : ∃ L : IntermediateField k Ω, FiniteDimensional k L ∧
+      ∀ σ τ : K.fixingSubgroup, (τ : Ω ≃ₐ[k] Ω) ∈ L.fixingSubgroup → f (σ * τ) = f σ) :
+    ∃ α : Ωˣ, ∀ σ : K.fixingSubgroup, f σ = (σ : Ω ≃ₐ[k] Ω) • α / α := by p2m_exact_reverting @_root_.P2MW.S_groupCohomology_exists_eq_smul_div_of_isMulCocycle1_fixingSubgroup.solution
+
+end

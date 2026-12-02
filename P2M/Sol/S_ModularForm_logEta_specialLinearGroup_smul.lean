@@ -5,9 +5,9 @@ import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 import Mathlib.Analysis.Normed.Group.FunctionSeries
 import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
 import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
-import Theorems.Thm_ModularForm_logEta_modular_S_smul
-import Theorems.Thm_ModularForm_logEta_add_intCast
-import Theorems.Thm_Complex_log_add_log_eq_log_sub_of_re_pos
+import P2M.Sol.S_ModularForm_logEta_modular_S_smul
+import P2M.Sol.S_ModularForm_logEta_add_intCast
+import P2M.Sol.S_Complex_log_add_log_eq_log_sub_of_re_pos
 import Theorems.Thm_rademacher_phi_step
 import P2M.Util
 namespace P2MW.S_ModularForm_logEta_specialLinearGroup_smul

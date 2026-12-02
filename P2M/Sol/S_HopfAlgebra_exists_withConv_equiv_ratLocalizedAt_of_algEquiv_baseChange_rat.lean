@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_AlgHom_liftEquiv_symm_withConv_mul
+import P2M.Sol.S_AlgHom_liftEquiv_symm_withConv_mul
 import P2M.Util
 namespace P2MW.S_HopfAlgebra_exists_withConv_equiv_ratLocalizedAt_of_algEquiv_baseChange_rat
 

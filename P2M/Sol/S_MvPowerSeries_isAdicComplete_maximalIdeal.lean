@@ -2,6 +2,7 @@ import Mathlib.RingTheory.MvPowerSeries.Inverse
 import Mathlib.RingTheory.AdicCompletion.Noetherian
 import Mathlib.RingTheory.MvPowerSeries.Trunc
 import P2M.Util
+
 namespace P2MW.S_MvPowerSeries_isAdicComplete_maximalIdeal
 
 set_option autoImplicit false
@@ -232,3 +233,13 @@ theorem solution {σ : Type u} {R : Type v} [Finite σ] [CommRing R]
     [IsLocalRing R] [IsAdicComplete (IsLocalRing.maximalIdeal R) R] :
     IsAdicComplete (IsLocalRing.maximalIdeal (MvPowerSeries σ R)) (MvPowerSeries σ R) :=
   M4cP4PS.isAdicComplete_maximalIdeal
+
+end S_MvPowerSeries_isAdicComplete_maximalIdeal
+end P2MW
+
+-- merged from Theorems/Thm_MvPowerSeries_isAdicComplete_maximalIdeal.lean
+section
+universe u v w
+theorem MvPowerSeries.isAdicComplete_maximalIdeal {σ : Type u} {R : Type v} [Finite σ] [CommRing R] [IsLocalRing R] [IsAdicComplete (IsLocalRing.maximalIdeal R) R] : IsAdicComplete (IsLocalRing.maximalIdeal (MvPowerSeries σ R)) (MvPowerSeries σ R) := by p2m_exact_reverting @_root_.P2MW.S_MvPowerSeries_isAdicComplete_maximalIdeal.solution
+
+end

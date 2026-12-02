@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_AlgebraicGeometry_dense_setOf_exists_section_of_isAlgClosed
-import Theorems.Thm_AlgebraicGeometry_Smooth_exists_comp_eq_id_and_specMap_comp_eq_of_henselianLocalRing
+import P2M.Sol.S_AlgebraicGeometry_dense_setOf_exists_section_of_isAlgClosed
+import P2M.Sol.S_AlgebraicGeometry_Smooth_exists_comp_eq_id_and_specMap_comp_eq_of_henselianLocalRing
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Smooth_dense_setOf_exists_section_of_henselianLocalRing_of_isAlgClosed
 
 set_option autoImplicit false
@@ -60,3 +61,22 @@ theorem solution
   have h1 : (Spec.map (CommRingCat.ofHom (algebraMap R κ))).base (IsLocalRing.closedPoint κ) = IsLocalRing.closedPoint R :=
     IsLocalRing.PrimeSpectrum.comap_residue R _
   rw [← h1, ← Scheme.Hom.comp_apply, hs', Scheme.Hom.comp_apply]
+
+end S_AlgebraicGeometry_Smooth_dense_setOf_exists_section_of_henselianLocalRing_of_isAlgClosed
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Smooth_dense_setOf_exists_section_of_henselianLocalRing_of_isAlgClosed.lean
+section
+set_option autoImplicit false
+
+universe u
+
+p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry~dense_setOf_exists_section_of_isAlgClosed"
+
+theorem AlgebraicGeometry.Smooth.dense_setOf_exists_section_of_henselianLocalRing_of_isAlgClosed
+    {R : Type u} [CommRing R] [HenselianLocalRing R] [IsAlgClosed (IsLocalRing.ResidueField R)]
+    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) [Smooth t] :
+    Dense {x : {x : T // t.base x = IsLocalRing.closedPoint R} |
+      ∃ s : Spec (CommRingCat.of R) ⟶ T, s ≫ t = 𝟙 _ ∧ s.base (IsLocalRing.closedPoint R) = x.1} := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Smooth_dense_setOf_exists_section_of_henselianLocalRing_of_isAlgClosed.solution
+
+end

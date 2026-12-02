@@ -9,8 +9,8 @@ import Mathlib.GroupTheory.QuotientGroup.Basic
 import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
 import Mathlib.GroupTheory.Coset.Card
-import Theorems.Thm_Ihara_ker_eq_bot_of_stem_of_fibre
-import Theorems.Thm_Ihara_sl2_zmod_sq_congruence_preimage_commute
+import P2M.Sol.S_Ihara_ker_eq_bot_of_stem_of_fibre
+import P2M.Sol.S_Ihara_sl2_zmod_sq_congruence_preimage_commute
 import Theorems.Thm_Ihara_ker_pow_eq_one_of_stem
 import Definitions.Def_SchurMultiplierTrivial
 import Mathlib.Tactic.LinearCombination

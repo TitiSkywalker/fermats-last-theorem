@@ -18,7 +18,7 @@ import Definitions.Def_FieldTheory_RatAlgClosureGalois
 import Mathlib.GroupTheory.PGroup
 import Mathlib.Algebra.CharP.Lemmas
 import Mathlib.Data.Fintype.Units
-import Theorems.Thm_integralClosure_finite_and_isDiscreteValuationRing_and_isAdicComplete_maximalIdeal
+import P2M.Sol.S_integralClosure_finite_and_isDiscreteValuationRing_and_isAdicComplete_maximalIdeal
 import Theorems.Thm_AlgebraicClosure_monoidHom_eq_one_of_inertiaSubgroupIn_le_ker
 import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import Mathlib.RingTheory.Finiteness.Quotient

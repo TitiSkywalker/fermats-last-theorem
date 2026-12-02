@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_IsPrimitiveRoot_exists_isUnit_one_sub_eq_mul_of_pow_sub_one_eq_mul
 
 set_option autoImplicit false
@@ -60,3 +61,21 @@ theorem solution
     exact Nat.eq_of_mul_eq_mul_right hpos this
   refine ⟨u, u.isUnit, ?_⟩
   rw [hk, hk1, pow_one]
+
+end S_IsPrimitiveRoot_exists_isUnit_one_sub_eq_mul_of_pow_sub_one_eq_mul
+end P2MW
+
+-- merged from Theorems/Thm_IsPrimitiveRoot_exists_isUnit_one_sub_eq_mul_of_pow_sub_one_eq_mul.lean
+section
+set_option autoImplicit false
+
+open IsLocalRing
+
+theorem IsPrimitiveRoot.exists_isUnit_one_sub_eq_mul_of_pow_sub_one_eq_mul
+    (A : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
+    (q : ℕ) [Fact q.Prime] (ζ : A) (hζ : IsPrimitiveRoot ζ q)
+    (ϖ : A) (hϖ : maximalIdeal A = Ideal.span {ϖ}) (ε : A) (hε : IsUnit ε)
+    (hϖq : ϖ ^ (q - 1) = ε * (q : A)) :
+    ∃ u : A, IsUnit u ∧ 1 - ζ = u * ϖ := by p2m_exact_reverting @_root_.P2MW.S_IsPrimitiveRoot_exists_isUnit_one_sub_eq_mul_of_pow_sub_one_eq_mul.solution
+
+end

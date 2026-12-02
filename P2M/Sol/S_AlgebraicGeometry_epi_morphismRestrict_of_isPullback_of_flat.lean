@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_epi_morphismRestrict_of_isPullback_of_flat
 
 set_option autoImplicit false
@@ -133,3 +134,18 @@ theorem solution
   haveI : Surjective p' := MorphismProperty.of_isPullback (P := @Surjective) sq ‹Surjective p›
   exact epi_morphismRestrict_of_surjective_of_injective_app p'
     (injective_app_of_isPullback_of_flat p f p' q sq (injective_app_of_forall_epi_morphismRestrict p hp)) U'
+
+end S_AlgebraicGeometry_epi_morphismRestrict_of_isPullback_of_flat
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_epi_morphismRestrict_of_isPullback_of_flat.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+theorem AlgebraicGeometry.epi_morphismRestrict_of_isPullback_of_flat
+    {X Y X' Y' : Scheme.{0}} (p : X ⟶ Y) [IsAffineHom p] [Surjective p]
+    (f : Y' ⟶ Y) [Flat f] (p' : X' ⟶ Y') (q : X' ⟶ X) (sq : IsPullback q p' p f)
+    (hp : ∀ U : Y.Opens, Epi (p ∣_ U)) (U' : Y'.Opens) : Epi (p' ∣_ U') := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_epi_morphismRestrict_of_isPullback_of_flat.solution
+
+end

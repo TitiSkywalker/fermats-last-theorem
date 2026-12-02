@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_exteriorPower_iotaMulti_comp_eq_det_smul
 
 set_option autoImplicit false
@@ -70,3 +71,16 @@ theorem solution {A : Type*} [CommRing A] {M : Type*} [AddCommGroup M]
     rw [smul_smul, mul_comm]
   rw [← hfm, ιMulti_matrix_smul, Matrix.det_mul, ← hm, ιMulti_matrix_smul, smul_smul]
   simp only [T, LinearMap.det_toMatrix]
+
+end S_exteriorPower_iotaMulti_comp_eq_det_smul
+end P2MW
+
+-- merged from Theorems/Thm_exteriorPower_iotaMulti_comp_eq_det_smul.lean
+section
+set_option autoImplicit false
+
+theorem exteriorPower.iotaMulti_comp_eq_det_smul {A : Type*} [CommRing A] {M : Type*} [AddCommGroup M]
+    [Module A M] {n : ℕ} (b : Module.Basis (Fin n) A M) (f : M →ₗ[A] M) (m : Fin n → M) :
+    exteriorPower.ιMulti A n (f ∘ m) = LinearMap.det f • exteriorPower.ιMulti A n m := by p2m_exact_reverting @_root_.P2MW.S_exteriorPower_iotaMulti_comp_eq_det_smul.solution
+
+end

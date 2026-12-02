@@ -5,6 +5,8 @@ import Mathlib.RingTheory.Ideal.Quotient.Index
 import Mathlib.RingTheory.LocalRing.ResidueField.Defs
 import Mathlib.Algebra.BigOperators.Intervals
 import P2M.Util
+import Mathlib.RingTheory.Finiteness.Defs
+
 namespace P2MW.S_RibetIrr_module_finite_padicInt_of_isDiscreteValuationRing
 
 set_option autoImplicit false
@@ -207,3 +209,18 @@ theorem solution
   refine Module.finite_def.mpr ⟨(Set.finite_range (SolS2.sec p 𝒪'')).toFinset, ?_⟩
   rw [Set.Finite.coe_toFinset]
   exact SolS2.span_sec_eq_top p 𝒪'' hp𝒪''
+
+end S_RibetIrr_module_finite_padicInt_of_isDiscreteValuationRing
+end P2MW
+
+-- merged from Theorems/Thm_RibetIrr_module_finite_padicInt_of_isDiscreteValuationRing.lean
+section
+set_option autoImplicit false
+
+theorem RibetIrr.module_finite_padicInt_of_isDiscreteValuationRing
+    (p : ℕ) [Fact p.Prime] (𝒪'' : Type) [CommRing 𝒪''] [IsDomain 𝒪'']
+    [IsDiscreteValuationRing 𝒪''] [Finite (IsLocalRing.ResidueField 𝒪'')]
+    [CharZero 𝒪''] (hp𝒪'' : (p : 𝒪'') ∈ IsLocalRing.maximalIdeal 𝒪'')
+    [Algebra ℤ_[p] 𝒪''] : Module.Finite ℤ_[p] 𝒪'' := by p2m_exact_reverting @_root_.P2MW.S_RibetIrr_module_finite_padicInt_of_isDiscreteValuationRing.solution
+
+end

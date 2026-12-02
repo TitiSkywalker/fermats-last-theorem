@@ -3,6 +3,8 @@ import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Data.Fintype.Option
 import Mathlib.Data.Finite.Prod
 import P2M.Util
+import Mathlib
+
 namespace P2MW.S_WeierstrassCurve_Affine_Point_finite_of_finite_field
 
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point
@@ -26,3 +28,15 @@ theorem solution
     {F : Type*} [Field F] [DecidableEq F] [Finite F] (W : Affine F) :
     Finite W.Point :=
   Finite.of_injective (twfPointToPair W) (twfPointToPair_injective W)
+
+end S_WeierstrassCurve_Affine_Point_finite_of_finite_field
+end P2MW
+
+-- merged from Theorems/Thm_WeierstrassCurve_Affine_Point_finite_of_finite_field.lean
+section
+open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point
+theorem WeierstrassCurve.Affine.Point.finite_of_finite_field
+    {F : Type*} [Field F] [DecidableEq F] [Finite F] (W : Affine F) :
+    Finite W.Point := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_Affine_Point_finite_of_finite_field.solution
+
+end

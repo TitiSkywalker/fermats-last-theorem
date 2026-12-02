@@ -1,4 +1,4 @@
-import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
+import P2M.Sol.S_WeierstrassCurve_card_torsion_of_isAlgClosed
 import Definitions.Def_EllipticCurve_FrobeniusTrace
 import P2M.Util
 namespace P2MW.S_WeierstrassCurve_galoisRepModuleEnd_factorsThroughFiniteLevel

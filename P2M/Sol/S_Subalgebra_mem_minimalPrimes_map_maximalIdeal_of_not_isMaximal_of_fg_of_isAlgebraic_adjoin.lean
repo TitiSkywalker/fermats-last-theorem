@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_Ring_DimensionLEOne_of_finiteType_of_trdeg_le_one
+import P2M.Sol.S_Ring_DimensionLEOne_of_finiteType_of_trdeg_le_one
 import P2M.Util
 namespace P2MW.S_Subalgebra_mem_minimalPrimes_map_maximalIdeal_of_not_isMaximal_of_fg_of_isAlgebraic_adjoin
 

@@ -1,9 +1,10 @@
 import Mathlib
-import Theorems.Thm_RingTheory_Sequence_IsWeaklyRegular_isZero_tor_one_quotient_ofList
-import Theorems.Thm_Module_flat_of_isLocalHom_of_finite_of_isZero_tor_one_residueField
-import Theorems.Thm_IsIntegrallyClosed_height_eq_one_of_mem_associatedPrimes
-import Theorems.Thm_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
+import P2M.Sol.S_RingTheory_Sequence_IsWeaklyRegular_isZero_tor_one_quotient_ofList
+import P2M.Sol.S_Module_flat_of_isLocalHom_of_finite_of_isZero_tor_one_residueField
+import P2M.Sol.S_IsIntegrallyClosed_height_eq_one_of_mem_associatedPrimes
+import P2M.Sol.S_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
 import P2M.Util
+
 namespace P2MW.S_Module_free_of_isIntegrallyClosed_of_finite_of_isRegularLocalRing_of_ringKrullDim_le_two
 
 set_option autoImplicit false
@@ -191,3 +192,20 @@ theorem solution
   haveI : Module.Flat R B :=
     Module.flat_of_isLocalHom_of_finite_of_isZero_tor_one_residueField (S := R) (M := B) htor'
   exact Module.free_of_flat_of_isLocalRing
+
+end S_Module_free_of_isIntegrallyClosed_of_finite_of_isRegularLocalRing_of_ringKrullDim_le_two
+end P2MW
+
+-- merged from Theorems/Thm_Module_free_of_isIntegrallyClosed_of_finite_of_isRegularLocalRing_of_ringKrullDim_le_two.lean
+section
+set_option autoImplicit false
+
+universe u
+
+theorem Module.free_of_isIntegrallyClosed_of_finite_of_isRegularLocalRing_of_ringKrullDim_le_two
+    (R : Type u) [CommRing R] [IsDomain R] [IsRegularLocalRing R] (hdim : ringKrullDim R ≤ 2)
+    (B : Type u) [CommRing B] [IsDomain B] [IsIntegrallyClosed B] [Algebra R B] [Module.Finite R B]
+    [FaithfulSMul R B] :
+    Module.Free R B := by p2m_exact_reverting @_root_.P2MW.S_Module_free_of_isIntegrallyClosed_of_finite_of_isRegularLocalRing_of_ringKrullDim_le_two.solution
+
+end

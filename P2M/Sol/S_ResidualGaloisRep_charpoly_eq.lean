@@ -1,5 +1,5 @@
 import Definitions.Def_GaloisRep_Residual
-import Theorems.Thm_LinearMap_charpoly_of_finrank_eq_two
+import P2M.Sol.S_LinearMap_charpoly_of_finrank_eq_two
 import P2M.Util
 namespace P2MW.S_ResidualGaloisRep_charpoly_eq
 

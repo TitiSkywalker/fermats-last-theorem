@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_MvPowerSeries_exists_algEquiv_apply_X_eq
+import P2M.Sol.S_MvPowerSeries_exists_algEquiv_apply_X_eq
 import P2M.Util
 namespace P2MW.S_ModularCurve_UVCrossingModel_exists_algEquiv_apply_U_eq_mul
 

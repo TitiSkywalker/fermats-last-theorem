@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_IsAlgClosed_exists_algEquiv_apply_eq_add_algebraMap_of_transcendental
 
 open MvPolynomial
@@ -90,3 +91,15 @@ theorem solution
   rw [show ((e (algebraMap (MvPolynomial B K) _ (X t₀)) : L) : K') =
       algebraMap L K' (e (algebraMap (MvPolynomial B K) _ (X t₀))) from rfl, hE]
   exact hψt
+
+end S_IsAlgClosed_exists_algEquiv_apply_eq_add_algebraMap_of_transcendental
+end P2MW
+
+-- merged from Theorems/Thm_IsAlgClosed_exists_algEquiv_apply_eq_add_algebraMap_of_transcendental.lean
+section
+theorem IsAlgClosed.exists_algEquiv_apply_eq_add_algebraMap_of_transcendental
+    (K K' : Type*) [Field K] [Field K'] [Algebra K K'] [IsAlgClosed K']
+    (t : K') (ht : Transcendental K t) (a : K) :
+    ∃ τ : K' ≃ₐ[K] K', τ t = t + algebraMap K K' a := by p2m_exact_reverting @_root_.P2MW.S_IsAlgClosed_exists_algEquiv_apply_eq_add_algebraMap_of_transcendental.solution
+
+end

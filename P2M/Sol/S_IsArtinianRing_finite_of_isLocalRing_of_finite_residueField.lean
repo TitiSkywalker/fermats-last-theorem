@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_IsArtinianRing_finite_of_isLocalRing_of_finite_residueField
 
 set_option autoImplicit false
@@ -67,3 +68,17 @@ theorem solution
   obtain ⟨k, hk⟩ := IsArtinianRing.isNilpotent_jacobson_bot (R := C)
   rw [IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top] at hk
   exact aux k C (by rw [Ideal.smul_eq_mul, Ideal.mul_top, hk, Ideal.zero_eq_bot])
+
+end S_IsArtinianRing_finite_of_isLocalRing_of_finite_residueField
+end P2MW
+
+-- merged from Theorems/Thm_IsArtinianRing_finite_of_isLocalRing_of_finite_residueField.lean
+section
+set_option autoImplicit false
+
+open IsLocalRing
+
+theorem IsArtinianRing.finite_of_isLocalRing_of_finite_residueField
+    (C : Type) [CommRing C] [IsLocalRing C] [IsArtinianRing C] [Finite (ResidueField C)] : Finite C := by p2m_exact_reverting @_root_.P2MW.S_IsArtinianRing_finite_of_isLocalRing_of_finite_residueField.solution
+
+end

@@ -5,6 +5,8 @@ import Definitions.Def_FLTPrelim_FreyPackage
 import Definitions.Def_FLTPrelim_GaloisRep
 import Definitions.Def_FLTPrelim_Ramification
 import P2M.Util
+import Mathlib
+
 namespace P2MW.S_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup
 
 open scoped Pointwise
@@ -122,3 +124,13 @@ theorem solution (A : ValuationSubring (AlgebraicClosure ℚ)) {σ : AlgebraicCl
   have halg : @Algebra.IsAlgebraic ℚ (AlgebraicClosure ℚ) _ _ (AlgebraicClosure.instAlgebra ℚ) :=
     inferInstance
   exact @NIsoAux.valuation_apply_eq ℚ (AlgebraicClosure ℚ) _ _ _ halg A σ hσ z
+
+end S_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup
+end P2MW
+
+-- merged from Theorems/Thm_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup.lean
+section
+open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point
+theorem ValuationSubring.valuation_map_eq_of_mem_decompositionSubgroup (A : ValuationSubring (AlgebraicClosure ℚ)) {σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ} (hσ : σ ∈ A.decompositionSubgroup ℚ) (z : AlgebraicClosure ℚ) : A.valuation (σ z) = A.valuation z := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup.solution
+
+end

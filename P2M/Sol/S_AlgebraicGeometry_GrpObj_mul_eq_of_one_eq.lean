@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_AlgebraicGeometry_exists_eq_pullback_snd_comp_of_isProper
+import P2M.Sol.S_AlgebraicGeometry_exists_eq_pullback_snd_comp_of_isProper
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_GrpObj_mul_eq_of_one_eq
 
 universe u
@@ -101,3 +102,20 @@ theorem solution {K : Type u} [Field K] [IsAlgClosed K] {X : Scheme.{u}}
   have hcancel := (GrpObj.lift_inv_right_eq G₁.mul G₂.mul (toUnit _ ≫ G₂.one)).mp hθ
   rw [hcancel]
   exact MonObj.lift_comp_one_left _ _
+
+end S_AlgebraicGeometry_GrpObj_mul_eq_of_one_eq
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_GrpObj_mul_eq_of_one_eq.lean
+section
+universe u
+
+open CategoryTheory MonoidalCategory AlgebraicGeometry
+
+theorem AlgebraicGeometry.GrpObj.mul_eq_of_one_eq
+    {K : Type u} [Field K] [IsAlgClosed K] {X : Scheme.{u}}
+    (x : X ⟶ Spec (CommRingCat.of K)) [IsProper x] [IsIntegral X]
+    [IsReduced (CategoryTheory.Limits.pullback x x)]
+    (G₁ G₂ : GrpObj (Over.mk x)) (h : G₁.one = G₂.one) : G₁.mul = G₂.mul := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_GrpObj_mul_eq_of_one_eq.solution
+
+end

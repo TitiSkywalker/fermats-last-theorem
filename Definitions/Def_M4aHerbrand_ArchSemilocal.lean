@@ -1,4 +1,4 @@
-import Definitions.Def_NumberField_InfiniteAdeleRing_BaseChangeData
+import Definitions.Def_NumberField_Extension
 
 namespace M4aHerbrand.ArchSemilocal
 

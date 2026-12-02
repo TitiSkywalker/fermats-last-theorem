@@ -1,6 +1,8 @@
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.RingTheory.Valuation.ValuationSubring
 import P2M.Util
+import Mathlib
+
 namespace P2MW.S_Polynomial_exists_isRoot_and_valuation_lt_one
 
 open Polynomial
@@ -60,3 +62,13 @@ theorem solution {K : Type*} [Field K] [IsAlgClosed K] (A : ValuationSubring K) 
     exact hPm n
   rw [hn] at hcn
   exact absurd (lt_of_le_of_lt hcn h0) (lt_irrefl 1)
+
+end S_Polynomial_exists_isRoot_and_valuation_lt_one
+end P2MW
+
+-- merged from Theorems/Thm_Polynomial_exists_isRoot_and_valuation_lt_one.lean
+section
+open Polynomial
+theorem Polynomial.exists_isRoot_and_valuation_lt_one {K : Type*} [Field K] [IsAlgClosed K] (A : ValuationSubring K) {f : Polynomial K} (h0 : A.valuation (f.coeff 0) < 1) {n : ℕ} (hn : A.valuation (f.coeff n) = 1) : ∃ r : K, f.IsRoot r ∧ A.valuation r < 1 := by p2m_exact_reverting @_root_.P2MW.S_Polynomial_exists_isRoot_and_valuation_lt_one.solution
+
+end

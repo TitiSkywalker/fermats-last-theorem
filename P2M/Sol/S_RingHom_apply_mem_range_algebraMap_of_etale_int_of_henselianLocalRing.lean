@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_HenselianLocalRing_exists_algHom_lift_of_etale
+import P2M.Sol.S_HenselianLocalRing_exists_algHom_lift_of_etale
 import P2M.Util
 namespace P2MW.S_RingHom_apply_mem_range_algebraMap_of_etale_int_of_henselianLocalRing
 

@@ -1,5 +1,5 @@
 import Theorems.Thm_ModularCurve_hasJZeroNeronAtPDataCore
-import Theorems.Thm_ModularCurve_atP_toric_exclusion
+import P2M.Sol.S_ModularCurve_atP_toric_exclusion
 import Theorems.Thm_ModularCurve_heckeTorsion_eq_bot_of_eisensteinAnnihilates
 import Definitions.Def_ModularCurve_JZeroNeronAtPDataCore
 import Definitions.Def_ModularCurve_AtPPackage

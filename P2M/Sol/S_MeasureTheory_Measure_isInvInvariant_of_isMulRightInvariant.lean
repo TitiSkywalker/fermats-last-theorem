@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_MeasureTheory_Measure_isInvInvariant_of_isMulRightInvariant
 
 set_option autoImplicit false
@@ -32,3 +33,20 @@ theorem solution
     (ENNReal.mul_left_inj hK₀.ne' K₀.isCompact.measure_lt_top.ne).1 h3
   have h5 : (c : ℝ≥0∞) = 1 := (ENNReal.pow_right_strictMono two_ne_zero).injective h4
   rw [hc', h5, one_smul]
+
+end S_MeasureTheory_Measure_isInvInvariant_of_isMulRightInvariant
+end P2MW
+
+-- merged from Theorems/Thm_MeasureTheory_Measure_isInvInvariant_of_isMulRightInvariant.lean
+section
+set_option autoImplicit false
+
+open MeasureTheory
+open scoped ENNReal NNReal
+
+theorem MeasureTheory.Measure.isInvInvariant_of_isMulRightInvariant
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G]
+    [MeasurableSpace G] [BorelSpace G] [SecondCountableTopology G]
+    (μ : Measure G) [μ.IsHaarMeasure] [μ.IsMulRightInvariant] : μ.IsInvInvariant := by p2m_exact_reverting @_root_.P2MW.S_MeasureTheory_Measure_isInvInvariant_of_isMulRightInvariant.solution
+
+end

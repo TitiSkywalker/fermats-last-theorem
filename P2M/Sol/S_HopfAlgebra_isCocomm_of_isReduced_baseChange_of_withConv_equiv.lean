@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_Algebra_FormallyUnramified_of_isReduced_of_perfectField
+import P2M.Sol.S_Algebra_FormallyUnramified_of_isReduced_of_perfectField
 import P2M.Util
 namespace P2MW.S_HopfAlgebra_isCocomm_of_isReduced_baseChange_of_withConv_equiv
 

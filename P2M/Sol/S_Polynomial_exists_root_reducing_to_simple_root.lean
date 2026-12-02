@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Polynomial.Roots
 import P2M.Util
+
 namespace P2MW.S_Polynomial_exists_root_reducing_to_simple_root
 
 set_option autoImplicit false
@@ -53,3 +54,12 @@ end S09RD
 
 theorem solution {A k : Type*} [CommRing A] [IsDomain A] [CommRing k] [IsDomain k] (red : A →+* k) (s : Multiset A) (b : k) (hb : ((s.map fun a => Polynomial.X - Polynomial.C a).prod.map red).rootMultiplicity b = 1) : ∃ a ∈ s, red a = b ∧ (s.map fun a => Polynomial.X - Polynomial.C a).prod.rootMultiplicity a = 1 ∧ ∀ a' ∈ s, red a' = b → a' = a := by
   exact S09RD.exists_root_of_rootMultiplicity_map_eq_one red s b hb
+
+end S_Polynomial_exists_root_reducing_to_simple_root
+end P2MW
+
+-- merged from Theorems/Thm_Polynomial_exists_root_reducing_to_simple_root.lean
+section
+theorem Polynomial.exists_root_reducing_to_simple_root {A k : Type*} [CommRing A] [IsDomain A] [CommRing k] [IsDomain k] (red : A →+* k) (s : Multiset A) (b : k) (hb : ((s.map fun a => Polynomial.X - Polynomial.C a).prod.map red).rootMultiplicity b = 1) : ∃ a ∈ s, red a = b ∧ (s.map fun a => Polynomial.X - Polynomial.C a).prod.rootMultiplicity a = 1 ∧ ∀ a' ∈ s, red a' = b → a' = a := by p2m_exact_reverting @_root_.P2MW.S_Polynomial_exists_root_reducing_to_simple_root.solution
+
+end

@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Localization_Away_existsUnique_forall_algebraMap_eq_of_span_eq_top
 
 set_option autoImplicit false
@@ -64,3 +65,21 @@ theorem solution
   · exact ((IsLocalization.Away.algebraMap_isUnit (g i)).pow M).mul_left_inj.mp (by
       simp_rw [← map_pow, eq3, ← map_mul, Finset.sum_mul, mul_assoc, eq4 _ i, mul_left_comm (c _), ← Finset.mul_sum,
         ← smul_eq_mul (a := c _), eq5, mul_one])
+
+end S_Localization_Away_existsUnique_forall_algebraMap_eq_of_span_eq_top
+end P2MW
+
+-- merged from Theorems/Thm_Localization_Away_existsUnique_forall_algebraMap_eq_of_span_eq_top.lean
+section
+set_option autoImplicit false
+
+theorem Localization.Away.existsUnique_forall_algebraMap_eq_of_span_eq_top
+    {B : Type} [CommRing B] {n : ℕ} (g : Fin n → B) (hg : Ideal.span (Set.range g) = ⊤)
+    (x : ∀ i : Fin n, Localization.Away (g i))
+    (hx : ∀ i j : Fin n, IsLocalization.Away.awayToAwayRight (S := Localization.Away (g i)) (g i) (g j)
+        (P := Localization.Away (g i * g j)) (x i) =
+      IsLocalization.Away.awayToAwayLeft (S := Localization.Away (g j)) (g j) (g i)
+        (P := Localization.Away (g i * g j)) (x j)) :
+    ∃! b : B, ∀ i : Fin n, algebraMap B (Localization.Away (g i)) b = x i := by p2m_exact_reverting @_root_.P2MW.S_Localization_Away_existsUnique_forall_algebraMap_eq_of_span_eq_top.solution
+
+end

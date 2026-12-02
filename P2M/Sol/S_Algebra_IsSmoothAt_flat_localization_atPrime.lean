@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Algebra_IsSmoothAt_flat_localization_atPrime
 
 set_option autoImplicit false
@@ -29,3 +30,18 @@ theorem solution (R A : Type) [CommRing R] [CommRing A] [Algebra R A]
         IsScalarTower.algebraMap_apply R A (Localization.Away f) r,
         ← IsScalarTower.algebraMap_apply A (Localization.Away f) (Localization.AtPrime p)])
   exact Module.Flat.trans R (Localization.Away f) (Localization.AtPrime p)
+
+end S_Algebra_IsSmoothAt_flat_localization_atPrime
+end P2MW
+
+-- merged from Theorems/Thm_Algebra_IsSmoothAt_flat_localization_atPrime.lean
+section
+set_option autoImplicit false
+
+open Algebra
+
+theorem Algebra.IsSmoothAt.flat_localization_atPrime (R A : Type) [CommRing R] [CommRing A] [Algebra R A]
+    [Algebra.FinitePresentation R A] (p : Ideal A) [p.IsPrime] [Algebra.IsSmoothAt R p] :
+    Module.Flat R (Localization.AtPrime p) := by p2m_exact_reverting @_root_.P2MW.S_Algebra_IsSmoothAt_flat_localization_atPrime.solution
+
+end

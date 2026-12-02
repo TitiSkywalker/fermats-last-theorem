@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_GaloisRep_Flat
 import P2M.Util
+
 namespace P2MW.S_HopfAlgebra_point_eq_one_of_pow_prime_pow_eq_one_of_sub_counit_mem_maximalIdeal
 
 namespace CRe38c79ac
@@ -247,3 +248,19 @@ theorem solution
   first
   | (rw [AlgHom.convOne_apply]; exact hval h)
   | exact hval h
+
+end S_HopfAlgebra_point_eq_one_of_pow_prime_pow_eq_one_of_sub_counit_mem_maximalIdeal
+end P2MW
+
+-- merged from Theorems/Thm_HopfAlgebra_point_eq_one_of_pow_prime_pow_eq_one_of_sub_counit_mem_maximalIdeal.lean
+section
+theorem HopfAlgebra.point_eq_one_of_pow_prime_pow_eq_one_of_sub_counit_mem_maximalIdeal
+    (O : Type*) [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
+    (ℓ : ℕ) [Fact ℓ.Prime] (hℓ2 : ℓ ≠ 2) (hunif : Irreducible (ℓ : O))
+    (H : Type*) [CommRing H] [HopfAlgebra O H] [Module.Finite O H] [Module.Flat O H] [Coalgebra.IsCocomm O H]
+    (x : WithConv (H →ₐ[O] O))
+    (hx1 : ∀ h : H, x h - algebraMap O O (Coalgebra.counit h) ∈ IsLocalRing.maximalIdeal O)
+    (k : ℕ) (hxk : x ^ ℓ ^ k = 1) :
+    x = 1 := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_point_eq_one_of_pow_prime_pow_eq_one_of_sub_counit_mem_maximalIdeal.solution
+
+end

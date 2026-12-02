@@ -1,10 +1,11 @@
 import Mathlib
-import Theorems.Thm_Module_Flat_of_isLocalHom_of_isRegularLocalRing_of_ringKrullDim_quotient_eq_zero
-import Theorems.Thm_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
-import Theorems.Thm_AlgebraicGeometry_LocallyQuasiFinite_ringKrullDim_stalk_quotient_eq_zero
-import Theorems.Thm_AlgebraicGeometry_ringKrullDim_stalk_eq_of_locallyQuasiFinite_endomorphism
-import Theorems.Thm_AlgebraicGeometry_isIntegral_of_smooth_of_preconnectedSpace
+import P2M.Sol.S_Module_Flat_of_isLocalHom_of_isRegularLocalRing_of_ringKrullDim_quotient_eq_zero
+import P2M.Sol.S_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
+import P2M.Sol.S_AlgebraicGeometry_LocallyQuasiFinite_ringKrullDim_stalk_quotient_eq_zero
+import P2M.Sol.S_AlgebraicGeometry_ringKrullDim_stalk_eq_of_locallyQuasiFinite_endomorphism
+import P2M.Sol.S_AlgebraicGeometry_isIntegral_of_smooth_of_preconnectedSpace
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_flat_of_smooth_of_preconnectedSpace_of_locallyQuasiFinite_endomorphism
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
@@ -47,3 +48,23 @@ theorem solution
       (f := f) h hov x
   exact Module.Flat.of_isLocalHom_of_isRegularLocalRing_of_ringKrullDim_quotient_eq_zero
     (X.presheaf.stalk (h.base x)) (X.presheaf.stalk x) hfib hdim
+
+end S_AlgebraicGeometry_flat_of_smooth_of_preconnectedSpace_of_locallyQuasiFinite_endomorphism
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_flat_of_smooth_of_preconnectedSpace_of_locallyQuasiFinite_endomorphism.lean
+section
+attribute [-instance] instTopologicallyFGOfFiniteType
+attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
+
+set_option autoImplicit false
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.flat_of_smooth_of_preconnectedSpace_of_locallyQuasiFinite_endomorphism
+    {k : Type} [Field k] {X : Scheme.{0}} {f : X ⟶ Spec (CommRingCat.of k)}
+    [Smooth f] [PreconnectedSpace X]
+    (h : X ⟶ X) (hov : h ≫ f = f) [LocallyQuasiFinite h] :
+    Flat h := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_flat_of_smooth_of_preconnectedSpace_of_locallyQuasiFinite_endomorphism.solution
+
+end

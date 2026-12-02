@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_Ideal_forall_isPrime_mem_of_sum_finrank_quotient_eq_finrank
+import P2M.Sol.S_Ideal_forall_isPrime_mem_of_sum_finrank_quotient_eq_finrank
 import P2M.Util
 namespace P2MW.S_Ideal_forall_isPrime_exists_eq_comap_of_card_mul_finrank_eq
 

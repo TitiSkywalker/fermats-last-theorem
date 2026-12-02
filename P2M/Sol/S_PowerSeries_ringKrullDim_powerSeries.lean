@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_PowerSeries_ringKrullDim_powerSeries
 
 set_option autoImplicit false
@@ -42,3 +43,18 @@ theorem solution (R : Type u) [CommRing R] [IsNoetherianRing R] [IsLocalRing R] 
     (R := R⟦X⟧) (x := X) Ws14Port.isSMulRegular_X Ws14Port.X_mem_maximalIdeal
   rw [ringKrullDim_eq_of_ringEquiv (Ws14Port.quotSpanXEquiv (R := R))] at h
   exact h.symm
+
+end S_PowerSeries_ringKrullDim_powerSeries
+end P2MW
+
+-- merged from Theorems/Thm_PowerSeries_ringKrullDim_powerSeries.lean
+section
+set_option autoImplicit false
+
+universe u v
+
+open IsLocalRing
+theorem PowerSeries.ringKrullDim_powerSeries (R : Type u) [CommRing R] [IsNoetherianRing R] [IsLocalRing R] :
+    ringKrullDim (PowerSeries R) = ringKrullDim R + 1 := by p2m_exact_reverting @_root_.P2MW.S_PowerSeries_ringKrullDim_powerSeries.solution
+
+end

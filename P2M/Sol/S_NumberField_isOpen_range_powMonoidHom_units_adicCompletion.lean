@@ -1,8 +1,9 @@
 import Mathlib
 import Definitions.Def_LocalRing_PrincipalUnits
 import Theorems.Thm_IsDiscreteValuationRing_exists_mem_principalUnits_pow_eq
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_isAdicComplete_adicCompletionIntegers
+import P2M.Sol.S_IsDedekindDomain_HeightOneSpectrum_isAdicComplete_adicCompletionIntegers
 import P2M.Util
+
 namespace P2MW.S_NumberField_isOpen_range_powMonoidHom_units_adicCompletion
 
 set_option autoImplicit false
@@ -107,3 +108,17 @@ theorem solution {K : Type*} [Field K] [NumberField K]
   refine ⟨Units.map ((v.adicCompletionIntegers K).subtype : v.adicCompletionIntegers K →+* v.adicCompletion K).toMonoidHom u, ?_⟩
   rw [powMonoidHom_apply, ← map_pow, hu]
   exact Units.ext rfl
+
+end S_NumberField_isOpen_range_powMonoidHom_units_adicCompletion
+end P2MW
+
+-- merged from Theorems/Thm_NumberField_isOpen_range_powMonoidHom_units_adicCompletion.lean
+section
+attribute [-simp] IsLocalRing.principalUnits_zero
+
+set_option autoImplicit false
+theorem NumberField.isOpen_range_powMonoidHom_units_adicCompletion {K : Type*} [Field K] [NumberField K]
+    (v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K)) {n : ℕ} (hn : 0 < n) :
+    IsOpen ((powMonoidHom n : (v.adicCompletion K)ˣ →* (v.adicCompletion K)ˣ).range : Set (v.adicCompletion K)ˣ) := by p2m_exact_reverting @_root_.P2MW.S_NumberField_isOpen_range_powMonoidHom_units_adicCompletion.solution
+
+end

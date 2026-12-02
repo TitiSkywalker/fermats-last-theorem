@@ -1,6 +1,7 @@
 import Mathlib.AlgebraicGeometry.Modules.Sheaf
 import Mathlib.CategoryTheory.Sites.LocallyBijective
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_Hom_isIso_of_isIso_app_of_iSup_eq_top
 
 set_option autoImplicit false
@@ -48,3 +49,21 @@ theorem solution {X : Scheme.{u}} {M N : X.Modules} (φ : M ⟶ N) {ι : Type v}
     change IsIso (((sheafToPresheaf _ _).map ψ).app (Opposite.op V))
     infer_instance
   exact this
+
+end S_AlgebraicGeometry_Scheme_Modules_Hom_isIso_of_isIso_app_of_iSup_eq_top
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_Modules_Hom_isIso_of_isIso_app_of_iSup_eq_top.lean
+section
+set_option autoImplicit false
+
+universe u v
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.Scheme.Modules.Hom.isIso_of_isIso_app_of_iSup_eq_top
+    {X : Scheme.{u}} {M N : X.Modules} (φ : M ⟶ N) {ι : Type v}
+    (U : ι → X.Opens) (hU : ⨆ i, U i = ⊤)
+    (h : ∀ (i : ι) (V : X.Opens), V ≤ U i → IsIso (φ.app V)) : IsIso φ := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_Modules_Hom_isIso_of_isIso_app_of_iSup_eq_top.solution
+
+end

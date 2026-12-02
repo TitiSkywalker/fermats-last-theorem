@@ -12,6 +12,11 @@ import Mathlib.RingTheory.TensorProduct.Maps
 import Mathlib.LinearAlgebra.FreeModule.PID
 import Mathlib.RingTheory.Noetherian.Basic
 import P2M.Util
+import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
+import Mathlib.RingTheory.Finiteness.Defs
+import Mathlib.RingTheory.Ideal.Maps
+import Mathlib.Data.Complex.Basic
+
 namespace P2MW.S_Ideal_exists_ringHom_integralClosure_comap_eq_of_isMaximal
 
 open Ideal
@@ -111,3 +116,12 @@ theorem solution {T : Type*} [CommRing T] [IsAddTorsionFree T] [Module.Finite �
     rw [hgker]; exact h𝔓le
   obtain ⟨Q, hQmax, hQ⟩ := Ideal.exists_ideal_over_maximal_of_isIntegral 𝔪 hle
   exact ⟨g, Q, hQmax, hQ⟩
+
+end S_Ideal_exists_ringHom_integralClosure_comap_eq_of_isMaximal
+end P2MW
+
+-- merged from Theorems/Thm_Ideal_exists_ringHom_integralClosure_comap_eq_of_isMaximal.lean
+section
+theorem Ideal.exists_ringHom_integralClosure_comap_eq_of_isMaximal {T : Type*} [CommRing T] [IsAddTorsionFree T] [Module.Finite ℤ T] (𝔪 : Ideal T) (h𝔪 : 𝔪.IsMaximal) : ∃ (f : T →+* integralClosure ℤ ℂ) (𝔐 : Ideal (integralClosure ℤ ℂ)), 𝔐.IsMaximal ∧ 𝔐.comap f = 𝔪 := by p2m_exact_reverting @_root_.P2MW.S_Ideal_exists_ringHom_integralClosure_comap_eq_of_isMaximal.solution
+
+end

@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
 import Theorems.Thm_ModularCurve_DRModel_baseChangeMap_apply_notMem_preimage_basicOpen
-import Theorems.Thm_AlgebraicCurve_infinite_setOf_isClosed_singleton
+import P2M.Sol.S_AlgebraicCurve_infinite_setOf_isClosed_singleton
 import Theorems.Thm_ModularCurve_ssJSet_nonempty
 import Theorems.Thm_ModularCurve_ssJSet_finite
 import P2M.Util

@@ -1,6 +1,7 @@
 import Mathlib
 import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
 import P2M.Util
+
 namespace P2MW.S_HopfAlgebra_convPow_natCard_algHom_algebraicClosure_eq_one
 
 set_option autoImplicit false
@@ -198,3 +199,17 @@ theorem solution
     f ^ Nat.card (K →ₐ[ℤ] AlgebraicClosure ℚ) = 1 := by
   haveI : @Module.Flat ℤ K _ _ Algebra.toModule := flat_of_flat' inferInstance
   exact convPow_natCard_algHom_eq_one (R := ℤ) (AlgebraicClosure ℚ) (RingHom.injective_int _) T f
+
+end S_HopfAlgebra_convPow_natCard_algHom_algebraicClosure_eq_one
+end P2MW
+
+-- merged from Theorems/Thm_HopfAlgebra_convPow_natCard_algHom_algebraicClosure_eq_one.lean
+section
+universe v
+
+theorem HopfAlgebra.convPow_natCard_algHom_algebraicClosure_eq_one
+    (K : Type) [CommRing K] [HopfAlgebra ℤ K] [Algebra.FiniteType ℤ K] [Module.Flat ℤ K]
+    (T : Type v) [CommRing T] (f : WithConv (K →ₐ[ℤ] T)) :
+    f ^ Nat.card (K →ₐ[ℤ] AlgebraicClosure ℚ) = 1 := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_convPow_natCard_algHom_algebraicClosure_eq_one.solution
+
+end

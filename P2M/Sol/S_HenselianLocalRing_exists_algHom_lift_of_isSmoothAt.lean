@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_HenselianLocalRing_exists_algHom_lift_of_etale
+import P2M.Sol.S_HenselianLocalRing_exists_algHom_lift_of_etale
 import P2M.Util
+
 namespace P2MW.S_HenselianLocalRing_exists_algHom_lift_of_isSmoothAt
 
 set_option autoImplicit false
@@ -107,3 +108,19 @@ theorem solution
     [(RingHom.ker φ).IsPrime] [Algebra.IsSmoothAt R (RingHom.ker φ)] :
     ∃ ψ : S →ₐ[R] R, ∀ s : S, algebraMap R (IsLocalRing.ResidueField R) (ψ s) = φ s :=
   HenselSmoothLift.exists_lift_of_isSmoothAt S φ
+
+end S_HenselianLocalRing_exists_algHom_lift_of_isSmoothAt
+end P2MW
+
+-- merged from Theorems/Thm_HenselianLocalRing_exists_algHom_lift_of_isSmoothAt.lean
+section
+universe u
+
+theorem HenselianLocalRing.exists_algHom_lift_of_isSmoothAt
+    {R : Type u} [CommRing R] [HenselianLocalRing R]
+    (S : Type u) [CommRing S] [Algebra R S] [Algebra.FinitePresentation R S]
+    (φ : S →ₐ[R] IsLocalRing.ResidueField R)
+    [(RingHom.ker φ).IsPrime] [Algebra.IsSmoothAt R (RingHom.ker φ)] :
+    ∃ ψ : S →ₐ[R] R, ∀ s : S, algebraMap R (IsLocalRing.ResidueField R) (ψ s) = φ s := by p2m_exact_reverting @_root_.P2MW.S_HenselianLocalRing_exists_algHom_lift_of_isSmoothAt.solution
+
+end

@@ -1,6 +1,7 @@
 import Mathlib.LinearAlgebra.Basis.Defs
 import Mathlib.RingTheory.Ideal.Operations
 import P2M.Util
+
 namespace P2MW.S_Module_Basis_repr_apply_mem_of_mem_ideal_smul_top
 
 theorem solution {R : Type*} [CommRing R] {N : Type*} [AddCommGroup N] [Module R N] {κ : Type*} (b : Module.Basis κ R N) (I : Ideal R) {x : N} (hx : x ∈ (I • ⊤ : Submodule R N)) (k : κ) :
@@ -10,3 +11,13 @@ theorem solution {R : Type*} [CommRing R] {N : Type*} [AddCommGroup N] [Module R
     exact I.mul_mem_right _ ha
   · rw [map_add, Finsupp.add_apply]
     exact I.add_mem hx hy
+
+end S_Module_Basis_repr_apply_mem_of_mem_ideal_smul_top
+end P2MW
+
+-- merged from Theorems/Thm_Module_Basis_repr_apply_mem_of_mem_ideal_smul_top.lean
+section
+theorem Module.Basis.repr_apply_mem_of_mem_ideal_smul_top {R : Type*} [CommRing R] {N : Type*} [AddCommGroup N] [Module R N] {κ : Type*} (b : Module.Basis κ R N) (I : Ideal R) {x : N} (hx : x ∈ (I • ⊤ : Submodule R N)) (k : κ) :
+    b.repr x k ∈ I := by p2m_exact_reverting @_root_.P2MW.S_Module_Basis_repr_apply_mem_of_mem_ideal_smul_top.solution
+
+end

@@ -1,12 +1,13 @@
 import Mathlib
 import Definitions.Def_HopfAlgebra_CartierDual
 import Definitions.Def_HopfAlgebra_HopfKer
-import Theorems.Thm_HopfAlgebra_exists_formallyEtale_bialgHom_injective_bijective_baseChange_zmodp
-import Theorems.Thm_RingHom_finite_and_faithfullyFlat_of_isReduced_baseChange_of_injective_zmodp
-import Theorems.Thm_HopfAlgebra_map_ker_counit_eq_span_one_sub_of_isIdempotentElem_of_isLocalRing_zmodp
-import Theorems.Thm_Coalgebra_IsCocomm_of_surjective_bialgHom
+import P2M.Sol.S_HopfAlgebra_exists_formallyEtale_bialgHom_injective_bijective_baseChange_zmodp
+import P2M.Sol.S_RingHom_finite_and_faithfullyFlat_of_isReduced_baseChange_of_injective_zmodp
+import P2M.Sol.S_HopfAlgebra_map_ker_counit_eq_span_one_sub_of_isIdempotentElem_of_isLocalRing_zmodp
+import P2M.Sol.S_Coalgebra_IsCocomm_of_surjective_bialgHom
 import Theorems.Thm_HopfAlgebra_exists_retraction_hopfKer_and_rankAtStalk_mul_finrank_of_surjective
 import P2M.Util
+
 namespace P2MW.S_HopfAlgebra_exists_formallyEtale_bialgHom_faithfullyFlat_ker_eq_map_ker_counit_zmodp
 
 set_option autoImplicit false
@@ -90,3 +91,36 @@ theorem solution
   have hrk := HopfAlgebra.EtQuotC12.exists_finrank_eq_prime_pow p N hrank ρ hρ
   refine ⟨H, ‹_›, ‹_›, ‹_›, ‹_›, ‹_›, ‹_›, j, ?_, hff, hfin, hjinj, hcocomm, hrk⟩
   rw [hexact, hf, hk]
+
+end S_HopfAlgebra_exists_formallyEtale_bialgHom_faithfullyFlat_ker_eq_map_ker_counit_zmodp
+end P2MW
+
+-- merged from Theorems/Thm_HopfAlgebra_exists_formallyEtale_bialgHom_faithfullyFlat_ker_eq_map_ker_counit_zmodp.lean
+section
+attribute [-simp] HopfAlgebra.canAlgHom_tmul HopfAlgebra.canMap_tmul
+
+open scoped TensorProduct
+
+universe u v
+
+theorem HopfAlgebra.exists_formallyEtale_bialgHom_faithfullyFlat_ker_eq_map_ker_counit_zmodp
+    {𝓞 : Type u} [CommRing 𝓞] (p : ℕ) [Fact p.Prime] (hp : (p : 𝓞) ∈ nonZeroDivisors 𝓞)
+    [Algebra 𝓞 (ZMod p)] (hker : RingHom.ker (algebraMap 𝓞 (ZMod p)) = Ideal.span {(p : 𝓞)})
+    [IsAdicComplete (Ideal.span {(p : 𝓞)}) 𝓞]
+    (L : Type v) [CommRing L] [HopfAlgebra 𝓞 L] [Coalgebra.IsCocomm 𝓞 L]
+    [Module.Free 𝓞 L] [Module.Finite 𝓞 L] (N : ℕ) (hrank : Module.finrank 𝓞 L = p ^ N)
+    (R₀ : Type v) [CommRing R₀] [HopfAlgebra 𝓞 R₀] [Module.Free 𝓞 R₀] [Module.Finite 𝓞 R₀]
+    (ρ : L →ₐc[𝓞] R₀) (e : L) (he : IsIdempotentElem e) (hε : Coalgebra.counit (R := 𝓞) e = 1)
+    (hρ : Function.Surjective ρ) (hk : RingHom.ker (ρ : L →ₐ[𝓞] R₀) = Ideal.span {1 - e})
+    (hR₀ : IsLocalRing R₀) :
+    ∃ (H : Type v) (_ : CommRing H) (_ : HopfAlgebra 𝓞 H) (_ : Coalgebra.IsCocomm 𝓞 H)
+      (_ : Module.Free 𝓞 H) (_ : Module.Finite 𝓞 H) (_ : Algebra.FormallyEtale 𝓞 H) (j : H →ₐc[𝓞] L),
+      RingHom.ker (ρ : L →ₐ[𝓞] R₀) =
+        Ideal.map (j : H →ₐ[𝓞] L) (RingHom.ker (Bialgebra.counitAlgHom 𝓞 H)) ∧
+      (j : H →ₐ[𝓞] L).toRingHom.FaithfullyFlat ∧
+      (j : H →ₐ[𝓞] L).toRingHom.Finite ∧
+      Function.Injective j ∧
+      Coalgebra.IsCocomm 𝓞 R₀ ∧
+      ∃ a : ℕ, Module.finrank 𝓞 R₀ = p ^ a := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_exists_formallyEtale_bialgHom_faithfullyFlat_ker_eq_map_ker_counit_zmodp.solution
+
+end

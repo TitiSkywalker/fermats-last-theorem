@@ -1,5 +1,6 @@
 import Mathlib.AlgebraicGeometry.Geometrically.Connected
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_GeometricallyConnected_of_comp_of_surjective
 
 set_option autoImplicit false
@@ -23,3 +24,20 @@ theorem solution {X Y Z : Scheme.{u}}
       (Category.id_comp _).symm
   rw [connectedSpace_iff_univ, ← hφ.surj.range_eq]
   exact isConnected_range φ.continuous
+
+end S_AlgebraicGeometry_GeometricallyConnected_of_comp_of_surjective
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_GeometricallyConnected_of_comp_of_surjective.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.GeometricallyConnected.of_comp_of_surjective {X Y Z : Scheme.{u}}
+    (f : X ⟶ Y) (g : Y ⟶ Z) [GeometricallyConnected (f ≫ g)] [Surjective f] :
+    GeometricallyConnected g := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_GeometricallyConnected_of_comp_of_surjective.solution
+
+end

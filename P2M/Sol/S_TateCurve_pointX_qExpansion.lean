@@ -3,7 +3,7 @@ import Definitions.Def_TateCurve_Tails
 import Theorems.Thm_TateCurve_pointX_normalForm
 import Theorems.Thm_TateCurve_hasSum_xfun
 import Theorems.Thm_TateCurve_hasSum_yfun
-import Theorems.Thm_TateCurve_tsum_succ_prod_eq_tsum_divisors
+import P2M.Sol.S_TateCurve_tsum_succ_prod_eq_tsum_divisors
 import Mathlib.NumberTheory.TsumDivisorsAntidiagonal
 import P2M.Util
 namespace P2MW.S_TateCurve_pointX_qExpansion

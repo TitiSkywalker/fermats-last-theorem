@@ -4,6 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 import Mathlib.Analysis.Normed.Group.FunctionSeries
 import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
 import P2M.Util
+
 namespace P2MW.S_ModularForm_continuous_logEta
 
 set_option autoImplicit false
@@ -99,3 +100,12 @@ end
 
 theorem solution : Continuous fun τ : UpperHalfPlane => (Real.pi * Complex.I * (τ : ℂ) / 12 + ∑' n : ℕ, Complex.log (1 - ModularForm.eta_q n (τ : ℂ))) :=
   DedekindEtaLog.continuous_logEta
+
+end S_ModularForm_continuous_logEta
+end P2MW
+
+-- merged from Theorems/Thm_ModularForm_continuous_logEta.lean
+section
+theorem ModularForm.continuous_logEta : Continuous fun τ : UpperHalfPlane => (Real.pi * Complex.I * (τ : ℂ) / 12 + ∑' n : ℕ, Complex.log (1 - ModularForm.eta_q n (τ : ℂ))) := by p2m_exact_reverting @_root_.P2MW.S_ModularForm_continuous_logEta.solution
+
+end

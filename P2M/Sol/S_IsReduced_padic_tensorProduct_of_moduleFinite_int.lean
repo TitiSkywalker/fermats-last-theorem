@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_IsReduced_padic_tensorProduct_of_moduleFinite_int
 
 set_option autoImplicit false
@@ -43,3 +44,16 @@ theorem solution
   let e : ℚ_[ℓ] ⊗[ℚ] (ℚ ⊗[ℤ] S) ≃ₐ[ℚ_[ℓ]] ℚ_[ℓ] ⊗[ℤ] S :=
     Algebra.TensorProduct.cancelBaseChange ℤ ℚ ℚ_[ℓ] ℚ_[ℓ] S
   exact isReduced_of_injective e.symm.toRingHom e.symm.injective
+
+end S_IsReduced_padic_tensorProduct_of_moduleFinite_int
+end P2MW
+
+-- merged from Theorems/Thm_IsReduced_padic_tensorProduct_of_moduleFinite_int.lean
+section
+set_option autoImplicit false
+
+theorem IsReduced.padic_tensorProduct_of_moduleFinite_int
+    (S : Type*) [CommRing S] [Module.Finite ℤ S] [Module.Free ℤ S] [IsReduced S] (ℓ : ℕ) [Fact ℓ.Prime] :
+    IsReduced (TensorProduct ℤ ℚ_[ℓ] S) := by p2m_exact_reverting @_root_.P2MW.S_IsReduced_padic_tensorProduct_of_moduleFinite_int.solution
+
+end

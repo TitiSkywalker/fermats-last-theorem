@@ -1,5 +1,5 @@
 import Definitions.Def_CerednikDrinfeld_QMModuliProps
-import Theorems.Thm_IsReduced_of_finrank_le_natCard_algHom
+import P2M.Sol.S_IsReduced_of_finrank_le_natCard_algHom
 import P2M.Util
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_ExtraLevel_isReduced_K_of_natCast_ne_zero
 

@@ -2,7 +2,7 @@ import Mathlib
 import Definitions.Def_GroupCohomology_TateCohomology
 import Definitions.Def_GroupCohomology_TateDimensionShift
 import Theorems.Thm_Rep_nonempty_tateCohomology_iso_of_shortExact_of_isZero
-import Theorems.Thm_Rep_shortExact_map_resFunctor
+import P2M.Sol.S_Rep_shortExact_map_resFunctor
 import Theorems.Thm_Rep_dimShiftDown_shortExact
 import Theorems.Thm_Rep_isZero_tateCohomology_res_indBot
 import P2M.Util

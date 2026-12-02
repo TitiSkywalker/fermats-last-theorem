@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_ProjSpace
 
-import Theorems.Thm_HomogeneousLocalization_Away_flat_fromZeroRingHom_comp_algebraMap_of_forall_flat
+import P2M.Sol.S_HomogeneousLocalization_Away_flat_fromZeroRingHom_comp_algebraMap_of_forall_flat
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_ProjSpace_flat_pi
 

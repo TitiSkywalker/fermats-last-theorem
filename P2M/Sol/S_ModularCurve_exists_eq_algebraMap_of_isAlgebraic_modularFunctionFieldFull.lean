@@ -1,5 +1,5 @@
 import Definitions.Def_ModularCurve_X0
-import Theorems.Thm_LaurentSeries_exists_eq_C_of_isAlgebraic
+import P2M.Sol.S_LaurentSeries_exists_eq_C_of_isAlgebraic
 import P2M.Util
 namespace P2MW.S_ModularCurve_exists_eq_algebraMap_of_isAlgebraic_modularFunctionFieldFull
 

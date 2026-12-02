@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_MonoidAlgebra_exists_equiv_withConv_algHom_rootsOfUnity_zmod
 
 set_option maxHeartbeats 12800000
@@ -128,3 +129,20 @@ theorem solution
           = σ ((eμ f : (AlgebraicClosure K)ˣ) : AlgebraicClosure K) := by
   exact ⟨Equiv.ofBijective (toRoot K n) ⟨toRoot_injective K n, toRoot_surjective K n⟩,
     toRoot_mul K n, toRoot_gal K n⟩
+
+end S_MonoidAlgebra_exists_equiv_withConv_algHom_rootsOfUnity_zmod
+end P2MW
+
+-- merged from Theorems/Thm_MonoidAlgebra_exists_equiv_withConv_algHom_rootsOfUnity_zmod.lean
+section
+theorem MonoidAlgebra.exists_equiv_withConv_algHom_rootsOfUnity_zmod
+    (K : Type) [Field K] [CharZero K] (n : ℕ) [NeZero n] :
+    ∃ eμ : WithConv (MonoidAlgebra K (Multiplicative (ZMod n)) →ₐ[K] AlgebraicClosure K)
+        ≃ rootsOfUnity n (AlgebraicClosure K),
+      (∀ f g, eμ (f * g) = eμ f * eμ g) ∧
+      ∀ (σ : AlgebraicClosure K ≃ₐ[K] AlgebraicClosure K) f g,
+        (∀ a, g a = σ (f a))
+        → ((eμ g : (AlgebraicClosure K)ˣ) : AlgebraicClosure K)
+          = σ ((eμ f : (AlgebraicClosure K)ˣ) : AlgebraicClosure K) := by p2m_exact_reverting @_root_.P2MW.S_MonoidAlgebra_exists_equiv_withConv_algHom_rootsOfUnity_zmod.solution
+
+end

@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_MvPowerSeries_exists_powerSeries_subst_eq_zero_of_sub_drinfeld_mem_pow
-import Theorems.Thm_MvPowerSeries_exists_eq_X_sub_subst_mul_add_subst_of_constantCoeff_eq_zero
+import P2M.Sol.S_MvPowerSeries_exists_powerSeries_subst_eq_zero_of_sub_drinfeld_mem_pow
+import P2M.Sol.S_MvPowerSeries_exists_eq_X_sub_subst_mul_add_subst_of_constantCoeff_eq_zero
 import P2M.Util
+
 namespace P2MW.S_MvPowerSeries_isReduced_quotient_span_of_sub_drinfeld_mem_pow
 
 set_option autoImplicit false
@@ -500,3 +501,21 @@ theorem solution
     finset_prod_dvd_of_prime Finset.univ p x (fun o _ => hpprime o) (fun o _ => hpx o)
       (fun o _ o' _ hne => hnd o o' hne)
   exact hfdvdP.trans hPx
+
+end S_MvPowerSeries_isReduced_quotient_span_of_sub_drinfeld_mem_pow
+end P2MW
+
+-- merged from Theorems/Thm_MvPowerSeries_isReduced_quotient_span_of_sub_drinfeld_mem_pow.lean
+section
+set_option autoImplicit false
+
+open MvPowerSeries
+
+theorem MvPowerSeries.isReduced_quotient_span_of_sub_drinfeld_mem_pow
+    (q : ℕ) [Fact q.Prime] (k : Type*) [Field k] (hq : (q : k) = 0)
+    (f : MvPowerSeries (Fin 2) k)
+    (hf : f - (X 0 * X 1 ^ q - X 0 ^ q * X 1) ∈
+      (Ideal.span {(X 0 : MvPowerSeries (Fin 2) k), X 1}) ^ (q + 2)) :
+    IsReduced (MvPowerSeries (Fin 2) k ⧸ Ideal.span {f}) := by p2m_exact_reverting @_root_.P2MW.S_MvPowerSeries_isReduced_quotient_span_of_sub_drinfeld_mem_pow.solution
+
+end

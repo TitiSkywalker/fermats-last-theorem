@@ -1,7 +1,7 @@
 import Definitions.Def_FLTPrelim_GaloisRep
 import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_EllipticCurve_ZeroComponentAt
-import Theorems.Thm_IsAddCyclic_of_card_torsion_le_of_exponent_dvd_pow
+import P2M.Sol.S_IsAddCyclic_of_card_torsion_le_of_exponent_dvd_pow
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import Mathlib.RingTheory.Coprime.Lemmas
 import Mathlib.RingTheory.Int.Basic

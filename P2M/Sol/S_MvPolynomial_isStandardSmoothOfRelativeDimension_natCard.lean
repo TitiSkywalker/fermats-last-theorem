@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_MvPolynomial_isStandardSmoothOfRelativeDimension_natCard
 
 set_option autoImplicit false
@@ -62,3 +63,18 @@ theorem solution
     (S : Type u) [CommRing S] (ι : Type v) [Finite ι] :
     Algebra.IsStandardSmoothOfRelativeDimension (Nat.card ι) S (MvPolynomial ι S) :=
   MvPolynomialSmoothEngine.isStandardSmoothOfRelativeDimension_mvPolynomial S ι
+
+end S_MvPolynomial_isStandardSmoothOfRelativeDimension_natCard
+end P2MW
+
+-- merged from Theorems/Thm_MvPolynomial_isStandardSmoothOfRelativeDimension_natCard.lean
+section
+set_option autoImplicit false
+
+universe u v
+
+theorem MvPolynomial.isStandardSmoothOfRelativeDimension_natCard
+    (S : Type u) [CommRing S] (ι : Type v) [Finite ι] :
+    Algebra.IsStandardSmoothOfRelativeDimension (Nat.card ι) S (MvPolynomial ι S) := by p2m_exact_reverting @_root_.P2MW.S_MvPolynomial_isStandardSmoothOfRelativeDimension_natCard.solution
+
+end

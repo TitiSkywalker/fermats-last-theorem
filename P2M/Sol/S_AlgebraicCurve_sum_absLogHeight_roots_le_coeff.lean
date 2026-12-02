@@ -3,7 +3,7 @@ import Mathlib.NumberTheory.Height.NumberField
 import Mathlib.RingTheory.Polynomial.GaussNorm
 import Mathlib.Analysis.Polynomial.MahlerMeasure
 import Mathlib.Algebra.Polynomial.FieldDivision
-import Theorems.Thm_Height_inv_finrank_mul_logHeight_inclusion
+import P2M.Sol.S_Height_inv_finrank_mul_logHeight_inclusion
 import P2M.Util
 namespace P2MW.S_AlgebraicCurve_sum_absLogHeight_roots_le_coeff
 

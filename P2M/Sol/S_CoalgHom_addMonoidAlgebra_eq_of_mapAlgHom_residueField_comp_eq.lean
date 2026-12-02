@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_HopfAlgebra_CartierDual
 import Theorems.Thm_CartierDual_exists_isIdempotentElem_eq_sum_single_of_coalgHom_addMonoidAlgebra
 import P2M.Util
+
 namespace P2MW.S_CoalgHom_addMonoidAlgebra_eq_of_mapAlgHom_residueField_comp_eq
 
 set_option autoImplicit false
@@ -94,3 +95,29 @@ theorem solution
     exact mem_map_of_forall_apply_mem _ _ fun b => by rw [CoalgUniqLocal.sub_apply]; exact hcoef m b
   refine CoalgHom.ext fun b => ?_
   rw [hf, hf', hee]
+
+end S_CoalgHom_addMonoidAlgebra_eq_of_mapAlgHom_residueField_comp_eq
+end P2MW
+
+-- merged from Theorems/Thm_CoalgHom_addMonoidAlgebra_eq_of_mapAlgHom_residueField_comp_eq.lean
+section
+attribute [-instance] MonoidAlgebra.instModuleFiniteOfCartier CartierDual.instCoalgebra CartierDual.instModuleFinite CartierDual.instBialgebra CartierDual.instFunLike CartierDual.instRing CartierDual.instLinearMapClass CartierDual.instCommRing CartierDual.instIsCocomm MonoidAlgebra.instModuleFreeOfCartier CartierDual.instModuleFree CartierDual.instHopfAlgebra CartierDual.instAlgebra
+attribute [-simp] CartierDual.toDual_ofDual CartierDual.algebraMap_apply CartierDual.antipode_apply CartierDual.one_apply CartierDual.toDual_apply CartierDual.ofDual_toDual CartierDual.ofDual_apply CartierDual.counit_apply
+
+set_option autoImplicit false
+
+universe u v w
+
+open IsLocalRing
+open scoped TensorProduct
+
+theorem CoalgHom.addMonoidAlgebra_eq_of_mapAlgHom_residueField_comp_eq
+    {R : Type u} [CommRing R] [IsLocalRing R]
+    {B : Type v} [CommRing B] [HopfAlgebra R B] [Module.Finite R B] [Module.Free R B] [Coalgebra.IsCocomm R B]
+    (M : Type w) [AddCommGroup M] [Finite M]
+    (f f' : B →ₗc[R] AddMonoidAlgebra R M)
+    (h : (AddMonoidAlgebra.mapAlgHom M (Algebra.ofId R (ResidueField R))).toLinearMap ∘ₗ f.toLinearMap =
+      (AddMonoidAlgebra.mapAlgHom M (Algebra.ofId R (ResidueField R))).toLinearMap ∘ₗ f'.toLinearMap) :
+    f = f' := by p2m_exact_reverting @_root_.P2MW.S_CoalgHom_addMonoidAlgebra_eq_of_mapAlgHom_residueField_comp_eq.solution
+
+end

@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_GroupCohomology_TateCohomology
-import Theorems.Thm_groupCohomology_finite_groupCohomology_succ_of_moduleFinite_int
+import P2M.Sol.S_groupCohomology_finite_groupCohomology_succ_of_moduleFinite_int
 import Theorems.Thm_Rep_card_smul_eq_zero_of_tateCohomology
 import P2M.Util
 namespace P2MW.S_Rep_finite_tateCohomology_of_moduleFinite

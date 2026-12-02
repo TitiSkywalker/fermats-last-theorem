@@ -1,5 +1,5 @@
 import Definitions.Def_M4aLocalCFT_VocabDefs
-import Theorems.Thm_M4aLocalCFT_decompositionSubgroup_exists_integralNormalBasis
+import P2M.Sol.S_M4aLocalCFT_decompositionSubgroup_exists_integralNormalBasis
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import Mathlib.FieldTheory.Fixed
 import Mathlib.RingTheory.Ideal.Quotient.Index

@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_HopfAlgebra_ker_counit_eq_sq_of_pow_eq_one_of_isUnit
-import Theorems.Thm_HopfAlgebra_formallyUnramified_of_ker_counit_eq_sq
+import P2M.Sol.S_HopfAlgebra_ker_counit_eq_sq_of_pow_eq_one_of_isUnit
+import P2M.Sol.S_HopfAlgebra_formallyUnramified_of_ker_counit_eq_sq
 import P2M.Util
+
 namespace P2MW.S_HopfAlgebra_etale_of_pow_eq_one_of_isUnit_of_finite
 
 universe u v
@@ -18,3 +19,21 @@ theorem solution
   haveI := HopfAlgebra.formallyUnramified_of_ker_counit_eq_sq
     (HopfAlgebra.ker_counit_eq_sq_of_pow_eq_one_of_isUnit (R := R) (H := H) n hn hH)
   exact Algebra.Etale.of_formallyUnramified_of_flat
+
+end S_HopfAlgebra_etale_of_pow_eq_one_of_isUnit_of_finite
+end P2MW
+
+-- merged from Theorems/Thm_HopfAlgebra_etale_of_pow_eq_one_of_isUnit_of_finite.lean
+section
+set_option autoImplicit false
+
+universe u v
+
+theorem HopfAlgebra.etale_of_pow_eq_one_of_isUnit_of_finite
+    {R : Type u} [CommRing R] {H : Type v} [CommRing H] [HopfAlgebra R H]
+    [IsNoetherianRing R] [Module.Finite R H] [Module.Flat R H]
+    (n : ℕ) (hn : IsUnit (n : R))
+    (hH : ∀ (T : Type v) [CommRing T] [Algebra R T] (f : WithConv (H →ₐ[R] T)), f ^ n = 1) :
+    Algebra.Etale R H := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_etale_of_pow_eq_one_of_isUnit_of_finite.solution
+
+end

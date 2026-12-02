@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_of_algebraMap_mem_of_finite
+import P2M.Sol.S_ValuationSubring_isDiscreteValuationRing_of_algebraMap_mem_of_finite
 import P2M.Util
+
 namespace P2MW.S_ValuationSubring_isDiscreteValuationRing_inf_toSubring_of_ne_top
 
 set_option autoImplicit false
@@ -65,3 +66,20 @@ theorem solution
     have hinv : x⁻¹ ∈ O := (O.mem_or_inv_mem x).resolve_left hxO
     refine ⟨1, x⁻¹, (hmemR _).mpr ⟨one_mem O, one_mem K.toSubring⟩, (hmemR _).mpr ⟨hinv, ?_⟩, inv_ne_zero hx0, mul_inv_cancel₀ hx0⟩
     exact K.inv_mem hxK
+
+end S_ValuationSubring_isDiscreteValuationRing_inf_toSubring_of_ne_top
+end P2MW
+
+-- merged from Theorems/Thm_ValuationSubring_isDiscreteValuationRing_inf_toSubring_of_ne_top.lean
+section
+set_option autoImplicit false
+
+theorem ValuationSubring.isDiscreteValuationRing_inf_toSubring_of_ne_top
+    (O : ValuationSubring (AlgebraicClosure ℚ)) (hO : O ≠ ⊤)
+    (K : IntermediateField ℚ (AlgebraicClosure ℚ)) [FiniteDimensional ℚ ↥K] :
+    IsDiscreteValuationRing ↥(O.toSubring ⊓ K.toSubring) ∧
+      ∀ x : AlgebraicClosure ℚ, x ∈ K →
+        ∃ a b : AlgebraicClosure ℚ, a ∈ O.toSubring ⊓ K.toSubring ∧ b ∈ O.toSubring ⊓ K.toSubring ∧
+          b ≠ 0 ∧ x * b = a := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_isDiscreteValuationRing_inf_toSubring_of_ne_top.solution
+
+end

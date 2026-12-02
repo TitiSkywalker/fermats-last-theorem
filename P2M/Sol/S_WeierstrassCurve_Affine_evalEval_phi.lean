@@ -1,5 +1,7 @@
 import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
 import P2M.Util
+import Mathlib
+
 namespace P2MW.S_WeierstrassCurve_Affine_evalEval_phi
 
 open Polynomial
@@ -15,3 +17,12 @@ theorem PortCard.evalEval_φ {R : Type*} [CommRing R] (W : WeierstrassCurve R) {
 
 theorem solution {R : Type*} [CommRing R] (W : WeierstrassCurve R) {x y : R} (h : W.toAffine.Equation x y) (n : ℤ) : (W.φ n).evalEval x y = (W.Φ n).eval x :=
   PortCard.evalEval_φ W h n
+
+end S_WeierstrassCurve_Affine_evalEval_phi
+end P2MW
+
+-- merged from Theorems/Thm_WeierstrassCurve_Affine_evalEval_phi.lean
+section
+theorem WeierstrassCurve.Affine.evalEval_phi {R : Type*} [CommRing R] (W : WeierstrassCurve R) {x y : R} (h : W.toAffine.Equation x y) (n : ℤ) : (W.φ n).evalEval x y = (W.Φ n).eval x := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_Affine_evalEval_phi.solution
+
+end

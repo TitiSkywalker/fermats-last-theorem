@@ -1,5 +1,6 @@
 import Mathlib.NumberTheory.NumberField.InfiniteAdeleRing
 import P2M.Util
+
 namespace P2MW.S_NumberField_InfiniteAdeleRing_isHomeomorph_ringEquiv_mixedSpace
 
 set_option autoImplicit false
@@ -54,3 +55,18 @@ end P2mMixedHomeo
 theorem solution (K : Type) [Field K] :
     IsHomeomorph (InfiniteAdeleRing.ringEquiv_mixedSpace K) :=
   P2mMixedHomeo.main K
+
+end S_NumberField_InfiniteAdeleRing_isHomeomorph_ringEquiv_mixedSpace
+end P2MW
+
+-- merged from Theorems/Thm_NumberField_InfiniteAdeleRing_isHomeomorph_ringEquiv_mixedSpace.lean
+section
+set_option autoImplicit false
+
+open NumberField
+
+theorem NumberField.InfiniteAdeleRing.isHomeomorph_ringEquiv_mixedSpace
+    (K : Type) [Field K] :
+    IsHomeomorph (InfiniteAdeleRing.ringEquiv_mixedSpace K) := by p2m_exact_reverting @_root_.P2MW.S_NumberField_InfiniteAdeleRing_isHomeomorph_ringEquiv_mixedSpace.solution
+
+end

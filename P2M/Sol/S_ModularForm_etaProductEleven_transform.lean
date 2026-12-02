@@ -1,10 +1,11 @@
 import Mathlib
-import Theorems.Thm_ModularForm_etaProductEleven_smul_of_apply_one_zero_eq
-import Theorems.Thm_ModularForm_etaProductEleven_pow_twelve_smul
-import Theorems.Thm_ModularForm_etaProductEleven_add_one
+import P2M.Sol.S_ModularForm_etaProductEleven_smul_of_apply_one_zero_eq
+import P2M.Sol.S_ModularForm_etaProductEleven_pow_twelve_smul
+import P2M.Sol.S_ModularForm_etaProductEleven_add_one
 import Definitions.Def_ModularForm_HeckeOperator
 import Theorems.Thm_CuspForm_exists_degeneracy_Gamma0
 import P2M.Util
+
 namespace P2MW.S_ModularForm_etaProductEleven_transform
 
 set_option autoImplicit false
@@ -680,3 +681,20 @@ theorem solution {γ : Matrix.SpecialLinearGroup (Fin 2) ℤ}
       UpperHalfPlane.denom (γ : Matrix.GeneralLinearGroup (Fin 2) ℝ) (τ : ℂ) ^ (2 : ℤ) *
         (ModularForm.eta (τ : ℂ) ^ 2 * ModularForm.eta (11 * (τ : ℂ)) ^ 2) :=
   ModularCurve.etaProductEleven_transform hγ τ
+
+end
+end S_ModularForm_etaProductEleven_transform
+end P2MW
+
+-- merged from Theorems/Thm_ModularForm_etaProductEleven_transform.lean
+section
+attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
+
+theorem ModularForm.etaProductEleven_transform {γ : Matrix.SpecialLinearGroup (Fin 2) ℤ}
+    (hγ : γ ∈ CongruenceSubgroup.Gamma0 11) (τ : UpperHalfPlane) :
+    ModularForm.eta ((γ • τ : UpperHalfPlane) : ℂ) ^ 2 *
+        ModularForm.eta (11 * ((γ • τ : UpperHalfPlane) : ℂ)) ^ 2 =
+      UpperHalfPlane.denom (γ : Matrix.GeneralLinearGroup (Fin 2) ℝ) (τ : ℂ) ^ (2 : ℤ) *
+        (ModularForm.eta (τ : ℂ) ^ 2 * ModularForm.eta (11 * (τ : ℂ)) ^ 2) := by p2m_exact_reverting @_root_.P2MW.S_ModularForm_etaProductEleven_transform.solution
+
+end

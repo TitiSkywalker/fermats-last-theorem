@@ -4,6 +4,7 @@ import Definitions.Def_LocalLanglands_IntegralSubgroupCompact
 import Theorems.Thm_LocalGL2_iwasawa_decomposition
 import Theorems.Thm_LocalNewvector_indicator_borelCell_mem_of_integralBorelInvariant_of_rightTranslate_stable
 import P2M.Util
+
 namespace P2MW.S_LocalNewvector_mem_of_isLocallyConstant_of_borelInvariant_of_rightTranslate_stable
 
 set_option autoImplicit false
@@ -1113,3 +1114,25 @@ theorem solution (p : ℕ) [Fact p.Prime] (S : Submodule ℂ (GL (Fin 2) ℚ_[p]
     exact hind
   exact mem_of_E_mem p S hS (hcell (max L 2) (le_max_right _ _)) F hFB
     (fun m hm g => hLF m (FLT.SmoothVectors.gl2CongruenceSubgroup_antitone p (le_max_left _ _) hm) g)
+
+end S_LocalNewvector_mem_of_isLocallyConstant_of_borelInvariant_of_rightTranslate_stable
+end P2MW
+
+-- merged from Theorems/Thm_LocalNewvector_mem_of_isLocallyConstant_of_borelInvariant_of_rightTranslate_stable.lean
+section
+attribute [-instance] FLT.SpectralSide.instCompactSpaceMatrix
+attribute [-simp] LocalNewvector.unitValuation_apply LocalNewvector.valChar_apply LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv
+
+set_option autoImplicit false
+
+theorem LocalNewvector.mem_of_isLocallyConstant_of_borelInvariant_of_rightTranslate_stable
+    (p : ℕ) [Fact p.Prime] (S : Submodule ℂ (GL (Fin 2) ℚ_[p] → ℂ))
+    (hS : ∀ (h : GL (Fin 2) ℚ_[p]), ∀ F ∈ S, (fun g => F (g * h)) ∈ S)
+    (F₀ : GL (Fin 2) ℚ_[p] → ℂ) (hF₀S : F₀ ∈ S) (hF₀lc : IsLocallyConstant F₀)
+    (hF₀B : ∀ b g : GL (Fin 2) ℚ_[p], (b : Matrix (Fin 2) (Fin 2) ℚ_[p]) 1 0 = 0 → F₀ (b * g) = F₀ g)
+    (hF₀nc : ∃ g : GL (Fin 2) ℚ_[p], F₀ g ≠ F₀ 1)
+    (F : GL (Fin 2) ℚ_[p] → ℂ) (hFlc : IsLocallyConstant F)
+    (hFB : ∀ b g : GL (Fin 2) ℚ_[p], (b : Matrix (Fin 2) (Fin 2) ℚ_[p]) 1 0 = 0 → F (b * g) = F g) :
+    F ∈ S := by p2m_exact_reverting @_root_.P2MW.S_LocalNewvector_mem_of_isLocallyConstant_of_borelInvariant_of_rightTranslate_stable.solution
+
+end

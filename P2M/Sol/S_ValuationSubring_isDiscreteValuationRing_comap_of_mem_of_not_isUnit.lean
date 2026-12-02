@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_ValuationSubring_isDiscreteValuationRing_comap_of_mem_of_not_isUnit
 
 set_option autoImplicit false
@@ -149,3 +150,17 @@ theorem solution
     (fun h => ht0 (congrArg Subtype.val h)) (fun hu => ht' ?_)
   have hφt : φ ⟨t, htmem⟩ = ⟨ι t, ht⟩ := Subtype.ext (hφ _)
   exact hφt ▸ hu.map φ
+
+end S_ValuationSubring_isDiscreteValuationRing_comap_of_mem_of_not_isUnit
+end P2MW
+
+-- merged from Theorems/Thm_ValuationSubring_isDiscreteValuationRing_comap_of_mem_of_not_isUnit.lean
+section
+set_option autoImplicit false
+
+theorem ValuationSubring.isDiscreteValuationRing_comap_of_mem_of_not_isUnit
+    (K F : Type) [Field K] [Field F] (W : ValuationSubring K) [IsDiscreteValuationRing ↥W]
+    (ι : F →+* K) (t : F) (ht : ι t ∈ W) (ht' : ¬ IsUnit (⟨ι t, ht⟩ : ↥W)) (ht0 : t ≠ 0) :
+    IsDiscreteValuationRing ↥(W.comap ι) := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_isDiscreteValuationRing_comap_of_mem_of_not_isUnit.solution
+
+end

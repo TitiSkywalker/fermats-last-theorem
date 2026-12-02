@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_groupCohomology_subsingleton_H1_trivial_int
 
 set_option autoImplicit false
@@ -22,3 +23,19 @@ theorem solution
       · exact h2
     rw [h f₁, h f₂]
   exact (H1IsoOfIsTrivial (Rep.trivial ℤ G ℤ)).toLinearEquiv.toEquiv.subsingleton
+
+end S_groupCohomology_subsingleton_H1_trivial_int
+end P2MW
+
+-- merged from Theorems/Thm_groupCohomology_subsingleton_H1_trivial_int.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory groupCohomology
+theorem groupCohomology.subsingleton_H1_trivial_int
+    {G : Type} [Group G] [Finite G] :
+    Subsingleton (H1 (Rep.trivial ℤ G ℤ)) := by p2m_exact_reverting @_root_.P2MW.S_groupCohomology_subsingleton_H1_trivial_int.solution
+
+end

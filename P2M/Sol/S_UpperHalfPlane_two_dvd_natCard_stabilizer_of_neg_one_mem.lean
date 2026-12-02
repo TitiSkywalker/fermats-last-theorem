@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_UpperHalfPlane_finite_stabilizer_and_isCyclic_of_det_eq_one
+import P2M.Sol.S_UpperHalfPlane_finite_stabilizer_and_isCyclic_of_det_eq_one
 import P2M.Util
+
 namespace P2MW.S_UpperHalfPlane_two_dvd_natCard_stabilizer_of_neg_one_mem
 
 set_option autoImplicit false
@@ -35,3 +36,22 @@ theorem solution (Γ : Subgroup (GL (Fin 2) ℝ))
   have horder : orderOf m = 2 := orderOf_eq_prime hm2 hm1
   have h := orderOf_dvd_natCard m
   rwa [horder] at h
+
+end S_UpperHalfPlane_two_dvd_natCard_stabilizer_of_neg_one_mem
+end P2MW
+
+-- merged from Theorems/Thm_UpperHalfPlane_two_dvd_natCard_stabilizer_of_neg_one_mem.lean
+section
+set_option autoImplicit false
+
+open Filter UpperHalfPlane
+open scoped MatrixGroups Topology
+
+theorem UpperHalfPlane.two_dvd_natCard_stabilizer_of_neg_one_mem
+    (Γ : Subgroup (GL (Fin 2) ℝ))
+    (hdet : ∀ γ ∈ Γ, Matrix.GeneralLinearGroup.det γ = 1)
+    (hneg : -1 ∈ Γ)
+    [hdisc : DiscreteTopology ↥Γ] (τ : ℍ) :
+    2 ∣ Nat.card ↥(MulAction.stabilizer ↥Γ τ) := by p2m_exact_reverting @_root_.P2MW.S_UpperHalfPlane_two_dvd_natCard_stabilizer_of_neg_one_mem.solution
+
+end

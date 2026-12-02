@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Module_Invertible_of_projective_of_forall_finrank_eq_one
 
 set_option autoImplicit false
@@ -126,3 +127,18 @@ theorem solution
     (h : ∀ (K : Type u) [Field K] [Algebra A K], Module.finrank K (TensorProduct A K P) = 1) :
     Module.Invertible A P :=
   ⟨Module.Invertible.RankOneAux.injective_contractLeft h, Module.Invertible.RankOneAux.surjective_contractLeft h⟩
+
+end S_Module_Invertible_of_projective_of_forall_finrank_eq_one
+end P2MW
+
+-- merged from Theorems/Thm_Module_Invertible_of_projective_of_forall_finrank_eq_one.lean
+section
+universe u v
+
+theorem Module.Invertible.of_projective_of_forall_finrank_eq_one
+    {A : Type u} [CommRing A] (P : Type v) [AddCommGroup P] [Module A P]
+    [Module.Finite A P] [Module.Projective A P]
+    (h : ∀ (K : Type u) [Field K] [Algebra A K], Module.finrank K (TensorProduct A K P) = 1) :
+    Module.Invertible A P := by p2m_exact_reverting @_root_.P2MW.S_Module_Invertible_of_projective_of_forall_finrank_eq_one.solution
+
+end

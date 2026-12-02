@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_CuspForm_levelTwo_weight_four_eq_zero
 
 set_option autoImplicit false
@@ -253,3 +254,15 @@ p2m_reactivate "P2MW.S_CuspForm_levelTwo_weight_four_eq_zero.CuspForm P2MW.S_Cus
 
 theorem solution (f : CuspForm (CongruenceSubgroup.Gamma0 2) 4) : f = 0 :=
   CuspForm.LevelTwoWeightFour.main f
+
+end S_CuspForm_levelTwo_weight_four_eq_zero
+end P2MW
+
+-- merged from Theorems/Thm_CuspForm_levelTwo_weight_four_eq_zero.lean
+section
+set_option autoImplicit false
+
+theorem CuspForm.levelTwo_weight_four_eq_zero
+    (f : CuspForm (CongruenceSubgroup.Gamma0 2) 4) : f = 0 := by p2m_exact_reverting @_root_.P2MW.S_CuspForm_levelTwo_weight_four_eq_zero.solution
+
+end

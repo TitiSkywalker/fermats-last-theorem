@@ -1,10 +1,11 @@
 import Mathlib
-import Theorems.Thm_Module_Grassmannian_exists_chart_equiv_algHom_symmetricAlgebra_quotient
-import Theorems.Thm_Module_Grassmannian_existsUnique_forall_map_toAlgHom_eq_of_isLocalization_away
-import Theorems.Thm_Module_Grassmannian_exists_isOpen_forall_bijective_map_iff_range_comap_subset
-import Theorems.Thm_Module_Grassmannian_exists_injective_and_bijective_of_span_eq_top
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_represents_of_zariskiSheaf_of_openAffineCover
+import P2M.Sol.S_Module_Grassmannian_exists_chart_equiv_algHom_symmetricAlgebra_quotient
+import P2M.Sol.S_Module_Grassmannian_existsUnique_forall_map_toAlgHom_eq_of_isLocalization_away
+import P2M.Sol.S_Module_Grassmannian_exists_isOpen_forall_bijective_map_iff_range_comap_subset
+import P2M.Sol.S_Module_Grassmannian_exists_injective_and_bijective_of_span_eq_top
+import P2M.Sol.S_AlgebraicGeometry_Scheme_exists_represents_of_zariskiSheaf_of_openAffineCover
 import P2M.Util
+
 namespace P2MW.S_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover
 attribute [-simp] CategoryTheory.Functor.OverTotal.ofFibre_fst CategoryTheory.Functor.overTotal_map_fst
 
@@ -116,3 +117,33 @@ theorem solution
       rw [hjchart x A ⟨N, hN⟩]
       rintro _ ⟨y, rfl⟩
       exact ⟨(Spec.map (CommRingCat.ofHom (chart x A ⟨N, hN⟩).toRingHom)) y, rfl⟩
+
+end S_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover
+end P2MW
+
+-- merged from Theorems/Thm_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover.lean
+section
+attribute [-simp] CategoryTheory.Functor.OverTotal.ofFibre_fst CategoryTheory.Functor.overTotal_map_fst
+
+set_option autoImplicit false
+
+open scoped TensorProduct
+open CategoryTheory AlgebraicGeometry
+
+theorem Module.Grassmannian.exists_scheme_represents_and_isAffineOpen_chart_cover
+    (R : Type) [CommRing R] (M : Type) [AddCommGroup M] [Module R M] (k : ℕ) :
+    ∃ (Gr : Scheme.{0}) (p : Gr ⟶ Spec (CommRingCat.of R))
+      (pt : ∀ (A : Type) [CommRing A] [Algebra R A],
+        Module.Grassmannian A (A ⊗[R] M) k ≃
+          {g : Spec (CommRingCat.of A) ⟶ Gr // g ≫ p = Spec.map (CommRingCat.ofHom (algebraMap R A))})
+      (V : (Fin k → M) → Gr.Opens),
+      (∀ (A B : Type) [CommRing A] [CommRing B] [Algebra R A] [Algebra R B] (φ : A →ₐ[R] B)
+          (N : Module.Grassmannian A (A ⊗[R] M) k),
+        (pt B (Module.Grassmannian.map φ N)).1 = Spec.map (CommRingCat.ofHom φ.toRingHom) ≫ (pt A N).1) ∧
+      (⨆ x, V x = ⊤) ∧ (∀ x, IsAffineOpen (V x)) ∧
+      (∀ (x : Fin k → M) (A : Type) [CommRing A] [Algebra R A] (N : Module.Grassmannian A (A ⊗[R] M) k),
+          Set.range (pt A N).1.base ⊆ (V x : Set Gr) ↔
+            Function.Bijective fun v : Fin k → A =>
+              ∑ i, v i • N.toSubmodule.mkQ ((1 : A) ⊗ₜ[R] x i)) := by p2m_exact_reverting @_root_.P2MW.S_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover.solution
+
+end

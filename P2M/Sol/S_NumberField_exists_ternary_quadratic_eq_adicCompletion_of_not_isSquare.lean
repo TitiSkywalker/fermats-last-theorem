@@ -4,9 +4,10 @@ import Definitions.Def_M4aLocalCFT_VocabDefs
 import Definitions.Def_DedekindDomain_AdicValuation_InlineSpecific
 import Definitions.Def_NumberField_Completion_Finite
 import Theorems.Thm_M4aLocalCFT_fieldUnitsDecomp_card_tateH0_eq_card
-import Theorems.Thm_integralClosure_exists_valuationSubring_toSubring_eq_decompositionSubgroup_eq_top
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_isAdicComplete_adicCompletionIntegers
+import P2M.Sol.S_integralClosure_exists_valuationSubring_toSubring_eq_decompositionSubgroup_eq_top
+import P2M.Sol.S_IsDedekindDomain_HeightOneSpectrum_isAdicComplete_adicCompletionIntegers
 import P2M.Util
+
 namespace P2MW.S_NumberField_exists_ternary_quadratic_eq_adicCompletion_of_not_isSquare
 
 set_option autoImplicit false
@@ -686,3 +687,20 @@ theorem solution
   exact QuadraticNormSet.exists_ternary_eq_of_normIndexTwo two_ne_zero
     (QuadraticNormSet.normIndexTwo_adicCompletion K v) hD hlam hr
 
+end S_NumberField_exists_ternary_quadratic_eq_adicCompletion_of_not_isSquare
+end P2MW
+
+-- merged from Theorems/Thm_NumberField_exists_ternary_quadratic_eq_adicCompletion_of_not_isSquare.lean
+section
+attribute [-instance] IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
+
+set_option autoImplicit false
+
+open NumberField IsDedekindDomain
+
+theorem NumberField.exists_ternary_quadratic_eq_adicCompletion_of_not_isSquare
+    (K : Type) [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K))
+    (D lam r : v.adicCompletion K) (hD : D ≠ 0) (hlam : lam ≠ 0) (hr : ¬ IsSquare r) :
+    ∃ s t₁ t₂ : v.adicCompletion K, D * s ^ 2 + lam * (t₁ ^ 2 - D * t₂ ^ 2) = r := by p2m_exact_reverting @_root_.P2MW.S_NumberField_exists_ternary_quadratic_eq_adicCompletion_of_not_isSquare.solution
+
+end

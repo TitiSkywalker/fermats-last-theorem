@@ -1,5 +1,6 @@
 import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 import P2M.Util
+
 namespace P2MW.S_ArithmeticFunction_sum_moebius_filter_dvd
 
 open scoped ArithmeticFunction.Moebius ArithmeticFunction.zeta
@@ -34,3 +35,15 @@ theorem solution {n m : ℕ} (hn : n ≠ 0) (hm : m ∣ n) :
   constructor
   · intro h; have := Nat.eq_mul_of_div_eq_right hm h; omega
   · rintro rfl; exact Nat.div_self (Nat.pos_of_ne_zero hn)
+
+end S_ArithmeticFunction_sum_moebius_filter_dvd
+end P2MW
+
+-- merged from Theorems/Thm_ArithmeticFunction_sum_moebius_filter_dvd.lean
+section
+open scoped ArithmeticFunction.Moebius
+theorem ArithmeticFunction.sum_moebius_filter_dvd {n m : ℕ} (hn : n ≠ 0) (hm : m ∣ n) :
+    ∑ f ∈ n.divisors, ArithmeticFunction.moebius (n / f) * (if m ∣ f then 1 else 0)
+      = if m = n then 1 else 0 := by p2m_exact_reverting @_root_.P2MW.S_ArithmeticFunction_sum_moebius_filter_dvd.solution
+
+end

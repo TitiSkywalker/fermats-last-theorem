@@ -3,6 +3,7 @@ import Mathlib.RingTheory.PowerSeries.PiTopology
 import Mathlib.Analysis.Complex.TaylorSeries
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import P2M.Util
+
 namespace P2MW.S_ModularCurve_qExpansion_discriminant_eq_X_mul_tprod
 
 set_option autoImplicit false
@@ -196,4 +197,14 @@ theorem solution : UpperHalfPlane.qExpansion 1 ModularForm.discriminant = PowerS
   rw [CuspForm.coe_discriminant] at h
   rw [← h]
   rfl
+end
+
+end S_ModularCurve_qExpansion_discriminant_eq_X_mul_tprod
+end P2MW
+
+-- merged from Theorems/Thm_ModularCurve_qExpansion_discriminant_eq_X_mul_tprod.lean
+section
+open scoped PowerSeries.WithPiTopology
+theorem ModularCurve.qExpansion_discriminant_eq_X_mul_tprod : UpperHalfPlane.qExpansion 1 ModularForm.discriminant = PowerSeries.X * ∏' n : ℕ, ((1 : PowerSeries ℂ) - PowerSeries.X ^ (n + 1)) ^ 24 := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_qExpansion_discriminant_eq_X_mul_tprod.solution
+
 end

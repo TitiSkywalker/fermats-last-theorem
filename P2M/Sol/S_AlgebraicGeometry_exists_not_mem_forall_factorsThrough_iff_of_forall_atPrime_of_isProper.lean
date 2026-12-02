@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_Ideal_exists_not_mem_forall_map_eq_map_of_isLocalization_of_map_eq_map_of_fg
-import Theorems.Thm_AlgebraicGeometry_IsClosedImmersion_map_ideal_ker_eq_of_forall_factorsThrough_iff_atPrime
+import P2M.Sol.S_Ideal_exists_not_mem_forall_map_eq_map_of_isLocalization_of_map_eq_map_of_fg
+import P2M.Sol.S_AlgebraicGeometry_IsClosedImmersion_map_ideal_ker_eq_of_forall_factorsThrough_iff_atPrime
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_exists_not_mem_forall_factorsThrough_iff_of_forall_atPrime_of_isProper
 
 set_option autoImplicit false
@@ -144,3 +145,27 @@ theorem solution
   let ψ' : Spec (CommRingCat.of R) ⟶ U := IsOpenImmersion.lift U.ι ψ hrange
   have hψ' : ψ' ≫ U.ι = ψ := IsOpenImmersion.lift_fac _ _ _
   rw [← hψ', factorsThrough_iff ι₁ U ψ', factorsThrough_iff ι₂ U ψ', heqU]
+
+end S_AlgebraicGeometry_exists_not_mem_forall_factorsThrough_iff_of_forall_atPrime_of_isProper
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_exists_not_mem_forall_factorsThrough_iff_of_forall_atPrime_of_isProper.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.exists_not_mem_forall_factorsThrough_iff_of_forall_atPrime_of_isProper
+    {S : Type} [CommRing S] [IsNoetherianRing S] {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.of S)) [IsProper f]
+    {Z₁ Z₂ : Scheme.{0}} (ι₁ : Z₁ ⟶ A) (ι₂ : Z₂ ⟶ A) [IsClosedImmersion ι₁] [IsClosedImmersion ι₂]
+    (𝔭 : PrimeSpectrum S)
+    (h : ∀ (R : Type) [CommRing R] (ψ : Spec (CommRingCat.of R) ⟶ A),
+      (∃ t : Spec (CommRingCat.of R) ⟶ Spec (CommRingCat.of (Localization.AtPrime 𝔭.asIdeal)),
+          t ≫ Spec.map (CommRingCat.ofHom (algebraMap S (Localization.AtPrime 𝔭.asIdeal))) = ψ ≫ f) →
+      ((∃ ψ₁ : Spec (CommRingCat.of R) ⟶ Z₁, ψ₁ ≫ ι₁ = ψ) ↔ (∃ ψ₂ : Spec (CommRingCat.of R) ⟶ Z₂, ψ₂ ≫ ι₂ = ψ))) :
+    ∃ g : S, g ∉ 𝔭.asIdeal ∧ ∀ (R : Type) [CommRing R] (ψ : Spec (CommRingCat.of R) ⟶ A),
+      (∃ t : Spec (CommRingCat.of R) ⟶ Spec (CommRingCat.of (Localization.Away g)),
+          t ≫ Spec.map (CommRingCat.ofHom (algebraMap S (Localization.Away g))) = ψ ≫ f) →
+      ((∃ ψ₁ : Spec (CommRingCat.of R) ⟶ Z₁, ψ₁ ≫ ι₁ = ψ) ↔ (∃ ψ₂ : Spec (CommRingCat.of R) ⟶ Z₂, ψ₂ ≫ ι₂ = ψ)) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_exists_not_mem_forall_factorsThrough_iff_of_forall_atPrime_of_isProper.solution
+
+end

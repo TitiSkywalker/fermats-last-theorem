@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_MeasureTheory_norm_le_two_pow_mul_of_forall_norm_integral_cexp_mul_le_prod
 
 set_option autoImplicit false
@@ -133,3 +134,21 @@ theorem solution
     _ = C * ∫ y : Fin r → ℝ, ∏ k, (1 + |y k|)⁻¹ ^ 2 := by
         rw [integral_const_mul, ← SUPFT9.integral_comp_ofLp_real]
     _ = 2 ^ r * C := by rw [SUPFT9.integral_P, mul_comm]
+
+end S_MeasureTheory_norm_le_two_pow_mul_of_forall_norm_integral_cexp_mul_le_prod
+end P2MW
+
+-- merged from Theorems/Thm_MeasureTheory_norm_le_two_pow_mul_of_forall_norm_integral_cexp_mul_le_prod.lean
+section
+set_option autoImplicit false
+
+open MeasureTheory
+
+theorem MeasureTheory.norm_le_two_pow_mul_of_forall_norm_integral_cexp_mul_le_prod
+    {r : ℕ} (f : (Fin r → ℝ) → ℂ) (hf : Continuous f) (hfi : Integrable f) (C : ℝ)
+    (hC : ∀ ξ : Fin r → ℝ,
+      ‖∫ x : Fin r → ℝ, Complex.exp (-(2 * Real.pi * Complex.I * ((∑ k, ξ k * x k : ℝ) : ℂ))) * f x‖ ≤ C * ∏ k, (1 + |ξ k|)⁻¹ ^ 2)
+    (x : Fin r → ℝ) :
+    ‖f x‖ ≤ 2 ^ r * C := by p2m_exact_reverting @_root_.P2MW.S_MeasureTheory_norm_le_two_pow_mul_of_forall_norm_integral_cexp_mul_le_prod.solution
+
+end

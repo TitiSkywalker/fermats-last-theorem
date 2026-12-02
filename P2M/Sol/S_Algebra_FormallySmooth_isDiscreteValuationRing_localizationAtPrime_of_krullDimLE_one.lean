@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_Algebra_IsStandardSmoothOfRelativeDimension_isDiscreteValuationRing_localization_atPrime
+import P2M.Sol.S_Algebra_IsStandardSmoothOfRelativeDimension_isDiscreteValuationRing_localization_atPrime
 import P2M.Util
+
 namespace P2MW.S_Algebra_FormallySmooth_isDiscreteValuationRing_localizationAtPrime_of_krullDimLE_one
 
 set_option autoImplicit false
@@ -300,3 +301,21 @@ theorem solution
   let e : Localization.AtPrime 𝔫 ≃ₐ[R] Localization.AtPrime 𝔫' :=
     IsLocalization.algEquiv 𝔫.primeCompl (Localization.AtPrime 𝔫) (Localization.AtPrime 𝔫')
   exact ⟨inferInstance, IsDiscreteValuationRing.RingEquivClass.isDiscreteValuationRing e.symm⟩
+
+end S_Algebra_FormallySmooth_isDiscreteValuationRing_localizationAtPrime_of_krullDimLE_one
+end P2MW
+
+-- merged from Theorems/Thm_Algebra_FormallySmooth_isDiscreteValuationRing_localizationAtPrime_of_krullDimLE_one.lean
+section
+set_option autoImplicit false
+
+open IsLocalRing
+
+theorem Algebra.FormallySmooth.isDiscreteValuationRing_localizationAtPrime_of_krullDimLE_one
+    {k : Type} [Field k] {R : Type} [CommRing R] [IsDomain R] [Algebra k R]
+    [Algebra.FormallySmooth k R] [Algebra.FinitePresentation k R] (hdim : Ring.KrullDimLE 1 R)
+    (𝔫 : Ideal R) [𝔫.IsMaximal] (hne : 𝔫 ≠ ⊥)
+    (hrat : Function.Surjective ((Ideal.Quotient.mk 𝔫).comp (algebraMap k R))) :
+    ∃ _ : IsDomain (Localization.AtPrime 𝔫), IsDiscreteValuationRing (Localization.AtPrime 𝔫) := by p2m_exact_reverting @_root_.P2MW.S_Algebra_FormallySmooth_isDiscreteValuationRing_localizationAtPrime_of_krullDimLE_one.solution
+
+end

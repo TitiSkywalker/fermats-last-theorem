@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicCurve_FunctionField_exists_ratFuncAlgHom_apply_X_eq
 
 open Polynomial
@@ -23,3 +24,12 @@ theorem solution {K F : Type*} [Field K] [IsAlgClosed K] [Field F] [Algebra K F]
       ((map_ne_zero_iff _ hinj).mpr (nonZeroDivisors.ne_zero hp))
   · rw [RatFunc.liftAlgHom_apply]
     simp
+
+end S_AlgebraicCurve_FunctionField_exists_ratFuncAlgHom_apply_X_eq
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicCurve_FunctionField_exists_ratFuncAlgHom_apply_X_eq.lean
+section
+theorem AlgebraicCurve.FunctionField.exists_ratFuncAlgHom_apply_X_eq {K F : Type*} [Field K] [IsAlgClosed K] [Field F] [Algebra K F] {g : F} (hg : g ∉ Set.range (algebraMap K F)) : ∃ φ : RatFunc K →ₐ[K] F, φ RatFunc.X = g := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicCurve_FunctionField_exists_ratFuncAlgHom_apply_X_eq.solution
+
+end

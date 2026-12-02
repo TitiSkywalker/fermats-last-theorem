@@ -6,7 +6,7 @@ import Theorems.Thm_CohCarrier_iotaDeg_comp
 import Theorems.Thm_CohCarrier_iDeg_comp
 import Theorems.Thm_CohCarrier_jDeg_comp_iDegP_self
 import Theorems.Thm_CohCarrier_index_GammaHUpper_of_prime
-import Theorems.Thm_CohCarrier_transfer_transitive
+import P2M.Sol.S_CohCarrier_transfer_transitive
 import Theorems.Thm_CohCarrier_heckeSym_top_of_coprime
 import Theorems.Thm_CohCarrier_jDeg_iDeg_cross_eq_index_smul_heckeTlower_of_coprime
 import P2M.Util

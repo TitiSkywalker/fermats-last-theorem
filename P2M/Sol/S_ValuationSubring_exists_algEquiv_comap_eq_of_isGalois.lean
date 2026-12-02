@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_ValuationSubring_exists_algEquiv_comap_eq_of_isGalois
 
 set_option autoImplicit false
@@ -225,3 +226,21 @@ theorem solution
     show (g⁻¹ : K ≃ₐ[E] K) (c : K) ∈ B.nonunits ↔ (((g⁻¹ • c) : ↥(integralClosure ↥V K)) : K) ∈ B.nonunits
     rw [hsmul]
   rw [hB'v, hDw, hwv']
+
+end S_ValuationSubring_exists_algEquiv_comap_eq_of_isGalois
+end P2MW
+
+-- merged from Theorems/Thm_ValuationSubring_exists_algEquiv_comap_eq_of_isGalois.lean
+section
+set_option autoImplicit false
+
+open IsLocalRing
+
+theorem ValuationSubring.exists_algEquiv_comap_eq_of_isGalois
+    {E K : Type*} [Field E] [Field K] [Algebra E K] [FiniteDimensional E K] [IsGalois E K]
+    (V : ValuationSubring E) [IsDiscreteValuationRing ↥V]
+    (B B' : ValuationSubring K)
+    (hB : ∀ x : E, algebraMap E K x ∈ B ↔ x ∈ V) (hB' : ∀ x : E, algebraMap E K x ∈ B' ↔ x ∈ V) :
+    ∃ σ : K ≃ₐ[E] K, B' = B.comap σ.toAlgHom.toRingHom := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_exists_algEquiv_comap_eq_of_isGalois.solution
+
+end

@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_TopologicalSpace_NoetherianSpace_isClopen_of_stableUnderSpecialization_of_stableUnderGeneralization
 
 set_option autoImplicit false
@@ -42,3 +43,18 @@ theorem solution
     by
       have := T1TopoLC.isClosed_of_stable (s := sᶜ) h₂.compl h₁.compl
       rwa [isClosed_compl_iff] at this⟩
+
+end S_TopologicalSpace_NoetherianSpace_isClopen_of_stableUnderSpecialization_of_stableUnderGeneralization
+end P2MW
+
+-- merged from Theorems/Thm_TopologicalSpace_NoetherianSpace_isClopen_of_stableUnderSpecialization_of_stableUnderGeneralization.lean
+section
+set_option autoImplicit false
+
+universe u
+
+theorem TopologicalSpace.NoetherianSpace.isClopen_of_stableUnderSpecialization_of_stableUnderGeneralization
+    {X : Type u} [TopologicalSpace X] [TopologicalSpace.NoetherianSpace X] [QuasiSober X] {s : Set X}
+    (h₁ : StableUnderSpecialization s) (h₂ : StableUnderGeneralization s) : IsClopen s := by p2m_exact_reverting @_root_.P2MW.S_TopologicalSpace_NoetherianSpace_isClopen_of_stableUnderSpecialization_of_stableUnderGeneralization.solution
+
+end

@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_groupCohomology_H2res_comp_H2inf_eq_zero
-import Theorems.Thm_groupCohomology_exists_H2inf_eq_of_H2res_eq_zero
+import P2M.Sol.S_groupCohomology_H2res_comp_H2inf_eq_zero
+import P2M.Sol.S_groupCohomology_exists_H2inf_eq_of_H2res_eq_zero
 import P2M.Util
+
 namespace P2MW.S_groupCohomology_finite_H2_and_natCard_H2_le
 
 set_option autoImplicit false
@@ -41,3 +42,23 @@ theorem solution
   rw [hN, ← hexact]
   exact Nat.mul_le_mul (Nat.card_le_card_of_surjective _ inf.surjective_rangeRestrict)
     (Nat.card_le_card_of_injective _ (LinearMap.range res).injective_subtype)
+
+end S_groupCohomology_finite_H2_and_natCard_H2_le
+end P2MW
+
+-- merged from Theorems/Thm_groupCohomology_finite_H2_and_natCard_H2_le.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory groupCohomology Rep
+theorem groupCohomology.finite_H2_and_natCard_H2_le
+    {k G : Type u} [CommRing k] [Group G]
+    (A : Rep k G) (S : Subgroup G) [S.Normal]
+    [Subsingleton (H1 (Rep.res S.subtype A))]
+    [Finite (H2 (A.quotientToInvariants S))] [Finite (H2 (Rep.res S.subtype A))] :
+    Finite (H2 A) ∧
+      Nat.card (H2 A) ≤ Nat.card (H2 (A.quotientToInvariants S)) * Nat.card (H2 (Rep.res S.subtype A)) := by p2m_exact_reverting @_root_.P2MW.S_groupCohomology_finite_H2_and_natCard_H2_le.solution
+
+end

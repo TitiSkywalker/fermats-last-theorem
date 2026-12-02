@@ -1,6 +1,7 @@
 import Mathlib.RingTheory.MvPowerSeries.Inverse
 import Mathlib.RingTheory.AdicCompletion.Noetherian
 import P2M.Util
+
 namespace P2MW.S_IsAdicComplete_map_of_surjective
 
 set_option autoImplicit false
@@ -79,3 +80,13 @@ theorem solution {R : Type u} {S : Type v} [CommRing R] [CommRing S]
     [IsNoetherianRing R] (I : Ideal R) [IsAdicComplete I R]
     (f : R →+* S) (hf : Function.Surjective f) : IsAdicComplete (I.map f) S :=
   M4cP4PS.isAdicComplete_map_of_surjective I f hf
+
+end S_IsAdicComplete_map_of_surjective
+end P2MW
+
+-- merged from Theorems/Thm_IsAdicComplete_map_of_surjective.lean
+section
+universe u v w
+theorem IsAdicComplete.map_of_surjective {R : Type u} {S : Type v} [CommRing R] [CommRing S] [IsNoetherianRing R] (I : Ideal R) [IsAdicComplete I R] (f : R →+* S) (hf : Function.Surjective f) : IsAdicComplete (I.map f) S := by p2m_exact_reverting @_root_.P2MW.S_IsAdicComplete_map_of_surjective.solution
+
+end

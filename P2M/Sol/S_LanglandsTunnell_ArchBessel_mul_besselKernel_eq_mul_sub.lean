@@ -1,6 +1,6 @@
 import Mathlib.Analysis.MellinTransform
 import Definitions.Def_LanglandsTunnell_ArchBessel
-import Theorems.Thm_LanglandsTunnell_ArchBessel_integrableOn_exp_neg_mul_add_inv_mul_cpow
+import P2M.Sol.S_LanglandsTunnell_ArchBessel_integrableOn_exp_neg_mul_add_inv_mul_cpow
 import P2M.Util
 namespace P2MW.S_LanglandsTunnell_ArchBessel_mul_besselKernel_eq_mul_sub
 

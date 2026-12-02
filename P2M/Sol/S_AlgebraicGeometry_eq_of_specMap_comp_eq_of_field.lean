@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_eq_of_specMap_comp_eq_of_field
 
 set_option autoImplicit false
@@ -32,3 +33,20 @@ theorem solution
   haveI : Mono (CommRingCat.ofHom i) := ConcreteCategory.mono_of_injective _ i.injective
   rw [← cancel_mono (CommRingCat.ofHom i)]
   simpa using hφ
+
+end S_AlgebraicGeometry_eq_of_specMap_comp_eq_of_field
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_eq_of_specMap_comp_eq_of_field.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.eq_of_specMap_comp_eq_of_field
+    {X : Scheme.{0}} {κ κ' : Type} [Field κ] [Field κ'] (i : κ →+* κ')
+    (P Q : Spec (CommRingCat.of κ) ⟶ X)
+    (h : Spec.map (CommRingCat.ofHom i) ≫ P = Spec.map (CommRingCat.ofHom i) ≫ Q) :
+    P = Q := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_eq_of_specMap_comp_eq_of_field.solution
+
+end

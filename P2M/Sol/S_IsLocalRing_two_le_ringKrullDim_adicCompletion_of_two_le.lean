@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_IsLocalRing_faithfullyFlat_adicCompletion_maximalIdeal
+import P2M.Sol.S_IsLocalRing_faithfullyFlat_adicCompletion_maximalIdeal
 import P2M.Util
+
 namespace P2MW.S_IsLocalRing_two_le_ringKrullDim_adicCompletion_of_two_le
 set_option autoImplicit false
 
@@ -19,3 +20,16 @@ theorem solution
   obtain ⟨L, hL, -, -⟩ := Ideal.exists_ltSeries_of_hasGoingDown l Q.asIdeal
   have := Order.le_krullDim_iff.mpr ⟨L, hL.trans hl⟩
   exact this
+
+end S_IsLocalRing_two_le_ringKrullDim_adicCompletion_of_two_le
+end P2MW
+
+-- merged from Theorems/Thm_IsLocalRing_two_le_ringKrullDim_adicCompletion_of_two_le.lean
+section
+set_option autoImplicit false
+
+theorem IsLocalRing.two_le_ringKrullDim_adicCompletion_of_two_le
+    (R : Type*) [CommRing R] [IsNoetherianRing R] [IsLocalRing R] (h : 2 ≤ ringKrullDim R) :
+    2 ≤ ringKrullDim (AdicCompletion (IsLocalRing.maximalIdeal R) R) := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_two_le_ringKrullDim_adicCompletion_of_two_le.solution
+
+end

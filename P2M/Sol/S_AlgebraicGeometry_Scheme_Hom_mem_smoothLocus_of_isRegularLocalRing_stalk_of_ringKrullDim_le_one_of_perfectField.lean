@@ -1,7 +1,8 @@
 import Mathlib
 import Theorems.Thm_Algebra_FormallySmooth_of_maximalIdeal_eq_span_of_perfectField
-import Theorems.Thm_IsRegularLocalRing_isDomain
+import P2M.Sol.S_IsRegularLocalRing_isDomain
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Scheme_Hom_mem_smoothLocus_of_isRegularLocalRing_stalk_of_ringKrullDim_le_one_of_perfectField
 
 set_option autoImplicit false
@@ -58,3 +59,23 @@ theorem solution
         rw [← hspan]; simp
       omega
     exact Algebra.FormallySmooth.of_maximalIdeal_eq_span_of_perfectField _ _ u hu0 hspan.symm
+
+end S_AlgebraicGeometry_Scheme_Hom_mem_smoothLocus_of_isRegularLocalRing_stalk_of_ringKrullDim_le_one_of_perfectField
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_Hom_mem_smoothLocus_of_isRegularLocalRing_stalk_of_ringKrullDim_le_one_of_perfectField.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.Scheme.Hom.mem_smoothLocus_of_isRegularLocalRing_stalk_of_ringKrullDim_le_one_of_perfectField
+    {K : Type u} [Field K] [PerfectField K] {Y : Scheme.{u}}
+    (g : Y ⟶ Spec (CommRingCat.of K)) [LocallyOfFinitePresentation g]
+    (y : ↥Y) (hreg : IsRegularLocalRing (Y.presheaf.stalk y))
+    (hdim : ringKrullDim (Y.presheaf.stalk y) ≤ 1) :
+    y ∈ g.smoothLocus := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_Hom_mem_smoothLocus_of_isRegularLocalRing_stalk_of_ringKrullDim_le_one_of_perfectField.solution
+
+end

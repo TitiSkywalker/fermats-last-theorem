@@ -1,8 +1,8 @@
 import Mathlib
 import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_MvPowerSeries_isAdicComplete_maximalIdeal
-import Theorems.Thm_IsLocalRing_isAdicComplete_map_maximalIdeal_quotient
-import Theorems.Thm_MvPowerSeries_isNoetherianRing_fin
+import P2M.Sol.S_MvPowerSeries_isAdicComplete_maximalIdeal
+import P2M.Sol.S_IsLocalRing_isAdicComplete_map_maximalIdeal_quotient
+import P2M.Sol.S_MvPowerSeries_isNoetherianRing_fin
 import P2M.Util
 namespace P2MW.S_ModularCurve_UVCrossingModel_isAdicComplete_maximalIdeal
 

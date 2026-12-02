@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_DRModelPackageLevelCrossingFrame
-import Theorems.Thm_AlgebraicCurve_infinite_setOf_isClosed_singleton
+import P2M.Sol.S_AlgebraicCurve_infinite_setOf_isClosed_singleton
 import Theorems.Thm_ModularCurve_DRModelPackageLevel_finite_crossings
 import Theorems.Thm_ModularCurve_DRModelPackageLevel_xiInf_ne_xiZero
 import P2M.Util

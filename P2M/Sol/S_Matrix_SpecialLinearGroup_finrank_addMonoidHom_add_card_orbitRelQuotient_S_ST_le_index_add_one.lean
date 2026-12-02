@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_ModularGroup_exists_mulEquiv_freeProduct_quotient_center
-import Theorems.Thm_Monoid_CoprodI_finrank_addMonoidHom_add_card_orbitRelQuotient_le_index_add_one
+import P2M.Sol.S_ModularGroup_exists_mulEquiv_freeProduct_quotient_center
+import P2M.Sol.S_Monoid_CoprodI_finrank_addMonoidHom_add_card_orbitRelQuotient_le_index_add_one
 import P2M.Util
+
 namespace P2MW.S_Matrix_SpecialLinearGroup_finrank_addMonoidHom_add_card_orbitRelQuotient_S_ST_le_index_add_one
 
 set_option autoImplicit false
@@ -352,3 +353,22 @@ theorem solution (Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℤ)) [Γ.Fin
   rw [hS, hST]
   omega
 
+end
+end S_Matrix_SpecialLinearGroup_finrank_addMonoidHom_add_card_orbitRelQuotient_S_ST_le_index_add_one
+end P2MW
+
+-- merged from Theorems/Thm_Matrix_SpecialLinearGroup_finrank_addMonoidHom_add_card_orbitRelQuotient_S_ST_le_index_add_one.lean
+section
+set_option autoImplicit false
+theorem Matrix.SpecialLinearGroup.finrank_addMonoidHom_add_card_orbitRelQuotient_S_ST_le_index_add_one
+    (Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℤ)) [Γ.FiniteIndex]
+    (hneg : (-1 : Matrix.SpecialLinearGroup (Fin 2) ℤ) ∈ Γ) (K : Type) [Field K]
+    (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) :
+    Module.finrank K (Additive Γ →+ K)
+      + Nat.card (MulAction.orbitRel.Quotient (Subgroup.zpowers ModularGroup.S)
+          (Matrix.SpecialLinearGroup (Fin 2) ℤ ⧸ Γ))
+      + Nat.card (MulAction.orbitRel.Quotient (Subgroup.zpowers (ModularGroup.S * ModularGroup.T))
+          (Matrix.SpecialLinearGroup (Fin 2) ℤ ⧸ Γ))
+      ≤ Γ.index + 1 := by p2m_exact_reverting @_root_.P2MW.S_Matrix_SpecialLinearGroup_finrank_addMonoidHom_add_card_orbitRelQuotient_S_ST_le_index_add_one.solution
+
+end

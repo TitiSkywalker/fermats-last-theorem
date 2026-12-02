@@ -1,6 +1,6 @@
 import Theorems.Thm_WeierstrassCurve_exists_hauptmodulThree_of_not_modRepIsIrreducible
 import Theorems.Thm_WeierstrassCurve_exists_hauptmodulFive_of_not_modRepIsIrreducible
-import Theorems.Thm_ModularCurve_fifteenIsogenyJ_of_hauptmodul_memberships
+import P2M.Sol.S_ModularCurve_fifteenIsogenyJ_of_hauptmodul_memberships
 import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.Algebra.Algebra.Rat
 import P2M.Util

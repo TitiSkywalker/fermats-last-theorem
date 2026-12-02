@@ -1,7 +1,7 @@
 import Definitions.Def_ModularCurve_ComponentGroupKirchhoff
 import Theorems.Thm_ModularCurve_natCard_componentGroup_eq_natAbs_det_diffChar
 import Theorems.Thm_ModularCurve_gramMatrixOf_diffChar_marked_apply
-import Theorems.Thm_Matrix_det_diagonal_add_const_int
+import P2M.Sol.S_Matrix_det_diagonal_add_const_int
 import P2M.Util
 namespace P2MW.S_ModularCurve_natCard_componentGroup_eq_kirchhoffCount
 

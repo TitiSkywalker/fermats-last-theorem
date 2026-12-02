@@ -3,8 +3,8 @@ import Mathlib.FieldTheory.KrullTopology
 import Mathlib.FieldTheory.Galois.Basic
 import Mathlib.NumberTheory.NumberField.Basic
 import Mathlib.Algebra.CharP.Lemmas
-import Theorems.Thm_NumberField_subgroup_eq_top_of_forall_inertia_le
-import Theorems.Thm_NumberField_exists_lift_mem_inertia_integralClosure
+import P2M.Sol.S_NumberField_subgroup_eq_top_of_forall_inertia_le
+import P2M.Sol.S_NumberField_exists_lift_mem_inertia_integralClosure
 import Theorems.Thm_ValuationSubring_exists_liesOverPrime_mem_inertiaSubgroupIn
 import Definitions.Def_FLTPrelim_Ramification
 import P2M.Util

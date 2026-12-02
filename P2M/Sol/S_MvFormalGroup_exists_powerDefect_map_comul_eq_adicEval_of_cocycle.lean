@@ -4,7 +4,7 @@ import Definitions.Def_MvFormalGroup_BasicV2
 import Definitions.Def_MvFormalGroup_EndRingV2
 import Definitions.Def_MvFormalGroup_NegV2
 import Definitions.Def_MvFormalGroup_PointsV2
-import Theorems.Thm_IsAdicComplete_of_module_finite_free_span_natCast
+import P2M.Sol.S_IsAdicComplete_of_module_finite_free_span_natCast
 import P2M.Util
 namespace P2MW.S_MvFormalGroup_exists_powerDefect_map_comul_eq_adicEval_of_cocycle
 

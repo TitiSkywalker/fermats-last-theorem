@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_MeasureTheory_exists_clm_torus_noAtomicMass_forall_apply_fourier_eq_prod_ite_eq_zero
 
 set_option autoImplicit false
@@ -108,3 +109,24 @@ theorem solution
       funext he
     rw [hfun, integral_fintype_prod_eq_prod (𝕜 := ℂ) (fun i (x : AddCircle (1 : ℝ)) => fourier (n i) x)]
     exact Finset.prod_congr rfl fun i _ => integral_fourier_haar (n i)
+
+end S_MeasureTheory_exists_clm_torus_noAtomicMass_forall_apply_fourier_eq_prod_ite_eq_zero
+end P2MW
+
+-- merged from Theorems/Thm_MeasureTheory_exists_clm_torus_noAtomicMass_forall_apply_fourier_eq_prod_ite_eq_zero.lean
+section
+set_option autoImplicit false
+
+open MeasureTheory
+
+theorem MeasureTheory.exists_clm_torus_noAtomicMass_forall_apply_fourier_eq_prod_ite_eq_zero
+    (d : ℕ) (hd : 1 ≤ d) :
+    ∃ μ : C((Fin d → AddCircle (1 : ℝ)), ℂ) →L[ℂ] ℂ,
+      (∀ (τ : Fin d → AddCircle (1 : ℝ)), ∀ ε > (0 : ℝ),
+        ∃ U : Fin d → Set (AddCircle (1 : ℝ)), (∀ i, IsOpen (U i) ∧ τ i ∈ U i) ∧
+          ∀ g : C((Fin d → AddCircle (1 : ℝ)), ℂ),
+            (∀ θ, (∃ i, θ i ∉ U i) → g θ = 0) → (∀ θ, ‖g θ‖ ≤ 1) → ‖μ g‖ < ε) ∧
+      ∀ (n : Fin d → ℤ) (e : C((Fin d → AddCircle (1 : ℝ)), ℂ)),
+        (∀ θ, e θ = ∏ i, fourier (n i) (θ i)) → μ e = ∏ i : Fin d, (if n i = 0 then (1 : ℂ) else 0) := by p2m_exact_reverting @_root_.P2MW.S_MeasureTheory_exists_clm_torus_noAtomicMass_forall_apply_fourier_eq_prod_ite_eq_zero.solution
+
+end

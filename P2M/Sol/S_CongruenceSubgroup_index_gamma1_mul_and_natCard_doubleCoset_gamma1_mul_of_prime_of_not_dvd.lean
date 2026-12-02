@@ -1,12 +1,13 @@
 import Mathlib
-import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
-import Theorems.Thm_CongruenceSubgroup_index_gamma1_mul_eq_of_prime_of_not_dvd
-import Theorems.Thm_CongruenceSubgroup_two_mul_index_gamma1_sup_zpowers_neg_one
-import Theorems.Thm_DoubleCoset_natCard_quotient_eq_natCard_quotient_map_of_surjective
-import Theorems.Thm_CongruenceSubgroup_natCard_doubleCoset_gamma1_map_T_eq_two_mul_of_five_le
-import Theorems.Thm_CongruenceSubgroup_natCard_doubleCoset_gamma1_map_T_mul_of_coprime
-import Theorems.Thm_CongruenceSubgroup_natCard_doubleCoset_gamma1_map_T_of_prime
+import P2M.Sol.S_ModularCurve_surjective_specialLinearGroup_map_zmod
+import P2M.Sol.S_CongruenceSubgroup_index_gamma1_mul_eq_of_prime_of_not_dvd
+import P2M.Sol.S_CongruenceSubgroup_two_mul_index_gamma1_sup_zpowers_neg_one
+import P2M.Sol.S_DoubleCoset_natCard_quotient_eq_natCard_quotient_map_of_surjective
+import P2M.Sol.S_CongruenceSubgroup_natCard_doubleCoset_gamma1_map_T_eq_two_mul_of_five_le
+import P2M.Sol.S_CongruenceSubgroup_natCard_doubleCoset_gamma1_map_T_mul_of_coprime
+import P2M.Sol.S_CongruenceSubgroup_natCard_doubleCoset_gamma1_map_T_of_prime
 import P2M.Util
+
 namespace P2MW.S_CongruenceSubgroup_index_gamma1_mul_and_natCard_doubleCoset_gamma1_mul_of_prime_of_not_dvd
 
 set_option autoImplicit false
@@ -63,3 +64,23 @@ theorem solution
     apply Nat.eq_of_mul_eq_mul_left (show 0 < 2 by norm_num)
     rw [c2Mp, ← c3Mp, c4, c3M, c5, c2M]
     ring
+
+end S_CongruenceSubgroup_index_gamma1_mul_and_natCard_doubleCoset_gamma1_mul_of_prime_of_not_dvd
+end P2MW
+
+-- merged from Theorems/Thm_CongruenceSubgroup_index_gamma1_mul_and_natCard_doubleCoset_gamma1_mul_of_prime_of_not_dvd.lean
+section
+set_option autoImplicit false
+
+open scoped MatrixGroups
+
+theorem CongruenceSubgroup.index_gamma1_mul_and_natCard_doubleCoset_gamma1_mul_of_prime_of_not_dvd
+    (M : ℕ) [NeZero M] (hM : 5 ≤ M) (p : ℕ) [Fact p.Prime] (hpM : ¬ p ∣ M) :
+    (CongruenceSubgroup.Gamma1 (M * p) ⊔ Subgroup.zpowers (-1 : SL(2, ℤ))).index =
+      (p ^ 2 - 1) * (CongruenceSubgroup.Gamma1 M ⊔ Subgroup.zpowers (-1 : SL(2, ℤ))).index ∧
+    Nat.card (DoubleCoset.Quotient (CongruenceSubgroup.Gamma1 (M * p) : Set SL(2, ℤ))
+        ((Subgroup.zpowers ModularGroup.T ⊔ Subgroup.zpowers (-1) : Subgroup SL(2, ℤ)) : Set SL(2, ℤ))) =
+      2 * (p - 1) * Nat.card (DoubleCoset.Quotient (CongruenceSubgroup.Gamma1 M : Set SL(2, ℤ))
+        ((Subgroup.zpowers ModularGroup.T ⊔ Subgroup.zpowers (-1) : Subgroup SL(2, ℤ)) : Set SL(2, ℤ))) := by p2m_exact_reverting @_root_.P2MW.S_CongruenceSubgroup_index_gamma1_mul_and_natCard_doubleCoset_gamma1_mul_of_prime_of_not_dvd.solution
+
+end

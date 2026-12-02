@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Finsupp_exists_eq_sum_single_of_mapDomain_eq_sum_single
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 1600000
@@ -90,3 +91,16 @@ theorem solution
     (h : Finsupp.mapDomain f E = ∑ i, Finsupp.single (v i) (1 : ℤ)) :
     ∃ Q : Fin d → α, E = ∑ i, Finsupp.single (Q i) (1 : ℤ) ∧ ∀ i, f (Q i) = v i :=
   Finsupp.exists_eq_sum_single_of_mapDomain_eq_sum_single' f E hE v hv h
+
+end S_Finsupp_exists_eq_sum_single_of_mapDomain_eq_sum_single
+end P2MW
+
+-- merged from Theorems/Thm_Finsupp_exists_eq_sum_single_of_mapDomain_eq_sum_single.lean
+section
+theorem Finsupp.exists_eq_sum_single_of_mapDomain_eq_sum_single
+    {α β : Type*} (f : α → β) (E : α →₀ ℤ) (hE : 0 ≤ E)
+    {d : ℕ} (v : Fin d → β) (hv : Function.Injective v)
+    (h : Finsupp.mapDomain f E = ∑ i, Finsupp.single (v i) (1 : ℤ)) :
+    ∃ Q : Fin d → α, E = ∑ i, Finsupp.single (Q i) (1 : ℤ) ∧ ∀ i, f (Q i) = v i := by p2m_exact_reverting @_root_.P2MW.S_Finsupp_exists_eq_sum_single_of_mapDomain_eq_sum_single.solution
+
+end

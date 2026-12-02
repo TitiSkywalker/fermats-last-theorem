@@ -1,12 +1,13 @@
 import Mathlib
 import Definitions.Def_AdicCompletionLocalRing
-import Theorems.Thm_AdicCompletion_isNoetherianRing_of_isNoetherianRing
-import Theorems.Thm_Algebra_IsUnramifiedAt_isRegularLocalRing_localization_of_ne_maximalIdeal
-import Theorems.Thm_IsIntegrallyClosed_isRegularLocalRing_localization_of_ne_maximalIdeal_of_ringKrullDim_le_two
-import Theorems.Thm_IsLocalRing_ringKrullDim_adicCompletion_maximalIdeal_eq
-import Theorems.Thm_IsLocalRing_isDomain_and_isIntegrallyClosed_and_isFractionRing_of_forall_not_isMaximal_isRegularLocalRing
-import Theorems.Thm_IsIntegrallyClosed_exists_isRegular_pair_of_two_le_ringKrullDim
+import P2M.Sol.S_AdicCompletion_isNoetherianRing_of_isNoetherianRing
+import P2M.Sol.S_Algebra_IsUnramifiedAt_isRegularLocalRing_localization_of_ne_maximalIdeal
+import P2M.Sol.S_IsIntegrallyClosed_isRegularLocalRing_localization_of_ne_maximalIdeal_of_ringKrullDim_le_two
+import P2M.Sol.S_IsLocalRing_ringKrullDim_adicCompletion_maximalIdeal_eq
+import P2M.Sol.S_IsLocalRing_isDomain_and_isIntegrallyClosed_and_isFractionRing_of_forall_not_isMaximal_isRegularLocalRing
+import P2M.Sol.S_IsIntegrallyClosed_exists_isRegular_pair_of_two_le_ringKrullDim
 import P2M.Util
+
 namespace P2MW.S_IsLocalRing_isDomain_and_isIntegrallyClosed_adicCompletion_of_moduleFinite_of_isUnramifiedAt
 
 set_option autoImplicit false
@@ -359,3 +360,28 @@ theorem solution
     IsLocalRing.isDomain_and_isIntegrallyClosed_and_isFractionRing_of_forall_not_isMaximal_isRegularLocalRing
       (R₀ := R₀) (FractionRing R₀) (B := (AdicCompletion (IsLocalRing.maximalIdeal S) S)) hdimŜ F hinj hR1 _ _ hab
   exact ⟨h1, h2⟩
+
+end S_IsLocalRing_isDomain_and_isIntegrallyClosed_adicCompletion_of_moduleFinite_of_isUnramifiedAt
+end P2MW
+
+-- merged from Theorems/Thm_IsLocalRing_isDomain_and_isIntegrallyClosed_adicCompletion_of_moduleFinite_of_isUnramifiedAt.lean
+section
+attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
+
+set_option autoImplicit false
+
+theorem IsLocalRing.isDomain_and_isIntegrallyClosed_adicCompletion_of_moduleFinite_of_isUnramifiedAt
+    {R₀ : Type*} [CommRing R₀] [IsDomain R₀] [IsNoetherianRing R₀] [IsLocalRing R₀] [IsIntegrallyClosed R₀]
+    (hdimR : ringKrullDim R₀ ≤ (2 : WithBot ℕ∞))
+    {S : Type*} [CommRing S] [IsDomain S] [IsNoetherianRing S] [IsLocalRing S] [IsIntegrallyClosed S]
+    (hdimS : ringKrullDim S ≤ (2 : WithBot ℕ∞)) (hdimS' : 2 ≤ ringKrullDim S)
+    (t : S) (ht : t ∈ IsLocalRing.maximalIdeal S) (ht0 : t ≠ 0)
+    [Algebra R₀ (AdicCompletion (IsLocalRing.maximalIdeal S) S)]
+    [Module.Finite R₀ (AdicCompletion (IsLocalRing.maximalIdeal S) S)]
+    [FaithfulSMul R₀ (AdicCompletion (IsLocalRing.maximalIdeal S) S)]
+    (hunr : ∀ (𝔓 : Ideal (AdicCompletion (IsLocalRing.maximalIdeal S) S)) [𝔓.IsPrime], ¬ 𝔓.IsMaximal →
+      Algebra.IsUnramifiedAt R₀ 𝔓) :
+    IsDomain (AdicCompletion (IsLocalRing.maximalIdeal S) S) ∧
+      IsIntegrallyClosed (AdicCompletion (IsLocalRing.maximalIdeal S) S) := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_isDomain_and_isIntegrallyClosed_adicCompletion_of_moduleFinite_of_isUnramifiedAt.solution
+
+end

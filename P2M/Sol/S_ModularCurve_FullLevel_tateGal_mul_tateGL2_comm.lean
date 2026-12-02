@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_ModularCurve_FullLevelJacobian
 import Theorems.Thm_ModularCurve_FullLevel_levelAutInputs_of_not_dvd
-import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
+import P2M.Sol.S_ModularCurve_surjective_specialLinearGroup_map_zmod
 import P2M.Util
 namespace P2MW.S_ModularCurve_FullLevel_tateGal_mul_tateGL2_comm
 

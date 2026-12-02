@@ -1,6 +1,7 @@
 import Mathlib
 import Theorems.Thm_Representation_centralizer_eq_adjoin_and_isField_of_isSimple_of_forall_commute
 import P2M.Util
+
 namespace P2MW.S_Representation_exists_submodule_quotient_line_of_commutator_le_of_isPGroup
 
 set_option autoImplicit false
@@ -192,3 +193,27 @@ theorem solution
       exact Algebra.subset_adjoin ⟨g, rfl⟩
     refine ⟨e ⟨τ g, hg⟩, fun v => ?_⟩
     rw [hsmulF, hf, ← hτ]
+
+end S_Representation_exists_submodule_quotient_line_of_commutator_le_of_isPGroup
+end P2MW
+
+-- merged from Theorems/Thm_Representation_exists_submodule_quotient_line_of_commutator_le_of_isPGroup.lean
+section
+set_option autoImplicit false
+
+universe u v
+
+theorem Representation.exists_submodule_quotient_line_of_commutator_le_of_isPGroup
+    (p : ℕ) [Fact p.Prime]
+    {Γ : Type u} [Group Γ] [Finite Γ] (P : Subgroup Γ) [P.Normal] (hP : IsPGroup p ↥P)
+    (hcomm : ∀ a b : Γ, a⁻¹ * b⁻¹ * a * b ∈ P)
+    {V : Type v} [AddCommGroup V] [Module (ZMod p) V] [Finite V] [Nontrivial V]
+    (ρ : Representation (ZMod p) Γ V) :
+    ∃ W : Submodule (ZMod p) V, (∀ (g : Γ) (v : V), v ∈ W → ρ g v ∈ W) ∧ W ≠ ⊤ ∧
+      ∃ (F : Type) (_ : Field F) (_ : Fintype F) (_ : Module F (V ⧸ W)) (r : ℕ),
+        0 < r ∧ Fintype.card F = p ^ r ∧
+        (∀ (m : ℕ) (q : V ⧸ W), (m : F) • q = m • q) ∧
+        Module.finrank F (V ⧸ W) = 1 ∧
+        (∀ g : Γ, ∃ a : F, ∀ v : V, W.mkQ (ρ g v) = a • W.mkQ v) := by p2m_exact_reverting @_root_.P2MW.S_Representation_exists_submodule_quotient_line_of_commutator_le_of_isPGroup.solution
+
+end

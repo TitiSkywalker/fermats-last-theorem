@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_RatFunc_trdeg_eq_one
 
 set_option autoImplicit false
@@ -52,3 +53,14 @@ end E87HL
 universe u
 
 theorem solution (K : Type u) [Field K] : Algebra.trdeg K (RatFunc K) = 1 := E87HL.trdeg_ratFunc_eq_one K
+
+end S_RatFunc_trdeg_eq_one
+end P2MW
+
+-- merged from Theorems/Thm_RatFunc_trdeg_eq_one.lean
+section
+universe u
+
+theorem RatFunc.trdeg_eq_one (K : Type u) [Field K] : Algebra.trdeg K (RatFunc K) = 1 := by p2m_exact_reverting @_root_.P2MW.S_RatFunc_trdeg_eq_one.solution
+
+end

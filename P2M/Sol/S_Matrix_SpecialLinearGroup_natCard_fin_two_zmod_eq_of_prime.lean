@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Matrix_SpecialLinearGroup_natCard_fin_two_zmod_eq_of_prime
 
 set_option autoImplicit false
@@ -73,3 +74,15 @@ theorem solution (p : ℕ) [Fact p.Prime] :
     calc (p - 1) * (p * (p ^ 2 - 1)) = (p ^ 2 - 1) * (p * (p - 1)) := by ring
       _ = (p - 1) * Nat.card (Matrix.SpecialLinearGroup (Fin 2) (ZMod p)) := h1
   exact (Nat.eq_of_mul_eq_mul_left hp1 h5).symm
+
+end S_Matrix_SpecialLinearGroup_natCard_fin_two_zmod_eq_of_prime
+end P2MW
+
+-- merged from Theorems/Thm_Matrix_SpecialLinearGroup_natCard_fin_two_zmod_eq_of_prime.lean
+section
+set_option autoImplicit false
+
+theorem Matrix.SpecialLinearGroup.natCard_fin_two_zmod_eq_of_prime (p : ℕ) [Fact p.Prime] :
+    Nat.card (Matrix.SpecialLinearGroup (Fin 2) (ZMod p)) = p * (p ^ 2 - 1) := by p2m_exact_reverting @_root_.P2MW.S_Matrix_SpecialLinearGroup_natCard_fin_two_zmod_eq_of_prime.solution
+
+end

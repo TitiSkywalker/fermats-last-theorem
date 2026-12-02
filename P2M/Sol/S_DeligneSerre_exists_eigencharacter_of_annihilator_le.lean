@@ -1,10 +1,13 @@
-import Theorems.Thm_DeligneSerre_exists_eigenvector_of_mem_minimalPrimes_of_faithfulSMul
+import P2M.Sol.S_DeligneSerre_exists_eigenvector_of_mem_minimalPrimes_of_faithfulSMul
 import Mathlib.RingTheory.Ideal.GoingUp
 import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
 import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Algebra.Module.Torsion.Basic
 import P2M.Util
+import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import Mathlib.Data.Complex.Basic
+
 namespace P2MW.S_DeligneSerre_exists_eigencharacter_of_annihilator_le
 
 set_option autoImplicit false
@@ -97,3 +100,17 @@ theorem solution
       ∃ x : V, x ≠ 0 ∧ ∀ t : T, t • x = ((χ t : integralClosure ℤ ℂ) : ℂ) • x :=
   DeligneSerre.exists_eigencharacter_of_annihilator_le_impl (𝔪 := 𝔪) (hsupp := hsupp)
 
+end S_DeligneSerre_exists_eigencharacter_of_annihilator_le
+end P2MW
+
+-- merged from Theorems/Thm_DeligneSerre_exists_eigencharacter_of_annihilator_le.lean
+section
+theorem DeligneSerre.exists_eigencharacter_of_annihilator_le
+    {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+    {T : Type*} [CommRing T] [Module T V] [SMulCommClass T ℂ V] [Module.Finite ℤ T]
+    (𝔪 : Ideal T) [h𝔪 : 𝔪.IsMaximal] (hsupp : Module.annihilator T V ≤ 𝔪) :
+    ∃ (χ : T →+* integralClosure ℤ ℂ) (𝔪' : Ideal (integralClosure ℤ ℂ)),
+      𝔪'.IsMaximal ∧ 𝔪'.comap χ = 𝔪 ∧
+      ∃ x : V, x ≠ 0 ∧ ∀ t : T, t • x = ((χ t : integralClosure ℤ ℂ) : ℂ) • x := by p2m_exact_reverting @_root_.P2MW.S_DeligneSerre_exists_eigencharacter_of_annihilator_le.solution
+
+end

@@ -4,6 +4,7 @@ import Theorems.Thm_EisensteinSeries_exists_modularForm_coe_eq_eisensteinG
 import Theorems.Thm_EisensteinSeries_qExpansion_eisensteinG_coeff
 import Theorems.Thm_EisensteinSeries_tsum_inv_cube_congr_one_ne_zero_and_exists_isIntegral
 import P2M.Util
+
 namespace P2MW.S_ModularCurve_SiegelUnit_exists_modularForm_gamma1_weight_three_isIntegral_qExpansion
 
 set_option autoImplicit false
@@ -218,3 +219,24 @@ theorem solution
       exact isIntegral_zero
     · rw [hzero n, hq10 n, if_neg hn.ne', halg]
       exact (hNint.mul (Ws45.Eis3.isIntegral_divisorSum N ![1, 0] n 3)).neg
+
+end S_ModularCurve_SiegelUnit_exists_modularForm_gamma1_weight_three_isIntegral_qExpansion
+end P2MW
+
+-- merged from Theorems/Thm_ModularCurve_SiegelUnit_exists_modularForm_gamma1_weight_three_isIntegral_qExpansion.lean
+section
+set_option autoImplicit false
+open scoped MatrixGroups ModularForm in
+
+theorem ModularCurve.SiegelUnit.exists_modularForm_gamma1_weight_three_isIntegral_qExpansion
+    (N : ℕ) (hN : 3 ≤ N) :
+    ∃ (E : ModularForm (CongruenceSubgroup.Gamma1 N : Subgroup (GL (Fin 2) ℝ)) 3) (a : ℕ),
+      (∀ n : ℕ, IsIntegral ℤ ((N : ℂ) ^ a *
+        (UpperHalfPlane.qExpansion 1 (⇑E : UpperHalfPlane → ℂ)).coeff n)) ∧
+      (UpperHalfPlane.qExpansion 1 (⇑E : UpperHalfPlane → ℂ)).coeff 0 ≠ 0 ∧
+      IsIntegral ℤ ((N : ℂ) ^ a *
+        ((UpperHalfPlane.qExpansion 1 (⇑E : UpperHalfPlane → ℂ)).coeff 0)⁻¹) ∧
+      ∀ n : ℕ, IsIntegral ℤ ((N : ℂ) ^ a * (UpperHalfPlane.qExpansion (N : ℝ)
+        ((⇑E : UpperHalfPlane → ℂ) ∣[(3 : ℤ)] ((ModularGroup.S : SL(2, ℤ)) : GL (Fin 2) ℝ))).coeff n) := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_SiegelUnit_exists_modularForm_gamma1_weight_three_isIntegral_qExpansion.solution
+
+end

@@ -1,7 +1,9 @@
 import Mathlib.RingTheory.Valuation.ValuationSubring
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
-import Theorems.Thm_ValuationSubring_valuation_intCast_eq_pow_padicValInt
+import P2M.Sol.S_ValuationSubring_valuation_intCast_eq_pow_padicValInt
 import P2M.Util
+import Mathlib
+
 namespace P2MW.S_ValuationSubring_valuation_ratCast_eq_zpow_padicValRat
 
 set_option autoImplicit false
@@ -18,3 +20,14 @@ theorem solution {K : Type*} [Field K] [CharZero K]
   rw [hcast, map_div₀, ValuationSubring.valuation_intCast_eq_pow_padicValInt A hq hA hnum,
     ValuationSubring.valuation_intCast_eq_pow_padicValInt A hq hA hden, padicValRat_def,
     padicValInt.of_nat, zpow_sub₀ hq0, zpow_natCast, zpow_natCast]
+
+end S_ValuationSubring_valuation_ratCast_eq_zpow_padicValRat
+end P2MW
+
+-- merged from Theorems/Thm_ValuationSubring_valuation_ratCast_eq_zpow_padicValRat.lean
+section
+theorem ValuationSubring.valuation_ratCast_eq_zpow_padicValRat {K : Type*} [Field K] [CharZero K]
+    (A : ValuationSubring K) {q : ℕ} (hq : q.Prime) (hA : A.valuation (q : K) < 1)
+    {r : ℚ} (hr : r ≠ 0) : A.valuation (r : K) = A.valuation (q : K) ^ padicValRat q r := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_valuation_ratCast_eq_zpow_padicValRat.solution
+
+end

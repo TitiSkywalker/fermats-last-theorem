@@ -3,6 +3,7 @@ import Mathlib.FieldTheory.Perfect
 import Mathlib.RingTheory.HopfAlgebra.Basic
 import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
 import P2M.Util
+
 namespace P2MW.S_HopfAlgebra_algebra_etale_of_module_finite_of_charZero
 
 set_option maxHeartbeats 3200000
@@ -33,3 +34,15 @@ theorem solution
       ((IsArtinianRing.equivPi A).restrictScalars K).symm
   ·
     exact Algebra.FinitePresentation.of_finiteType.mp inferInstance
+
+end S_HopfAlgebra_algebra_etale_of_module_finite_of_charZero
+end P2MW
+
+-- merged from Theorems/Thm_HopfAlgebra_algebra_etale_of_module_finite_of_charZero.lean
+section
+theorem HopfAlgebra.algebra_etale_of_module_finite_of_charZero
+    (K : Type*) [Field K] [CharZero K]
+    (A : Type*) [CommRing A] [HopfAlgebra K A] [Module.Finite K A] :
+    Algebra.Etale K A := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_algebra_etale_of_module_finite_of_charZero.solution
+
+end

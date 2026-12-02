@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_AlgebraicGeometry_appLE_surjective_of_isAffineOpen_preimage_of_isPullback_of_flat
-import Theorems.Thm_AlgebraicGeometry_isAffineOpen_of_isAffineOpen_preimage_of_app_surjective_of_mul_eq_zero
+import P2M.Sol.S_AlgebraicGeometry_appLE_surjective_of_isAffineOpen_preimage_of_isPullback_of_flat
+import P2M.Sol.S_AlgebraicGeometry_isAffineOpen_of_isAffineOpen_preimage_of_app_surjective_of_mul_eq_zero
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_isAffineOpen_of_isAffineOpen_preimage_of_isPullback_of_flat
 
 set_option autoImplicit false
@@ -233,3 +234,25 @@ theorem solution
       _ = 0 := by rw [hnil, zero_mul]
   have hA := AlgebraicGeometry.appLE_surjective_of_isAffineOpen_preimage_of_isPullback_of_flat 𝒪 π hπ X xb xt hcart hflat n U hU
   exact AlgebraicGeometry.isAffineOpen_of_isAffineOpen_preimage_of_app_surjective_of_mul_eq_zero (xt n) hsq U hU (by rw [Scheme.Hom.app_eq_appLE]; exact hA)
+
+end S_AlgebraicGeometry_isAffineOpen_of_isAffineOpen_preimage_of_isPullback_of_flat
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_isAffineOpen_of_isAffineOpen_preimage_of_isPullback_of_flat.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.isAffineOpen_of_isAffineOpen_preimage_of_isPullback_of_flat
+    (𝒪 : Type) [CommRing 𝒪] [IsDomain 𝒪] (π : 𝒪) (hπ : Irreducible π)
+    (X : ℕ → Scheme.{0}) (xb : ∀ n : ℕ, X n ⟶ Spec (CommRingCat.of (𝒪 ⧸ Ideal.span {π ^ (n + 1)})))
+    (xt : ∀ n : ℕ, X n ⟶ X (n + 1))
+    (hcart : ∀ n : ℕ, IsPullback (xt n) (xb n) (xb (n + 1))
+      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (Ideal.span_singleton_le_span_singleton.mpr (pow_dvd_pow π (Nat.le_succ (n + 1))))))))
+    (hflat : ∀ n : ℕ, Flat (xb n))
+    (n : ℕ) (U : (X (n + 1)).Opens) (hU : IsAffineOpen ((xt n) ⁻¹ᵁ U)) : IsAffineOpen U := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_isAffineOpen_of_isAffineOpen_preimage_of_isPullback_of_flat.solution
+
+end

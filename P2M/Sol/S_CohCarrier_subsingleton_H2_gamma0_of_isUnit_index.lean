@@ -3,6 +3,7 @@ import Definitions.Def_CohCarrier_Level
 import Theorems.Thm_CohCarrier_subsingleton_H2_GammaH
 import Theorems.Thm_CohCarrier_index_gammaH_eq_index_gamma0_mul_index
 import P2M.Util
+
 namespace P2MW.S_CohCarrier_subsingleton_H2_gamma0_of_isUnit_index
 
 set_option autoImplicit false
@@ -206,3 +207,18 @@ theorem solution
     (hunit : IsUnit ((H.index : ℕ) : k))
     (A : Rep k ↥(CongruenceSubgroup.Gamma0 M)) : Subsingleton (groupCohomology A 2) :=
   Ws23.E2.main M r hrM hr H hH hunit A
+
+end S_CohCarrier_subsingleton_H2_gamma0_of_isUnit_index
+end P2MW
+
+-- merged from Theorems/Thm_CohCarrier_subsingleton_H2_gamma0_of_isUnit_index.lean
+section
+set_option autoImplicit false
+
+theorem CohCarrier.subsingleton_H2_gamma0_of_isUnit_index
+    {k : Type} [CommRing k] (M r : ℕ) [NeZero M] (hrM : r ∣ M) (hr : 4 ≤ r)
+    (H : Subgroup (ZMod M)ˣ) (hH : ∀ u ∈ H, ZMod.castHom hrM (ZMod r) (u : ZMod M) = 1)
+    (hunit : IsUnit ((H.index : ℕ) : k))
+    (A : Rep k ↥(CongruenceSubgroup.Gamma0 M)) : Subsingleton (groupCohomology A 2) := by p2m_exact_reverting @_root_.P2MW.S_CohCarrier_subsingleton_H2_gamma0_of_isUnit_index.solution
+
+end

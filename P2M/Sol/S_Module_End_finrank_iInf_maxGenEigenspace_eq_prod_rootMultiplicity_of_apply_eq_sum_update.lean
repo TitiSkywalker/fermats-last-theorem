@@ -9,7 +9,7 @@ import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 import Mathlib.LinearAlgebra.DirectSum.Finsupp
 import Mathlib.LinearAlgebra.Finsupp.Defs
 import Mathlib.Data.Fintype.Option
-import Theorems.Thm_Module_End_finrank_iInf_maxGenEigenspace_map_tensorProduct_eq_mul
+import P2M.Sol.S_Module_End_finrank_iInf_maxGenEigenspace_map_tensorProduct_eq_mul
 import P2M.Util
 namespace P2MW.S_Module_End_finrank_iInf_maxGenEigenspace_eq_prod_rootMultiplicity_of_apply_eq_sum_update
 

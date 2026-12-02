@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicClosure_exists_intermediateField_toZModPow_cyclotomicCharacter_eq_one
 
 set_option autoImplicit false
@@ -27,3 +28,19 @@ theorem solution
     rw [ZMod.val_one'', pow_one]
     · exact hσ (ζ ^ i) (pow_mem (IntermediateField.mem_adjoin_simple_self ℚ ζ) _)
     · exact (one_lt_pow₀ (Fact.out : p.Prime).one_lt hn.ne').ne'
+
+end S_AlgebraicClosure_exists_intermediateField_toZModPow_cyclotomicCharacter_eq_one
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicClosure_exists_intermediateField_toZModPow_cyclotomicCharacter_eq_one.lean
+section
+set_option autoImplicit false
+set_option synthInstance.maxHeartbeats 400000
+
+theorem AlgebraicClosure.exists_intermediateField_toZModPow_cyclotomicCharacter_eq_one
+    (p : ℕ) [Fact p.Prime] (n : ℕ) :
+    ∃ F : IntermediateField ℚ (AlgebraicClosure ℚ), FiniteDimensional ℚ F ∧
+      ∀ τ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ, (∀ x ∈ F, τ x = x) →
+        PadicInt.toZModPow n ((cyclotomicCharacter (AlgebraicClosure ℚ) p τ.toRingEquiv : ℤ_[p]ˣ) : ℤ_[p]) = 1 := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicClosure_exists_intermediateField_toZModPow_cyclotomicCharacter_eq_one.solution
+
+end

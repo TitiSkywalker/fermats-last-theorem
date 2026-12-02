@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_PadicInt_toZModPow_two_pow_eq_one_of_toZMod_eq_one
 
 open Polynomial
@@ -55,3 +56,14 @@ theorem solution {p : ℕ} [hp : Fact p.Prime]
   have h : (1 + (p : ℤ_[p]) * b) ^ p = 1 + (p : ℤ_[p]) ^ 2 * (b + b ^ 2 * c) := by
     rw [hc]; ring
   rw [h, map_add, map_one, map_mul, toZModPow_natCast_self_pow, zero_mul, add_zero]
+
+end S_PadicInt_toZModPow_two_pow_eq_one_of_toZMod_eq_one
+end P2MW
+
+-- merged from Theorems/Thm_PadicInt_toZModPow_two_pow_eq_one_of_toZMod_eq_one.lean
+section
+theorem PadicInt.toZModPow_two_pow_eq_one_of_toZMod_eq_one {p : ℕ} [hp : Fact p.Prime]
+    {z : ℤ_[p]} (hz : PadicInt.toZMod z = 1) :
+    PadicInt.toZModPow 2 (z ^ p) = 1 := by p2m_exact_reverting @_root_.P2MW.S_PadicInt_toZModPow_two_pow_eq_one_of_toZMod_eq_one.solution
+
+end

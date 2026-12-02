@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_exists_isDedekindDomain_ringHom_flat_and_forall_exists_isDiscreteValuationRing_of_isUnit_of_charZero
 
 set_option autoImplicit false
@@ -194,3 +195,23 @@ theorem solution
   obtain ⟨W, _, _, _, hadic, halg, algW, hflatW, hcomap⟩ := ASM21.E4.witt_witness n hn0 p hpn
   refine ⟨W, inferInstance, inferInstance, inferInstance, hadic, halg, algW, hflatW, ?_⟩
   rw [hcomap, ← hqp, h𝔭q]
+
+end S_AlgebraicGeometry_exists_isDedekindDomain_ringHom_flat_and_forall_exists_isDiscreteValuationRing_of_isUnit_of_charZero
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_exists_isDedekindDomain_ringHom_flat_and_forall_exists_isDiscreteValuationRing_of_isUnit_of_charZero.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory AlgebraicGeometry IsLocalRing
+
+theorem AlgebraicGeometry.exists_isDedekindDomain_ringHom_flat_and_forall_exists_isDiscreteValuationRing_of_isUnit_of_charZero
+    (𝒪 : Type) [CommRing 𝒪] [IsDomain 𝒪] [CharZero 𝒪] (n : ℕ) (hn : IsUnit ((n : ℕ) : 𝒪)) :
+    ∃ (B₀ : Type) (_ : CommRing B₀) (_ : IsDedekindDomain B₀) (i : B₀ →+* 𝒪),
+      Flat (Spec.map (CommRingCat.ofHom i)) ∧ IsUnit ((n : ℕ) : B₀) ∧
+      (∀ 𝔭 : Ideal B₀, 𝔭.IsMaximal →
+        ∃ (W : Type) (_ : CommRing W) (_ : IsDomain W) (_ : IsDiscreteValuationRing W)
+          (_ : IsAdicComplete (IsLocalRing.maximalIdeal W) W) (_ : IsAlgClosed (IsLocalRing.ResidueField W))
+          (_ : Algebra B₀ W), Module.Flat B₀ W ∧ (IsLocalRing.maximalIdeal W).comap (algebraMap B₀ W) = 𝔭) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_exists_isDedekindDomain_ringHom_flat_and_forall_exists_isDiscreteValuationRing_of_isUnit_of_charZero.solution
+
+end

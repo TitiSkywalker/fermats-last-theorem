@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_apply_eq_self_of_pow_apply_eq_self_of_wild
+import P2M.Sol.S_ValuationSubring_apply_eq_self_of_pow_apply_eq_self_of_wild
 import P2M.Util
 namespace P2MW.S_ValuationSubring_exists_forall_pow_prime_pow_apply_eq_self_of_wild
 set_option autoImplicit false

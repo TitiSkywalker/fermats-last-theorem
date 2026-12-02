@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_AddMonoidHom_natCard_le_pow_finrank_of_apply_eq_self_of_map_pow_smul
-import Theorems.Thm_Submodule_span_fixedPoints_eq_top_of_frobenius_semilinear_injective
+import P2M.Sol.S_AddMonoidHom_natCard_le_pow_finrank_of_apply_eq_self_of_map_pow_smul
+import P2M.Sol.S_Submodule_span_fixedPoints_eq_top_of_frobenius_semilinear_injective
 import P2M.Util
+
 namespace P2MW.S_LinearMap_natCard_setOf_apply_eq_frobeniusSemilinear_eq_pow_finrank_iInf_range_pow
 
 set_option autoImplicit false
@@ -229,3 +230,21 @@ theorem solution
     rw [← h2]; exact h1
   rw [hcardG]
   exact le_antisymm hup.2 hlow
+
+end S_LinearMap_natCard_setOf_apply_eq_frobeniusSemilinear_eq_pow_finrank_iInf_range_pow
+end P2MW
+
+-- merged from Theorems/Thm_LinearMap_natCard_setOf_apply_eq_frobeniusSemilinear_eq_pow_finrank_iInf_range_pow.lean
+section
+set_option autoImplicit false
+
+theorem LinearMap.natCard_setOf_apply_eq_frobeniusSemilinear_eq_pow_finrank_iInf_range_pow
+    {k V : Type*} [Field k] [IsAlgClosed k] (p : ℕ) [Fact p.Prime] [CharP k p]
+    [AddCommGroup V] [Module k V] [FiniteDimensional k V]
+    (S : V →+ V) (hS : ∀ (c : k) (v : V), S (c • v) = c ^ p • S v)
+    (hSbij : Function.Bijective S)
+    (U : V →ₗ[k] V) (hcomm : ∀ v : V, U (S v) = S (U v)) :
+    Nat.card {v : V // U v = S v} =
+      p ^ Module.finrank k ↥(⨅ n : ℕ, LinearMap.range (U ^ n)) := by p2m_exact_reverting @_root_.P2MW.S_LinearMap_natCard_setOf_apply_eq_frobeniusSemilinear_eq_pow_finrank_iInf_range_pow.solution
+
+end

@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_henselianLocalRing_of_isAlgClosed
+import P2M.Sol.S_ValuationSubring_henselianLocalRing_of_isAlgClosed
 import P2M.Util
 namespace P2MW.S_ValuationSubring_henselianLocalRing_comap_fixedField_inertiaSubgroupIn
 

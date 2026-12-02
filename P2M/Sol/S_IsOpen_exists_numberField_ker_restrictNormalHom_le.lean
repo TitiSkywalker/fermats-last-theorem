@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_IsOpen_exists_numberField_ker_restrictNormalHom_le
 
 set_option autoImplicit false
@@ -66,3 +67,17 @@ theorem solution
   haveI := hE
   obtain ⟨F, iF, iNF, iG, iA, iT, hF⟩ := P2mWs11LV.exists_numberField_ker_restrictNormalHom_le E E
   exact ⟨F, iF, iNF, iG, iA, iT, fun σ hσ => hEH σ (hF σ hσ).1⟩
+
+end S_IsOpen_exists_numberField_ker_restrictNormalHom_le
+end P2MW
+
+-- merged from Theorems/Thm_IsOpen_exists_numberField_ker_restrictNormalHom_le.lean
+section
+theorem IsOpen.exists_numberField_ker_restrictNormalHom_le
+    {H : Subgroup (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)}
+    (hH : IsOpen (H : Set (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ))) :
+    ∃ (F : Type) (_ : Field F) (_ : NumberField F) (_ : IsGalois ℚ F)
+      (_ : Algebra F (AlgebraicClosure ℚ)) (_ : IsScalarTower ℚ F (AlgebraicClosure ℚ)),
+      (AlgEquiv.restrictNormalHom (F := ℚ) (K₁ := AlgebraicClosure ℚ) F).ker ≤ H := by p2m_exact_reverting @_root_.P2MW.S_IsOpen_exists_numberField_ker_restrictNormalHom_le.solution
+
+end

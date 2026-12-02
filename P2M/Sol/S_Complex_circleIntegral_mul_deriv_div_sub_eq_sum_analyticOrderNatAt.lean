@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_Complex_circleIntegral_eq_sum_residue_of_simplePole
+import P2M.Sol.S_Complex_circleIntegral_eq_sum_residue_of_simplePole
 import P2M.Util
+
 namespace P2MW.S_Complex_circleIntegral_mul_deriv_div_sub_eq_sum_analyticOrderNatAt
 
 p2m_open "Filter Complex P2MW.S_Complex_circleIntegral_mul_deriv_div_sub_eq_sum_analyticOrderNatAt.Complex Metric"
@@ -152,5 +153,24 @@ theorem solution
       have ha' : a ∈ Metric.closedBall z₀ r := Metric.ball_subset_closedBall ((hmem a).1 ha).1
       exact local_form (hR a ha') (hG a ha') (analyticOrderAt_ne_top hr hR hne ha'))
   rw [hres]
+
+end
+
+end S_Complex_circleIntegral_mul_deriv_div_sub_eq_sum_analyticOrderNatAt
+end P2MW
+
+-- merged from Theorems/Thm_Complex_circleIntegral_mul_deriv_div_sub_eq_sum_analyticOrderNatAt.lean
+section
+open scoped Real
+
+theorem Complex.circleIntegral_mul_deriv_div_sub_eq_sum_analyticOrderNatAt
+    {R G : ℂ → ℂ} {z₀ t : ℂ} {r : ℝ} (hr : 0 < r)
+    (hR : ∀ z ∈ Metric.closedBall z₀ r, AnalyticAt ℂ R z)
+    (hG : ∀ z ∈ Metric.closedBall z₀ r, AnalyticAt ℂ G z)
+    (hne : ∀ z ∈ Metric.sphere z₀ r, R z ≠ t) :
+    ∃ Z : Finset ℂ, (∀ a, a ∈ Z ↔ a ∈ Metric.ball z₀ r ∧ R a = t) ∧
+      (∮ z in C(z₀, r), G z * deriv R z / (R z - t)) =
+        2 * π * Complex.I *
+          ∑ a ∈ Z, (analyticOrderNatAt (fun z => R z - t) a : ℂ) * G a := by p2m_exact_reverting @_root_.P2MW.S_Complex_circleIntegral_mul_deriv_div_sub_eq_sum_analyticOrderNatAt.solution
 
 end

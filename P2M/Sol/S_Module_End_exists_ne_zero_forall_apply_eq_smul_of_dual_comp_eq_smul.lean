@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Module_End_exists_ne_zero_forall_apply_eq_smul_of_dual_comp_eq_smul
 
 set_option autoImplicit false
@@ -194,3 +195,18 @@ theorem solution
     exact hμ (LinearMap.ext fun x => hcon x Submodule.mem_top)
   obtain ⟨m, -, hm0, hm⟩ := exists_of_mu_ne T a μ hco _ ⊤ rfl (fun _ _ _ => Submodule.mem_top) hμtop
   exact ⟨m, hm0, hm⟩
+
+end S_Module_End_exists_ne_zero_forall_apply_eq_smul_of_dual_comp_eq_smul
+end P2MW
+
+-- merged from Theorems/Thm_Module_End_exists_ne_zero_forall_apply_eq_smul_of_dual_comp_eq_smul.lean
+section
+set_option autoImplicit false
+
+theorem Module.End.exists_ne_zero_forall_apply_eq_smul_of_dual_comp_eq_smul
+    {K : Type*} [Field K] {M : Type*} [AddCommGroup M] [Module K M] [FiniteDimensional K M]
+    {R : Type*} [CommRing R] (T : R →+* Module.End K M) (a : R →+* K)
+    (μ : Module.Dual K M) (hμ : μ ≠ 0) (hco : ∀ r : R, μ ∘ₗ (T r : M →ₗ[K] M) = a r • μ) :
+    ∃ m : M, m ≠ 0 ∧ ∀ r : R, T r m = a r • m := by p2m_exact_reverting @_root_.P2MW.S_Module_End_exists_ne_zero_forall_apply_eq_smul_of_dual_comp_eq_smul.solution
+
+end

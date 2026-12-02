@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_Algebra_TensorProduct_isReduced_of_perfectField_of_isReduced
+import P2M.Sol.S_Algebra_TensorProduct_isReduced_of_perfectField_of_isReduced
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_GeometricallyReduced_of_isReduced_of_perfectField
 set_option autoImplicit false

@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_IsDedekindDomain_HeightOneSpectrum_exists_isOpen_subgroup_forall_apply_mul_eq_of_isLocallyConstant_of_hasCompactSupport
 
 set_option autoImplicit false
@@ -100,3 +101,21 @@ theorem solution
     simp only at this
     rw [mul_assoc, ← Units.val_mul, mul_inv_cancel, Units.val_one, mul_one, h0] at this
     exact hne this.symm
+
+end S_IsDedekindDomain_HeightOneSpectrum_exists_isOpen_subgroup_forall_apply_mul_eq_of_isLocallyConstant_of_hasCompactSupport
+end P2MW
+
+-- merged from Theorems/Thm_IsDedekindDomain_HeightOneSpectrum_exists_isOpen_subgroup_forall_apply_mul_eq_of_isLocallyConstant_of_hasCompactSupport.lean
+section
+set_option autoImplicit false
+
+open NumberField IsDedekindDomain
+
+theorem IsDedekindDomain.HeightOneSpectrum.exists_isOpen_subgroup_forall_apply_mul_eq_of_isLocallyConstant_of_hasCompactSupport
+    (K : Type) [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K))
+    (Φ : (v.adicCompletion K) × (v.adicCompletion K) → ℂ)
+    (hΦ : IsLocallyConstant Φ) (hΦc : HasCompactSupport Φ) (hΦ0 : ∀ p, Φ p ≠ 0 → p.1 ≠ 0 ∧ p.2 ≠ 0) :
+    ∃ U : Subgroup (v.adicCompletion K)ˣ, IsOpen (U : Set (v.adicCompletion K)ˣ) ∧
+      ∀ t ∈ U, ∀ b z : v.adicCompletion K, Φ (b * (t : v.adicCompletion K), z) = Φ (b, z) := by p2m_exact_reverting @_root_.P2MW.S_IsDedekindDomain_HeightOneSpectrum_exists_isOpen_subgroup_forall_apply_mul_eq_of_isLocallyConstant_of_hasCompactSupport.solution
+
+end

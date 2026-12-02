@@ -1,6 +1,6 @@
 import Definitions.Def_ModularCurve_JZeroHeightForm
 import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Theorems.Thm_Height_inv_finrank_mul_logHeight_inclusion
+import P2M.Sol.S_Height_inv_finrank_mul_logHeight_inclusion
 import P2M.Util
 namespace P2MW.S_AlgebraicCurve_pointHt_mul_eq_add
 

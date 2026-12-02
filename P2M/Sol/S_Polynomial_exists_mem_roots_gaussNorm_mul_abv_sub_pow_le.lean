@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_Polynomial_log_abv_eval_eq_log_gaussNorm_add_sum
+import P2M.Sol.S_Polynomial_log_abv_eval_eq_log_gaussNorm_add_sum
 import P2M.Util
 namespace P2MW.S_Polynomial_exists_mem_roots_gaussNorm_mul_abv_sub_pow_le
 

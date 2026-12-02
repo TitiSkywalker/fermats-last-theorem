@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_HenselianLocalRing_moduleFinite_localization_atPrime_of_quasiFiniteAt
+import P2M.Sol.S_HenselianLocalRing_moduleFinite_localization_atPrime_of_quasiFiniteAt
 import P2M.Util
+
 namespace P2MW.S_ValuationSubring_exists_eq_units_mul_prod_sub_algebraMap_of_notMem_map_maximalIdeal
 
 set_option autoImplicit false
@@ -541,3 +542,27 @@ theorem solution
     rw [← List.prod_ofFn]
     change _ = (List.ofFn fun i : Fin l.length => t - algebraMap ↥A S (l.get i)).prod
     rw [e2, List.ofFn_get, ← Multiset.prod_coe, ← Multiset.map_coe, hl, Multiset.coe_toList]
+
+end S_ValuationSubring_exists_eq_units_mul_prod_sub_algebraMap_of_notMem_map_maximalIdeal
+end P2MW
+
+-- merged from Theorems/Thm_ValuationSubring_exists_eq_units_mul_prod_sub_algebraMap_of_notMem_map_maximalIdeal.lean
+section
+set_option autoImplicit false
+
+open IsLocalRing
+
+universe u
+
+theorem ValuationSubring.exists_eq_units_mul_prod_sub_algebraMap_of_notMem_map_maximalIdeal
+    {L : Type u} [Field L] [IsAlgClosed L] (A : ValuationSubring L) [HenselianLocalRing ↥A]
+    {S : Type u} [CommRing S] [IsLocalRing S] [Algebra ↥A S] [IsLocalHom (algebraMap ↥A S)]
+    [Algebra.EssFiniteType ↥A S]
+    (hres : Function.Surjective (algebraMap ↥A (ResidueField S)))
+    (t : S) (ht : maximalIdeal S = Ideal.span {t} ⊔ (maximalIdeal ↥A).map (algebraMap ↥A S))
+    (hprime : ((maximalIdeal ↥A).map (algebraMap ↥A S)).IsPrime)
+    (h : S) (hh : h ∉ (maximalIdeal ↥A).map (algebraMap ↥A S)) :
+    ∃ (n : ℕ) (u : Sˣ) (r : Fin n → ↥A), (∀ i, r i ∈ maximalIdeal ↥A) ∧
+      h = (u : S) * ∏ i, (t - algebraMap ↥A S (r i)) := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_exists_eq_units_mul_prod_sub_algebraMap_of_notMem_map_maximalIdeal.solution
+
+end

@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_WeierstrassCurve_eval_Phi_variableChange
 
 set_option autoImplicit false
@@ -307,3 +308,15 @@ theorem solution {R : Type*} [CommRing R]
     ((C • W).Φ n).eval (((C.u⁻¹ : Rˣ) : R) ^ 2 * (x - C.r)) =
       ((C.u⁻¹ : Rˣ) : R) ^ (2 * n.natAbs ^ 2) * ((W.Φ n).eval x - C.r * (W.ΨSq n).eval x) :=
   KatzTransport.eval_Phi_vc W C n x
+
+end S_WeierstrassCurve_eval_Phi_variableChange
+end P2MW
+
+-- merged from Theorems/Thm_WeierstrassCurve_eval_Phi_variableChange.lean
+section
+theorem WeierstrassCurve.eval_Phi_variableChange {R : Type*} [CommRing R]
+    (W : WeierstrassCurve R) (C : WeierstrassCurve.VariableChange R) (n : ℤ) (x : R) :
+    ((C • W).Φ n).eval (((C.u⁻¹ : Rˣ) : R) ^ 2 * (x - C.r)) =
+      ((C.u⁻¹ : Rˣ) : R) ^ (2 * n.natAbs ^ 2) * ((W.Φ n).eval x - C.r * (W.ΨSq n).eval x) := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_eval_Phi_variableChange.solution
+
+end

@@ -1,6 +1,7 @@
 import Mathlib.Analysis.RCLike.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import P2M.Util
+
 namespace P2MW.S_Complex_sqrt_mul_sqrt_eq_of_re_pos
 
 set_option autoImplicit false
@@ -67,3 +68,12 @@ end
 
 theorem solution {u v w : ℂ} (hu : 0 < u.re) (hv : 0 < v.re) (hw : 0 < w.re) (h : u * v = -Complex.I * w) : Complex.sqrt u * Complex.sqrt v = Complex.sqrt (-Complex.I) * Complex.sqrt w :=
   DedekindEtaLaw.sqrt_mul_sqrt_eq hu hv hw h
+
+end S_Complex_sqrt_mul_sqrt_eq_of_re_pos
+end P2MW
+
+-- merged from Theorems/Thm_Complex_sqrt_mul_sqrt_eq_of_re_pos.lean
+section
+theorem Complex.sqrt_mul_sqrt_eq_of_re_pos {u v w : ℂ} (hu : 0 < u.re) (hv : 0 < v.re) (hw : 0 < w.re) (h : u * v = -Complex.I * w) : Complex.sqrt u * Complex.sqrt v = Complex.sqrt (-Complex.I) * Complex.sqrt w := by p2m_exact_reverting @_root_.P2MW.S_Complex_sqrt_mul_sqrt_eq_of_re_pos.solution
+
+end

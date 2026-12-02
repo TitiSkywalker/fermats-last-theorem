@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_IsFinite_ringKrullDim_stalk_quotient_eq_zero
 
 set_option autoImplicit false
@@ -46,3 +47,20 @@ theorem solution
     inferInstanceAs (IsLocalHom (g.stalkMap x).hom)
   exact FD0625672e.ringKrullDim_quotient_map_maximalIdeal_eq_zero (Y.presheaf.stalk (g.base x)) (X.presheaf.stalk x)
 
+end S_AlgebraicGeometry_IsFinite_ringKrullDim_stalk_quotient_eq_zero
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_IsFinite_ringKrullDim_stalk_quotient_eq_zero.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory AlgebraicGeometry IsLocalRing
+
+theorem AlgebraicGeometry.IsFinite.ringKrullDim_stalk_quotient_eq_zero
+    {X Y : Scheme.{u}} (g : X ⟶ Y) [IsFinite g] [IsLocallyNoetherian Y] (x : X) :
+    ringKrullDim ((X.presheaf.stalk x) ⧸
+      (maximalIdeal (Y.presheaf.stalk (g.base x))).map (g.stalkMap x).hom) = 0 := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_IsFinite_ringKrullDim_stalk_quotient_eq_zero.solution
+
+end

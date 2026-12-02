@@ -23,6 +23,7 @@ import Definitions.Def_AutomorphicForm_AutomorphicFnAt
 import Definitions.Def_AutomorphicForm_ResidualSpan
 import Definitions.Def_NumberField_NormPowChar
 import P2M.Util
+
 namespace P2MW.S_AutomorphicForm_exists_continuous_convolution_idempotent_forall_integral_mul_apply_eq_of_finiteDimensional_of_star_mem
 
 set_option autoImplicit false
@@ -132,3 +133,34 @@ theorem solution
     have h : ∫ y, conj ((KE : Kc → ℂ) y) * v (x * y) ∂μ = v (x * 1) := hrep (fun y => v (x * y)) (hEl x v hv)
     rw [mul_one] at h
     exact h
+
+end
+end S_AutomorphicForm_exists_continuous_convolution_idempotent_forall_integral_mul_apply_eq_of_finiteDimensional_of_star_mem
+end P2MW
+
+-- merged from Theorems/Thm_AutomorphicForm_exists_continuous_convolution_idempotent_forall_integral_mul_apply_eq_of_finiteDimensional_of_star_mem.lean
+section
+set_option autoImplicit false
+
+open MeasureTheory NumberField NumberField.AdelicLevel NumberField.AdelicBox NumberField.AdelicHaar
+open AutomorphicForm.WindowedSiegel AutomorphicForm.SiegelCovering
+open IsDedekindDomain
+open scoped ComplexConjugate NNReal
+
+attribute [local instance] NumberField.AdelicHaar.glBorel
+
+theorem AutomorphicForm.exists_continuous_convolution_idempotent_forall_integral_mul_apply_eq_of_finiteDimensional_of_star_mem
+    {Kc : Type*} [Group Kc] [TopologicalSpace Kc] [IsTopologicalGroup Kc] [CompactSpace Kc] [T2Space Kc]
+    [SecondCountableTopology Kc] [MeasurableSpace Kc] [BorelSpace Kc]
+    (μ : Measure Kc) [IsProbabilityMeasure μ] [μ.IsMulLeftInvariant] [μ.IsMulRightInvariant] [μ.IsOpenPosMeasure]
+    (E : Submodule ℂ (Kc → ℂ)) [FiniteDimensional ℂ E]
+    (hEc : ∀ v ∈ E, Continuous v)
+    (hEr : ∀ k : Kc, ∀ v ∈ E, (fun x => v (x * k)) ∈ E)
+    (hEl : ∀ k : Kc, ∀ v ∈ E, (fun x => v (k * x)) ∈ E)
+    (hEs : ∀ v ∈ E, (fun x => conj (v x⁻¹)) ∈ E) :
+    ∃ e : Kc → ℂ, Continuous e ∧ (fun k => e k⁻¹) ∈ E ∧
+      (∀ k : Kc, e k⁻¹ = conj (e k)) ∧
+      (∀ k : Kc, ∫ k', e k' * e (k'⁻¹ * k) ∂μ = e k) ∧
+      (∀ v ∈ E, ∀ x : Kc, ∫ k, e k * v (x * k) ∂μ = v x) := by p2m_exact_reverting @_root_.P2MW.S_AutomorphicForm_exists_continuous_convolution_idempotent_forall_integral_mul_apply_eq_of_finiteDimensional_of_star_mem.solution
+
+end

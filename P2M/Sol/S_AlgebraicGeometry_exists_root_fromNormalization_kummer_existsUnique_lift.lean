@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_AlgebraicGeometry_existsUnique_lift_fromNormalization_kummer_of_isAffineOpen
+import P2M.Sol.S_AlgebraicGeometry_existsUnique_lift_fromNormalization_kummer_of_isAffineOpen
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_exists_root_fromNormalization_kummer_existsUnique_lift
 

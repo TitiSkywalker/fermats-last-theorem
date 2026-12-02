@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_Complex_tsum_int_one_div_add_sq_eq_pi_sq_div_sin_sq
+import P2M.Sol.S_Complex_tsum_int_one_div_add_sq_eq_pi_sq_div_sin_sq
 import P2M.Util
 namespace P2MW.S_ZMod_exists_sum_units_pi_sq_div_sin_sq_mul_eq
 

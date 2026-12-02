@@ -4,7 +4,7 @@ import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
 import Mathlib.NumberTheory.Height.NumberField
 import Mathlib.Algebra.Ring.Action.Submonoid
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
-import Theorems.Thm_Height_inv_finrank_mul_logHeight_inclusion
+import P2M.Sol.S_Height_inv_finrank_mul_logHeight_inclusion
 import Theorems.Thm_ModularCurve_JZero_ptsum_pointHt_le_divNaiveHeight
 import P2M.Util
 import Definitions.Def_Compat_Mathlib430

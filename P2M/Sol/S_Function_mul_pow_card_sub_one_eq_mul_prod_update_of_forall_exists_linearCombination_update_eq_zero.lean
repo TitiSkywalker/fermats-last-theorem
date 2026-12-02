@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Function_mul_pow_card_sub_one_eq_mul_prod_update_of_forall_exists_linearCombination_update_eq_zero
 
 set_option autoImplicit false
@@ -89,3 +90,21 @@ theorem solution
             rw [ht'i₀, Finset.prod_congr rfl (fun j hj => by rw [ht'S j hj])]; ring
   have h := main (Finset.univ.erase i₀) (Finset.notMem_erase i₀ _) t (fun j hj hji₀ => absurd (Finset.mem_erase.2 ⟨hji₀, Finset.mem_univ j⟩) hj)
   rwa [Finset.card_erase_of_mem (Finset.mem_univ i₀), Finset.card_univ] at h
+
+end S_Function_mul_pow_card_sub_one_eq_mul_prod_update_of_forall_exists_linearCombination_update_eq_zero
+end P2MW
+
+-- merged from Theorems/Thm_Function_mul_pow_card_sub_one_eq_mul_prod_update_of_forall_exists_linearCombination_update_eq_zero.lean
+section
+set_option autoImplicit false
+
+theorem Function.mul_pow_card_sub_one_eq_mul_prod_update_of_forall_exists_linearCombination_update_eq_zero
+    {ι : Type} [Fintype ι] [DecidableEq ι] {X : ι → Type}
+    (Φ : (∀ i, X i) → ℂ) (i₀ : ι)
+    (h : ∀ i, i ≠ i₀ → ∀ b b' : ∀ j, X j,
+      ∃ c : ℂ × ℂ, c ≠ 0 ∧ ∀ t : X i, c.1 * Φ (Function.update b i t) + c.2 * Φ (Function.update b' i t) = 0)
+    (b₀ t : ∀ j, X j) :
+    Φ t * Φ b₀ ^ (Fintype.card ι - 1) =
+      Φ (Function.update b₀ i₀ (t i₀)) * ∏ i ∈ Finset.univ.erase i₀, Φ (Function.update b₀ i (t i)) := by p2m_exact_reverting @_root_.P2MW.S_Function_mul_pow_card_sub_one_eq_mul_prod_update_of_forall_exists_linearCombination_update_eq_zero.solution
+
+end

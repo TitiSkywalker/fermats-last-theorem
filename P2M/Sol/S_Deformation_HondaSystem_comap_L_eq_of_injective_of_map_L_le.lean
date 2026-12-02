@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_Dieudonne_DatumAndHonda
-import Theorems.Thm_LinearMap_length_quotient_range_eq_of_injective_of_comp_eq_comp
+import P2M.Sol.S_LinearMap_length_quotient_range_eq_of_injective_of_comp_eq_comp
 import P2M.Util
 namespace P2MW.S_Deformation_HondaSystem_comap_L_eq_of_injective_of_map_L_le
 

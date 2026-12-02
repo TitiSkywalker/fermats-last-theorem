@@ -1,9 +1,10 @@
 import Definitions.Def_AutomorphicForm_TwistedOrbital
 import Theorems.Thm_AutomorphicForm_moduleFinite_and_continuousSMul_real_tensor_infiniteAdeleRing_and_continuous_algebraNorm_det
-import Theorems.Thm_Algebra_det_trace_basis_mul_basis_mul_eq_discr_pow_card_mul_norm_det
-import Theorems.Thm_Algebra_trace_baseChange_one_tmul
-import Theorems.Thm_NumberField_mixedEmbedding_trace_mixedEmbedding
+import P2M.Sol.S_Algebra_det_trace_basis_mul_basis_mul_eq_discr_pow_card_mul_norm_det
+import P2M.Sol.S_Algebra_trace_baseChange_one_tmul
+import P2M.Sol.S_NumberField_mixedEmbedding_trace_mixedEmbedding
 import P2M.Util
+
 namespace P2MW.S_AutomorphicForm_det_trace_real_matrix_trace_map_tmul_mul_eq_discr_pow_mul_norm_det
 
 set_option autoImplicit false
@@ -98,3 +99,33 @@ theorem solution
     ext p q
     rw [Matrix.of_apply, hentry, RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply, eq_ratCast]
   rw [hM, ← RingHom.map_det, Algebra.det_trace_basis_mul_basis_mul_eq_discr_pow_card_mul_norm_det b G, eq_ratCast, hG]
+
+end S_AutomorphicForm_det_trace_real_matrix_trace_map_tmul_mul_eq_discr_pow_mul_norm_det
+end P2MW
+
+-- merged from Theorems/Thm_AutomorphicForm_det_trace_real_matrix_trace_map_tmul_mul_eq_discr_pow_mul_norm_det.lean
+section
+set_option autoImplicit false
+
+open NumberField
+open scoped TensorProduct TensorProduct.RightActions
+
+theorem AutomorphicForm.det_trace_real_matrix_trace_map_tmul_mul_eq_discr_pow_mul_norm_det
+    (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
+    {ι κ m : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] [Fintype m] [DecidableEq m]
+    (b : Module.Basis ι ℚ K) (x : κ → Matrix m m L) :
+    letI : Algebra ℝ (InfiniteAdeleRing K) :=
+      ((InfiniteAdeleRing.ringEquiv_mixedSpace K).symm.toRingHom.comp
+        (algebraMap ℝ (mixedEmbedding.mixedSpace K))).toAlgebra
+    letI : Algebra ℝ (L ⊗[K] InfiniteAdeleRing K) :=
+      ((Algebra.TensorProduct.includeRight : InfiniteAdeleRing K →ₐ[K] L ⊗[K] InfiniteAdeleRing K).toRingHom.comp
+        (algebraMap ℝ (InfiniteAdeleRing K))).toAlgebra
+    (Matrix.of fun p q : ι × κ =>
+      Algebra.trace ℝ (L ⊗[K] InfiniteAdeleRing K)
+        (Matrix.trace
+          ((x p.2).map (fun l : L => l ⊗ₜ[K] algebraMap K (InfiniteAdeleRing K) (b p.1)) *
+            (x q.2).map (fun l : L => l ⊗ₜ[K] algebraMap K (InfiniteAdeleRing K) (b q.1))))).det =
+      ((Algebra.discr ℚ b ^ Fintype.card κ *
+          Algebra.norm ℚ (Matrix.of fun i j : κ => Algebra.trace K L (Matrix.trace (x i * x j))).det : ℚ) : ℝ) := by p2m_exact_reverting @_root_.P2MW.S_AutomorphicForm_det_trace_real_matrix_trace_map_tmul_mul_eq_discr_pow_mul_norm_det.solution
+
+end

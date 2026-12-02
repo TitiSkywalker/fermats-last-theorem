@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_NumberField_SUnitsModule
 import Theorems.Thm_NumberField_SUnits_sUnits_eq_unit
-import Theorems.Thm_M4aHerbrand_finrank_sUnit_eq
+import P2M.Sol.S_M4aHerbrand_finrank_sUnit_eq
 import P2M.Util
 namespace P2MW.S_NumberField_SUnits_finrank_groupCohomology_zero_sUnitsRep_add_one
 

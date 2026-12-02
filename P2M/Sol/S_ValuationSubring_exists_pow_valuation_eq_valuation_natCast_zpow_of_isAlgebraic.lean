@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_ValuationSubring_exists_pow_valuation_eq_valuation_algebraMap_of_isAlgebraic
+import P2M.Sol.S_ValuationSubring_exists_pow_valuation_eq_valuation_algebraMap_of_isAlgebraic
 import P2M.Util
+
 namespace P2MW.S_ValuationSubring_exists_pow_valuation_eq_valuation_natCast_zpow_of_isAlgebraic
 
 open scoped Classical
@@ -101,3 +102,16 @@ theorem solution
     {x : K} (hx : x ≠ 0) :
     ∃ n : ℕ, 0 < n ∧ ∃ k : ℤ, A.valuation x ^ n = A.valuation (p : K) ^ k :=
   P2mR1W0zpow.exists_pow_valuation_eq_valuation_prime_zpow A hp hAp hx
+
+end S_ValuationSubring_exists_pow_valuation_eq_valuation_natCast_zpow_of_isAlgebraic
+end P2MW
+
+-- merged from Theorems/Thm_ValuationSubring_exists_pow_valuation_eq_valuation_natCast_zpow_of_isAlgebraic.lean
+section
+theorem ValuationSubring.exists_pow_valuation_eq_valuation_natCast_zpow_of_isAlgebraic
+    {K : Type*} [Field K] [Algebra ℚ K] [Algebra.IsAlgebraic ℚ K]
+    (A : ValuationSubring K) {p : ℕ} (hp : p.Prime) (hAp : A.valuation (p : K) < 1)
+    {x : K} (hx : x ≠ 0) :
+    ∃ n : ℕ, 0 < n ∧ ∃ k : ℤ, A.valuation x ^ n = A.valuation (p : K) ^ k := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_exists_pow_valuation_eq_valuation_natCast_zpow_of_isAlgebraic.solution
+
+end

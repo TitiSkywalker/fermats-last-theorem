@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Polynomial_irreducible_cyclotomic_fractionRing_of_maximalIdeal_eq_span
 
 set_option autoImplicit false
@@ -67,3 +68,17 @@ theorem solution
     simp [Polynomial.algEquivAevalXAddC, Polynomial.comp_eq_aeval]
   rw [hmap] at hFirr
   exact (MulEquiv.irreducible_iff (Polynomial.algEquivAevalXAddC (1 : FractionRing A₀))).mp hFirr
+
+end S_Polynomial_irreducible_cyclotomic_fractionRing_of_maximalIdeal_eq_span
+end P2MW
+
+-- merged from Theorems/Thm_Polynomial_irreducible_cyclotomic_fractionRing_of_maximalIdeal_eq_span.lean
+section
+set_option autoImplicit false
+
+theorem Polynomial.irreducible_cyclotomic_fractionRing_of_maximalIdeal_eq_span
+    (A₀ : Type) [CommRing A₀] [IsDomain A₀] [IsDiscreteValuationRing A₀] (q : ℕ) [Fact q.Prime]
+    (hA₀q : IsLocalRing.maximalIdeal A₀ = Ideal.span {(q : A₀)}) :
+    Irreducible (Polynomial.cyclotomic q (FractionRing A₀)) := by p2m_exact_reverting @_root_.P2MW.S_Polynomial_irreducible_cyclotomic_fractionRing_of_maximalIdeal_eq_span.solution
+
+end

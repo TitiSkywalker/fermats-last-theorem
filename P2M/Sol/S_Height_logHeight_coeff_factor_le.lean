@@ -3,6 +3,7 @@ import Mathlib.Analysis.Polynomial.MahlerMeasure
 import Mathlib.RingTheory.Polynomial.GaussNorm
 import Mathlib.Data.Nat.Choose.Bounds
 import P2M.Util
+
 namespace P2MW.S_Height_logHeight_coeff_factor_le
 
 open Polynomial NumberField Height Function
@@ -195,3 +196,15 @@ theorem solution (K : Type*) [Field K] [NumberField K] (n : ℕ) :
   rw [Real.log_mul hAne (Height.mulHeight_ne_zero _), Real.log_pow,
     Height.logHeight_eq_log_mulHeight]
   exact le_of_eq (add_comm _ _)
+
+end S_Height_logHeight_coeff_factor_le
+end P2MW
+
+-- merged from Theorems/Thm_Height_logHeight_coeff_factor_le.lean
+section
+theorem Height.logHeight_coeff_factor_le (K : Type*) [Field K] [NumberField K] (n : ℕ) :
+    ∃ c : ℝ, ∀ p q : Polynomial K, p ≠ 0 → p.natDegree ≤ n → q.Monic → q ∣ p →
+      Height.logHeight (fun k : Fin (n + 1) => q.coeff k)
+        ≤ Height.logHeight (fun k : Fin (n + 1) => p.coeff k) + c := by p2m_exact_reverting @_root_.P2MW.S_Height_logHeight_coeff_factor_le.solution
+
+end

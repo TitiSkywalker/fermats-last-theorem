@@ -2,7 +2,7 @@ import Mathlib
 import Definitions.Def_Gamma0HeckeOperatorHom
 import Definitions.Def_Gamma0CoeffCohomology
 
-import Theorems.Thm_Function_exists_eq_apply_sub_of_sum_range_minimalPeriod_eq_zero
+import P2M.Sol.S_Function_exists_eq_apply_sub_of_sum_range_minimalPeriod_eq_zero
 import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
 import P2M.Util
 namespace P2MW.S_HeckeEis_coeffHeckeFun_mem_coeffParabolicCocycles

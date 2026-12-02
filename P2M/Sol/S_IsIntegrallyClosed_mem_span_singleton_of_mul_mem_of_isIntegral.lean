@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_IsIntegrallyClosed_height_eq_one_of_mem_associatedPrimes
-import Theorems.Thm_Ideal_height_eq_height_under_of_isIntegrallyClosed_of_isIntegral
+import P2M.Sol.S_IsIntegrallyClosed_height_eq_one_of_mem_associatedPrimes
+import P2M.Sol.S_Ideal_height_eq_height_under_of_isIntegrallyClosed_of_isIntegral
 import P2M.Util
+
 namespace P2MW.S_IsIntegrallyClosed_mem_span_singleton_of_mul_mem_of_isIntegral
 
 open IsLocalRing
@@ -53,3 +54,21 @@ theorem solution
   rw [Submodule.mem_colon_singleton, Submodule.mem_bot, Algebra.smul_def, Ideal.Quotient.algebraMap_eq,
     ← map_mul, Ideal.Quotient.eq_zero_iff_mem]
   exact h
+
+end S_IsIntegrallyClosed_mem_span_singleton_of_mul_mem_of_isIntegral
+end P2MW
+
+-- merged from Theorems/Thm_IsIntegrallyClosed_mem_span_singleton_of_mul_mem_of_isIntegral.lean
+section
+universe u
+
+theorem IsIntegrallyClosed.mem_span_singleton_of_mul_mem_of_isIntegral
+    {R A : Type u} [CommRing R] [IsDomain R] [IsNoetherianRing R] [IsIntegrallyClosed R]
+    [CommRing A] [IsDomain A] [IsNoetherianRing A] [IsIntegrallyClosed A]
+    [Algebra R A] [FaithfulSMul R A] [Algebra.IsIntegral R A]
+    {p : R} (hp : (Ideal.span {p}).IsPrime) (hp0 : p ≠ 0)
+    {s : R} (hs : s ∉ Ideal.span {p}) {a : A}
+    (h : algebraMap R A s * a ∈ Ideal.span {algebraMap R A p}) :
+    a ∈ Ideal.span {algebraMap R A p} := by p2m_exact_reverting @_root_.P2MW.S_IsIntegrallyClosed_mem_span_singleton_of_mul_mem_of_isIntegral.solution
+
+end

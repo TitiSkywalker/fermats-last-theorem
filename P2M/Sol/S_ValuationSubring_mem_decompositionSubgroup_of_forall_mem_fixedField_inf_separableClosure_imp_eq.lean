@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_ValuationSubring_mem_decompositionSubgroup_of_forall_apply_eq_of_mem_inf_fixedField
+import P2M.Sol.S_ValuationSubring_mem_decompositionSubgroup_of_forall_apply_eq_of_mem_inf_fixedField
 import P2M.Util
+
 namespace P2MW.S_ValuationSubring_mem_decompositionSubgroup_of_forall_mem_fixedField_inf_separableClosure_imp_eq
 
 set_option autoImplicit false
@@ -128,3 +129,24 @@ theorem solution
     have h1 : y ∈ (τ'.restrictNormal E) • P := by rw [hkey]; exact h
     rw [ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem, hinvE'] at h1
     exact h1
+
+end S_ValuationSubring_mem_decompositionSubgroup_of_forall_mem_fixedField_inf_separableClosure_imp_eq
+end P2MW
+
+-- merged from Theorems/Thm_ValuationSubring_mem_decompositionSubgroup_of_forall_mem_fixedField_inf_separableClosure_imp_eq.lean
+section
+set_option autoImplicit false
+
+universe u
+
+theorem ValuationSubring.mem_decompositionSubgroup_of_forall_mem_fixedField_inf_separableClosure_imp_eq
+    {K : Type u} [Field K] {Ω : Type u} [Field Ω] [Algebra K Ω] [IsAlgClosure K Ω]
+    (A : ValuationSubring Ω) (K' : IntermediateField K Ω)
+    (τ : Ω ≃ₐ[K] Ω)
+    (hτ : ∀ x : Ω,
+      x ∈ IntermediateField.fixedField (A.decompositionSubgroup K ⊓ K'.fixingSubgroup) ⊓
+        (separableClosure ↥K' Ω).restrictScalars K →
+      τ x = x) :
+    τ ∈ A.decompositionSubgroup K := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_mem_decompositionSubgroup_of_forall_mem_fixedField_inf_separableClosure_imp_eq.solution
+
+end

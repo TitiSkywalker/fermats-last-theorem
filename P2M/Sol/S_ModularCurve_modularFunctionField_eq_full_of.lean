@@ -5,7 +5,7 @@ import Theorems.Thm_ModularCurve_coeffMap_qExpand
 import Theorems.Thm_ModularCurve_PhiGen_splits_prime_at_slot
 import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import Mathlib.NumberTheory.Cyclotomic.Basic
-import Theorems.Thm_Polynomial_mem_range_of_unique_common_root
+import P2M.Sol.S_Polynomial_mem_range_of_unique_common_root
 import Theorems.Thm_ModularCurve_coeffMap_injective
 import Theorems.Thm_ModularCurve_exists_phiIrreducible_evalSymm
 import P2M.Util

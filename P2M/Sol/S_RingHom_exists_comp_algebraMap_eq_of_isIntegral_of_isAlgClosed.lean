@@ -1,6 +1,8 @@
 import Mathlib.RingTheory.Ideal.GoingUp
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 import P2M.Util
+import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
+
 namespace P2MW.S_RingHom_exists_comp_algebraMap_eq_of_isIntegral_of_isAlgClosed
 
 theorem solution {A B K : Type*} [CommRing A] [CommRing B] [Algebra A B] [Algebra.IsIntegral A B] [Field K] [IsAlgClosed K] (χ : A →+* K) (hker : RingHom.ker (algebraMap A B) ≤ RingHom.ker χ) : ∃ ψ : B →+* K, ψ.comp (algebraMap A B) = χ := by
@@ -28,3 +30,12 @@ theorem solution {A B K : Type*} [CommRing A] [CommRing B] [Algebra A B] [Algebr
   show ψbar (Ideal.Quotient.mk Q (algebraMap A B a)) = χ a
   rw [h1, ψbar.commutes]
   rfl
+
+end S_RingHom_exists_comp_algebraMap_eq_of_isIntegral_of_isAlgClosed
+end P2MW
+
+-- merged from Theorems/Thm_RingHom_exists_comp_algebraMap_eq_of_isIntegral_of_isAlgClosed.lean
+section
+theorem RingHom.exists_comp_algebraMap_eq_of_isIntegral_of_isAlgClosed {A B K : Type*} [CommRing A] [CommRing B] [Algebra A B] [Algebra.IsIntegral A B] [Field K] [IsAlgClosed K] (χ : A →+* K) (hker : RingHom.ker (algebraMap A B) ≤ RingHom.ker χ) : ∃ ψ : B →+* K, ψ.comp (algebraMap A B) = χ := by p2m_exact_reverting @_root_.P2MW.S_RingHom_exists_comp_algebraMap_eq_of_isIntegral_of_isAlgClosed.solution
+
+end

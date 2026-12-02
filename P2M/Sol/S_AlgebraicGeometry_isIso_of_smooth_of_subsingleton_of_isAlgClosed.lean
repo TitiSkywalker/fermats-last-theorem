@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_AlgebraicGeometry_isReduced_of_smooth_of_field
+import P2M.Sol.S_AlgebraicGeometry_isReduced_of_smooth_of_field
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_isIso_of_smooth_of_subsingleton_of_isAlgClosed
 
 set_option autoImplicit false
@@ -64,3 +65,20 @@ theorem solution
     (huniq : ∀ s' : Spec (CommRingCat.of k) ⟶ G, s' ≫ g = 𝟙 _ → s' = s) :
     IsIso g :=
   OnePointIso27.main k g s hs huniq
+
+end S_AlgebraicGeometry_isIso_of_smooth_of_subsingleton_of_isAlgClosed
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_isIso_of_smooth_of_subsingleton_of_isAlgClosed.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.isIso_of_smooth_of_subsingleton_of_isAlgClosed
+    (k : Type) [Field k] [IsAlgClosed k] {G : Scheme.{0}} (g : G ⟶ Spec (CommRingCat.of k)) [Smooth g]
+    (s : Spec (CommRingCat.of k) ⟶ G) (hs : s ≫ g = 𝟙 _)
+    (huniq : ∀ s' : Spec (CommRingCat.of k) ⟶ G, s' ≫ g = 𝟙 _ → s' = s) :
+    IsIso g := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_isIso_of_smooth_of_subsingleton_of_isAlgClosed.solution
+
+end

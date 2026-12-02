@@ -5,7 +5,7 @@ import Definitions.Def_CuspForm_QCoeffLinear
 
 import Theorems.Thm_CuspForm_mem_intLattice_iff
 import Theorems.Thm_ModularFormClass_eq_of_forall_qCoeff_eq
-import Theorems.Thm_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
+import P2M.Sol.S_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
 import P2M.Util
 namespace P2MW.S_CuspForm_exists_addMonoidHom_intLattice_qCoeff_saturated
 

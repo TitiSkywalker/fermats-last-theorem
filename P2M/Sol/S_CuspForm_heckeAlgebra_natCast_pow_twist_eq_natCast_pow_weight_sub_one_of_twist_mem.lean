@@ -37,7 +37,7 @@ import Mathlib.FieldTheory.Normal.Closure
 import Mathlib.NumberTheory.NumberField.Basic
 import Mathlib.Algebra.CharP.Basic
 import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Theorems.Thm_WeierstrassCurve_card_torsionBy_eq_sq_of_isAlgClosed
+import P2M.Sol.S_WeierstrassCurve_card_torsionBy_eq_sq_of_isAlgClosed
 import Theorems.Thm_WeierstrassCurve_galoisRepModuleEnd_factorsThroughFiniteLevel
 import Theorems.Thm_WeierstrassCurve_galoisTrace_frobenius_eq_apOfModel
 import Theorems.Thm_WeierstrassCurve_det_galoisRep_frobenius_eq_prime

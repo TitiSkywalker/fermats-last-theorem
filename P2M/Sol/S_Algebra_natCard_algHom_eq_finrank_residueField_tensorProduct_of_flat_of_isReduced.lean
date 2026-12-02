@@ -1,6 +1,7 @@
 import Mathlib
 import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
 import P2M.Util
+
 namespace P2MW.S_Algebra_natCard_algHom_eq_finrank_residueField_tensorProduct_of_flat_of_isReduced
 
 set_option autoImplicit false
@@ -93,3 +94,23 @@ theorem solution
   rw [Module.finrank_baseChange, ← Module.finrank_baseChange (R := K),
     Nat.card_congr (AlgHom.liftEquiv R K B K)]
   exact Algebra.natCard_algHom_eq_finrank_of_isReduced_of_isAlgClosed K (K ⊗[R] B)
+
+end S_Algebra_natCard_algHom_eq_finrank_residueField_tensorProduct_of_flat_of_isReduced
+end P2MW
+
+-- merged from Theorems/Thm_Algebra_natCard_algHom_eq_finrank_residueField_tensorProduct_of_flat_of_isReduced.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem Algebra.natCard_algHom_eq_finrank_residueField_tensorProduct_of_flat_of_isReduced
+    {R : Type u} [CommRing R] [IsDomain R] [ValuationRing R]
+    (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K] [IsAlgClosed K]
+    (B : Type u) [CommRing B] [Algebra R B] [Module.Finite R B] [Module.Flat R B]
+    [IsReduced (TensorProduct R K B)] :
+    Nat.card (B →ₐ[R] K) = Module.finrank (IsLocalRing.ResidueField R) (TensorProduct R (IsLocalRing.ResidueField R) B) := by p2m_exact_reverting @_root_.P2MW.S_Algebra_natCard_algHom_eq_finrank_residueField_tensorProduct_of_flat_of_isReduced.solution
+
+end

@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_AlgebraicGeometry_surjective_of_closedPoints_subset_range
+import P2M.Sol.S_AlgebraicGeometry_surjective_of_closedPoints_subset_range
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_surjective_of_forall_exists_comp_eq_of_isAlgClosed
 

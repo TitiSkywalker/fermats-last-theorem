@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_IsLocalRing_nonempty_algEquiv_powerSeries_of_maximalIdeal_eq_sup_span_singleton_sup_sq_of_two_le_ringKrullDim
 
 set_option autoImplicit false
@@ -524,3 +525,24 @@ theorem solution
         rw [show algebraMap O (PowerSeries O) a = PowerSeries.C a from PowerSeries.C_eq_algebraMap.symm]
         exact F6A.θ_C t ht' a }
   exact ⟨(AlgEquiv.ofBijective θₐ ⟨hθi, hθs⟩).symm⟩
+
+end
+end S_IsLocalRing_nonempty_algEquiv_powerSeries_of_maximalIdeal_eq_sup_span_singleton_sup_sq_of_two_le_ringKrullDim
+end P2MW
+
+-- merged from Theorems/Thm_IsLocalRing_nonempty_algEquiv_powerSeries_of_maximalIdeal_eq_sup_span_singleton_sup_sq_of_two_le_ringKrullDim.lean
+section
+set_option autoImplicit false
+
+theorem IsLocalRing.nonempty_algEquiv_powerSeries_of_maximalIdeal_eq_sup_span_singleton_sup_sq_of_two_le_ringKrullDim
+    (O : Type) [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [IsAdicComplete (IsLocalRing.maximalIdeal O) O]
+    (R : Type) [CommRing R] [IsLocalRing R] [IsNoetherianRing R] [Algebra O R]
+    [IsAdicComplete (IsLocalRing.maximalIdeal R) R]
+    (hres : Function.Surjective ((IsLocalRing.residue R).comp (algebraMap O R)))
+    (t : R)
+    (ht : IsLocalRing.maximalIdeal R =
+      (IsLocalRing.maximalIdeal O).map (algebraMap O R) ⊔ Ideal.span {t} ⊔ (IsLocalRing.maximalIdeal R) ^ 2)
+    (hdim : 2 ≤ ringKrullDim R) :
+    Nonempty (R ≃ₐ[O] PowerSeries O) := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_nonempty_algEquiv_powerSeries_of_maximalIdeal_eq_sup_span_singleton_sup_sq_of_two_le_ringKrullDim.solution
+
+end

@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_Algebra_FormallyUnramified_of_residueField_baseChange_of_finite
+import P2M.Sol.S_Algebra_FormallyUnramified_of_residueField_baseChange_of_finite
 import P2M.Util
 namespace P2MW.S_Algebra_Etale_of_formallyUnramified_residueField_baseChange
 open scoped TensorProduct

@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Scheme_Hom_finrank_restrict_add_finrank_restrict_of_isCompl
 
 set_option autoImplicit false
@@ -198,3 +199,21 @@ theorem solution
   apply E160RC.finrank_add_affine (pullback.snd f g)
   · rw [← Scheme.Hom.preimage_sup, hUV]; rfl
   · rw [← Scheme.Hom.preimage_inf, hdisj]; rfl
+
+end S_AlgebraicGeometry_Scheme_Hom_finrank_restrict_add_finrank_restrict_of_isCompl
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_Hom_finrank_restrict_add_finrank_restrict_of_isCompl.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicGeometry.Scheme.Hom.finrank_restrict_add_finrank_restrict_of_isCompl
+    {Y S : Scheme.{u}} (f : Y ⟶ S) [IsFinite f] [Flat f] [LocallyOfFinitePresentation f]
+    (U V : Y.Opens) (hUV : U ⊔ V = ⊤) (hdisj : U ⊓ V = ⊥) (s : S) :
+    (U.ι ≫ f).finrank s + (V.ι ≫ f).finrank s = f.finrank s := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_Hom_finrank_restrict_add_finrank_restrict_of_isCompl.solution
+
+end

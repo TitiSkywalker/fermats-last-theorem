@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_HopfAlgebra_formallyUnramified_of_ker_counit_eq_sq
 
 universe u v
@@ -152,3 +153,19 @@ theorem solution
     Algebra.FormallyUnramified R H := by
   haveI := HopfAlgebra.subsingleton_kaehlerDifferential (R := R) (H := H) hI
   exact (Algebra.formallyUnramified_iff R H).mpr ‹_›
+
+end S_HopfAlgebra_formallyUnramified_of_ker_counit_eq_sq
+end P2MW
+
+-- merged from Theorems/Thm_HopfAlgebra_formallyUnramified_of_ker_counit_eq_sq.lean
+section
+set_option autoImplicit false
+
+universe u v
+
+theorem HopfAlgebra.formallyUnramified_of_ker_counit_eq_sq
+    {R : Type u} [CommRing R] {H : Type v} [CommRing H] [HopfAlgebra R H]
+    (hI : RingHom.ker (Bialgebra.counitAlgHom R H) = RingHom.ker (Bialgebra.counitAlgHom R H) ^ 2) :
+    Algebra.FormallyUnramified R H := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_formallyUnramified_of_ker_counit_eq_sq.solution
+
+end

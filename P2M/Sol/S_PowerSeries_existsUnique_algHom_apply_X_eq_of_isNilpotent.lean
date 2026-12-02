@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_PowerSeries_existsUnique_algHom_apply_X_eq_of_isNilpotent
 
 set_option autoImplicit false
@@ -88,3 +89,17 @@ theorem solution
   ext f
   rw [EvalNilpAux.formula φ' t hφ' N hN f, EvalNilpAux.formula φ t hφX N hN f]
 
+end S_PowerSeries_existsUnique_algHom_apply_X_eq_of_isNilpotent
+end P2MW
+
+-- merged from Theorems/Thm_PowerSeries_existsUnique_algHom_apply_X_eq_of_isNilpotent.lean
+section
+set_option autoImplicit false
+
+theorem PowerSeries.existsUnique_algHom_apply_X_eq_of_isNilpotent
+    {A : Type} [CommRing A] {T : Type} [CommRing T] [Algebra A T] (t : T) (ht : IsNilpotent t) :
+    (∃! φ : PowerSeries A →ₐ[A] T, φ PowerSeries.X = t) ∧
+    (∀ φ : PowerSeries A →ₐ[A] T, φ PowerSeries.X = t → ∀ N : ℕ, t ^ N = 0 →
+      ∀ f : PowerSeries A, φ f = ∑ i ∈ Finset.range N, algebraMap A T (PowerSeries.coeff i f) * t ^ i) := by p2m_exact_reverting @_root_.P2MW.S_PowerSeries_existsUnique_algHom_apply_X_eq_of_isNilpotent.solution
+
+end

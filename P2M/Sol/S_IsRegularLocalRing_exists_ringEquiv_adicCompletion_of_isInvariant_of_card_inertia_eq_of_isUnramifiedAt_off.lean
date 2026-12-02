@@ -1,19 +1,20 @@
 import Mathlib
 import Definitions.Def_AdicCompletionGaloisAction
 import Definitions.Def_AdicCompletionLocalRing
-import Theorems.Thm_AdicCompletion_isNoetherianRing_of_isNoetherianRing
+import P2M.Sol.S_AdicCompletion_isNoetherianRing_of_isNoetherianRing
 import Theorems.Thm_Algebra_IsInvariant_isInvariant_adicCompletion_stabilizer_and_injective_and_finite
-import Theorems.Thm_AdicCompletion_isNoetherianRing_and_exists_isLocalRing_maximalIdeal_eq_map_of_isMaximal
-import Theorems.Thm_AdicCompletion_exists_ringEquiv_of_isLocalization_atPrime_of_isMaximal
-import Theorems.Thm_IsGaloisGroup_exists_subalgebra_fixedPoints_inertia_etale_and_isLocalRing_and_finrank_eq
-import Theorems.Thm_IsLocalRing_ringKrullDim_adicCompletion_maximalIdeal_eq
-import Theorems.Thm_IsRegularLocalRing_of_etale_of_isLocalRing_of_maximalIdeal_eq_span_pair
+import P2M.Sol.S_AdicCompletion_isNoetherianRing_and_exists_isLocalRing_maximalIdeal_eq_map_of_isMaximal
+import P2M.Sol.S_AdicCompletion_exists_ringEquiv_of_isLocalization_atPrime_of_isMaximal
+import P2M.Sol.S_IsGaloisGroup_exists_subalgebra_fixedPoints_inertia_etale_and_isLocalRing_and_finrank_eq
+import P2M.Sol.S_IsLocalRing_ringKrullDim_adicCompletion_maximalIdeal_eq
+import P2M.Sol.S_IsRegularLocalRing_of_etale_of_isLocalRing_of_maximalIdeal_eq_span_pair
 import Theorems.Thm_Algebra_isUnramifiedAt_adicCompletion_of_forall_not_isMaximal_of_not_mem
-import Theorems.Thm_IsRegularLocalRing_exists_algEquiv_adjoinRoot_X_pow_sub_C_mul_of_isCyclic_of_isUnramifiedAt_of_residue
-import Theorems.Thm_IsRegularLocalRing_adjoinRoot_X_pow_sub_C_of_notMem_sq
-import Theorems.Thm_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
-import Theorems.Thm_IsRegularLocalRing_isDomain
+import P2M.Sol.S_IsRegularLocalRing_exists_algEquiv_adjoinRoot_X_pow_sub_C_mul_of_isCyclic_of_isUnramifiedAt_of_residue
+import P2M.Sol.S_IsRegularLocalRing_adjoinRoot_X_pow_sub_C_of_notMem_sq
+import P2M.Sol.S_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
+import P2M.Sol.S_IsRegularLocalRing_isDomain
 import P2M.Util
+
 namespace P2MW.S_IsRegularLocalRing_exists_ringEquiv_adicCompletion_of_isInvariant_of_card_inertia_eq_of_isUnramifiedAt_off
 attribute [-simp] AdicCompletion.tensorRingEquiv_tmul AdicCompletion.completionOfAlgHom_apply AdicCompletion.completionBaseChangeHom_of AdicCompletion.tensorRingHom_tmul RegularLocalRingQuotientAscent.dualNumberFst_apply
 
@@ -373,3 +374,44 @@ theorem solution
     rw [RingEquiv.apply_symm_apply, hT, ← IsScalarTower.algebraMap_apply O C S]
   rw [RingEquiv.trans_apply, h1, ← IsScalarTower.algebraMap_apply O C (AdicCompletion 𝔫 C), AlgEquiv.coe_ringEquiv, AdicCompletion.ofAlgEquiv_apply]
   rfl
+
+end S_IsRegularLocalRing_exists_ringEquiv_adicCompletion_of_isInvariant_of_card_inertia_eq_of_isUnramifiedAt_off
+end P2MW
+
+-- merged from Theorems/Thm_IsRegularLocalRing_exists_ringEquiv_adicCompletion_of_isInvariant_of_card_inertia_eq_of_isUnramifiedAt_off.lean
+section
+attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
+attribute [-simp] AdicCompletion.map_smul_of AdicCompletion.algebraMap_of AdicCompletion.stabilizer_smul_of AdicCompletion.evalₐ_mapₐ AdicCompletion.mapAlgEquivOfBijective_apply AdicCompletion.levelMapₐ_mk AdicCompletion.mapₐ_of AdicCompletion.mapAlgEquiv_symm_apply AdicCompletion.mapAlgEquiv_apply AdicCompletion.evalₐ_ofLevelwiseEquiv AdicCompletion.evalₐ_levelwiseHom AdicCompletion.localizationEquiv_of AdicCompletion.evalₐ_ofLevelwiseEquiv_symm Localization.AtPrime.quotientPowEquiv_mk AdicCompletion.tensorRingEquiv_tmul AdicCompletion.completionOfAlgHom_apply AdicCompletion.completionBaseChangeHom_of AdicCompletion.tensorRingHom_tmul RegularLocalRingQuotientAscent.dualNumberFst_apply
+
+set_option autoImplicit false
+
+open Polynomial open IsLocalRing hiding ringKrullDim_adicCompletion_maximalIdeal_eq
+
+open scoped Pointwise
+
+theorem IsRegularLocalRing.exists_ringEquiv_adicCompletion_of_isInvariant_of_card_inertia_eq_of_isUnramifiedAt_off
+    {O : Type} [CommRing O] [IsRegularLocalRing O]
+    (ϖ s : O) (hmaxO : maximalIdeal O = Ideal.span {ϖ, s}) (hdimO : ringKrullDim O = 2)
+    (e : ℕ) (he : 0 < e) (heO : IsUnit (e : O))
+    {C : Type} [CommRing C] [Algebra O C]
+    (𝔫 : Ideal C) [𝔫.IsMaximal] [𝔫.LiesOver (maximalIdeal O)]
+    [IsDomain C] [Module.Finite O C] [FaithfulSMul O C]
+    {G : Type} [Group G] [Finite G] [MulSemiringAction G C] [SMulCommClass G O C] [FaithfulSMul G C]
+    [Algebra.IsInvariant O C G]
+    (hI : Nat.card ↥((𝔫.inertia G).subgroupOf (MulAction.stabilizer G 𝔫)) = e)
+    (hIcyc : IsCyclic ↥(𝔫.inertia G))
+    [Algebra.IsSeparable (O ⧸ maximalIdeal O) (C ⧸ 𝔫)]
+    (S : Type) [CommRing S] [IsLocalRing S] [Algebra C S] [IsLocalization.AtPrime S 𝔫]
+    (hSdom : IsDomain (AdicCompletion (maximalIdeal S) S))
+    (hSnorm : IsIntegrallyClosed (AdicCompletion (maximalIdeal S) S))
+    [Algebra O S] [IsScalarTower O C S]
+
+    (hunr : ∀ (𝔮 : Ideal S) [𝔮.IsPrime], ¬ 𝔮.IsMaximal →
+      s ∉ 𝔮.comap (algebraMap O S) → Algebra.IsUnramifiedAt O 𝔮) :
+    ∃ (R' : Type) (_ : CommRing R') (_ : IsRegularLocalRing R') (ϖ' τ : R')
+      (_ : maximalIdeal R' = Ideal.span {ϖ', τ}) (_ : ringKrullDim R' = 2)
+      (ι : AdicCompletion (maximalIdeal S) S ≃+* AdicCompletion (maximalIdeal R') R'),
+      ι (algebraMap S (AdicCompletion (maximalIdeal S) S) (algebraMap O S ϖ)) =
+        algebraMap R' (AdicCompletion (maximalIdeal R') R') ϖ' := by p2m_exact_reverting @_root_.P2MW.S_IsRegularLocalRing_exists_ringEquiv_adicCompletion_of_isInvariant_of_card_inertia_eq_of_isUnramifiedAt_off.solution
+
+end

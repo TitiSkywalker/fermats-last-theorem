@@ -4,6 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 import Mathlib.Analysis.Normed.Group.FunctionSeries
 import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
 import P2M.Util
+
 namespace P2MW.S_ModularForm_logEta_add_intCast
 
 set_option autoImplicit false
@@ -35,3 +36,12 @@ end
 
 theorem solution (z : ℂ) (m : ℤ) : (Real.pi * Complex.I * (z + m) / 12 + ∑' n : ℕ, Complex.log (1 - ModularForm.eta_q n (z + m))) = (Real.pi * Complex.I * z / 12 + ∑' n : ℕ, Complex.log (1 - ModularForm.eta_q n z)) + Real.pi * Complex.I * m / 12 :=
   DedekindEtaLog.logEta_add_int z m
+
+end S_ModularForm_logEta_add_intCast
+end P2MW
+
+-- merged from Theorems/Thm_ModularForm_logEta_add_intCast.lean
+section
+theorem ModularForm.logEta_add_intCast (z : ℂ) (m : ℤ) : (Real.pi * Complex.I * (z + m) / 12 + ∑' n : ℕ, Complex.log (1 - ModularForm.eta_q n (z + m))) = (Real.pi * Complex.I * z / 12 + ∑' n : ℕ, Complex.log (1 - ModularForm.eta_q n z)) + Real.pi * Complex.I * m / 12 := by p2m_exact_reverting @_root_.P2MW.S_ModularForm_logEta_add_intCast.solution
+
+end

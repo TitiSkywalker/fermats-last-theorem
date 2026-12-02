@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_eq_one_of_isNilpotent_sub_one_of_pow_eq_one
 
 set_option autoImplicit false
@@ -32,3 +33,17 @@ theorem solution
       (Nat.cast_commute m _).symm)
   have hz : u - 1 = 0 := (hunit.mul_right_eq_zero).1 hs
   exact sub_eq_zero.1 hz
+
+end S_eq_one_of_isNilpotent_sub_one_of_pow_eq_one
+end P2MW
+
+-- merged from Theorems/Thm_eq_one_of_isNilpotent_sub_one_of_pow_eq_one.lean
+section
+set_option autoImplicit false
+
+theorem eq_one_of_isNilpotent_sub_one_of_pow_eq_one
+    {A : Type*} [Ring A] {u : A} (hu : IsNilpotent (u - 1))
+    {m : ℕ} (hm : IsUnit (m : A)) (h : u ^ m = 1) :
+    u = 1 := by p2m_exact_reverting @_root_.P2MW.S_eq_one_of_isNilpotent_sub_one_of_pow_eq_one.solution
+
+end

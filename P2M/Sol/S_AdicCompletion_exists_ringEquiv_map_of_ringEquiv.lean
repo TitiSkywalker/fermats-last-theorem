@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AdicCompletion_exists_ringEquiv_map_of_ringEquiv
 
 set_option autoImplicit false
@@ -84,3 +85,19 @@ theorem solution
   rw [evalₐ_transportHom, AdicCompletion.algebraMap_apply, AdicCompletion.algebraMap_apply, Algebra.algebraMap_self,
     Algebra.algebraMap_self, RingHom.id_apply, RingHom.id_apply, AdicCompletion.evalₐ_of, AdicCompletion.evalₐ_of, Ideal.quotientMap_mk]
   rfl
+
+end S_AdicCompletion_exists_ringEquiv_map_of_ringEquiv
+end P2MW
+
+-- merged from Theorems/Thm_AdicCompletion_exists_ringEquiv_map_of_ringEquiv.lean
+section
+set_option autoImplicit false
+
+universe u v
+
+theorem AdicCompletion.exists_ringEquiv_map_of_ringEquiv
+    {R : Type u} {S : Type v} [CommRing R] [CommRing S] (I : Ideal R) (e : R ≃+* S) :
+    ∃ ê : AdicCompletion I R ≃+* AdicCompletion (I.map e) S,
+      ∀ r : R, ê (algebraMap R (AdicCompletion I R) r) = algebraMap S (AdicCompletion (I.map e) S) (e r) := by p2m_exact_reverting @_root_.P2MW.S_AdicCompletion_exists_ringEquiv_map_of_ringEquiv.solution
+
+end

@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_Complex_integral_mul_dbar_eq_zero_of_differentiableOn
-import Theorems.Thm_Complex_integral_inv_sub_mul_dbar_eq_neg_pi_mul
+import P2M.Sol.S_Complex_integral_mul_dbar_eq_zero_of_differentiableOn
+import P2M.Sol.S_Complex_integral_inv_sub_mul_dbar_eq_neg_pi_mul
 import P2M.Util
+
 namespace P2MW.S_Complex_integral_mul_dbar_eq_neg_pi_mul_finsum_residue
 
 open MeasureTheory Filter Complex Metric Set
@@ -304,3 +305,20 @@ theorem solution
     (h : ℂ → ℂ) (hh : ContDiff ℝ 1 h) (hsupp : HasCompactSupport h) (hU' : tsupport h ⊆ U) :
     ∫ z, F z * ((fderiv ℝ h z 1 + I * fderiv ℝ h z I) / 2) = -π * ∑ᶠ a, c a * h a :=
   CauchyPompeiuResidue.main U hU F c hloc h hh hsupp hU'
+
+end S_Complex_integral_mul_dbar_eq_neg_pi_mul_finsum_residue
+end P2MW
+
+-- merged from Theorems/Thm_Complex_integral_mul_dbar_eq_neg_pi_mul_finsum_residue.lean
+section
+open Complex MeasureTheory
+open scoped Topology Real
+
+theorem Complex.integral_mul_dbar_eq_neg_pi_mul_finsum_residue
+    (U : Set ℂ) (hU : IsOpen U) (F c : ℂ → ℂ)
+    (hloc : ∀ a ∈ U, ∃ g : ℂ → ℂ, AnalyticAt ℂ g a ∧
+      ∀ᶠ z in 𝓝[≠] a, F z = c a / (z - a) + g z)
+    (h : ℂ → ℂ) (hh : ContDiff ℝ 1 h) (hsupp : HasCompactSupport h) (hU' : tsupport h ⊆ U) :
+    ∫ z, F z * ((fderiv ℝ h z 1 + I * fderiv ℝ h z I) / 2) = -π * ∑ᶠ a, c a * h a := by p2m_exact_reverting @_root_.P2MW.S_Complex_integral_mul_dbar_eq_neg_pi_mul_finsum_residue.solution
+
+end

@@ -2,6 +2,8 @@ import Mathlib.AlgebraicGeometry.Morphisms.FlatDescent
 import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 import Mathlib.RingTheory.Etale.Descent
 import P2M.Util
+import Mathlib
+
 namespace P2MW.S_AlgebraicGeometry_Smooth_descendsAlong_surjective_inf_flat_inf_quasiCompact
 
 set_option autoImplicit false
@@ -32,3 +34,17 @@ theorem solution :
     DescendsAlong (@Smooth : MorphismProperty Scheme.{u})
       (@Surjective ⊓ @Flat ⊓ @QuasiCompact) :=
   AlgebraicGeometry.desc_smooth_descendsAlong
+
+end S_AlgebraicGeometry_Smooth_descendsAlong_surjective_inf_flat_inf_quasiCompact
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Smooth_descendsAlong_surjective_inf_flat_inf_quasiCompact.lean
+section
+universe u
+
+open CategoryTheory MorphismProperty AlgebraicGeometry
+
+theorem AlgebraicGeometry.Smooth.descendsAlong_surjective_inf_flat_inf_quasiCompact :
+    DescendsAlong (@Smooth : MorphismProperty Scheme.{u}) (@Surjective ⊓ @Flat ⊓ @QuasiCompact) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Smooth_descendsAlong_surjective_inf_flat_inf_quasiCompact.solution
+
+end

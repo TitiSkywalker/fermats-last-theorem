@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicCurve_linearIndependent_of_constantFieldExtension
 
 open Polynomial
@@ -577,3 +578,21 @@ theorem solution (K F K' F' : Type*)
   rw [linearIndependent_iff_finset_linearIndependent]
   intro s
   exact linearIndependent_algebraMap_of_fintype hx hx₁ (hb.comp ((↑) : s → ι) Subtype.val_injective)
+
+end S_AlgebraicCurve_linearIndependent_of_constantFieldExtension
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicCurve_linearIndependent_of_constantFieldExtension.lean
+section
+theorem AlgebraicCurve.linearIndependent_of_constantFieldExtension (K F K' F' : Type*)
+    [Field K] [Field F] [Field K'] [Field F'] [Algebra K F] [Algebra K' F']
+    [Algebra K K'] [Algebra F F'] [Algebra K F'] [IsScalarTower K K' F'] [IsScalarTower K F F']
+    [IsAlgClosed K] [CharZero K]
+    (hfg : ∃ x : F, Transcendental K x ∧ FiniteDimensional (IntermediateField.adjoin K ({x} : Set F)) F)
+    (hfg' : ∃ x : F', Transcendental K' x ∧
+      FiniteDimensional (IntermediateField.adjoin K' ({x} : Set F')) F')
+    (hgen : IntermediateField.adjoin K' (Set.range (algebraMap F F')) = ⊤)
+    {ι : Type*} {b : ι → F} (hb : LinearIndependent K b) :
+    LinearIndependent K' (fun i => algebraMap F F' (b i)) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicCurve_linearIndependent_of_constantFieldExtension.solution
+
+end

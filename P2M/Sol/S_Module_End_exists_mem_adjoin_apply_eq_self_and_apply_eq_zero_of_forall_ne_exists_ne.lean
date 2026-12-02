@@ -3,6 +3,7 @@ import Mathlib.LinearAlgebra.Span.Basic
 import Mathlib.Algebra.Module.Submodule.Basic
 import Mathlib.Data.Fintype.Basic
 import P2M.Util
+
 namespace P2MW.S_Module_End_exists_mem_adjoin_apply_eq_self_and_apply_eq_zero_of_forall_ne_exists_ne
 
 set_option autoImplicit false
@@ -74,3 +75,20 @@ theorem solution
   obtain ⟨e, he, h1, h2, -⟩ := M7.main_aux W 𝒯 c hT hsep i (Finset.univ.erase i)
     (Finset.notMem_erase i Finset.univ)
   exact ⟨e, he, h1, fun j hj v hv => h2 j (Finset.mem_erase.mpr ⟨hj, Finset.mem_univ j⟩) v hv⟩
+
+end S_Module_End_exists_mem_adjoin_apply_eq_self_and_apply_eq_zero_of_forall_ne_exists_ne
+end P2MW
+
+-- merged from Theorems/Thm_Module_End_exists_mem_adjoin_apply_eq_self_and_apply_eq_zero_of_forall_ne_exists_ne.lean
+section
+set_option autoImplicit false
+
+theorem Module.End.exists_mem_adjoin_apply_eq_self_and_apply_eq_zero_of_forall_ne_exists_ne
+    {K : Type*} [Field K] {V : Type*} [AddCommGroup V] [Module K V]
+    {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (W : ι → Submodule K V) (𝒯 : Set (Module.End K V)) (c : Module.End K V → ι → K)
+    (hT : ∀ T ∈ 𝒯, ∀ (i : ι), ∀ v ∈ W i, T v = c T i • v)
+    (hsep : ∀ i j : ι, i ≠ j → ∃ T ∈ 𝒯, c T i ≠ c T j) (i : ι) :
+    ∃ e ∈ Algebra.adjoin K 𝒯, (∀ v ∈ W i, e v = v) ∧ ∀ j : ι, j ≠ i → ∀ v ∈ W j, e v = 0 := by p2m_exact_reverting @_root_.P2MW.S_Module_End_exists_mem_adjoin_apply_eq_self_and_apply_eq_zero_of_forall_ne_exists_ne.solution
+
+end

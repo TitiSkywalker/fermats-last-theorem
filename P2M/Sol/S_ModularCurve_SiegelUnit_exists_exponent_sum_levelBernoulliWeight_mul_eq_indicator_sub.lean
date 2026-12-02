@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_ModularCurve_SiegelUnit_mem_span_levelBernoulliWeight_dilate_iff_even
+import P2M.Sol.S_ModularCurve_SiegelUnit_mem_span_levelBernoulliWeight_dilate_iff_even
 import P2M.Util
+
 namespace P2MW.S_ModularCurve_SiegelUnit_exists_exponent_sum_levelBernoulliWeight_mul_eq_indicator_sub
 
 set_option autoImplicit false
@@ -164,3 +165,20 @@ theorem solution
   simp only [W] at hmain
   rw [hmain, hcast1]
   ring
+
+end S_ModularCurve_SiegelUnit_exists_exponent_sum_levelBernoulliWeight_mul_eq_indicator_sub
+end P2MW
+
+-- merged from Theorems/Thm_ModularCurve_SiegelUnit_exists_exponent_sum_levelBernoulliWeight_mul_eq_indicator_sub.lean
+section
+set_option autoImplicit false
+
+theorem ModularCurve.SiegelUnit.exists_exponent_sum_levelBernoulliWeight_mul_eq_indicator_sub
+    (q : ℕ) [Fact q.Prime] :
+    ∃ (μ : ZMod q → ℕ) (t e : ℕ), μ 0 = 0 ∧ 0 < e ∧
+      ∀ x : ZMod q, x ≠ 0 →
+        ∑ r : ZMod q, (μ r : ℤ) *
+            (6 * (((r * x).val : ℕ) : ℤ) ^ 2 - 6 * (q : ℤ) * (((r * x).val : ℕ) : ℤ) + (q : ℤ) ^ 2) =
+          (if x = 1 ∨ x = -1 then (e : ℤ) else 0) - (t : ℤ) := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_SiegelUnit_exists_exponent_sum_levelBernoulliWeight_mul_eq_indicator_sub.solution
+
+end

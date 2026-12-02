@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Matrix_nonempty_linearEquiv_self_of_natCard_eq_pow_four
 
 set_option autoImplicit false
@@ -192,3 +193,19 @@ theorem solution
     (hV : Nat.card V = ℓ ^ 4) :
     Nonempty (V ≃ₗ[Matrix (Fin 2) (Fin 2) (ZMod ℓ)] Matrix (Fin 2) (Fin 2) (ZMod ℓ)) := by
   exact ASM21.M2.nonempty_linearEquiv ℓ V hV
+
+end S_Matrix_nonempty_linearEquiv_self_of_natCard_eq_pow_four
+end P2MW
+
+-- merged from Theorems/Thm_Matrix_nonempty_linearEquiv_self_of_natCard_eq_pow_four.lean
+section
+set_option autoImplicit false
+
+open scoped Quaternion
+
+theorem Matrix.nonempty_linearEquiv_self_of_natCard_eq_pow_four
+    (ℓ : ℕ) [Fact ℓ.Prime] (V : Type) [AddCommGroup V] [Module (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) V] [Finite V]
+    (hV : Nat.card V = ℓ ^ 4) :
+    Nonempty (V ≃ₗ[Matrix (Fin 2) (Fin 2) (ZMod ℓ)] Matrix (Fin 2) (Fin 2) (ZMod ℓ)) := by p2m_exact_reverting @_root_.P2MW.S_Matrix_nonempty_linearEquiv_self_of_natCard_eq_pow_four.solution
+
+end

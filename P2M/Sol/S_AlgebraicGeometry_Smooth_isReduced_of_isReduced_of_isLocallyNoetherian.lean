@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_AlgebraicGeometry_isReduced_of_smooth_of_field
+import P2M.Sol.S_AlgebraicGeometry_isReduced_of_smooth_of_field
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
 
 set_option autoImplicit false
@@ -23,3 +24,20 @@ theorem solution
     IsReduced X := by
   haveI := REDsol.geometricallyReduced_of_smooth f
   exact GeometricallyReduced.isReduced_of_flat_of_isLocallyNoetherian f
+
+end S_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.Smooth.isReduced_of_isReduced_of_isLocallyNoetherian
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [Smooth f] [IsReduced Y] [IsLocallyNoetherian Y] :
+    IsReduced X := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian.solution
+
+end

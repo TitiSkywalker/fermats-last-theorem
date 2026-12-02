@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Pencil_norm_minor_le_two_mul_sup_minor_row
 
 theorem solution {r : ℕ} (v w : Fin r → ℂ) {i₀ : Fin r}
@@ -28,3 +29,14 @@ theorem solution {r : ℕ} (v w : Fin r → ℂ) {i₀ : Fin r}
     rw [← mul_add] at h1
     have h2 : ‖v i * w j - v j * w i‖ ≤ M + M := le_of_mul_le_mul_left h1 hpos
     linarith
+
+end S_Pencil_norm_minor_le_two_mul_sup_minor_row
+end P2MW
+
+-- merged from Theorems/Thm_Pencil_norm_minor_le_two_mul_sup_minor_row.lean
+section
+theorem Pencil.norm_minor_le_two_mul_sup_minor_row {r : ℕ} (v w : Fin r → ℂ) {i₀ : Fin r}
+    (hi₀ : ∀ i, ‖v i‖ ≤ ‖v i₀‖) (i j : Fin r) :
+    ‖v i * w j - v j * w i‖ ≤ 2 * ⨆ l, ‖v i₀ * w l - v l * w i₀‖ := by p2m_exact_reverting @_root_.P2MW.S_Pencil_norm_minor_le_two_mul_sup_minor_row.solution
+
+end

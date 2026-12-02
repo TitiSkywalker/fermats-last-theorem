@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_groupCohomology_finite_H2_and_natCard_H2_le
+import P2M.Sol.S_groupCohomology_finite_H2_and_natCard_H2_le
 import P2M.Util
 namespace P2MW.S_groupCohomology_finite_H2_and_natCard_H2_le_of_isSolvable
 

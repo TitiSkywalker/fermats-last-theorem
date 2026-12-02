@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_Algebra_FiniteType_of_faithfullyFlat_of_finitePresentation
-import Theorems.Thm_Module_Flat_exists_fg_subalgebra_flat_tensorProduct
+import P2M.Sol.S_Algebra_FiniteType_of_faithfullyFlat_of_finitePresentation
+import P2M.Sol.S_Module_Flat_exists_fg_subalgebra_flat_tensorProduct
 import P2M.Util
+
 namespace P2MW.S_Algebra_FinitePresentation_of_faithfullyFlat_of_finitePresentation
 
 set_option autoImplicit false
@@ -545,3 +546,21 @@ theorem solution
     Algebra.FinitePresentation R A :=
   LFPRingC.main R A B
 
+end S_Algebra_FinitePresentation_of_faithfullyFlat_of_finitePresentation
+end P2MW
+
+-- merged from Theorems/Thm_Algebra_FinitePresentation_of_faithfullyFlat_of_finitePresentation.lean
+section
+set_option autoImplicit false
+
+universe u v w
+
+open TensorProduct
+
+theorem Algebra.FinitePresentation.of_faithfullyFlat_of_finitePresentation
+    (R : Type u) (A : Type v) (B : Type w) [CommRing R] [CommRing A] [CommRing B]
+    [Algebra R A] [Algebra R B] [Algebra A B] [IsScalarTower R A B]
+    [Module.FaithfullyFlat A B] [Algebra.FinitePresentation A B] [Algebra.FinitePresentation R B] :
+    Algebra.FinitePresentation R A := by p2m_exact_reverting @_root_.P2MW.S_Algebra_FinitePresentation_of_faithfullyFlat_of_finitePresentation.solution
+
+end

@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_Algebra_IsStandardSmoothOfRelativeDimension_isDiscreteValuationRing_localization_atPrime
+import P2M.Sol.S_Algebra_IsStandardSmoothOfRelativeDimension_isDiscreteValuationRing_localization_atPrime
 import P2M.Util
+
 namespace P2MW.S_Algebra_IsStandardSmoothOfRelativeDimension_isDedekindDomain
 
 universe u v
@@ -62,3 +63,15 @@ theorem solution {k : Type u} {S : Type v} [Field k] [CommRing S] [IsDomain S] [
     [Algebra.IsStandardSmoothOfRelativeDimension 1 k S] : IsDedekindDomain S := by
   haveI := S17L1cP.isDedekindDomainDvr (k := k) (S := S)
   infer_instance
+
+end S_Algebra_IsStandardSmoothOfRelativeDimension_isDedekindDomain
+end P2MW
+
+-- merged from Theorems/Thm_Algebra_IsStandardSmoothOfRelativeDimension_isDedekindDomain.lean
+section
+universe u v
+theorem Algebra.IsStandardSmoothOfRelativeDimension.isDedekindDomain
+    {k : Type u} {S : Type v} [Field k] [CommRing S] [IsDomain S] [Algebra k S]
+    [Algebra.IsStandardSmoothOfRelativeDimension 1 k S] : IsDedekindDomain S := by p2m_exact_reverting @_root_.P2MW.S_Algebra_IsStandardSmoothOfRelativeDimension_isDedekindDomain.solution
+
+end

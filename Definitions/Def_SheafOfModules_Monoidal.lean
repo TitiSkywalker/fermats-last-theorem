@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_PresheafOfModules_InternalHom
-import Theorems.Thm_PresheafOfModules_isMonoidal_inverseImage_W_toPresheaf
+import P2M.Sol.S_PresheafOfModules_isMonoidal_inverseImage_W_toPresheaf
 
 set_option autoImplicit false
 

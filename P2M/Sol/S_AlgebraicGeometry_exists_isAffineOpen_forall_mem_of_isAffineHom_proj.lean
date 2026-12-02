@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_HomogeneousIdeal_exists_homogeneous_pos_mem_forall_notMem
+import P2M.Sol.S_HomogeneousIdeal_exists_homogeneous_pos_mem_forall_notMem
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_isAffineHom_proj
 
 universe u v
@@ -70,3 +71,19 @@ theorem solution
     AlgebraicGeometry.Proj.exists_basicOpen_le_forall_mem_of_finset 𝒜 ⊤ (S.image ι.base) (fun _ _ => trivial)
   exact ⟨ι ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 f, (AlgebraicGeometry.Proj.isAffineOpen_basicOpen 𝒜 f hfn hn).preimage ι,
     fun x hx => hmem _ (Finset.mem_image_of_mem _ hx)⟩
+
+end S_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_isAffineHom_proj
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_isAffineHom_proj.lean
+section
+universe u v
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.exists_isAffineOpen_forall_mem_of_isAffineHom_proj
+    {A : Type u} {σ : Type v} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A] (𝒜 : ℕ → σ) [GradedRing 𝒜]
+    {X : Scheme.{u}} (ι : X ⟶ Proj 𝒜) [IsAffineHom ι] (S : Finset X) :
+    ∃ W : X.Opens, IsAffineOpen W ∧ ∀ x ∈ S, x ∈ W := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_isAffineHom_proj.solution
+
+end

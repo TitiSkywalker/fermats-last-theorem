@@ -7,6 +7,8 @@ import Mathlib.RingTheory.LocalRing.RingHom.Basic
 import Mathlib.RingTheory.Artinian.Module
 import Mathlib.RingTheory.Ideal.Over
 import P2M.Util
+import Mathlib.RingTheory.MvPowerSeries.Inverse
+
 namespace P2MW.S_IsAdicComplete_of_module_finite
 
 universe u v w
@@ -76,3 +78,13 @@ theorem solution {R : Type u} [CommRing R] [IsNoetherianRing R]
     (I : Ideal R) [IsAdicComplete I R] (M : Type v) [AddCommGroup M] [Module R M]
     [Module.Finite R M] : IsAdicComplete I M :=
   M4cP1X1.isAdicComplete_of_module_finite I
+
+end S_IsAdicComplete_of_module_finite
+end P2MW
+
+-- merged from Theorems/Thm_IsAdicComplete_of_module_finite.lean
+section
+universe u v w
+theorem IsAdicComplete.of_module_finite {R : Type u} [CommRing R] [IsNoetherianRing R] (I : Ideal R) [IsAdicComplete I R] (M : Type v) [AddCommGroup M] [Module R M] [Module.Finite R M] : IsAdicComplete I M := by p2m_exact_reverting @_root_.P2MW.S_IsAdicComplete_of_module_finite.solution
+
+end

@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Polynomial_log_abv_eval_eq_log_gaussNorm_add_sum
 
 set_option autoImplicit false
@@ -104,3 +105,20 @@ theorem solution {K : Type*} [Field K] [IsAlgClosed K]
   rw [abv_eval_eq_gaussNorm_mul_prod_aux v hv p hz, Real.log_mul hgN hprod,
     Real.log_multiset_prod hall, Multiset.map_map]
   rfl
+
+end S_Polynomial_log_abv_eval_eq_log_gaussNorm_add_sum
+end P2MW
+
+-- merged from Theorems/Thm_Polynomial_log_abv_eval_eq_log_gaussNorm_add_sum.lean
+section
+set_option autoImplicit false
+
+open Polynomial
+
+theorem Polynomial.log_abv_eval_eq_log_gaussNorm_add_sum {K : Type*} [Field K] [IsAlgClosed K]
+    (v : AbsoluteValue K ℝ) (hv : IsNonarchimedean v) (p : K[X]) (hp : p ≠ 0)
+    {z : K} (hz : v z ≤ 1) (hpz : p.eval z ≠ 0) :
+    Real.log (v (p.eval z)) = Real.log (p.gaussNorm v 1)
+      + ((p.roots.filter fun a => v a ≤ 1).map fun a => Real.log (v (z - a))).sum := by p2m_exact_reverting @_root_.P2MW.S_Polynomial_log_abv_eval_eq_log_gaussNorm_add_sum.solution
+
+end

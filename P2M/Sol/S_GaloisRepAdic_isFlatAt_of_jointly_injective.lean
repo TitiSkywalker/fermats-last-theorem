@@ -4,7 +4,7 @@ import Mathlib.RingTheory.LocalRing.Quotient
 import Mathlib.RingTheory.TensorProduct.Free
 import Mathlib.RingTheory.HopfAlgebra.TensorProduct
 import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_HopfAlgebra_exists_withConv_tensorProduct_equiv_prod
+import P2M.Sol.S_HopfAlgebra_exists_withConv_tensorProduct_equiv_prod
 import Theorems.Thm_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection
 import Theorems.Thm_GaloisRep_exists_finiteFlat_quotient_of_equivariant_surjection
 import P2M.Util

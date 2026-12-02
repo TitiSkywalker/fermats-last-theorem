@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_Algebra_Etale_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
+import P2M.Sol.S_Algebra_Etale_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
 import P2M.Util
+
 namespace P2MW.S_Algebra_Smooth_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
 set_option autoImplicit false
 universe u
@@ -62,3 +63,20 @@ theorem solution
       exact ⟨algebraMap S Sf s, ⟨s, hs, rfl⟩, algebraMap S Sf m, (IsLocalization.mk'_spec Sf s m).symm⟩
   exact Algebra.Etale.isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
     (MvPolynomial (Fin Pr.dimension) R) Sf q Sₚ
+
+end S_Algebra_Smooth_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
+end P2MW
+
+-- merged from Theorems/Thm_Algebra_Smooth_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime.lean
+section
+set_option autoImplicit false
+
+universe u
+
+theorem Algebra.Smooth.isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
+    (R : Type u) [CommRing R] [IsDomain R] [UniqueFactorizationMonoid R]
+    (S : Type u) [CommRing S] [Algebra R S] [Algebra.Smooth R S]
+    (p : Ideal S) [p.IsPrime] (Sₚ : Type u) [CommRing Sₚ] [Algebra S Sₚ] [IsLocalization.AtPrime Sₚ p] :
+    IsDomain Sₚ ∧ IsIntegrallyClosed Sₚ := by p2m_exact_reverting @_root_.P2MW.S_Algebra_Smooth_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime.solution
+
+end

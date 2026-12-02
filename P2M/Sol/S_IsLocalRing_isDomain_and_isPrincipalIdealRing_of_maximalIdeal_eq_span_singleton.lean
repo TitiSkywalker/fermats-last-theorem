@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_IsLocalRing_isDomain_and_isPrincipalIdealRing_of_maximalIdeal_eq_span_singleton
 set_option autoImplicit false
 set_option maxHeartbeats 1600000
@@ -71,3 +72,15 @@ theorem solution
     IsDomain R ∧ IsPrincipalIdealRing R :=
   ⟨HartogsAbs.isDomain_of_maximalIdeal_eq_span_of_forall_pow_ne_zero τ hmax hτ,
    HartogsAbs.isPrincipalIdealRing_of_maximalIdeal_eq_span_of_forall_pow_ne_zero τ hmax hτ⟩
+
+end S_IsLocalRing_isDomain_and_isPrincipalIdealRing_of_maximalIdeal_eq_span_singleton
+end P2MW
+
+-- merged from Theorems/Thm_IsLocalRing_isDomain_and_isPrincipalIdealRing_of_maximalIdeal_eq_span_singleton.lean
+section
+theorem IsLocalRing.isDomain_and_isPrincipalIdealRing_of_maximalIdeal_eq_span_singleton
+    {R : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R] (τ : R)
+    (hmax : IsLocalRing.maximalIdeal R = Ideal.span {τ}) (hτ : ∀ n : ℕ, τ ^ n ≠ 0) :
+    IsDomain R ∧ IsPrincipalIdealRing R := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_isDomain_and_isPrincipalIdealRing_of_maximalIdeal_eq_span_singleton.solution
+
+end

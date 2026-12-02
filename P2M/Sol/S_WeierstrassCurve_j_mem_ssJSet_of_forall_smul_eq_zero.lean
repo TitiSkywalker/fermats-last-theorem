@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_SupersingularModuli
-import Theorems.Thm_WeierstrassCurve_exists_addEquiv_point_variableChange
+import P2M.Sol.S_WeierstrassCurve_exists_addEquiv_point_variableChange
 import P2M.Util
 namespace P2MW.S_WeierstrassCurve_j_mem_ssJSet_of_forall_smul_eq_zero
 

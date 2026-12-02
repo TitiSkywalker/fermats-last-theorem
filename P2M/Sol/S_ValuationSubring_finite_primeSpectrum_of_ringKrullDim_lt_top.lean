@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_ValuationSubring_finite_primeSpectrum_of_ringKrullDim_lt_top
 
 namespace AbhFinSol
@@ -34,3 +35,14 @@ theorem solution {L : Type*} [Field L] (A : ValuationSubring L) (h : ringKrullDi
     rw [← Order.krullDim_eq_of_orderIso e, Order.krullDim_orderDual]; exact h
   have hfin : Finite {S // A ≤ S} := finite_of_krullDim_lt_top _ hdim
   exact Finite.of_equiv _ e.toEquiv.symm
+
+end S_ValuationSubring_finite_primeSpectrum_of_ringKrullDim_lt_top
+end P2MW
+
+-- merged from Theorems/Thm_ValuationSubring_finite_primeSpectrum_of_ringKrullDim_lt_top.lean
+section
+theorem ValuationSubring.finite_primeSpectrum_of_ringKrullDim_lt_top
+    {L : Type*} [Field L] (A : ValuationSubring L) (h : ringKrullDim A < ⊤) :
+    Finite (PrimeSpectrum A) := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_finite_primeSpectrum_of_ringKrullDim_lt_top.solution
+
+end

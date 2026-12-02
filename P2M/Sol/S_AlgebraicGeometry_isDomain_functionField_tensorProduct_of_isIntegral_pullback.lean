@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_AlgebraicGeometry_charZero_functionField_of_hom_spec_of_charZero
+import P2M.Sol.S_AlgebraicGeometry_charZero_functionField_of_hom_spec_of_charZero
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_isDomain_functionField_tensorProduct_of_isIntegral_pullback
 

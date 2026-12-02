@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_HopfOrder_exists_greatest_of_sup_closed_of_le_noetherian
 
 set_option autoImplicit false
@@ -35,3 +36,17 @@ theorem solution
   have hx' : (⟨x, hxM⟩ : M) ∈ F ⟨S ⊔ S', hsup⟩ := (le_sup_right : S' ≤ S ⊔ S') hx
   rw [hEq] at hx'
   exact hx'
+
+end S_HopfOrder_exists_greatest_of_sup_closed_of_le_noetherian
+end P2MW
+
+-- merged from Theorems/Thm_HopfOrder_exists_greatest_of_sup_closed_of_le_noetherian.lean
+section
+universe u w
+theorem HopfOrder.exists_greatest_of_sup_closed_of_le_noetherian
+    {R : Type u} [CommRing R] {A : Type w} [CommRing A] [Algebra R A]
+    (P : Subalgebra R A → Prop) (hsup : ∀ S S', P S → P S' → P (S ⊔ S'))
+    (M : Subalgebra R A) [IsNoetherian R M] (hle : ∀ S, P S → S ≤ M) (h0 : ∃ S, P S) :
+    ∃ S, P S ∧ ∀ S', P S' → S' ≤ S := by p2m_exact_reverting @_root_.P2MW.S_HopfOrder_exists_greatest_of_sup_closed_of_le_noetherian.solution
+
+end

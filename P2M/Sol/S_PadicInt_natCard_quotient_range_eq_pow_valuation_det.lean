@@ -1,5 +1,8 @@
 import Mathlib
 import P2M.Util
+import Mathlib.LinearAlgebra.Determinant
+import Mathlib.NumberTheory.Padics.PadicIntegers
+
 namespace P2MW.S_PadicInt_natCard_quotient_range_eq_pow_valuation_det
 
 set_option autoImplicit false
@@ -103,3 +106,17 @@ theorem solution (p : ℕ) [Fact p.Prime]
     (f : Module.End ℤ_[p] T) (hf : LinearMap.det f ≠ 0) :
     Nat.card (T ⧸ LinearMap.range f) = p ^ (LinearMap.det f).valuation :=
   P2MSnf716.main p f hf
+
+end S_PadicInt_natCard_quotient_range_eq_pow_valuation_det
+end P2MW
+
+-- merged from Theorems/Thm_PadicInt_natCard_quotient_range_eq_pow_valuation_det.lean
+section
+set_option autoImplicit false
+
+theorem PadicInt.natCard_quotient_range_eq_pow_valuation_det (p : ℕ) [Fact p.Prime]
+    {T : Type*} [AddCommGroup T] [Module ℤ_[p] T] [Module.Free ℤ_[p] T] [Module.Finite ℤ_[p] T]
+    (f : Module.End ℤ_[p] T) (hf : LinearMap.det f ≠ 0) :
+    Nat.card (T ⧸ LinearMap.range f) = p ^ (LinearMap.det f).valuation := by p2m_exact_reverting @_root_.P2MW.S_PadicInt_natCard_quotient_range_eq_pow_valuation_det.solution
+
+end

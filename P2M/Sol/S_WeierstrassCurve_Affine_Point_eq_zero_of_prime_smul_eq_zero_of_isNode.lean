@@ -7,6 +7,8 @@ import Mathlib.Data.Set.Card
 import Mathlib.Tactic.ComputeDegree
 import Mathlib.Tactic.LinearCombination
 import P2M.Util
+import Mathlib
+
 namespace P2MW.S_WeierstrassCurve_Affine_Point_eq_zero_of_prime_smul_eq_zero_of_isNode
 
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point
@@ -296,3 +298,13 @@ theorem solution {k : Type*} [Field k] [DecidableEq k] {p : ℕ} [Fact p.Prime] 
   have hP' : p • NodalTorsion.toMap W f hf P = 0 := by rw [← map_nsmul, hP, _root_.map_zero]
   have := NodalTorsion.eq_zero_of_prime_smul_eq_zero hd hαβ _ hP'
   exact NodalTorsion.toMap_injective W f hf (by rw [this, _root_.map_zero])
+
+end S_WeierstrassCurve_Affine_Point_eq_zero_of_prime_smul_eq_zero_of_isNode
+end P2MW
+
+-- merged from Theorems/Thm_WeierstrassCurve_Affine_Point_eq_zero_of_prime_smul_eq_zero_of_isNode.lean
+section
+open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point
+theorem WeierstrassCurve.Affine.Point.eq_zero_of_prime_smul_eq_zero_of_isNode {k : Type*} [Field k] [DecidableEq k] {p : ℕ} [Fact p.Prime] [CharP k p] (W : WeierstrassCurve k) (x₀ y₀ : k) (he : W.toAffine.Equation x₀ y₀) (hs : ¬ W.toAffine.Nonsingular x₀ y₀) (hnode : W.b₂ + 12 * x₀ ≠ 0) (P : W.toAffine.Point) (hP : p • P = 0) : P = 0 := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_Affine_Point_eq_zero_of_prime_smul_eq_zero_of_isNode.solution
+
+end

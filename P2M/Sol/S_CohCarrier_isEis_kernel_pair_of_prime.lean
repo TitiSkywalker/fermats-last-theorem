@@ -4,7 +4,7 @@ import Definitions.Def_CohCarrier_Lower
 import Definitions.Def_IharaIota
 import Definitions.Def_SchurMultiplierTrivial
 
-import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
+import P2M.Sol.S_ModularCurve_surjective_specialLinearGroup_map_zmod
 
 import Theorems.Thm_Ihara_exists_coprime_forall_mem_Gamma_apply_eq_zero
 import Theorems.Thm_CohCarrier_heckeT_eq_smul_of_forall_mem_Gamma_apply_eq_zero

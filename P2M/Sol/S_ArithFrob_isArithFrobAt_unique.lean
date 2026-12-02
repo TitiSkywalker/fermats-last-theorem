@@ -4,6 +4,7 @@ import Mathlib.FieldTheory.Galois.IsGaloisGroup
 import Mathlib.NumberTheory.RamificationInertia.Galois
 import Definitions.Def_ArithFrobResidue
 import P2M.Util
+
 namespace P2MW.S_ArithFrob_isArithFrobAt_unique
 
 set_option autoImplicit false
@@ -52,3 +53,23 @@ theorem solution {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
     {σ₁ σ₂ : G} (h₁ : IsArithFrobAt A σ₁ P) (h₂ : IsArithFrobAt A σ₂ P)
     (hin : P.inertia G = ⊥) : σ₁ = σ₂ := by
   exact LanglandsTunnell.P0RowsLabel.isArithFrobAt_unique_impl h₁ h₂ hin
+
+end
+end S_ArithFrob_isArithFrobAt_unique
+end P2MW
+
+-- merged from Theorems/Thm_ArithFrob_isArithFrobAt_unique.lean
+section
+set_option autoImplicit false
+
+open MulAction
+open scoped Pointwise
+
+theorem ArithFrob.isArithFrobAt_unique {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
+    {G : Type*} [Group G] [MulSemiringAction G B] [SMulCommClass G A B]
+    {P : Ideal B} [P.IsMaximal] [(P.under A).IsMaximal]
+    [Fintype (A ⧸ P.under A)] [Finite (B ⧸ P)]
+    {σ₁ σ₂ : G} (h₁ : IsArithFrobAt A σ₁ P) (h₂ : IsArithFrobAt A σ₂ P)
+    (hin : P.inertia G = ⊥) : σ₁ = σ₂:= by p2m_exact_reverting @_root_.P2MW.S_ArithFrob_isArithFrobAt_unique.solution
+
+end

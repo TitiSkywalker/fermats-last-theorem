@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_IrreducibleSpace_genericPoint_mem_range_of_denseRange
 
 set_option autoImplicit false
@@ -44,3 +45,22 @@ theorem solution
     (hZ.1.isGenericPoint_genericPoint (isClosed_of_mem_irreducibleComponents Z hZ)).image hf
   rw [Set.eq_univ_of_univ_subset hz'] at hgen
   exact ⟨_, hgen.eq (genericPoint_spec Y)⟩
+
+end S_IrreducibleSpace_genericPoint_mem_range_of_denseRange
+end P2MW
+
+-- merged from Theorems/Thm_IrreducibleSpace_genericPoint_mem_range_of_denseRange.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry Opposite
+
+theorem IrreducibleSpace.genericPoint_mem_range_of_denseRange
+    {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    [NoetherianSpace X] [QuasiSober X] [QuasiSober Y] [IrreducibleSpace Y] [T0Space Y]
+    {f : X → Y} (hf : Continuous f) (hd : DenseRange f) :
+    genericPoint Y ∈ Set.range f := by p2m_exact_reverting @_root_.P2MW.S_IrreducibleSpace_genericPoint_mem_range_of_denseRange.solution
+
+end

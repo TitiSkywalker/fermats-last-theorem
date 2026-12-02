@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_GaloisRep_Residual
 import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_MonoidHom_isOpen_ker_of_cycloCharSpec
+import P2M.Sol.S_MonoidHom_isOpen_ker_of_cycloCharSpec
 import Theorems.Thm_ValuationSubring_cycloChar_eq_unitOfCoprime_of_isFrobeniusAt
 import Theorems.Thm_Subgroup_exists_prime_isFrobeniusAt_conj_pow_mem_of_isOpen
 import P2M.Util

@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Algebra_QuasiFinite_of_flat_of_finiteType_of_moduleFinite_baseChange_fractionRing
 
 set_option autoImplicit false
@@ -165,3 +166,23 @@ theorem solution
     let e₂ : P.ResidueField ⊗[R ⧸ P] ((R ⧸ P) ⊗[R] S) ≃ₐ[P.ResidueField] P.ResidueField ⊗[R] S :=
       Algebra.TensorProduct.cancelBaseChange R (R ⧸ P) _ _ S
     exact Module.Finite.of_surjective e₂.toLinearMap e₂.surjective
+
+end S_Algebra_QuasiFinite_of_flat_of_finiteType_of_moduleFinite_baseChange_fractionRing
+end P2MW
+
+-- merged from Theorems/Thm_Algebra_QuasiFinite_of_flat_of_finiteType_of_moduleFinite_baseChange_fractionRing.lean
+section
+set_option autoImplicit false
+
+universe u v w
+
+open scoped TensorProduct
+
+theorem Algebra.QuasiFinite.of_flat_of_finiteType_of_moduleFinite_baseChange_fractionRing
+    (R : Type u) [CommRing R] [IsDomain R] [IsPrincipalIdealRing R]
+    (K : Type v) [Field K] [Algebra R K] [IsFractionRing R K]
+    (S : Type w) [CommRing S] [Algebra R S] [Algebra.FiniteType R S] [Module.Flat R S]
+    [Module.Finite K (K ⊗[R] S)] :
+    Algebra.QuasiFinite R S := by p2m_exact_reverting @_root_.P2MW.S_Algebra_QuasiFinite_of_flat_of_finiteType_of_moduleFinite_baseChange_fractionRing.solution
+
+end

@@ -1,7 +1,8 @@
 import Mathlib
 import Theorems.Thm_IsLocalRing_flat_of_isScalarTower_of_flat_of_flat_quotient_maximalIdeal_map
-import Theorems.Thm_Module_Flat_exists_fg_subalgebra_flat_localization_tensorProduct
+import P2M.Sol.S_Module_Flat_exists_fg_subalgebra_flat_localization_tensorProduct
 import P2M.Util
+
 namespace P2MW.S_Module_Flat_of_finitePresentation_of_forall_flat_residueField_tensorProduct
 
 open TensorProduct
@@ -815,3 +816,19 @@ theorem solution
     rw [← Algebra.IsPushout.comp_iff R₀ A₀ R A] at h
     exact h.symm
   exact flat_localization_of_model₀ (R₀ := R₀) (A₀ := A₀) (B₀ := B₀) Q (hfib _)
+
+end S_Module_Flat_of_finitePresentation_of_forall_flat_residueField_tensorProduct
+end P2MW
+
+-- merged from Theorems/Thm_Module_Flat_of_finitePresentation_of_forall_flat_residueField_tensorProduct.lean
+section
+theorem Module.Flat.of_finitePresentation_of_forall_flat_residueField_tensorProduct
+    {R A B : Type*} [CommRing R] [CommRing A] [CommRing B]
+    [Algebra R A] [Algebra R B] [Algebra A B] [IsScalarTower R A B]
+    [Algebra.FinitePresentation R A] [Algebra.FinitePresentation R B] [Module.Flat R B]
+    (hfib : ∀ (p : Ideal R) [p.IsPrime],
+      (Algebra.TensorProduct.map (AlgHom.id p.ResidueField p.ResidueField)
+        (IsScalarTower.toAlgHom R A B)).toRingHom.Flat) :
+    Module.Flat A B := by p2m_exact_reverting @_root_.P2MW.S_Module_Flat_of_finitePresentation_of_forall_flat_residueField_tensorProduct.solution
+
+end

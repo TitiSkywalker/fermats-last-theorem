@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_GaloisRep_GlobalUnramifiedAt
 import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Theorems.Thm_ValuationSubring_exists_inertiaSubgroup_restrictNormal_eq
+import P2M.Sol.S_ValuationSubring_exists_inertiaSubgroup_restrictNormal_eq
 import P2M.Util
 namespace P2MW.S_GlobalGaloisRep_exists_finset_forall_isUnramifiedAt_of_isOpen_ker
 

@@ -1,6 +1,7 @@
 import Mathlib.RingTheory.MvPowerSeries.Inverse
 import Mathlib.RingTheory.AdicCompletion.Noetherian
 import P2M.Util
+
 namespace P2MW.S_IsLocalRing_isAdicComplete_map_maximalIdeal_quotient
 
 set_option autoImplicit false
@@ -84,3 +85,13 @@ theorem solution {R : Type u} [CommRing R] [IsLocalRing R]
     [IsNoetherianRing R] [IsAdicComplete (IsLocalRing.maximalIdeal R) R] (J : Ideal R) :
     IsAdicComplete ((IsLocalRing.maximalIdeal R).map (Ideal.Quotient.mk J)) (R ⧸ J) :=
   M4cP4PS.isAdicComplete_map_maximalIdeal_quotient J
+
+end S_IsLocalRing_isAdicComplete_map_maximalIdeal_quotient
+end P2MW
+
+-- merged from Theorems/Thm_IsLocalRing_isAdicComplete_map_maximalIdeal_quotient.lean
+section
+universe u v w
+theorem IsLocalRing.isAdicComplete_map_maximalIdeal_quotient {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R] [IsAdicComplete (IsLocalRing.maximalIdeal R) R] (J : Ideal R) : IsAdicComplete ((IsLocalRing.maximalIdeal R).map (Ideal.Quotient.mk J)) (R ⧸ J) := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_isAdicComplete_map_maximalIdeal_quotient.solution
+
+end

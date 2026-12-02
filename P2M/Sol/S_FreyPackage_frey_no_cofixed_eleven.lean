@@ -1,4 +1,4 @@
-import Theorems.Thm_fermatLastTheoremEleven
+import P2M.Sol.S_fermatLastTheoremEleven
 import Definitions.Def_FLTPrelim_FreyPackage
 import Definitions.Def_FLTPrelim_GaloisRep
 import Definitions.Def_FLTPrelim_CofixedLine

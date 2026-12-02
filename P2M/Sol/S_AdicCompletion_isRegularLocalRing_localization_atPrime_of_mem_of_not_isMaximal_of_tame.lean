@@ -1,15 +1,16 @@
 import Mathlib
 import Definitions.Def_AdicCompletionGaloisAction
 import Definitions.Def_AdicCompletionTensorRing
-import Theorems.Thm_AdicCompletion_isField_localization_atPrime_of_not_isMaximal_of_isSeparable
-import Theorems.Thm_Algebra_IsInvariant_isSeparable_of_isFractionRing_quotient_of_lt_of_isUnit_card_inertia
+import P2M.Sol.S_AdicCompletion_isField_localization_atPrime_of_not_isMaximal_of_isSeparable
+import P2M.Sol.S_Algebra_IsInvariant_isSeparable_of_isFractionRing_quotient_of_lt_of_isUnit_card_inertia
 import Theorems.Thm_AdicCompletion_mem_nonZeroDivisors_algebraMap_of_mem_nonZeroDivisors_of_liesOver
-import Theorems.Thm_IsRegularLocalRing_isDomain_and_isIntegrallyClosed_adicCompletion_of_ringKrullDim_eq_two
-import Theorems.Thm_AdicCompletion_isNoetherianRing_and_exists_isLocalRing_maximalIdeal_eq_map_of_isMaximal
+import P2M.Sol.S_IsRegularLocalRing_isDomain_and_isIntegrallyClosed_adicCompletion_of_ringKrullDim_eq_two
+import P2M.Sol.S_AdicCompletion_isNoetherianRing_and_exists_isLocalRing_maximalIdeal_eq_map_of_isMaximal
 import Theorems.Thm_IsIntegrallyClosed_isRegularLocalRing_localization_atPrime_of_ringKrullDim_eq_one
-import Theorems.Thm_IsRegularLocalRing_of_isRegularLocalRing_quotient_span_singleton_of_mem_nonZeroDivisors
-import Theorems.Thm_IsRegularLocalRing_isDomain
+import P2M.Sol.S_IsRegularLocalRing_of_isRegularLocalRing_quotient_span_singleton_of_mem_nonZeroDivisors
+import P2M.Sol.S_IsRegularLocalRing_isDomain
 import P2M.Util
+
 namespace P2MW.S_AdicCompletion_isRegularLocalRing_localization_atPrime_of_mem_of_not_isMaximal_of_tame
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
 
@@ -384,3 +385,32 @@ theorem solution
     letI := hfieldR.toField
     infer_instance
   exact (IsRegularLocalRing.of_isRegularLocalRing_quotient_span_singleton_of_mem_nonZeroDivisors π hπmax hπnzd hfib).1
+
+end S_AdicCompletion_isRegularLocalRing_localization_atPrime_of_mem_of_not_isMaximal_of_tame
+end P2MW
+
+-- merged from Theorems/Thm_AdicCompletion_isRegularLocalRing_localization_atPrime_of_mem_of_not_isMaximal_of_tame.lean
+section
+attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
+attribute [-simp] AdicCompletion.tensorRingEquiv_tmul AdicCompletion.completionOfAlgHom_apply AdicCompletion.completionBaseChangeHom_of AdicCompletion.tensorRingHom_tmul
+
+set_option autoImplicit false
+
+open IsLocalRing
+open scoped Pointwise
+open scoped AdicCompletion.GaloisAction
+
+theorem AdicCompletion.isRegularLocalRing_localization_atPrime_of_mem_of_not_isMaximal_of_tame
+    {O : Type} [CommRing O] [IsRegularLocalRing O]
+    (ϖ s : O) (hmaxO : maximalIdeal O = Ideal.span {ϖ, s}) (hdimO : ringKrullDim O = 2)
+    (e : ℕ) (he : 0 < e) (heO : IsUnit (e : O))
+    {C : Type} [CommRing C] [IsDomain C] [IsIntegrallyClosed C] [Algebra O C] [Module.Finite O C] [FaithfulSMul O C]
+    {G : Type} [Group G] [Finite G] [MulSemiringAction G C] [SMulCommClass G O C] [FaithfulSMul G C]
+    [Algebra.IsInvariant O C G]
+    (𝔫 : Ideal C) [𝔫.IsMaximal] [𝔫.LiesOver (maximalIdeal O)]
+    (hI : Nat.card ↥((𝔫.inertia G).subgroupOf (MulAction.stabilizer G 𝔫)) = e)
+    (𝔭 : Ideal (AdicCompletion 𝔫 C)) [𝔭.IsPrime] (h𝔭 : ¬ 𝔭.IsMaximal)
+    (hs𝔭 : algebraMap O (AdicCompletion 𝔫 C) s ∈ 𝔭) :
+    IsRegularLocalRing (Localization.AtPrime 𝔭) := by p2m_exact_reverting @_root_.P2MW.S_AdicCompletion_isRegularLocalRing_localization_atPrime_of_mem_of_not_isMaximal_of_tame.solution
+
+end

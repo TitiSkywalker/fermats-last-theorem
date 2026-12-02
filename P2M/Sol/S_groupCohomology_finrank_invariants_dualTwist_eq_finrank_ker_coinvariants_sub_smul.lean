@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_GroupCohomology_Selmer
-import Theorems.Thm_LinearMap_finrank_ker_dualMap_eq_finrank_ker
+import P2M.Sol.S_LinearMap_finrank_ker_dualMap_eq_finrank_ker
 import P2M.Util
 namespace P2MW.S_groupCohomology_finrank_invariants_dualTwist_eq_finrank_ker_coinvariants_sub_smul
 

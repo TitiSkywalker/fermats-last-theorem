@@ -2,7 +2,7 @@ import Mathlib
 import Definitions.Def_Gamma0CoeffCohomology
 import Definitions.Def_HeckeEis_BinaryFormRep
 
-import Theorems.Thm_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
+import P2M.Sol.S_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
 import P2M.Util
 namespace P2MW.S_HeckeEis_finrank_coeffH1par_gamma0_le_finrank_coeffH1par_top_induced
 

@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_isClosedImmersion_forall_exists_comp_eq_iff_ideal_eq_bot
-import Theorems.Thm_Ideal_exists_forall_iff_map_eq_bot_of_forall_away
+import P2M.Sol.S_AlgebraicGeometry_Scheme_exists_isClosedImmersion_forall_exists_comp_eq_iff_ideal_eq_bot
+import P2M.Sol.S_Ideal_exists_forall_iff_map_eq_bot_of_forall_away
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_exists_isClosedImmersion_forall_factors_iff_of_idealCut
 
 set_option autoImplicit false
@@ -133,3 +134,34 @@ theorem solution
   have := hI A u A (RingHom.id A)
   rw [Ideal.map_id, CommRingCat.ofHom_id, Spec.map_id, Category.id_comp] at this
   exact this.symm
+
+end S_AlgebraicGeometry_exists_isClosedImmersion_forall_factors_iff_of_idealCut
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_exists_isClosedImmersion_forall_factors_iff_of_idealCut.lean
+section
+set_option autoImplicit false
+universe u
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.exists_isClosedImmersion_forall_factors_iff_of_idealCut
+    (H : Scheme.{u})
+    (Q : ∀ (A : Type u) [CommRing A], (Spec (CommRingCat.of A) ⟶ H) → Prop)
+
+    (hQmap : ∀ (A A' : Type u) [CommRing A] [CommRing A'] (φ : A →+* A') (u : Spec (CommRingCat.of A) ⟶ H),
+      Q A u → Q A' (Spec.map (CommRingCat.ofHom φ) ≫ u))
+
+    (hQloc : ∀ (A : Type u) [CommRing A] (u : Spec (CommRingCat.of A) ⟶ H) (ι : Type u) (r : ι → A),
+      Ideal.span (Set.range r) = ⊤ →
+      (∀ i, Q (Localization.Away (r i))
+        (Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away (r i)))) ≫ u)) → Q A u)
+
+    (hQcut : ∀ (U : H.Opens) (hU : IsAffineOpen U) (B : Type u) [CommRing B]
+      (e : Spec (CommRingCat.of B) ≅ (U : Scheme.{u})),
+      ∃ J : Ideal B, ∀ (A : Type u) [CommRing A] (φ : B →+* A),
+        Q A (Spec.map (CommRingCat.ofHom φ) ≫ e.hom ≫ U.ι) ↔ Ideal.map φ J = ⊥) :
+    ∃ (C : Scheme.{u}) (ι : C ⟶ H), IsClosedImmersion ι ∧
+      ∀ (A : Type u) [CommRing A] (u : Spec (CommRingCat.of A) ⟶ H),
+        (∃ v : Spec (CommRingCat.of A) ⟶ C, v ≫ ι = u) ↔ Q A u := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_exists_isClosedImmersion_forall_factors_iff_of_idealCut.solution
+
+end

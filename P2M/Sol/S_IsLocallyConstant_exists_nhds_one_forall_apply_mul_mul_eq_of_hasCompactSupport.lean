@@ -1,6 +1,7 @@
 import Mathlib.Topology.Algebra.Group.Basic
 import Mathlib.Topology.LocallyConstant.Basic
 import P2M.Util
+
 namespace P2MW.S_IsLocallyConstant_exists_nhds_one_forall_apply_mul_mul_eq_of_hasCompactSupport
 
 open Filter Topology Set
@@ -85,3 +86,15 @@ theorem solution
   first
     | exact M4aP3B.Rows.UniformLocConst.exists_nhds_one_forall_apply_mul_mul_eq_of_hasCompactSupport_impl hf hsupp
     | (apply M4aP3B.Rows.UniformLocConst.exists_nhds_one_forall_apply_mul_mul_eq_of_hasCompactSupport_impl <;> assumption)
+
+end S_IsLocallyConstant_exists_nhds_one_forall_apply_mul_mul_eq_of_hasCompactSupport
+end P2MW
+
+-- merged from Theorems/Thm_IsLocallyConstant_exists_nhds_one_forall_apply_mul_mul_eq_of_hasCompactSupport.lean
+section
+theorem IsLocallyConstant.exists_nhds_one_forall_apply_mul_mul_eq_of_hasCompactSupport
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {Y : Type*} [Zero Y]
+    {f : G → Y} (hf : IsLocallyConstant f) (hsupp : HasCompactSupport f) :
+    ∃ V ∈ nhds (1 : G), ∀ u ∈ V, ∀ u' ∈ V, ∀ g : G, f (u * g * u') = f g := by p2m_exact_reverting @_root_.P2MW.S_IsLocallyConstant_exists_nhds_one_forall_apply_mul_mul_eq_of_hasCompactSupport.solution
+
+end

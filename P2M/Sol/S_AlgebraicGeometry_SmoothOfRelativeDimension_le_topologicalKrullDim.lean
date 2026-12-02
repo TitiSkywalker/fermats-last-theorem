@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_Ideal_height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType
+import P2M.Sol.S_Ideal_height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_SmoothOfRelativeDimension_le_topologicalKrullDim
 
 set_option autoImplicit false
@@ -96,3 +97,21 @@ theorem solution
     [SmoothOfRelativeDimension n f] [Nonempty X] :
     (n : WithBot ℕ∞) ≤ topologicalKrullDim X :=
   P2mSmoothDimGe.le_topologicalKrullDim f n
+
+end S_AlgebraicGeometry_SmoothOfRelativeDimension_le_topologicalKrullDim
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_SmoothOfRelativeDimension_le_topologicalKrullDim.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.SmoothOfRelativeDimension.le_topologicalKrullDim
+    {K : Type u} [Field K] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of K)) (n : ℕ)
+    [SmoothOfRelativeDimension n f] [Nonempty X] :
+    (n : WithBot ℕ∞) ≤ topologicalKrullDim X := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_SmoothOfRelativeDimension_le_topologicalKrullDim.solution
+
+end

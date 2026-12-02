@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_ModularCurve_X1
 import Theorems.Thm_ModularCurve_exists_sum_smul_eq_of_isIntegralQExp_gamma1
-import Theorems.Thm_PowerSeries_exists_sum_smul_eq_of_forall_coeff_mem
+import P2M.Sol.S_PowerSeries_exists_sum_smul_eq_of_forall_coeff_mem
 import P2M.Util
 namespace P2MW.S_ModularCurve_exists_sum_smul_eq_of_qExpansion_coeff_mem
 attribute [-instance] WeierstrassCurve.Affine.Point.instFinite

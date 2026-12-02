@@ -1,6 +1,8 @@
 import Mathlib.RingTheory.Valuation.Basic
 import Mathlib.Algebra.Polynomial.Eval.Degree
 import P2M.Util
+import Mathlib
+
 namespace P2MW.S_Valuation_map_eval_eq_pow_of_one_lt
 
 set_option autoImplicit false
@@ -24,3 +26,15 @@ theorem solution {R : Type*} [CommRing R]
       _ < v x ^ f.natDegree := pow_lt_pow_right₀ hx hi
   rw [Polynomial.eval_eq_sum_range, Finset.sum_range_succ,
     Valuation.map_add_eq_of_lt_right _ (htop ▸ hlower), htop]
+
+end S_Valuation_map_eval_eq_pow_of_one_lt
+end P2MW
+
+-- merged from Theorems/Thm_Valuation_map_eval_eq_pow_of_one_lt.lean
+section
+theorem Valuation.map_eval_eq_pow_of_one_lt {R : Type*} [CommRing R]
+    {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation R Γ₀)
+    {f : Polynomial R} {x : R} (hc : ∀ i, v (f.coeff i) ≤ 1) (hl : v f.leadingCoeff = 1)
+    (hx : 1 < v x) : v (f.eval x) = v x ^ f.natDegree := by p2m_exact_reverting @_root_.P2MW.S_Valuation_map_eval_eq_pow_of_one_lt.solution
+
+end

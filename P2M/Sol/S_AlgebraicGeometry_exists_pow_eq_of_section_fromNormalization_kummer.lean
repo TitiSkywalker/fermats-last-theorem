@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_exists_pow_eq_of_section_fromNormalization_kummer
 
 set_option autoImplicit false
@@ -164,3 +165,26 @@ theorem solution
   simp only [RingHom.coe_comp, Function.comp_apply]
   erw [← hnat]
   exact map_op_congr _ _ _
+
+end S_AlgebraicGeometry_exists_pow_eq_of_section_fromNormalization_kummer
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_exists_pow_eq_of_section_fromNormalization_kummer.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory AlgebraicGeometry Polynomial
+
+theorem AlgebraicGeometry.exists_pow_eq_of_section_fromNormalization_kummer
+    {X : Scheme.{u}} [IsIntegral X] (k : ℕ) (g : X.functionField) (hg : g ≠ 0)
+    (s : X ⟶ (Spec.map (CommRingCat.ofHom (algebraMap X.functionField
+        (AdjoinRoot (Polynomial.X ^ k - Polynomial.C g : Polynomial X.functionField)))) ≫
+      X.fromSpecStalk (genericPoint X)).normalization)
+    (hs : s ≫ (Spec.map (CommRingCat.ofHom (algebraMap X.functionField
+        (AdjoinRoot (Polynomial.X ^ k - Polynomial.C g : Polynomial X.functionField)))) ≫
+      X.fromSpecStalk (genericPoint X)).fromNormalization = 𝟙 X) :
+    ∃ f : X.functionField, f ^ k = g := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_exists_pow_eq_of_section_fromNormalization_kummer.solution
+
+end

@@ -1,6 +1,6 @@
 import Definitions.Def_ModularCurve_ArithmeticGalois
 import Mathlib.Algebra.Ring.Action.Submonoid
-import Theorems.Thm_AddSubgroup_addGroup_fg_of_le_of_addGroup_fg
+import P2M.Sol.S_AddSubgroup_addGroup_fg_of_le_of_addGroup_fg
 import Theorems.Thm_ModularCurve_JZero_addGroup_fg_invariants_of_prime_of_five_le
 import P2M.Util
 namespace P2MW.S_ModularCurve_JZero_addGroup_fg_invariants_rat_of_prime_of_five_le

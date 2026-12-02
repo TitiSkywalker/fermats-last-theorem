@@ -5,6 +5,7 @@ import Mathlib.GroupTheory.FiniteAbelian.Basic
 import Mathlib.GroupTheory.Torsion
 import Mathlib.GroupTheory.QuotientGroup.Finite
 import P2M.Util
+
 namespace P2MW.S_IsDedekindDomain_selmerGroup_finite_of_finite_classGroup_of_fg_units
 
 open IsDedekindDomain
@@ -305,3 +306,19 @@ theorem solution
   rw [selmerGroup.valuation_ker_eq]
   exact Finite.of_equiv _
     (Subgroup.subgroupOfEquivOfLe (selmerGroup.monotone (Set.empty_subset S))).symm.toEquiv
+
+end S_IsDedekindDomain_selmerGroup_finite_of_finite_classGroup_of_fg_units
+end P2MW
+
+-- merged from Theorems/Thm_IsDedekindDomain_selmerGroup_finite_of_finite_classGroup_of_fg_units.lean
+section
+open IsDedekindDomain
+
+universe u v
+theorem IsDedekindDomain.selmerGroup.finite_of_finite_classGroup_of_fg_units
+    {R : Type u} [CommRing R] [IsDedekindDomain R] {K : Type v} [Field K] [Algebra R K]
+    [IsFractionRing R K] {S : Set (HeightOneSpectrum R)} {n : ℕ} [hn : Fact (0 < n)]
+    [Finite (ClassGroup R)] [Monoid.FG Rˣ] [Finite S] :
+    Finite (selmerGroup (R := R) (K := K) (S := S) (n := n)) := by p2m_exact_reverting @_root_.P2MW.S_IsDedekindDomain_selmerGroup_finite_of_finite_classGroup_of_fg_units.solution
+
+end

@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_Algebra_Smooth_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
+import P2M.Sol.S_Algebra_Smooth_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
 import P2M.Util
+
 namespace P2MW.S_Algebra_FormallySmooth_sup_eq_top_of_mem_minimalPrimes_span_of_isDiscreteValuationRing
 
 set_option autoImplicit false
@@ -114,3 +115,20 @@ theorem solution
     (hP' : P' ∈ (Ideal.span {algebraMap A B ϖ}).minimalPrimes) (hne : P ≠ P') :
     P ⊔ P' = ⊤ :=
   COMAXD.main ϖ hϖ P P' hP hP' hne
+
+end S_Algebra_FormallySmooth_sup_eq_top_of_mem_minimalPrimes_span_of_isDiscreteValuationRing
+end P2MW
+
+-- merged from Theorems/Thm_Algebra_FormallySmooth_sup_eq_top_of_mem_minimalPrimes_span_of_isDiscreteValuationRing.lean
+section
+set_option autoImplicit false
+
+theorem Algebra.FormallySmooth.sup_eq_top_of_mem_minimalPrimes_span_of_isDiscreteValuationRing
+    {A B : Type*} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] [CommRing B] [Algebra A B]
+    [Algebra.FormallySmooth A B] [Algebra.FiniteType A B]
+    (ϖ : A) (hϖ : Irreducible ϖ)
+    (P P' : Ideal B) (hP : P ∈ (Ideal.span {algebraMap A B ϖ}).minimalPrimes)
+    (hP' : P' ∈ (Ideal.span {algebraMap A B ϖ}).minimalPrimes) (hne : P ≠ P') :
+    P ⊔ P' = ⊤ := by p2m_exact_reverting @_root_.P2MW.S_Algebra_FormallySmooth_sup_eq_top_of_mem_minimalPrimes_span_of_isDiscreteValuationRing.solution
+
+end

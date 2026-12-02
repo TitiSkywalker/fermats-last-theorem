@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_cyclotomic_velu_powerSums
 open WeierstrassCurve
 
@@ -1024,3 +1025,19 @@ theorem solution {F : Type*} [Field F] [CharZero F]
   · rw [eq_div_iff (by norm_num : (120960 : F) ≠ 0)]
     apply mul_left_cancel₀ (pow_ne_zero 3 hp0)
     linear_combination 120960 * hz3 + hc3
+
+end S_cyclotomic_velu_powerSums
+end P2MW
+
+-- merged from Theorems/Thm_cyclotomic_velu_powerSums.lean
+section
+open WeierstrassCurve
+theorem cyclotomic_velu_powerSums {F : Type*} [Field F] [CharZero F]
+    {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) {ζ : F} (hζ : IsPrimitiveRoot ζ p) :
+    (∑ k ∈ Finset.Icc 1 (p / 2), ζ ^ k / (1 - ζ ^ k) ^ 2 = -((p : F) ^ 2 - 1) / 24) ∧
+    (∑ k ∈ Finset.Icc 1 (p / 2), (ζ ^ k / (1 - ζ ^ k) ^ 2) ^ 2
+        = ((p : F) ^ 2 - 1) * ((p : F) ^ 2 + 11) / 1440) ∧
+    (∑ k ∈ Finset.Icc 1 (p / 2), (ζ ^ k / (1 - ζ ^ k) ^ 2) ^ 3
+        = -(((p : F) ^ 2 - 1) * (2 * (p : F) ^ 4 + 23 * (p : F) ^ 2 + 191)) / 120960) := by p2m_exact_reverting @_root_.P2MW.S_cyclotomic_velu_powerSums.solution
+
+end

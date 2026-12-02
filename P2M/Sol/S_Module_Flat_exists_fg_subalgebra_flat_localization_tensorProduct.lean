@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_Module_flat_of_comap_maximalIdeal_rTensor_injective
+import P2M.Sol.S_Module_flat_of_comap_maximalIdeal_rTensor_injective
 import P2M.Util
+
 namespace P2MW.S_Module_Flat_exists_fg_subalgebra_flat_localization_tensorProduct
 
 open TensorProduct LinearMap
@@ -1155,3 +1156,21 @@ theorem solution
   refine flat_localization_of_T_torsion B₀ p₀ (↥E) P₁ hcontr ?_
   rw [hP₁']
   exact htorE
+
+end S_Module_Flat_exists_fg_subalgebra_flat_localization_tensorProduct
+end P2MW
+
+-- merged from Theorems/Thm_Module_Flat_exists_fg_subalgebra_flat_localization_tensorProduct.lean
+section
+open TensorProduct
+
+theorem Module.Flat.exists_fg_subalgebra_flat_localization_tensorProduct
+    {R₀ R B₀ : Type*} [CommRing R₀] [CommRing R] [CommRing B₀]
+    [Algebra R₀ R] [Algebra R₀ B₀] [IsNoetherianRing R₀] [Algebra.FiniteType R₀ B₀]
+    (P : Ideal (R ⊗[R₀] B₀)) [P.IsPrime]
+    [Module.Flat R (Localization.AtPrime P)] :
+    ∃ R₁ : Subalgebra R₀ R, R₁.FG ∧
+      Module.Flat R₁ (Localization.AtPrime
+        (P.comap (Algebra.TensorProduct.map R₁.val (AlgHom.id R₀ B₀)).toRingHom)) := by p2m_exact_reverting @_root_.P2MW.S_Module_Flat_exists_fg_subalgebra_flat_localization_tensorProduct.solution
+
+end

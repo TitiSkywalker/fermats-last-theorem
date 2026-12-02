@@ -1,5 +1,8 @@
 import Mathlib
 import P2M.Util
+import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
+import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
+
 namespace P2MW.S_AlgebraicGeometry_isIso_of_isClosedImmersion_of_finrank_comp_eq
 
 set_option autoImplicit false
@@ -112,3 +115,23 @@ theorem solution
     injective_of_surjective_of_rankAtStalk_eq ψₗ hψsurj hrk
   haveI hiso : IsIso ψ := (ConcreteCategory.isIso_iff_bijective ψ).mpr ⟨hinj, hψsurj⟩
   infer_instance
+
+end S_AlgebraicGeometry_isIso_of_isClosedImmersion_of_finrank_comp_eq
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_isIso_of_isClosedImmersion_of_finrank_comp_eq.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.isIso_of_isClosedImmersion_of_finrank_comp_eq
+    {X Y S : Scheme.{u}} (i : X ⟶ Y) (g : Y ⟶ S) (f : X ⟶ S) (w : i ≫ g = f)
+    [IsClosedImmersion i] [IsFinite g] [Flat g] [LocallyOfFinitePresentation g]
+    [Flat f] [LocallyOfFinitePresentation f]
+    (h : ∀ s : ↥S, f.finrank s = g.finrank s) :
+    IsIso i := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_isIso_of_isClosedImmersion_of_finrank_comp_eq.solution
+
+end

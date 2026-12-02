@@ -9,7 +9,7 @@ import Mathlib.Order.Preorder.Finite
 import Mathlib.Algebra.Algebra.Rat
 import Mathlib.Tactic.LinearCombination
 import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_valuation_natCast_eq_one_of_not_dvd
+import P2M.Sol.S_ValuationSubring_valuation_natCast_eq_one_of_not_dvd
 import P2M.Util
 namespace P2MW.S_WeierstrassCurve_exists_criticalCentre_of_multiplicativeReduction
 

@@ -4,6 +4,7 @@ import Mathlib.FieldTheory.Normal.Closure
 import Mathlib.GroupTheory.Perm.Sign
 import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
 import P2M.Util
+
 namespace P2MW.S_NumberField_ramificationIdxIn_eq_one_of_isNormalClosure_of_forall_ramificationIdx_eq_one
 
 set_option autoImplicit false
@@ -160,3 +161,22 @@ theorem solution
   have hy : y ∈ IntermediateField.fixedField (Subgroup.zpowers σ) := htop IntermediateField.mem_top
   rw [IntermediateField.mem_fixedField_iff] at hy
   simpa using hy σ (Subgroup.mem_zpowers σ)
+
+end S_NumberField_ramificationIdxIn_eq_one_of_isNormalClosure_of_forall_ramificationIdx_eq_one
+end P2MW
+
+-- merged from Theorems/Thm_NumberField_ramificationIdxIn_eq_one_of_isNormalClosure_of_forall_ramificationIdx_eq_one.lean
+section
+set_option autoImplicit false
+
+open IsDedekindDomain NumberField LanglandsTunnell.RankinSelberg
+open scoped Pointwise
+
+theorem NumberField.ramificationIdxIn_eq_one_of_isNormalClosure_of_forall_ramificationIdx_eq_one
+    (E K L : Type) [Field E] [NumberField E] [Field K] [NumberField K] [Field L] [NumberField L]
+    [Algebra E K] [Algebra E L] [Algebra K L] [IsScalarTower E K L] [IsNormalClosure E K L]
+    (v : HeightOneSpectrum (𝓞 E))
+    (hK : ∀ w : HeightOneSpectrum (𝓞 K), w.under (𝓞 E) = v → v.asIdeal.ramificationIdx' w.asIdeal = 1) :
+    Ideal.ramificationIdxIn v.asIdeal (𝓞 L) = 1 := by p2m_exact_reverting @_root_.P2MW.S_NumberField_ramificationIdxIn_eq_one_of_isNormalClosure_of_forall_ramificationIdx_eq_one.solution
+
+end

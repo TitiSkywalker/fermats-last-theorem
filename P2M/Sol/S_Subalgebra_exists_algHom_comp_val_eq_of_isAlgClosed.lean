@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Subalgebra_exists_algHom_comp_val_eq_of_isAlgClosed
 
 set_option autoImplicit false
@@ -48,3 +49,14 @@ theorem solution {R : Type*} [CommRing R] {A : Type*} [CommRing A] [Algebra R A]
   have h1 : Ideal.Quotient.mk Q (s : A) = algebraMap (S ⧸ 𝔭) (A ⧸ Q) (Ideal.Quotient.mk 𝔭 s) := rfl
   rw [h1, AlgHom.commutes]
   rfl
+
+end S_Subalgebra_exists_algHom_comp_val_eq_of_isAlgClosed
+end P2MW
+
+-- merged from Theorems/Thm_Subalgebra_exists_algHom_comp_val_eq_of_isAlgClosed.lean
+section
+theorem Subalgebra.exists_algHom_comp_val_eq_of_isAlgClosed {R : Type*} [CommRing R] {A : Type*} [CommRing A] [Algebra R A]
+    [Module.Finite R A] (S : Subalgebra R A) (k : Type*) [Field k] [IsAlgClosed k] [Algebra R k] (φ : ↥S →ₐ[R] k) :
+    ∃ ψ : A →ₐ[R] k, ψ.comp S.val = φ := by p2m_exact_reverting @_root_.P2MW.S_Subalgebra_exists_algHom_comp_val_eq_of_isAlgClosed.solution
+
+end

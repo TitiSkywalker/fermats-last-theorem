@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_Module_free_coker_and_ker_baseChange_of_ker_le_range_residueField
+import P2M.Sol.S_Module_free_coker_and_ker_baseChange_of_ker_le_range_residueField
 import P2M.Util
 namespace P2MW.S_Module_ker_baseChange_field_of_subsingleton_H1_of_projective
 

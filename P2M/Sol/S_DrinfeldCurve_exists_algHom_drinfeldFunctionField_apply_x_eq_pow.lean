@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_DrinfeldCurve_FunctionField
-import Theorems.Thm_MvPolynomial_mem_span_map_of_aeval_X_pow_mem_span_map
+import P2M.Sol.S_MvPolynomial_mem_span_map_of_aeval_X_pow_mem_span_map
 import Theorems.Thm_DrinfeldCurve_isDomain_coordRing_of_ne_one
 import P2M.Util
 namespace P2MW.S_DrinfeldCurve_exists_algHom_drinfeldFunctionField_apply_x_eq_pow

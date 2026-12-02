@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_RingHom_QuasiFinite_codescendsAlong_faithfullyFlat
+import P2M.Sol.S_RingHom_QuasiFinite_codescendsAlong_faithfullyFlat
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_LocallyQuasiFinite_descendsAlong_surjective_inf_flat_inf_quasiCompact
 

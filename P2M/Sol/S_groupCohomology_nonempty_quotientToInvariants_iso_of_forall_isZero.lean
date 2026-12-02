@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_groupCohomology_inf_injective_and_exact_of_isZero_res
+import P2M.Sol.S_groupCohomology_inf_injective_and_exact_of_isZero_res
 import P2M.Util
+
 namespace P2MW.S_groupCohomology_nonempty_quotientToInvariants_iso_of_forall_isZero
 
 set_option autoImplicit false
@@ -25,3 +26,18 @@ theorem solution {k G : Type u} [CommRing k] [Group G]
         ((hN n).eq_of_src (𝟙 _) 0)
     exact hex x (hz _)
   exact ⟨(LinearEquiv.ofBijective _ ⟨hinj, hsurj⟩).toModuleIso⟩
+
+end S_groupCohomology_nonempty_quotientToInvariants_iso_of_forall_isZero
+end P2MW
+
+-- merged from Theorems/Thm_groupCohomology_nonempty_quotientToInvariants_iso_of_forall_isZero.lean
+section
+set_option autoImplicit false
+universe u
+open CategoryTheory groupCohomology Rep
+theorem groupCohomology.nonempty_quotientToInvariants_iso_of_forall_isZero {k G : Type u} [CommRing k] [Group G]
+    (N : Subgroup G) [N.Normal] (A : Rep.{u} k G)
+    (hN : ∀ i : ℕ, CategoryTheory.Limits.IsZero (groupCohomology (Rep.res N.subtype A) (i + 1))) (n : ℕ) :
+    Nonempty (groupCohomology (A.quotientToInvariants N) (n + 1) ≅ groupCohomology A (n + 1)) := by p2m_exact_reverting @_root_.P2MW.S_groupCohomology_nonempty_quotientToInvariants_iso_of_forall_isZero.solution
+
+end

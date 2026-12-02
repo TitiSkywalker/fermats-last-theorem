@@ -1,16 +1,17 @@
 import Mathlib
 import Definitions.Def_Patching_SystemTypes
-import Theorems.Thm_IsRegularLocalRing_isDomain
-import Theorems.Thm_IsRegularLocalRing_quotient_span_singleton_of_notMem_sq_of_forall_minimalPrimes_notMem
-import Theorems.Thm_UniqueFactorizationMonoid_of_isLocalization_away_of_prime
-import Theorems.Thm_Module_Invertible_of_projective_of_forall_finrank_eq_one
+import P2M.Sol.S_IsRegularLocalRing_isDomain
+import P2M.Sol.S_IsRegularLocalRing_quotient_span_singleton_of_notMem_sq_of_forall_minimalPrimes_notMem
+import P2M.Sol.S_UniqueFactorizationMonoid_of_isLocalization_away_of_prime
+import P2M.Sol.S_Module_Invertible_of_projective_of_forall_finrank_eq_one
 import Theorems.Thm_Module_free_of_depth_eq_ringKrullDim_of_isRegularLocalRing
 import Theorems.Thm_IsRegularLocalRing_depth_self_eq_ringKrullDim
 import Theorems.Thm_RingTheory_Sequence_isWeaklyRegular_of_free
 import Theorems.Thm_Module_depth_le_ringKrullDim
 import Theorems.Thm_Module_depth_quotSMulTop_succ_eq
-import Theorems.Thm_Module_exists_mem_maximalIdeal_isSMulRegular_isSMulRegular
+import P2M.Sol.S_Module_exists_mem_maximalIdeal_isSMulRegular_isSMulRegular
 import P2M.Util
+
 namespace P2MW.S_IsRegularRing_uniqueFactorizationMonoid_of_isLocalRing
 
 set_option autoImplicit false
@@ -651,3 +652,18 @@ theorem solution
   haveI : IsRegularLocalRing R := IsRegularLocalRing.of_isRegularRing_of_isLocalRing R
   refine ufd_of_ringKrullDim_le (maximalIdeal R).spanFinrank R (le_of_eq ?_)
   exact (IsRegularLocalRing.spanFinrank_maximalIdeal (R := R)).symm
+
+end S_IsRegularRing_uniqueFactorizationMonoid_of_isLocalRing
+end P2MW
+
+-- merged from Theorems/Thm_IsRegularRing_uniqueFactorizationMonoid_of_isLocalRing.lean
+section
+attribute [-instance] instTopologicallyFGOfFiniteType
+
+set_option autoImplicit false
+
+theorem IsRegularRing.uniqueFactorizationMonoid_of_isLocalRing
+    (R : Type*) [CommRing R] [IsDomain R] [IsLocalRing R] [IsRegularRing R] :
+    UniqueFactorizationMonoid R := by p2m_exact_reverting @_root_.P2MW.S_IsRegularRing_uniqueFactorizationMonoid_of_isLocalRing.solution
+
+end

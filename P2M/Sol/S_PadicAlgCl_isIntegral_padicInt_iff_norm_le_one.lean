@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_PadicAlgCl_isIntegral_padicInt_iff_norm_le_one
 
 set_option autoImplicit false
@@ -49,3 +50,15 @@ end
 
 theorem solution (p : ℕ) [Fact p.Prime] (x : PadicAlgCl p) : IsIntegral ℤ_[p] x ↔ ‖x‖ ≤ 1 :=
   TP9P1.main p x
+
+end S_PadicAlgCl_isIntegral_padicInt_iff_norm_le_one
+end P2MW
+
+-- merged from Theorems/Thm_PadicAlgCl_isIntegral_padicInt_iff_norm_le_one.lean
+section
+set_option autoImplicit false
+
+theorem PadicAlgCl.isIntegral_padicInt_iff_norm_le_one (p : ℕ) [Fact p.Prime]
+    (x : PadicAlgCl p) : IsIntegral ℤ_[p] x ↔ ‖x‖ ≤ 1 := by p2m_exact_reverting @_root_.P2MW.S_PadicAlgCl_isIntegral_padicInt_iff_norm_le_one.solution
+
+end

@@ -1,8 +1,9 @@
 import Mathlib
-import Theorems.Thm_Algebra_FormallyEtale_existsUnique_algHom_baseChange_eq_of_module_finite_free_zmodp
-import Theorems.Thm_AlgHom_eq_of_forall_sub_mem_of_le_jacobson_of_formallyUnramified
-import Theorems.Thm_IsAdicComplete_of_module_finite_free_span_natCast
+import P2M.Sol.S_Algebra_FormallyEtale_existsUnique_algHom_baseChange_eq_of_module_finite_free_zmodp
+import P2M.Sol.S_AlgHom_eq_of_forall_sub_mem_of_le_jacobson_of_formallyUnramified
+import P2M.Sol.S_IsAdicComplete_of_module_finite_free_span_natCast
 import P2M.Util
+
 namespace P2MW.S_Bialgebra_existsUnique_bialgHom_baseChange_eq_zmodp
 
 set_option autoImplicit false
@@ -135,3 +136,26 @@ theorem solution
   · show Algebra.TensorProduct.map (AlgHom.id (ZMod p) (ZMod p)) (φ : H →ₐ[𝓞] L) = _
     exact hψ
   · exact BialgHom.coe_algHom_injective ((huniq (φ' : H →ₐ[𝓞] L) hφ').trans hφ.symm)
+
+end S_Bialgebra_existsUnique_bialgHom_baseChange_eq_zmodp
+end P2MW
+
+-- merged from Theorems/Thm_Bialgebra_existsUnique_bialgHom_baseChange_eq_zmodp.lean
+section
+open scoped TensorProduct
+
+universe u v w
+
+theorem Bialgebra.existsUnique_bialgHom_baseChange_eq_zmodp
+    {𝓞 : Type u} [CommRing 𝓞] (p : ℕ) [Fact p.Prime] (hp : (p : 𝓞) ∈ nonZeroDivisors 𝓞)
+    [Algebra 𝓞 (ZMod p)] (hker : RingHom.ker (algebraMap 𝓞 (ZMod p)) = Ideal.span {(p : 𝓞)})
+    [IsAdicComplete (Ideal.span {(p : 𝓞)}) 𝓞]
+    (H : Type v) [CommRing H] [Bialgebra 𝓞 H] [Module.Free 𝓞 H] [Module.Finite 𝓞 H]
+    [Algebra.FormallyEtale 𝓞 H]
+    (L : Type w) [CommRing L] [Bialgebra 𝓞 L] [Module.Free 𝓞 L] [Module.Finite 𝓞 L]
+    (φbar : (ZMod p ⊗[𝓞] H) →ₐc[ZMod p] (ZMod p ⊗[𝓞] L)) :
+    ∃! φ : H →ₐc[𝓞] L,
+      Algebra.TensorProduct.map (AlgHom.id (ZMod p) (ZMod p)) (φ : H →ₐ[𝓞] L) =
+        (φbar : ZMod p ⊗[𝓞] H →ₐ[ZMod p] ZMod p ⊗[𝓞] L) := by p2m_exact_reverting @_root_.P2MW.S_Bialgebra_existsUnique_bialgHom_baseChange_eq_zmodp.solution
+
+end

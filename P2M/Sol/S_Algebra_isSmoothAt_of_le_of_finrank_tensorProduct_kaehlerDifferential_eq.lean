@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_Algebra_Smooth_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
+import P2M.Sol.S_Algebra_Smooth_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
 import P2M.Util
+
 namespace P2MW.S_Algebra_isSmoothAt_of_le_of_finrank_tensorProduct_kaehlerDifferential_eq
 
 set_option autoImplicit false
@@ -589,3 +590,24 @@ theorem solution
   refine isSmoothAt_of_relations g hg p q hqp z hz hli' ?_
   rw [hcard]
   exact hcount
+
+end S_Algebra_isSmoothAt_of_le_of_finrank_tensorProduct_kaehlerDifferential_eq
+end P2MW
+
+-- merged from Theorems/Thm_Algebra_isSmoothAt_of_le_of_finrank_tensorProduct_kaehlerDifferential_eq.lean
+section
+set_option autoImplicit false
+
+open TensorProduct
+
+universe u
+
+theorem Algebra.isSmoothAt_of_le_of_finrank_tensorProduct_kaehlerDifferential_eq
+    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
+    {A : Type u} [CommRing A] [Algebra R A] [Algebra.FiniteType R A]
+    (p q : Ideal A) [p.IsPrime] [q.IsPrime] (hqp : q ≤ p) [Algebra.IsSmoothAt R q]
+    (h : Module.finrank p.ResidueField (p.ResidueField ⊗[A] Ω[A⁄R]) =
+      Module.finrank q.ResidueField (q.ResidueField ⊗[A] Ω[A⁄R])) :
+    Algebra.IsSmoothAt R p := by p2m_exact_reverting @_root_.P2MW.S_Algebra_isSmoothAt_of_le_of_finrank_tensorProduct_kaehlerDifferential_eq.solution
+
+end

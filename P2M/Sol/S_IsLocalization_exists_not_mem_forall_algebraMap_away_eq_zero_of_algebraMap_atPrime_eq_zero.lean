@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_IsLocalization_exists_not_mem_forall_algebraMap_away_eq_zero_of_algebraMap_atPrime_eq_zero
 
 set_option autoImplicit false
@@ -37,3 +38,19 @@ theorem solution
   · intro x hx
     rw [IsLocalization.map_eq_zero_iff (Submonoid.powers (∏ x ∈ s.attach, m x.1 x.2))]
     exact ⟨⟨_, Submonoid.mem_powers _⟩, hgK x hx⟩
+
+end S_IsLocalization_exists_not_mem_forall_algebraMap_away_eq_zero_of_algebraMap_atPrime_eq_zero
+end P2MW
+
+-- merged from Theorems/Thm_IsLocalization_exists_not_mem_forall_algebraMap_away_eq_zero_of_algebraMap_atPrime_eq_zero.lean
+section
+set_option autoImplicit false
+
+universe u
+
+theorem IsLocalization.exists_not_mem_forall_algebraMap_away_eq_zero_of_algebraMap_atPrime_eq_zero
+    {S : Type u} [CommRing S] [IsNoetherianRing S] (𝔭 : PrimeSpectrum S) :
+    ∃ g : S, g ∉ 𝔭.asIdeal ∧ ∀ x : S, algebraMap S (Localization.AtPrime 𝔭.asIdeal) x = 0 →
+      algebraMap S (Localization.Away g) x = 0 := by p2m_exact_reverting @_root_.P2MW.S_IsLocalization_exists_not_mem_forall_algebraMap_away_eq_zero_of_algebraMap_atPrime_eq_zero.solution
+
+end

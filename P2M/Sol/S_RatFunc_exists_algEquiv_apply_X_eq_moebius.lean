@@ -1,6 +1,7 @@
 import Mathlib.FieldTheory.RatFunc.AsPolynomial
 import Mathlib.FieldTheory.RatFunc.IntermediateField
 import P2M.Util
+
 namespace P2MW.S_RatFunc_exists_algEquiv_apply_X_eq_moebius
 
 open Polynomial IntermediateField
@@ -65,3 +66,11 @@ end RatFunc
 theorem solution {K : Type*} [Field K] (a b c d : K) (hdet : a * d - b * c ≠ 0) : ∃ φ : RatFunc K ≃ₐ[K] RatFunc K, φ RatFunc.X = (RatFunc.C a * RatFunc.X + RatFunc.C b) / (RatFunc.C c * RatFunc.X + RatFunc.C d) :=
   RatFunc.moebius_aux a b c d hdet
 
+end S_RatFunc_exists_algEquiv_apply_X_eq_moebius
+end P2MW
+
+-- merged from Theorems/Thm_RatFunc_exists_algEquiv_apply_X_eq_moebius.lean
+section
+theorem RatFunc.exists_algEquiv_apply_X_eq_moebius {K : Type*} [Field K] (a b c d : K) (hdet : a * d - b * c ≠ 0) : ∃ φ : RatFunc K ≃ₐ[K] RatFunc K, φ RatFunc.X = (RatFunc.C a * RatFunc.X + RatFunc.C b) / (RatFunc.C c * RatFunc.X + RatFunc.C d) := by p2m_exact_reverting @_root_.P2MW.S_RatFunc_exists_algEquiv_apply_X_eq_moebius.solution
+
+end

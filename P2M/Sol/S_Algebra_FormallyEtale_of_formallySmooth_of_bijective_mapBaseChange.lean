@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Algebra_FormallyEtale_of_formallySmooth_of_bijective_mapBaseChange
 
 set_option autoImplicit false
@@ -69,3 +70,17 @@ theorem solution
     (h : Function.Bijective (KaehlerDifferential.mapBaseChange R S T)) :
     Algebra.FormallyEtale S T :=
   R1NeronObjE1.formallyEtale_of_formallySmooth_of_bijective (R := R) h
+
+end S_Algebra_FormallyEtale_of_formallySmooth_of_bijective_mapBaseChange
+end P2MW
+
+-- merged from Theorems/Thm_Algebra_FormallyEtale_of_formallySmooth_of_bijective_mapBaseChange.lean
+section
+theorem Algebra.FormallyEtale.of_formallySmooth_of_bijective_mapBaseChange
+    {R S T : Type*} [CommRing R] [CommRing S] [CommRing T]
+    [Algebra R S] [Algebra R T] [Algebra S T] [IsScalarTower R S T]
+    [Algebra.FormallySmooth R T]
+    (h : Function.Bijective (KaehlerDifferential.mapBaseChange R S T)) :
+    Algebra.FormallyEtale S T := by p2m_exact_reverting @_root_.P2MW.S_Algebra_FormallyEtale_of_formallySmooth_of_bijective_mapBaseChange.solution
+
+end

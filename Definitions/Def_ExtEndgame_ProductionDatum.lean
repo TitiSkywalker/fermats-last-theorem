@@ -2,7 +2,7 @@ import Mathlib
 import Definitions.Def_ExtEndgame_ChainAdm
 import Definitions.Def_GaloisRep_ComplexConjugation
 import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_ClassGroup_GaloisAction
+import Definitions.Def_ClassGroup_ModP
 
 set_option autoImplicit false
 

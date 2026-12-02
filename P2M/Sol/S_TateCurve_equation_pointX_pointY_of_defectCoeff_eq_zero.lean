@@ -1,6 +1,6 @@
 import Definitions.Def_TateCurve_Defect
 import Theorems.Thm_TateCurve_equation_of_defectCoeff_eq_zero
-import Theorems.Thm_TateCurve_exists_zpow_mul_mem_annulus
+import P2M.Sol.S_TateCurve_exists_zpow_mul_mem_annulus
 import Theorems.Thm_TateCurve_pointX_zpow_mul
 import Theorems.Thm_TateCurve_pointY_zpow_mul
 import P2M.Util

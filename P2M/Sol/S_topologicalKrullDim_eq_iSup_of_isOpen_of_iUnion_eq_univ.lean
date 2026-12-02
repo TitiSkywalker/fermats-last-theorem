@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_topologicalKrullDim_eq_iSup_of_isOpen_of_iUnion_eq_univ
 
 set_option autoImplicit false
@@ -57,3 +58,19 @@ theorem solution
       _ ≤ Order.krullDim (IrreducibleCloseds ↥(W i)) := Order.LTSeries.length_le_krullDim q
       _ ≤ ⨆ i, Order.krullDim (IrreducibleCloseds ↥(W i)) := le_iSup (fun i => Order.krullDim (IrreducibleCloseds ↥(W i))) i
   · exact iSup_le (fun i => topologicalKrullDim_subspace_le T (W i))
+
+end S_topologicalKrullDim_eq_iSup_of_isOpen_of_iUnion_eq_univ
+end P2MW
+
+-- merged from Theorems/Thm_topologicalKrullDim_eq_iSup_of_isOpen_of_iUnion_eq_univ.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem topologicalKrullDim_eq_iSup_of_isOpen_of_iUnion_eq_univ
+    {T : Type} [TopologicalSpace T] {ι : Type} (W : ι → Set T) (hW : ∀ i, IsOpen (W i))
+    (hcov : ⋃ i, W i = Set.univ) :
+    topologicalKrullDim T = ⨆ i, topologicalKrullDim ↥(W i) := by p2m_exact_reverting @_root_.P2MW.S_topologicalKrullDim_eq_iSup_of_isOpen_of_iUnion_eq_univ.solution
+
+end

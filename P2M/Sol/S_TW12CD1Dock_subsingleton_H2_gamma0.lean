@@ -12,6 +12,7 @@ import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 import Mathlib.GroupTheory.FreeGroup.NielsenSchreier
 import Mathlib.GroupTheory.Index
 import P2M.Util
+
 namespace P2MW.S_TW12CD1Dock_subsingleton_H2_gamma0
 
 namespace T1A22
@@ -858,3 +859,15 @@ open CongruenceSubgroup in
 theorem solution {k : Type} [CommRing k] (M : ℕ) (h6 : IsUnit (6 : k))
     (A : Rep k ↥(Gamma0 M)) : Subsingleton (groupCohomology A 2) :=
   T1A22.TW12CD1Dock.cd1_dock M h6 A
+
+end S_TW12CD1Dock_subsingleton_H2_gamma0
+end P2MW
+
+-- merged from Theorems/Thm_TW12CD1Dock_subsingleton_H2_gamma0.lean
+section
+set_option autoImplicit false
+open CongruenceSubgroup
+theorem TW12CD1Dock.subsingleton_H2_gamma0 {k : Type} [CommRing k] (M : ℕ) (h6 : IsUnit (6 : k))
+    (A : Rep k ↥(Gamma0 M)) : Subsingleton (groupCohomology A 2) := by p2m_exact_reverting @_root_.P2MW.S_TW12CD1Dock_subsingleton_H2_gamma0.solution
+
+end

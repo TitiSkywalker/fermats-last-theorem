@@ -1,6 +1,6 @@
 import Definitions.Def_NumberField_StandardGlobalAddChar
 import Definitions.Def_NumberField_AdelicBox
-import Theorems.Thm_NumberField_mixedEmbedding_trace_mixedEmbedding
+import P2M.Sol.S_NumberField_mixedEmbedding_trace_mixedEmbedding
 import Mathlib.Analysis.Fourier.FourierTransform
 import P2M.Util
 namespace P2MW.S_NumberField_StandardAddChar_AdelicTraceData_psiK_apply_mk_zero_eq_fourierChar_trace

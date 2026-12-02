@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_Localization_AtPrime_isDiscreteValuationRing_of_height_eq_one
+import P2M.Sol.S_Localization_AtPrime_isDiscreteValuationRing_of_height_eq_one
 import P2M.Util
+
 namespace P2MW.S_IsIntegrallyClosed_exists_valuationSubring_mem_iff_of_height_eq_one
 
 set_option autoImplicit false
@@ -108,3 +109,17 @@ theorem solution
       rw [map_mul, ← hrs, ← mul_assoc, mul_inv_cancel₀ hcK, one_mul]
     rw [hsc]
     exact p.mul_mem_right r hcp
+
+end S_IsIntegrallyClosed_exists_valuationSubring_mem_iff_of_height_eq_one
+end P2MW
+
+-- merged from Theorems/Thm_IsIntegrallyClosed_exists_valuationSubring_mem_iff_of_height_eq_one.lean
+section
+theorem IsIntegrallyClosed.exists_valuationSubring_mem_iff_of_height_eq_one
+    {R : Type*} [CommRing R] [IsDomain R] [IsNoetherianRing R] [IsIntegrallyClosed R]
+    (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K]
+    (p : Ideal R) [p.IsPrime] (hp : p.height = 1) :
+    ∃ V : ValuationSubring K, IsPrincipalIdealRing V ∧ V ≠ ⊤ ∧
+      ∀ x : K, x ∈ V ↔ ∃ r s : R, s ∉ p ∧ x * algebraMap R K s = algebraMap R K r := by p2m_exact_reverting @_root_.P2MW.S_IsIntegrallyClosed_exists_valuationSubring_mem_iff_of_height_eq_one.solution
+
+end

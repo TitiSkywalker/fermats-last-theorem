@@ -6,6 +6,8 @@ import Mathlib.RingTheory.Int.Basic
 import Mathlib.RingTheory.PrincipalIdealDomain
 import Mathlib.Tactic
 import P2M.Util
+import Mathlib
+
 namespace P2MW.S_fermatLastTheoremFive
 
 namespace FLT5
@@ -1852,3 +1854,12 @@ p2m_reactivate "P2MW.S_fermatLastTheoremFive.FLT5.Zphi P2MW.S_fermatLastTheoremF
 theorem solution : FermatLastTheoremFor 5 := by
   rw [fermatLastTheoremFor_iff_int]
   exact FLT5.flt_five_int
+
+end S_fermatLastTheoremFive
+end P2MW
+
+-- merged from Theorems/Thm_fermatLastTheoremFive.lean
+section
+theorem fermatLastTheoremFive : FermatLastTheoremFor 5 := by p2m_exact_reverting @_root_.P2MW.S_fermatLastTheoremFive.solution
+
+end

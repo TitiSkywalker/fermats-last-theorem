@@ -1,14 +1,15 @@
 import Mathlib
-import Theorems.Thm_WLight_frickeFunction_modularity_package
-import Theorems.Thm_WLight_qExpansion_sigmaTransport_package
-import Theorems.Thm_WLight_levelN_structure_package
-import Theorems.Thm_WLight_exists_levelFraction_of_stable_family
-import Theorems.Thm_WLight_exists_monicRel_j_of_mdifferentiable_levelFraction
-import Theorems.Thm_WLight_frickeFunction_intBaseChange
-import Theorems.Thm_WLight_exists_qExpansion_coeff_mem_of_mdifferentiable_levelFraction
-import Theorems.Thm_WLight_linearIndependent_complex_of_qExpansion_rational
-import Theorems.Thm_IntermediateField_coe_mem_adjoin_exp_of_forall_ringHom_apply_eq
+import P2M.Sol.S_WLight_frickeFunction_modularity_package
+import P2M.Sol.S_WLight_qExpansion_sigmaTransport_package
+import P2M.Sol.S_WLight_levelN_structure_package
+import P2M.Sol.S_WLight_exists_levelFraction_of_stable_family
+import P2M.Sol.S_WLight_exists_monicRel_j_of_mdifferentiable_levelFraction
+import P2M.Sol.S_WLight_frickeFunction_intBaseChange
+import P2M.Sol.S_WLight_exists_qExpansion_coeff_mem_of_mdifferentiable_levelFraction
+import P2M.Sol.S_WLight_linearIndependent_complex_of_qExpansion_rational
+import P2M.Sol.S_IntermediateField_coe_mem_adjoin_exp_of_forall_ringHom_apply_eq
 import P2M.Util
+
 namespace P2MW.S_ModularCurve_qExpansion_coeff_comp_smul_mem_adjoin_exp_of_gamma1_mul
 
 set_option autoImplicit false
@@ -1308,3 +1309,26 @@ theorem solution
       ((fun τ : UpperHalfPlane => G (γ • τ)) * ModularForm.discriminant ^ m)).coeff n ∈
       IntermediateField.adjoin ℚ ({Complex.exp (2 * (Real.pi : ℂ) * Complex.I / (p : ℂ))} : Set ℂ) :=
   ALRatFun.cardK M p hpM m G hG hinv hbd hrat γ hγ hγp n
+
+end S_ModularCurve_qExpansion_coeff_comp_smul_mem_adjoin_exp_of_gamma1_mul
+end P2MW
+
+-- merged from Theorems/Thm_ModularCurve_qExpansion_coeff_comp_smul_mem_adjoin_exp_of_gamma1_mul.lean
+section
+set_option autoImplicit false
+open scoped MatrixGroups ModularForm Manifold in
+
+theorem ModularCurve.qExpansion_coeff_comp_smul_mem_adjoin_exp_of_gamma1_mul
+    (M p : ℕ) [NeZero M] [Fact p.Prime] (hpM : ¬ p ∣ M) (m : ℕ)
+    (G : UpperHalfPlane → ℂ) (hG : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) G)
+    (hinv : ∀ g ∈ CongruenceSubgroup.Gamma1 (M * p), ∀ τ : UpperHalfPlane, G (g • τ) = G τ)
+    (hbd : ∀ α : SL(2, ℤ), UpperHalfPlane.IsBoundedAtImInfty
+      ((fun τ : UpperHalfPlane => G (α • τ)) * ModularForm.discriminant ^ m))
+    (hrat : ∀ n : ℕ, ∃ r : ℚ,
+      (UpperHalfPlane.qExpansion 1 (G * ModularForm.discriminant ^ m)).coeff n = (r : ℂ))
+    (γ : SL(2, ℤ)) (hγ : γ ∈ CongruenceSubgroup.Gamma0 M) (hγp : (p : ℤ) ∣ γ 1 1) (n : ℕ) :
+    (UpperHalfPlane.qExpansion p
+      ((fun τ : UpperHalfPlane => G (γ • τ)) * ModularForm.discriminant ^ m)).coeff n ∈
+      IntermediateField.adjoin ℚ ({Complex.exp (2 * (Real.pi : ℂ) * Complex.I / (p : ℂ))} : Set ℂ) := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_qExpansion_coeff_comp_smul_mem_adjoin_exp_of_gamma1_mul.solution
+
+end

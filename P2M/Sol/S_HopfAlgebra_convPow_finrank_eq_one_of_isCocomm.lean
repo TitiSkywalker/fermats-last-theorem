@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_HopfAlgebra_convPow_finrank_eq_one_of_isCocomm
 
 open TensorProduct WithConv Coalgebra
@@ -353,3 +354,19 @@ theorem solution
     (T : Type w) [CommRing T] [Algebra R T] (f : WithConv (H →ₐ[R] T)) :
     f ^ Module.finrank R H = 1 :=
   DeligneOrderKills.convPow_finrank_eq_one f
+
+end S_HopfAlgebra_convPow_finrank_eq_one_of_isCocomm
+end P2MW
+
+-- merged from Theorems/Thm_HopfAlgebra_convPow_finrank_eq_one_of_isCocomm.lean
+section
+universe u v w
+
+theorem HopfAlgebra.convPow_finrank_eq_one_of_isCocomm
+    (R : Type u) [CommRing R]
+    (H : Type v) [CommRing H] [HopfAlgebra R H] [Coalgebra.IsCocomm R H]
+    [Module.Finite R H] [Module.Free R H]
+    (T : Type w) [CommRing T] [Algebra R T] (f : WithConv (H →ₐ[R] T)) :
+    f ^ Module.finrank R H = 1 := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_convPow_finrank_eq_one_of_isCocomm.solution
+
+end

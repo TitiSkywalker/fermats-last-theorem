@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_Ideal_exists_mem_and_mem_and_radical_span_singleton_isPrime
+import P2M.Sol.S_Ideal_exists_mem_and_mem_and_radical_span_singleton_isPrime
 import P2M.Util
 namespace P2MW.S_Ideal_exists_isPrime_le_and_le_and_ringKrullDim_quotient_eq_one
 

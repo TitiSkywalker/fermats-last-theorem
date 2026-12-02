@@ -2,16 +2,17 @@ import Mathlib
 import Definitions.Def_ExtCitation_LocalLevelResidues
 import Definitions.Def_LocalRing_PrincipalUnits
 import Definitions.Def_GroupCohomology_CyclicCarry
-import Theorems.Thm_IntermediateField_finiteDimensional_normal_adjoin_rootsOfUnity_padic
-import Theorems.Thm_IntermediateField_exists_generator_frobenius_adjoin_rootsOfUnity_padic
-import Theorems.Thm_IntermediateField_exists_norm_eq_adjoin_rootsOfUnity_padic
+import P2M.Sol.S_IntermediateField_finiteDimensional_normal_adjoin_rootsOfUnity_padic
+import P2M.Sol.S_IntermediateField_exists_generator_frobenius_adjoin_rootsOfUnity_padic
+import P2M.Sol.S_IntermediateField_exists_norm_eq_adjoin_rootsOfUnity_padic
 import Theorems.Thm_ExtCitation_LocalLevel_exists_subgroup_units_forall_isMulCocycle
-import Theorems.Thm_groupCohomology_natCard_H1_eq_natCard_H2_ofMulDistribMulAction_of_subgroup
-import Theorems.Thm_groupCohomology_subsingleton_H1_ofMulDistribMulAction
+import P2M.Sol.S_groupCohomology_natCard_H1_eq_natCard_H2_ofMulDistribMulAction_of_subgroup
+import P2M.Sol.S_groupCohomology_subsingleton_H1_ofMulDistribMulAction
 import Theorems.Thm_groupCohomology_carryFun_mem_cocycles2
 import Theorems.Thm_groupCohomology_carry_H2pi_eq_zero_iff
 import Theorems.Thm_ExtCitation_LocalLevel_exists_valuation_units_Kw
 import P2M.Util
+
 namespace P2MW.S_IntermediateField_exists_norm_eq_of_nnnorm_eq_one_adjoin_rootsOfUnity_padic
 
 set_option autoImplicit false
@@ -207,3 +208,23 @@ theorem solution
   let e : Fin (orderOf φ) ≃ (L ≃ₐ[K] L) := Equiv.ofBijective _ ⟨hinj, hsurj⟩
   rw [← Fin.prod_univ_eq_prod_range (fun i => (φ ^ i) bL) (orderOf φ)]
   exact (Fintype.prod_equiv e (fun i => (φ ^ (i : ℕ)) bL) (fun σ => σ bL) (fun _ => rfl)).symm
+
+end S_IntermediateField_exists_norm_eq_of_nnnorm_eq_one_adjoin_rootsOfUnity_padic
+end P2MW
+
+-- merged from Theorems/Thm_IntermediateField_exists_norm_eq_of_nnnorm_eq_one_adjoin_rootsOfUnity_padic.lean
+section
+attribute [-instance] ExtCitation.LocalLevel.compactGw ExtCitation.LocalLevel.isInvariant_gal ExtCitation.LocalLevel.algRwOO ExtCitation.LocalLevel.finiteIndex_fixingSubgroup_s17 ExtCitation.LocalLevel.smulCommOO ExtCitation.LocalLevel.continuousSMulDiscrete_gal ExtCitation.LocalLevel.charP_kbar ExtCitation.LocalLevel.algZModKbar ExtCitation.LocalLevel.smulCommRw ExtCitation.LocalLevel.isInvariantOO ExtCitation.LocalLevel.csdRw ExtCitation.LocalLevel.compactSpace_gal ExtCitation.LocalLevel.isInvariantRw ExtCitation.LocalLevel.actOO ExtCitation.LocalLevel.algOO ExtCitation.LocalLevel.finiteIndex_op_s17 ExtCitation.LocalLevel.csdOO ExtCitation.LocalLevel.smulOO ExtCitation.instGroupExtArithLocalGroups ExtCitation.instFintypeExtArithIndex ExtCitation.instGroupPrimeLocalGaloisGroup groupCohomology.finiteDimensional_selmerAdm_of_adm instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv JacobiSumStickelberger.instModuleZModModP WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete
+attribute [-simp] ExtCitation.LocalLevel.coe_smul_OO ExtCitation.pPrime_coe ExtCitation.extArithLoc_inr ExtCitation.extArithLoc_inl groupCohomology.selmerAdm_top groupCohomology.selmerAdm_bot groupCohomology.mem_orthogonal_iff Representation.twist_one groupCohomology.orthogonal_bot FreyPackage.mk.sizeOf_spec FreyPackage.mk.injEq Stickelberger.mem_exponentSet ExtCitation.archimedeanLoc_archimedeanGen complexConjAlgEquiv_apply galRestrictionDatum_apply Ideal.coe_mapNonZero algAutToRingAut_apply JacobiSumStickelberger.mem_nsmulRange JacobiSumStickelberger.ModP.mapEnd_proj JacobiSumStickelberger.clEnd_clProj JacobiSumStickelberger.ModP.proj_apply JacobiSumStickelberger.ModP.mapHom_proj WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply IsLocalRing.principalUnits_zero
+
+set_option autoImplicit false
+
+open IntermediateField
+theorem IntermediateField.exists_norm_eq_of_nnnorm_eq_one_adjoin_rootsOfUnity_padic
+    (q : ℕ) [Fact q.Prime]
+    (K : IntermediateField ℚ_[q] (PadicAlgCl q)) [FiniteDimensional ℚ_[q] K] (N : ℕ) (hN : 0 < N)
+    [FiniteDimensional K (IntermediateField.adjoin K {ζ : PadicAlgCl q | ζ ^ (q ^ N - 1) = 1})]
+    (u : K) (hu : ‖(u : PadicAlgCl q)‖ = 1) :
+    ∃ w : (IntermediateField.adjoin K {ζ : PadicAlgCl q | ζ ^ (q ^ N - 1) = 1}), Algebra.norm K w = u := by p2m_exact_reverting @_root_.P2MW.S_IntermediateField_exists_norm_eq_of_nnnorm_eq_one_adjoin_rootsOfUnity_padic.solution
+
+end

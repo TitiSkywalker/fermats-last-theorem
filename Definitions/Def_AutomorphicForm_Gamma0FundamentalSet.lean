@@ -1,5 +1,5 @@
 import Mathlib
-import Definitions.Def_AutomorphicForm_FundamentalDomainVolume
+import Definitions.Def_AutomorphicForm_HyperbolicMeasure
 import Definitions.Def_AutomorphicForm_SiegelSetCover
 
 set_option autoImplicit false

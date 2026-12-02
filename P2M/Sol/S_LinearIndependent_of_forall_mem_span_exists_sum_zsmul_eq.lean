@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_LinearIndependent_of_forall_mem_span_exists_sum_zsmul_eq
 
 set_option autoImplicit false
@@ -23,3 +24,17 @@ theorem solution {V : Type*} [AddCommGroup V] [Module ℝ V]
   have hcard : Fintype.card (Fin k) = Module.finrank ℝ V := by
     rw [Module.finrank_eq_card_basis b₀]
   exact linearIndependent_of_top_le_span_of_card_eq_finrank hspan hcard
+
+end S_LinearIndependent_of_forall_mem_span_exists_sum_zsmul_eq
+end P2MW
+
+-- merged from Theorems/Thm_LinearIndependent_of_forall_mem_span_exists_sum_zsmul_eq.lean
+section
+set_option autoImplicit false
+
+theorem LinearIndependent.of_forall_mem_span_exists_sum_zsmul_eq {V : Type*} [AddCommGroup V] [Module ℝ V]
+    {k : ℕ} (b₀ : Module.Basis (Fin k) ℝ V) (v : Fin k → V)
+    (hgen : ∀ x ∈ Submodule.span ℤ (Set.range b₀), ∃ n : Fin k → ℤ, (∑ i, n i • v i) = x) :
+    LinearIndependent ℝ v := by p2m_exact_reverting @_root_.P2MW.S_LinearIndependent_of_forall_mem_span_exists_sum_zsmul_eq.solution
+
+end

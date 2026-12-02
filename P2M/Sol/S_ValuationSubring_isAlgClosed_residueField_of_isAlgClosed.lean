@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_ValuationSubring_isAlgClosed_residueField_of_isAlgClosed
 
 set_option autoImplicit false
@@ -25,3 +26,16 @@ theorem solution
     exact hx
   show p.IsRoot (IsLocalRing.residue (↥A) a)
   rw [← hq, Polynomial.IsRoot, Polynomial.eval_map, Polynomial.eval₂_at_apply, hqa, map_zero]
+
+end S_ValuationSubring_isAlgClosed_residueField_of_isAlgClosed
+end P2MW
+
+-- merged from Theorems/Thm_ValuationSubring_isAlgClosed_residueField_of_isAlgClosed.lean
+section
+set_option autoImplicit false
+
+theorem ValuationSubring.isAlgClosed_residueField_of_isAlgClosed
+    {L : Type*} [Field L] [IsAlgClosed L] (A : ValuationSubring L) :
+    IsAlgClosed (IsLocalRing.ResidueField ↥A) := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_isAlgClosed_residueField_of_isAlgClosed.solution
+
+end

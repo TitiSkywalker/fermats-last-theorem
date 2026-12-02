@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Scheme_isLocalization_atPrime_stalk_of_specializes
 
 set_option autoImplicit false
@@ -79,3 +80,22 @@ theorem solution
               rw [← map_mul, ← map_mul, ← map_mul, ← map_mul, ec]
         _ = (X.presheaf.germ U x hxU).hom c₀ * ((b * (X.presheaf.germ U x hxU).hom ub) * (X.presheaf.germ U x hxU).hom ua) := by rw [eb]
         _ = (X.presheaf.germ U x hxU).hom c₀ * (X.presheaf.germ U x hxU).hom ua * (X.presheaf.germ U x hxU).hom ub * b := by ring
+
+end S_AlgebraicGeometry_Scheme_isLocalization_atPrime_stalk_of_specializes
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_isLocalization_atPrime_stalk_of_specializes.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory AlgebraicGeometry TopologicalSpace Topology
+
+theorem AlgebraicGeometry.Scheme.isLocalization_atPrime_stalk_of_specializes
+    {X : Scheme.{u}} {x y : ↥X} (h : y ⤳ x) :
+    letI : Algebra ↑(X.presheaf.stalk x) ↑(X.presheaf.stalk y) := (X.presheaf.stalkSpecializes h).hom.toAlgebra
+    IsLocalization.AtPrime ↑(X.presheaf.stalk y)
+      (Ideal.comap (X.presheaf.stalkSpecializes h).hom (IsLocalRing.maximalIdeal ↑(X.presheaf.stalk y))) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_isLocalization_atPrime_stalk_of_specializes.solution
+
+end

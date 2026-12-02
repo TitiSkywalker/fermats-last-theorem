@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_ValuationRing_exists_algHom_lift_residue_of_finite_flat
 open IsLocalRing Polynomial
 
@@ -93,3 +94,17 @@ theorem solution
     (φ : H →ₐ[R] IsLocalRing.ResidueField R) :
     ∃ ψ : H →ₐ[R] R, ∀ h, IsLocalRing.residue R (ψ h) = φ h :=
   exists_algHom_residue_eq_of_finite_flat_valuationRing (K := K) φ
+
+end S_ValuationRing_exists_algHom_lift_residue_of_finite_flat
+end P2MW
+
+-- merged from Theorems/Thm_ValuationRing_exists_algHom_lift_residue_of_finite_flat.lean
+section
+theorem ValuationRing.exists_algHom_lift_residue_of_finite_flat
+    {R : Type*} [CommRing R] [IsDomain R] [ValuationRing R]
+    {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K] [IsAlgClosed K]
+    {H : Type*} [CommRing H] [Algebra R H] [Module.Finite R H] [Module.Flat R H]
+    (φ : H →ₐ[R] IsLocalRing.ResidueField R) :
+    ∃ ψ : H →ₐ[R] R, ∀ h, IsLocalRing.residue R (ψ h) = φ h := by p2m_exact_reverting @_root_.P2MW.S_ValuationRing_exists_algHom_lift_residue_of_finite_flat.solution
+
+end

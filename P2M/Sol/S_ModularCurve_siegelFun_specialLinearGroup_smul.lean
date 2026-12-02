@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_SiegelFunction
-import Theorems.Thm_jacobiTheta_two_eq_tprod
+import P2M.Sol.S_jacobiTheta_two_eq_tprod
 import P2M.Util
 namespace P2MW.S_ModularCurve_siegelFun_specialLinearGroup_smul
 

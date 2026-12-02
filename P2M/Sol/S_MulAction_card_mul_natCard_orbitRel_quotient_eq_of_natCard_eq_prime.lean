@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_MulAction_card_mul_natCard_orbitRel_quotient_eq_of_natCard_eq_prime
 
 set_option autoImplicit false
@@ -49,3 +50,16 @@ theorem solution
 
   convert hB.symm using 1
   all_goals (first | exact mul_comm _ _ | rfl | simp [mul_comm])
+
+end S_MulAction_card_mul_natCard_orbitRel_quotient_eq_of_natCard_eq_prime
+end P2MW
+
+-- merged from Theorems/Thm_MulAction_card_mul_natCard_orbitRel_quotient_eq_of_natCard_eq_prime.lean
+section
+theorem MulAction.card_mul_natCard_orbitRel_quotient_eq_of_natCard_eq_prime
+    (G : Type*) {X : Type*} [Group G] [MulAction G X] [Finite G] [Finite X]
+    {p : ℕ} (hp : p.Prime) (hG : Nat.card G = p) :
+    p * Nat.card (MulAction.orbitRel.Quotient G X)
+      = Nat.card X + (p - 1) * Nat.card (MulAction.fixedPoints G X) := by p2m_exact_reverting @_root_.P2MW.S_MulAction_card_mul_natCard_orbitRel_quotient_eq_of_natCard_eq_prime.solution
+
+end

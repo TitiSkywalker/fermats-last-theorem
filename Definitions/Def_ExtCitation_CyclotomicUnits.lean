@@ -1,4 +1,4 @@
-import Definitions.Def_ClassGroup_GaloisAction
+import Definitions.Def_ClassGroup_ModP
 import Definitions.Def_Stickelberger_Basic
 
 set_option autoImplicit false

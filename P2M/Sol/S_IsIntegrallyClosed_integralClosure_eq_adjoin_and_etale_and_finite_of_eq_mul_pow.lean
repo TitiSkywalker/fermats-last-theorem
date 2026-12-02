@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_AdjoinRoot_etale_and_finite_X_pow_sub_C_of_isUnit
-import Theorems.Thm_IsIntegrallyClosed_integralClosure_eq_adjoin_root_X_pow_sub_C_of_isUnit
+import P2M.Sol.S_AdjoinRoot_etale_and_finite_X_pow_sub_C_of_isUnit
+import P2M.Sol.S_IsIntegrallyClosed_integralClosure_eq_adjoin_root_X_pow_sub_C_of_isUnit
 import P2M.Util
+
 namespace P2MW.S_IsIntegrallyClosed_integralClosure_eq_adjoin_and_etale_and_finite_of_eq_mul_pow
 
 set_option autoImplicit false
@@ -181,3 +182,24 @@ theorem solution
       Algebra.Etale B (integralClosure B (AdjoinRoot (X ^ k - C g : F[X]))) ∧
       Module.Finite B (integralClosure B (AdjoinRoot (X ^ k - C g : F[X]))) :=
   KummerLocalKb.main k hk v hv h hh g hg
+
+end S_IsIntegrallyClosed_integralClosure_eq_adjoin_and_etale_and_finite_of_eq_mul_pow
+end P2MW
+
+-- merged from Theorems/Thm_IsIntegrallyClosed_integralClosure_eq_adjoin_and_etale_and_finite_of_eq_mul_pow.lean
+section
+set_option autoImplicit false
+
+open Polynomial
+
+theorem IsIntegrallyClosed.integralClosure_eq_adjoin_and_etale_and_finite_of_eq_mul_pow
+    {B F : Type*} [CommRing B] [IsDomain B] [IsIntegrallyClosed B]
+    [Field F] [Algebra B F] [IsFractionRing B F]
+    (k : ℕ) (hk : IsUnit (k : B)) (v : B) (hv : IsUnit v) (h : F) (hh : h ≠ 0) (g : F)
+    (hg : g = algebraMap B F v * h ^ k) :
+    integralClosure B (AdjoinRoot (X ^ k - C g : F[X])) =
+        Algebra.adjoin B {algebraMap F (AdjoinRoot (X ^ k - C g : F[X])) h⁻¹ * AdjoinRoot.root (X ^ k - C g : F[X])} ∧
+      Algebra.Etale B (integralClosure B (AdjoinRoot (X ^ k - C g : F[X]))) ∧
+      Module.Finite B (integralClosure B (AdjoinRoot (X ^ k - C g : F[X]))) := by p2m_exact_reverting @_root_.P2MW.S_IsIntegrallyClosed_integralClosure_eq_adjoin_and_etale_and_finite_of_eq_mul_pow.solution
+
+end

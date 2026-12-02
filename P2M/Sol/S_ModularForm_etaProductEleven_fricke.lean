@@ -1,8 +1,9 @@
 import Mathlib
-import Theorems.Thm_ModularForm_eta_neg_one_div_sq
+import P2M.Sol.S_ModularForm_eta_neg_one_div_sq
 import Definitions.Def_ModularForm_HeckeOperator
 import Theorems.Thm_CuspForm_exists_degeneracy_Gamma0
 import P2M.Util
+
 namespace P2MW.S_ModularForm_etaProductEleven_fricke
 
 set_option autoImplicit false
@@ -433,3 +434,17 @@ theorem solution {w : ℂ} (hw : w ∈ UpperHalfPlane.upperHalfPlaneSet) :
     ModularForm.eta (-1 / (11 * w)) ^ 2 * ModularForm.eta (11 * (-1 / (11 * w))) ^ 2 =
       -(11 * w ^ 2) * (ModularForm.eta w ^ 2 * ModularForm.eta (11 * w) ^ 2) :=
   ModularCurve.etaProductEleven_fricke hw
+
+end
+end S_ModularForm_etaProductEleven_fricke
+end P2MW
+
+-- merged from Theorems/Thm_ModularForm_etaProductEleven_fricke.lean
+section
+attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
+
+theorem ModularForm.etaProductEleven_fricke {w : ℂ} (hw : w ∈ UpperHalfPlane.upperHalfPlaneSet) :
+    ModularForm.eta (-1 / (11 * w)) ^ 2 * ModularForm.eta (11 * (-1 / (11 * w))) ^ 2 =
+      -(11 * w ^ 2) * (ModularForm.eta w ^ 2 * ModularForm.eta (11 * w) ^ 2) := by p2m_exact_reverting @_root_.P2MW.S_ModularForm_etaProductEleven_fricke.solution
+
+end

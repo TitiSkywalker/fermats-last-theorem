@@ -1,6 +1,8 @@
 import Mathlib.RingTheory.Ideal.Quotient.Basic
 import Mathlib.Algebra.CharZero.Defs
 import P2M.Util
+import Mathlib
+
 namespace P2MW.S_DeligneSerre_charZero_quotient
 
 theorem solution {T : Type*} [CommRing T] (𝔭 : Ideal T)
@@ -16,3 +18,13 @@ theorem solution {T : Type*} [CommRing T] (𝔭 : Ideal T)
     rwa [← sub_eq_zero, ← map_sub, Ideal.Quotient.eq_zero_iff_mem] at hm
   have := h𝔭 _ h
   omega
+
+end S_DeligneSerre_charZero_quotient
+end P2MW
+
+-- merged from Theorems/Thm_DeligneSerre_charZero_quotient.lean
+section
+theorem DeligneSerre.charZero_quotient {T : Type*} [CommRing T] (𝔭 : Ideal T)
+  (h𝔭 : ∀ (n : ℤ), (algebraMap ℤ T) n ∈ 𝔭 → n = 0) : CharZero (T ⧸ 𝔭) := by p2m_exact_reverting @_root_.P2MW.S_DeligneSerre_charZero_quotient.solution
+
+end

@@ -3,7 +3,7 @@ import Definitions.Def_CohCarrier_Level
 import Definitions.Def_CohCarrier_Lower
 import Definitions.Def_ModularCurve_PeriodMap
 import Theorems.Thm_CohCarrier_index_GammaHUpper_of_prime
-import Theorems.Thm_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
+import P2M.Sol.S_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
 import P2M.Util
 namespace P2MW.S_CohCarrier_heckeT_sub_smul_mem_parabolicHoms_gammaH_of_modEq_one
 

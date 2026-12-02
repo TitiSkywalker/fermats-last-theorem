@@ -1,10 +1,11 @@
 import Mathlib
 import Definitions.Def_AdicCompletionLocalRing
-import Theorems.Thm_AdicCompletion_isNoetherianRing_of_isNoetherianRing
-import Theorems.Thm_IsRegularLocalRing_isDomain
-import Theorems.Thm_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
-import Theorems.Thm_IsLocalRing_ringKrullDim_adicCompletion_maximalIdeal_eq
+import P2M.Sol.S_AdicCompletion_isNoetherianRing_of_isNoetherianRing
+import P2M.Sol.S_IsRegularLocalRing_isDomain
+import P2M.Sol.S_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
+import P2M.Sol.S_IsLocalRing_ringKrullDim_adicCompletion_maximalIdeal_eq
 import P2M.Util
+
 namespace P2MW.S_IsRegularLocalRing_isDomain_and_isIntegrallyClosed_adicCompletion_of_ringKrullDim_eq_two
 
 set_option autoImplicit false
@@ -34,3 +35,20 @@ theorem solution (O : Type) [CommRing O] [IsRegularLocalRing O] (hdimO : ringKru
   haveI : UniqueFactorizationMonoid (AdicCompletion (maximalIdeal O) O) :=
     IsRegularLocalRing.uniqueFactorizationMonoid_of_ringKrullDim_le_two _ hdim.le
   exact ⟨hdom, inferInstance, hno, hdim⟩
+
+end S_IsRegularLocalRing_isDomain_and_isIntegrallyClosed_adicCompletion_of_ringKrullDim_eq_two
+end P2MW
+
+-- merged from Theorems/Thm_IsRegularLocalRing_isDomain_and_isIntegrallyClosed_adicCompletion_of_ringKrullDim_eq_two.lean
+section
+attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
+
+set_option autoImplicit false
+
+open IsLocalRing
+
+theorem IsRegularLocalRing.isDomain_and_isIntegrallyClosed_adicCompletion_of_ringKrullDim_eq_two (O : Type) [CommRing O] [IsRegularLocalRing O] (hdimO : ringKrullDim O = 2) :
+    IsDomain (AdicCompletion (maximalIdeal O) O) ∧ IsIntegrallyClosed (AdicCompletion (maximalIdeal O) O) ∧
+      IsNoetherianRing (AdicCompletion (maximalIdeal O) O) ∧ ringKrullDim (AdicCompletion (maximalIdeal O) O) = 2 := by p2m_exact_reverting @_root_.P2MW.S_IsRegularLocalRing_isDomain_and_isIntegrallyClosed_adicCompletion_of_ringKrullDim_eq_two.solution
+
+end

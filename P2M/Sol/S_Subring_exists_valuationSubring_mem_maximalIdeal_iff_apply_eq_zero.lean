@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Subring_exists_valuationSubring_mem_maximalIdeal_iff_apply_eq_zero
 
 set_option autoImplicit false
@@ -61,3 +62,18 @@ theorem solution
     apply hloc.map_nonunit
     rw [hel] at hu
     exact hu
+
+end S_Subring_exists_valuationSubring_mem_maximalIdeal_iff_apply_eq_zero
+end P2MW
+
+-- merged from Theorems/Thm_Subring_exists_valuationSubring_mem_maximalIdeal_iff_apply_eq_zero.lean
+section
+set_option autoImplicit false
+
+theorem Subring.exists_valuationSubring_mem_maximalIdeal_iff_apply_eq_zero
+    (K Kbar : Type) [Field K] [Field Kbar] [Algebra K Kbar] (B : Subring K)
+    (Ω : Type) [Field Ω] (ψ : ↥B →+* Ω) :
+    ∃ (O : ValuationSubring Kbar) (hB : ∀ b : ↥B, algebraMap K Kbar (b : K) ∈ O),
+      ∀ b : ↥B, (⟨algebraMap K Kbar (b : K), hB b⟩ : ↥O) ∈ IsLocalRing.maximalIdeal ↥O ↔ ψ b = 0 := by p2m_exact_reverting @_root_.P2MW.S_Subring_exists_valuationSubring_mem_maximalIdeal_iff_apply_eq_zero.solution
+
+end

@@ -1,5 +1,5 @@
 import Definitions.Def_ModularCurve_QExpansionDiff
-import Theorems.Thm_ModularCurve_theta_coeff
+import P2M.Sol.S_ModularCurve_theta_coeff
 import Mathlib.NumberTheory.ModularForms.Derivative
 import Mathlib.NumberTheory.ModularForms.QExpansion
 import Mathlib.Analysis.Calculus.FDeriv.Analytic

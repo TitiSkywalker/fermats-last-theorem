@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_AutomorphicForm_EisensteinScattering
-import Definitions.Def_AutomorphicForm_FundamentalDomainVolume
+import Definitions.Def_AutomorphicForm_HyperbolicMeasure
 
 open MeasureTheory Set ModularGroup UpperHalfPlane
 open scoped MatrixGroups Modular Pointwise NNReal ENNReal

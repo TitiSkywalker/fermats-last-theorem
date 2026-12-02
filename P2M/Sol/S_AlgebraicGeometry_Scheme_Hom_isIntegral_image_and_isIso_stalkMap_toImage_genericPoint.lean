@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Scheme_Hom_isIntegral_image_and_isIso_stalkMap_toImage_genericPoint
 
 set_option autoImplicit false
@@ -33,3 +34,22 @@ theorem solution
     @IsReduced.of_openCover f.image f.ker.subschemeCover.openCover hcov
   haveI : IsIntegral f.image := isIntegral_of_irreducibleSpace_of_isReduced f.image
   exact ⟨this, genericPoint_eq_of_isOpenImmersion f.toImage, inferInstance⟩
+
+end S_AlgebraicGeometry_Scheme_Hom_isIntegral_image_and_isIso_stalkMap_toImage_genericPoint
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_Hom_isIntegral_image_and_isIso_stalkMap_toImage_genericPoint.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry Opposite
+
+theorem AlgebraicGeometry.Scheme.Hom.isIntegral_image_and_isIso_stalkMap_toImage_genericPoint
+    {X P : Scheme.{u}} [IsIntegral X] (f : X ⟶ P) [IsImmersion f] [QuasiCompact f] :
+    ∃ (_ : IsIntegral f.image),
+      f.toImage.base (genericPoint X) = genericPoint f.image ∧
+      IsIso (f.toImage.stalkMap (genericPoint X)) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_Hom_isIntegral_image_and_isIso_stalkMap_toImage_genericPoint.solution
+
+end

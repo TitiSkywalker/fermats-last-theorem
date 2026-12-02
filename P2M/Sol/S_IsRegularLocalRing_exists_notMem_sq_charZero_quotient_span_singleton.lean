@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_IsRegularRing_uniqueFactorizationMonoid_of_isLocalRing
+import P2M.Sol.S_IsRegularRing_uniqueFactorizationMonoid_of_isLocalRing
 import P2M.Util
+
 namespace P2MW.S_IsRegularLocalRing_exists_notMem_sq_charZero_quotient_span_singleton
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -113,3 +114,20 @@ theorem solution
   · have hpprime : p.Prime := (CharP.char_is_prime_or_zero (ResidueField R) p).resolve_right hp0
     have hpeq : p = ℓ := (Nat.prime_dvd_prime_iff_eq hpprime hℓ).mp hpl
     exact hpx hp0 (hpeq ▸ hℓx)
+
+end S_IsRegularLocalRing_exists_notMem_sq_charZero_quotient_span_singleton
+end P2MW
+
+-- merged from Theorems/Thm_IsRegularLocalRing_exists_notMem_sq_charZero_quotient_span_singleton.lean
+section
+attribute [-instance] instTopologicallyFGOfFiniteType
+
+set_option autoImplicit false
+
+open IsLocalRing
+
+theorem IsRegularLocalRing.exists_notMem_sq_charZero_quotient_span_singleton
+    (R : Type) [CommRing R] [IsDomain R] [IsRegularLocalRing R] [IsRegularRing R] [CharZero R] (hd : 2 ≤ ringKrullDim R) :
+    ∃ x : R, x ∈ maximalIdeal R ∧ x ∉ maximalIdeal R ^ 2 ∧ x ≠ 0 ∧ CharZero (R ⧸ Ideal.span {x}) := by p2m_exact_reverting @_root_.P2MW.S_IsRegularLocalRing_exists_notMem_sq_charZero_quotient_span_singleton.solution
+
+end

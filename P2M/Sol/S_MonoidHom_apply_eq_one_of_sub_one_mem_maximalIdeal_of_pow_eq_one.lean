@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_IsLocalRing_eq_one_of_pow_eq_one_of_sub_one_mem_maximalIdeal
+import P2M.Sol.S_IsLocalRing_eq_one_of_pow_eq_one_of_sub_one_mem_maximalIdeal
 import P2M.Util
 namespace P2MW.S_MonoidHom_apply_eq_one_of_sub_one_mem_maximalIdeal_of_pow_eq_one
 

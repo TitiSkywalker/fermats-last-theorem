@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Subalgebra_faithfullyFlat_of_faithfullyFlat_range_baseChange
 
 set_option autoImplicit false
@@ -296,3 +297,23 @@ theorem solution
     Module.FaithfullyFlat.of_linearEquiv ↥(K' K k') (k' ⊗[k] H) Φ
 
   exact faithfullyFlat_of_faithfullyFlat_baseChange ↥K ↥(K' K k') H
+
+end S_Subalgebra_faithfullyFlat_of_faithfullyFlat_range_baseChange
+end P2MW
+
+-- merged from Theorems/Thm_Subalgebra_faithfullyFlat_of_faithfullyFlat_range_baseChange.lean
+section
+set_option autoImplicit false
+
+open scoped TensorProduct
+
+universe u v w
+
+theorem Subalgebra.faithfullyFlat_of_faithfullyFlat_range_baseChange
+    {k : Type u} [Field k] {H : Type v} [CommRing H] [Algebra k H] (K : Subalgebra k H)
+    (k' : Type w) [Field k'] [Algebra k k']
+    (hff : Module.FaithfullyFlat
+      ↥((Algebra.TensorProduct.map (AlgHom.id k' k') K.val).range) (k' ⊗[k] H)) :
+    Module.FaithfullyFlat ↥K H := by p2m_exact_reverting @_root_.P2MW.S_Subalgebra_faithfullyFlat_of_faithfullyFlat_range_baseChange.solution
+
+end

@@ -1,6 +1,7 @@
 import Mathlib.NumberTheory.NumberField.DedekindZeta
 import Mathlib.NumberTheory.EulerProduct.ExpLog
 import P2M.Util
+
 namespace P2MW.S_NumberField_dedekindZeta_ne_zero_of_one_lt_re
 
 set_option autoImplicit false
@@ -354,3 +355,13 @@ theorem solution (K : Type*) [Field K]
     NumberField.dedekindZeta K s ≠ 0 :=
   P6B.ZetaNeZero.dedekindZeta_ne_zero K hs
 
+end S_NumberField_dedekindZeta_ne_zero_of_one_lt_re
+end P2MW
+
+-- merged from Theorems/Thm_NumberField_dedekindZeta_ne_zero_of_one_lt_re.lean
+section
+theorem NumberField.dedekindZeta_ne_zero_of_one_lt_re (K : Type*) [Field K]
+    [NumberField K] {s : ℂ} (hs : 1 < s.re) :
+    NumberField.dedekindZeta K s ≠ 0 := by p2m_exact_reverting @_root_.P2MW.S_NumberField_dedekindZeta_ne_zero_of_one_lt_re.solution
+
+end

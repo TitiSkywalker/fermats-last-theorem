@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_ModularForm_HeckeOperator
 import Theorems.Thm_CuspForm_vadd_inv_pow_eq_of_slash_heckeDiagMatrix_invariant
-import Theorems.Thm_CuspForm_eq_zero_of_forall_vadd_inv_pow_eq
+import P2M.Sol.S_CuspForm_eq_zero_of_forall_vadd_inv_pow_eq
 import P2M.Util
 namespace P2MW.S_CuspForm_eq_zero_of_coe_add_slash_heckeDiagMatrix_eq_zero
 attribute [-instance] Ihara.instGroupIharaAmalgam

@@ -1,6 +1,7 @@
 import Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme
 import Mathlib.AlgebraicGeometry.Properties
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Scheme_isIntegral_subscheme_vanishingIdeal
 
 set_option autoImplicit false
@@ -63,3 +64,15 @@ open _root_.AlgebraicGeometry _root_.P2MW.S_AlgebraicGeometry_Scheme_isIntegral_
 theorem solution {V : Scheme.{u}} (Z : Closeds V) (hZ : IsIrreducible (Z : Set V)) :
     IsIntegral (Scheme.IdealSheafData.vanishingIdeal Z).subscheme :=
   AlgebraicGeometry.Scheme.IntegralSubscheme.isIntegral_vanishingIdeal Z hZ
+
+end S_AlgebraicGeometry_Scheme_isIntegral_subscheme_vanishingIdeal
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_isIntegral_subscheme_vanishingIdeal.lean
+section
+open AlgebraicGeometry TopologicalSpace
+
+universe u
+theorem AlgebraicGeometry.Scheme.isIntegral_subscheme_vanishingIdeal {V : Scheme.{u}} (Z : Closeds V) (hZ : IsIrreducible (Z : Set V)) : IsIntegral (Scheme.IdealSheafData.vanishingIdeal Z).subscheme := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_isIntegral_subscheme_vanishingIdeal.solution
+
+end

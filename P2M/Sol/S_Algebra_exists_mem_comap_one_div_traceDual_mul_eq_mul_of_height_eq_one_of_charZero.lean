@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_Ideal_ramificationIdx_pow_not_dvd_differentIdeal
+import P2M.Sol.S_Ideal_ramificationIdx_pow_not_dvd_differentIdeal
 import P2M.Util
 namespace P2MW.S_Algebra_exists_mem_comap_one_div_traceDual_mul_eq_mul_of_height_eq_one_of_charZero
 

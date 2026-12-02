@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AbsoluteValue_exists_forall_sub_lt_of_pairwise_not_isEquiv
 
 set_option autoImplicit false
@@ -89,3 +90,15 @@ theorem solution {K : Type*} [Field K] {ι : Type*} [Finite ι]
     Filter.eventually_all.2 fun j => (hlim j).eventually (gt_mem_nhds hε)
   obtain ⟨n, hn⟩ := hev.exists
   exact ⟨xs n, hn⟩
+
+end S_AbsoluteValue_exists_forall_sub_lt_of_pairwise_not_isEquiv
+end P2MW
+
+-- merged from Theorems/Thm_AbsoluteValue_exists_forall_sub_lt_of_pairwise_not_isEquiv.lean
+section
+set_option autoImplicit false
+theorem AbsoluteValue.exists_forall_sub_lt_of_pairwise_not_isEquiv {K : Type*} [Field K] {ι : Type*} [Finite ι]
+    {v : ι → AbsoluteValue K ℝ} (hv : ∀ i, (v i).IsNontrivial) (hne : Pairwise fun i j => ¬(v i).IsEquiv (v j))
+    (a : ι → K) {ε : ℝ} (hε : 0 < ε) : ∃ x : K, ∀ i, v i (x - a i) < ε := by p2m_exact_reverting @_root_.P2MW.S_AbsoluteValue_exists_forall_sub_lt_of_pairwise_not_isEquiv.solution
+
+end

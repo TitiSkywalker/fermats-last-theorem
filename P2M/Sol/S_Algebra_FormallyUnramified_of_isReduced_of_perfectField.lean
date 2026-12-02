@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Algebra_FormallyUnramified_of_isReduced_of_perfectField
 
 namespace B7
@@ -32,3 +33,12 @@ end B7
 
 theorem solution (K B : Type*) [Field K] [PerfectField K] [CommRing B] [Algebra K B] [Module.Finite K B] [IsReduced B] : Algebra.FormallyUnramified K B :=
   B7.formallyUnramified_of_isReduced K B
+
+end S_Algebra_FormallyUnramified_of_isReduced_of_perfectField
+end P2MW
+
+-- merged from Theorems/Thm_Algebra_FormallyUnramified_of_isReduced_of_perfectField.lean
+section
+theorem Algebra.FormallyUnramified.of_isReduced_of_perfectField (K B : Type*) [Field K] [PerfectField K] [CommRing B] [Algebra K B] [Module.Finite K B] [IsReduced B] : Algebra.FormallyUnramified K B := by p2m_exact_reverting @_root_.P2MW.S_Algebra_FormallyUnramified_of_isReduced_of_perfectField.solution
+
+end

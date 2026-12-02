@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_ModularCurve_SiegelUnit_sum_totient_mul_levelBernoulliWeight_dilate_eq_zero
 
 set_option autoImplicit false
@@ -321,3 +322,18 @@ theorem solution (N : ℕ) [NeZero N]
         Bt N (((s * r).val : ℤ)) :=
         Finset.sum_congr rfl fun r _ => by simp only [Bt]; push_cast; ring
     _ = 0 := sum_zmod_weight_Bt N s hs
+
+end S_ModularCurve_SiegelUnit_sum_totient_mul_levelBernoulliWeight_dilate_eq_zero
+end P2MW
+
+-- merged from Theorems/Thm_ModularCurve_SiegelUnit_sum_totient_mul_levelBernoulliWeight_dilate_eq_zero.lean
+section
+set_option autoImplicit false
+
+theorem ModularCurve.SiegelUnit.sum_totient_mul_levelBernoulliWeight_dilate_eq_zero (N : ℕ) [NeZero N]
+    (s : ZMod N) (hs : s ≠ 0) :
+    ∑ r : ZMod N,
+        (((N / Nat.gcd r.val N) * Nat.totient (Nat.gcd r.val N) : ℕ) : ℤ) *
+          (6 * (((s * r).val : ℕ) : ℤ) ^ 2 - 6 * (N : ℤ) * (((s * r).val : ℕ) : ℤ) + (N : ℤ) ^ 2) = 0 := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_SiegelUnit_sum_totient_mul_levelBernoulliWeight_dilate_eq_zero.solution
+
+end

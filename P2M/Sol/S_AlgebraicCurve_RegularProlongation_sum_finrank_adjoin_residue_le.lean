@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Theorems.Thm_ValuationSubring_exists_forall_mem_and_sub_mem_nonunits
+import P2M.Sol.S_ValuationSubring_exists_forall_mem_and_sub_mem_nonunits
 import P2M.Util
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_sum_finrank_adjoin_residue_le
 

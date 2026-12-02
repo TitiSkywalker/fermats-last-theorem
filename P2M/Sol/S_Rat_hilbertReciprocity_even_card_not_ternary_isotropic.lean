@@ -1,9 +1,10 @@
 import Mathlib
-import Theorems.Thm_Padic_exists_ternary_isotropic_of_norm_eq_one_of_ne_two
-import Theorems.Thm_Padic_exists_ternary_isotropic_prime_mul_iff_isSquare_of_ne_two
-import Theorems.Thm_Padic_exists_ternary_isotropic_iff_of_norm_eq_one_two
-import Theorems.Thm_Padic_exists_ternary_isotropic_two_mul_iff_of_norm_eq_one
+import P2M.Sol.S_Padic_exists_ternary_isotropic_of_norm_eq_one_of_ne_two
+import P2M.Sol.S_Padic_exists_ternary_isotropic_prime_mul_iff_isSquare_of_ne_two
+import P2M.Sol.S_Padic_exists_ternary_isotropic_iff_of_norm_eq_one_two
+import P2M.Sol.S_Padic_exists_ternary_isotropic_two_mul_iff_of_norm_eq_one
 import P2M.Util
+
 namespace P2MW.S_Rat_hilbertReciprocity_even_card_not_ternary_isotropic
 
 open ZMod NumberTheorySymbols
@@ -989,3 +990,20 @@ theorem solution
       · exact ho.add_one
     · rw [add_zero]
       exact (neg_one_pow_eq_one_iff_even (by norm_num)).mp hprod
+
+end S_Rat_hilbertReciprocity_even_card_not_ternary_isotropic
+end P2MW
+
+-- merged from Theorems/Thm_Rat_hilbertReciprocity_even_card_not_ternary_isotropic.lean
+section
+open IsDedekindDomain NumberField
+theorem Rat.hilbertReciprocity_even_card_not_ternary_isotropic
+    (a b : ℚ) (ha : a ≠ 0) (hb : b ≠ 0) :
+    ∃ S : Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ℚ)),
+      (∀ v, v ∈ S ↔
+        ¬ ∃ z x y : v.adicCompletion ℚ, ¬ (z = 0 ∧ x = 0 ∧ y = 0) ∧
+          z ^ 2 - (algebraMap ℚ (v.adicCompletion ℚ) a) * x ^ 2
+            - (algebraMap ℚ (v.adicCompletion ℚ) b) * y ^ 2 = 0) ∧
+      Even (S.card + if (a < 0 ∧ b < 0) then 1 else 0) := by p2m_exact_reverting @_root_.P2MW.S_Rat_hilbertReciprocity_even_card_not_ternary_isotropic.solution
+
+end

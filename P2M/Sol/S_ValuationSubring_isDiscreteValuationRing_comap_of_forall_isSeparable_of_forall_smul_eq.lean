@@ -1,8 +1,9 @@
 import Mathlib
-import Theorems.Thm_ValuationSubring_exists_mem_decompositionSubgroup_restrictNormal_eq
-import Theorems.Thm_ValuationSubring_exists_ne_zero_and_div_mem_of_forall_smul_eq_imp_apply_eq
-import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_comap_of_forall_exists_div_mem_units
+import P2M.Sol.S_ValuationSubring_exists_mem_decompositionSubgroup_restrictNormal_eq
+import P2M.Sol.S_ValuationSubring_exists_ne_zero_and_div_mem_of_forall_smul_eq_imp_apply_eq
+import P2M.Sol.S_ValuationSubring_isDiscreteValuationRing_comap_of_forall_exists_div_mem_units
 import P2M.Util
+
 namespace P2MW.S_ValuationSubring_isDiscreteValuationRing_comap_of_forall_isSeparable_of_forall_smul_eq
 
 set_option autoImplicit false
@@ -150,3 +151,23 @@ theorem solution
     rwa [map_mul, map_inv₀, hzΩ, hLN] at this
   · have : algebraMap NF Ω (algebraMap L NF c * z⁻¹) ∈ A := h2
     rwa [map_mul, map_inv₀, hzΩ, hLN] at this
+
+end S_ValuationSubring_isDiscreteValuationRing_comap_of_forall_isSeparable_of_forall_smul_eq
+end P2MW
+
+-- merged from Theorems/Thm_ValuationSubring_isDiscreteValuationRing_comap_of_forall_isSeparable_of_forall_smul_eq.lean
+section
+set_option autoImplicit false
+
+universe u
+
+theorem ValuationSubring.isDiscreteValuationRing_comap_of_forall_isSeparable_of_forall_smul_eq
+    {L : Type u} [Field L] {Ω : Type u} [Field Ω] [Algebra L Ω] [IsAlgClosure L Ω]
+    (A : ValuationSubring Ω)
+    (hdvr : IsDiscreteValuationRing ↥(A.comap (algebraMap L Ω)))
+    (M : IntermediateField L Ω)
+    (hsep : ∀ x : Ω, x ∈ M → IsSeparable L x)
+    (hfix : ∀ σ : Ω ≃ₐ[L] Ω, σ ∈ A.decompositionSubgroup L → ∀ x : Ω, x ∈ M → σ x = x) :
+    IsDiscreteValuationRing ↥(A.comap (algebraMap ↥M Ω)) := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_isDiscreteValuationRing_comap_of_forall_isSeparable_of_forall_smul_eq.solution
+
+end

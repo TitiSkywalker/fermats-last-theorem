@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_IsDiscreteValuationRing_maximalIdeal_eq_span_one_sub_of_isPrimitiveRoot
+import P2M.Sol.S_IsDiscreteValuationRing_maximalIdeal_eq_span_one_sub_of_isPrimitiveRoot
 import P2M.Util
+
 namespace P2MW.S_IsCyclotomicExtension_exists_isUnit_natCast_eq_mul_uniformizer_pow_sub_one
 
 set_option autoImplicit false
@@ -52,3 +53,20 @@ theorem solution
     (hpa.trans (key (p - 1) le_rfl)).trans (hassocϖ.pow_pow)
   obtain ⟨u, hu⟩ := H.symm
   exact ⟨u, by rw [← hu, mul_comm]⟩
+
+end S_IsCyclotomicExtension_exists_isUnit_natCast_eq_mul_uniformizer_pow_sub_one
+end P2MW
+
+-- merged from Theorems/Thm_IsCyclotomicExtension_exists_isUnit_natCast_eq_mul_uniformizer_pow_sub_one.lean
+section
+set_option autoImplicit false
+
+theorem IsCyclotomicExtension.exists_isUnit_natCast_eq_mul_uniformizer_pow_sub_one
+    (p : ℕ) [Fact p.Prime] (L : Type) [Field L] [CharZero L] [IsCyclotomicExtension {p} ℚ L]
+    (ζ : L) (hζ : IsPrimitiveRoot ζ p)
+    (A : Type) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] [Algebra A L] [IsFractionRing A L]
+    (hAp : (p : A) ∈ IsLocalRing.maximalIdeal A) (hζA : ∃ z : A, algebraMap A L z = ζ)
+    (ϖ : A) (hϖ : IsLocalRing.maximalIdeal A = Ideal.span {ϖ}) :
+    ∃ u : Aˣ, (p : A) = ↑u * ϖ ^ (p - 1) := by p2m_exact_reverting @_root_.P2MW.S_IsCyclotomicExtension_exists_isUnit_natCast_eq_mul_uniformizer_pow_sub_one.solution
+
+end

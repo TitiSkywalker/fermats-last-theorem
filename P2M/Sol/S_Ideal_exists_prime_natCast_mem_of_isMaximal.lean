@@ -12,6 +12,10 @@ import Mathlib.RingTheory.TensorProduct.Maps
 import Mathlib.LinearAlgebra.FreeModule.PID
 import Mathlib.RingTheory.Noetherian.Basic
 import P2M.Util
+import Mathlib.RingTheory.Finiteness.Defs
+import Mathlib.RingTheory.Ideal.Maximal
+import Mathlib.Data.Nat.Prime.Defs
+
 namespace P2MW.S_Ideal_exists_prime_natCast_mem_of_isMaximal
 
 open Ideal
@@ -36,3 +40,12 @@ theorem solution {T : Type*} [CommRing T] [Module.Finite ℤ T] (𝔪 : Ideal T)
     exact Int.dvd_natAbs_self
   have := Ideal.mem_comap.mp hmemP
   simpa using this
+
+end S_Ideal_exists_prime_natCast_mem_of_isMaximal
+end P2MW
+
+-- merged from Theorems/Thm_Ideal_exists_prime_natCast_mem_of_isMaximal.lean
+section
+theorem Ideal.exists_prime_natCast_mem_of_isMaximal {T : Type*} [CommRing T] [Module.Finite ℤ T] (𝔪 : Ideal T) (h𝔪 : 𝔪.IsMaximal) : ∃ p : ℕ, p.Prime ∧ (p : T) ∈ 𝔪 := by p2m_exact_reverting @_root_.P2MW.S_Ideal_exists_prime_natCast_mem_of_isMaximal.solution
+
+end

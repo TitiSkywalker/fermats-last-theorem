@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_PowerSeries_exists_norm_coeff_le_mul_pow_of_isAlgebraic_complex
 
 open Polynomial PowerSeries Finset
@@ -453,3 +454,14 @@ theorem solution (φ : PowerSeries ℂ) (hφ : IsAlgebraic (Polynomial ℂ) φ) 
         ((∑ i ∈ range s, ‖PowerSeries.coeff i φ‖) + |C|) * (max |R| 1) ^ (m + s) :=
       mul_le_mul_of_nonneg_right (le_add_of_nonneg_left hB0) (by positivity)
     exact h1.trans (h3.trans h4)
+
+end S_PowerSeries_exists_norm_coeff_le_mul_pow_of_isAlgebraic_complex
+end P2MW
+
+-- merged from Theorems/Thm_PowerSeries_exists_norm_coeff_le_mul_pow_of_isAlgebraic_complex.lean
+section
+theorem PowerSeries.exists_norm_coeff_le_mul_pow_of_isAlgebraic_complex
+    (φ : PowerSeries ℂ) (hφ : IsAlgebraic (Polynomial ℂ) φ) :
+    ∃ C R : ℝ, ∀ n : ℕ, ‖PowerSeries.coeff n φ‖ ≤ C * R ^ n := by p2m_exact_reverting @_root_.P2MW.S_PowerSeries_exists_norm_coeff_le_mul_pow_of_isAlgebraic_complex.solution
+
+end

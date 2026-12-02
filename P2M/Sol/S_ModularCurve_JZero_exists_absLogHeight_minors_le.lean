@@ -1,6 +1,6 @@
 import Definitions.Def_ModularCurve_JZeroHeightForm
 import Definitions.Def_ModularCurve_JZeroHeightFormPositivity
-import Theorems.Thm_Height_inv_finrank_mul_logHeight_inclusion
+import P2M.Sol.S_Height_inv_finrank_mul_logHeight_inclusion
 import P2M.Util
 namespace P2MW.S_ModularCurve_JZero_exists_absLogHeight_minors_le
 

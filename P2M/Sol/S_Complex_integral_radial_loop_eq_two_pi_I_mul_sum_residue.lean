@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_Complex_integral_radial_loop_eq_two_mul_I_mul_setIntegral
+import P2M.Sol.S_Complex_integral_radial_loop_eq_two_mul_I_mul_setIntegral
 import P2M.Util
 namespace P2MW.S_Complex_integral_radial_loop_eq_two_pi_I_mul_sum_residue
 

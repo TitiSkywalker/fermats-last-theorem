@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_Module_FaithfullyFlat_exists_eq_tmul_one_sub_one_tmul_of_amitsur_cocycle
-import Theorems.Thm_Module_FaithfullyFlat_exists_algebraMap_eq_of_tmul_one_eq_one_tmul
+import P2M.Sol.S_Module_FaithfullyFlat_exists_eq_tmul_one_sub_one_tmul_of_amitsur_cocycle
+import P2M.Sol.S_Module_FaithfullyFlat_exists_algebraMap_eq_of_tmul_one_eq_one_tmul
 import P2M.Util
+
 namespace P2MW.S_HopfAlgebra_exists_coaction_eq_tmul_one_add_one_tmul_of_comul_eq_of_faithfullyFlat
 
 set_option autoImplicit false
@@ -181,3 +182,33 @@ theorem solution
     have h2 : s ⊗ₜ[R] (1 : S) = (1 : S) ⊗ₜ[R] s := (hσ.1 h1).symm
     obtain ⟨r, hr⟩ := Module.FaithfullyFlat.exists_algebraMap_eq_of_tmul_one_eq_one_tmul (A := R) h2
     exact ⟨r, hr⟩
+
+end S_HopfAlgebra_exists_coaction_eq_tmul_one_add_one_tmul_of_comul_eq_of_faithfullyFlat
+end P2MW
+
+-- merged from Theorems/Thm_HopfAlgebra_exists_coaction_eq_tmul_one_add_one_tmul_of_comul_eq_of_faithfullyFlat.lean
+section
+set_option autoImplicit false
+
+open TensorProduct
+
+universe u
+
+theorem HopfAlgebra.exists_coaction_eq_tmul_one_add_one_tmul_of_comul_eq_of_faithfullyFlat
+    {K : Type u} [Field K] {R S H : Type u} [CommRing R] [CommRing S] [CommRing H]
+    [Algebra K R] [Algebra K S] [Algebra R S] [IsScalarTower K R S] [Module.FaithfullyFlat R S]
+    [HopfAlgebra K H]
+    (ρ : S →ₐ[K] S ⊗[K] H)
+    (hρR : ∀ r : R, ρ (algebraMap R S r) = algebraMap R S r ⊗ₜ[K] (1 : H))
+    (hcounit : ∀ s : S,
+      (Algebra.TensorProduct.rid K K S) (Algebra.TensorProduct.map (AlgHom.id K S) (Bialgebra.counitAlgHom K H) (ρ s)) = s)
+    (hcoassoc : ∀ s : S,
+      (Algebra.TensorProduct.assoc K K K S H H) (Algebra.TensorProduct.map ρ (AlgHom.id K H) (ρ s)) =
+        Algebra.TensorProduct.map (AlgHom.id K S) (Bialgebra.comulAlgHom K H) (ρ s))
+    (σ : S ⊗[R] S →+* S ⊗[K] H) (hσ : Function.Bijective σ)
+    (hσ_left : ∀ s : S, σ (s ⊗ₜ[R] 1) = s ⊗ₜ[K] 1) (hσ_right : ∀ s : S, σ (1 ⊗ₜ[R] s) = ρ s)
+    (h : H) (hh : Coalgebra.comul (R := K) h = h ⊗ₜ[K] 1 + 1 ⊗ₜ[K] h) :
+    (∃ s : S, ρ s = s ⊗ₜ[K] 1 + (1 : S) ⊗ₜ[K] h) ∧
+      (∀ s : S, ρ s = s ⊗ₜ[K] 1 → s ∈ Set.range (algebraMap R S)) := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_exists_coaction_eq_tmul_one_add_one_tmul_of_comul_eq_of_faithfullyFlat.solution
+
+end

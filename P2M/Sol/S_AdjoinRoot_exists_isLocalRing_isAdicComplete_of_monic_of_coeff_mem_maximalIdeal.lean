@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_IsLocalRing_isAdicComplete_of_module_finite
+import P2M.Sol.S_IsLocalRing_isAdicComplete_of_module_finite
 import P2M.Util
+
 namespace P2MW.S_AdjoinRoot_exists_isLocalRing_isAdicComplete_of_monic_of_coeff_mem_maximalIdeal
 
 set_option autoImplicit false
@@ -189,3 +190,26 @@ theorem solution
     exact AdjoinRootCompleteAux.span_root_le_ker g hn hcoeff hc
   · rw [AdjoinRootCompleteAux.mem_maximalIdeal_iff g hg hn hcoeff]
     exact AdjoinRootCompleteAux.resA_root g hn hcoeff
+
+end S_AdjoinRoot_exists_isLocalRing_isAdicComplete_of_monic_of_coeff_mem_maximalIdeal
+end P2MW
+
+-- merged from Theorems/Thm_AdjoinRoot_exists_isLocalRing_isAdicComplete_of_monic_of_coeff_mem_maximalIdeal.lean
+section
+set_option autoImplicit false
+
+open IsLocalRing Polynomial
+
+theorem AdjoinRoot.exists_isLocalRing_isAdicComplete_of_monic_of_coeff_mem_maximalIdeal
+    (S : Type*) [CommRing S] [IsLocalRing S] [IsNoetherianRing S] [IsAdicComplete (maximalIdeal S) S]
+    (g : S[X]) (hg : g.Monic) (hn : 1 ≤ g.natDegree)
+    (hcoeff : ∀ i < g.natDegree, g.coeff i ∈ maximalIdeal S) :
+    ∃ (_ : IsLocalRing (AdjoinRoot g)),
+      IsAdicComplete (maximalIdeal (AdjoinRoot g)) (AdjoinRoot g) ∧
+      IsNoetherianRing (AdjoinRoot g) ∧ Module.Finite S (AdjoinRoot g) ∧
+      Function.Surjective (⇑(residue (AdjoinRoot g)) ∘ ⇑(algebraMap S (AdjoinRoot g))) ∧
+      AdjoinRoot.root g ∈ maximalIdeal (AdjoinRoot g) ∧
+      maximalIdeal (AdjoinRoot g) =
+        (maximalIdeal S).map (algebraMap S (AdjoinRoot g)) ⊔ Ideal.span {AdjoinRoot.root g} := by p2m_exact_reverting @_root_.P2MW.S_AdjoinRoot_exists_isLocalRing_isAdicComplete_of_monic_of_coeff_mem_maximalIdeal.solution
+
+end

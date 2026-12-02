@@ -3,6 +3,7 @@ import Mathlib.NumberTheory.Cyclotomic.Basic
 import Mathlib.NumberTheory.Cyclotomic.Discriminant
 import Mathlib.NumberTheory.NumberField.Cyclotomic.Basic
 import P2M.Util
+
 namespace P2MW.S_NumberField_finrank_cyclotomicField_three_eq_one_of_forall_isUnramifiedAt
 
 set_option autoImplicit false
@@ -100,3 +101,18 @@ theorem solution
       _ = ((3 ^ m : ℕ) : ℝ) := by rw [hdiscr]
       _ = (3 : ℝ) ^ m := by push_cast; ring
   exact absurd hmink (not_le.mpr (mink3_numeric hm2))
+
+end S_NumberField_finrank_cyclotomicField_three_eq_one_of_forall_isUnramifiedAt
+end P2MW
+
+-- merged from Theorems/Thm_NumberField_finrank_cyclotomicField_three_eq_one_of_forall_isUnramifiedAt.lean
+section
+set_option autoImplicit false
+open scoped NumberField
+theorem NumberField.finrank_cyclotomicField_three_eq_one_of_forall_isUnramifiedAt
+    {F : Type*} [Field F] [NumberField F] [Algebra (CyclotomicField 3 ℚ) F]
+    (h : ∀ (P : Ideal (𝓞 F)) (_ : P.IsMaximal),
+      Algebra.IsUnramifiedAt (𝓞 (CyclotomicField 3 ℚ)) P) :
+    Module.finrank (CyclotomicField 3 ℚ) F = 1 := by p2m_exact_reverting @_root_.P2MW.S_NumberField_finrank_cyclotomicField_three_eq_one_of_forall_isUnramifiedAt.solution
+
+end

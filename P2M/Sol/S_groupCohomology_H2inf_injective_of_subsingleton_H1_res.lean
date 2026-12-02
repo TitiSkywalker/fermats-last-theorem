@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_groupCohomology_H2inf_injective_of_subsingleton_H1_res
 
 set_option autoImplicit false
@@ -142,3 +143,22 @@ theorem solution
         + (f g₁ - (A.ρ g₁ a - a)) = ↑(β ((g₁ : G ⧸ S), (g₂ : G ⧸ S)))
     rw [map_sub, map_sub, show (A.ρ g₁) ((A.ρ g₂) a) = A.ρ (g₁ * g₂) a by rw [map_mul]; rfl]
     linear_combination (norm := abel) hf g₁ g₂
+
+end S_groupCohomology_H2inf_injective_of_subsingleton_H1_res
+end P2MW
+
+-- merged from Theorems/Thm_groupCohomology_H2inf_injective_of_subsingleton_H1_res.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory groupCohomology Rep
+theorem groupCohomology.H2inf_injective_of_subsingleton_H1_res
+    {k G : Type u} [CommRing k] [Group G] (A : Rep k G) (S : Subgroup G) [S.Normal]
+    [Subsingleton (H1 (Rep.res S.subtype A))] :
+    Function.Injective
+      (groupCohomology.map (A := A.quotientToInvariants S) (B := A)
+        (QuotientGroup.mk' S) (Rep.ofHom (A.ρ.quotientToInvariants_lift S)) 2).hom := by p2m_exact_reverting @_root_.P2MW.S_groupCohomology_H2inf_injective_of_subsingleton_H1_res.solution
+
+end

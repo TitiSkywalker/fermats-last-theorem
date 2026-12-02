@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_LinearMap_exists_basis_apply_eq_smul_and_isUnit_and_card_le_of_finrank_ker_baseChange_le
+import P2M.Sol.S_LinearMap_exists_basis_apply_eq_smul_and_isUnit_and_card_le_of_finrank_ker_baseChange_le
 import P2M.Util
+
 namespace P2MW.S_LinearMap_index_range_eq_card_residueField_pow_of_associated_det_pow
 
 set_option autoImplicit false
@@ -182,3 +183,19 @@ theorem solution
     (ϖ : R) (hϖ : Irreducible ϖ) (m : ℕ) (hdet : Associated (LinearMap.det f) (ϖ ^ m)) :
     (LinearMap.range f).toAddSubgroup.index = Nat.card (IsLocalRing.ResidueField R) ^ m :=
   R4IdxRange.main R M f hf ϖ hϖ m hdet
+
+end S_LinearMap_index_range_eq_card_residueField_pow_of_associated_det_pow
+end P2MW
+
+-- merged from Theorems/Thm_LinearMap_index_range_eq_card_residueField_pow_of_associated_det_pow.lean
+section
+set_option autoImplicit false
+
+theorem LinearMap.index_range_eq_card_residueField_pow_of_associated_det_pow
+    (R : Type) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [Finite (IsLocalRing.ResidueField R)]
+    (M : Type) [AddCommGroup M] [Module R M] [Module.Free R M] [Module.Finite R M]
+    (f : M →ₗ[R] M) (hf : Function.Injective f)
+    (ϖ : R) (hϖ : Irreducible ϖ) (m : ℕ) (hdet : Associated (LinearMap.det f) (ϖ ^ m)) :
+    (LinearMap.range f).toAddSubgroup.index = Nat.card (IsLocalRing.ResidueField R) ^ m := by p2m_exact_reverting @_root_.P2MW.S_LinearMap_index_range_eq_card_residueField_pow_of_associated_det_pow.solution
+
+end

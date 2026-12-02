@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_Ideal_injective_quotient_mk_prod_and_exists_of_factor_eq_of_inf_eq_bot
+import P2M.Sol.S_Ideal_injective_quotient_mk_prod_and_exists_of_factor_eq_of_inf_eq_bot
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_isAffine_of_isClosedImmersion_of_isAffine_of_range_union_range
 

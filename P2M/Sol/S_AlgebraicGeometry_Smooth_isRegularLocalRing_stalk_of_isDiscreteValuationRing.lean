@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_isRegularLocalRing_localization_atPrime_of_etale_of_comap
+import P2M.Sol.S_isRegularLocalRing_localization_atPrime_of_etale_of_comap
 import Definitions.Def_Mathlib_RingTheory_KmfloorsFiberPolynomialRegularAscent
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk_of_isDiscreteValuationRing
 
 set_option autoImplicit false
@@ -116,3 +117,20 @@ theorem solution
   haveI := hV.isLocalization_stalk ⟨x, hxV⟩
   exact isRegularLocalRing_of_isLocalization_atPrime R Γ(T, V)
     (hV.primeIdealOf ⟨x, hxV⟩).asIdeal (T.presheaf.stalk x)
+
+end S_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk_of_isDiscreteValuationRing
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk_of_isDiscreteValuationRing.lean
+section
+attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
+
+universe u
+
+open CategoryTheory AlgebraicGeometry
+theorem AlgebraicGeometry.Smooth.isRegularLocalRing_stalk_of_isDiscreteValuationRing
+    (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
+    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) [Smooth t] (x : T) :
+    IsRegularLocalRing (T.presheaf.stalk x) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk_of_isDiscreteValuationRing.solution
+
+end

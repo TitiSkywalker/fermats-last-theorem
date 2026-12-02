@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_HahnSeries_isAlgClosed_rat
 
 set_option autoImplicit false
@@ -593,3 +594,13 @@ p2m_reactivate "P2MW.S_HahnSeries_isAlgClosed_rat.DorgePuiseux"
 theorem solution {K : Type*} [Field K] [IsAlgClosed K] :
     IsAlgClosed (HahnSeries ℚ K) :=
   DorgePuiseux.isAlgClosed_hahnSeries_rat
+
+end S_HahnSeries_isAlgClosed_rat
+end P2MW
+
+-- merged from Theorems/Thm_HahnSeries_isAlgClosed_rat.lean
+section
+theorem HahnSeries.isAlgClosed_rat {K : Type*} [Field K] [IsAlgClosed K] :
+    IsAlgClosed (HahnSeries ℚ K) := by p2m_exact_reverting @_root_.P2MW.S_HahnSeries_isAlgClosed_rat.solution
+
+end

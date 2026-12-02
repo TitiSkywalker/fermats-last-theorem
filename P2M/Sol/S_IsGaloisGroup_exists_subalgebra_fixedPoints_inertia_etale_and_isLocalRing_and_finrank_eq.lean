@@ -1,12 +1,13 @@
 import Mathlib
-import Theorems.Thm_IsLocalRing_etale_of_finite_of_finrank_eq_finrank_residueField
-import Theorems.Thm_Algebra_IsInvariant_exists_isLocalRing_maximalIdeal_eq_under_of_forall_isMaximal_exists_smul_eq
-import Theorems.Thm_IsLocalRing_isAdicComplete_of_module_finite
-import Theorems.Thm_Algebra_finrank_tensorProduct_eq_finrank_of_isFractionRing_of_finite
-import Theorems.Thm_Algebra_IsInvariant_exists_forall_smul_eq_and_sub_mem_of_le_inertia
-import Theorems.Thm_IsGaloisGroup_finrank_eq_index_of_isFractionRing_fixedPoints
+import P2M.Sol.S_IsLocalRing_etale_of_finite_of_finrank_eq_finrank_residueField
+import P2M.Sol.S_Algebra_IsInvariant_exists_isLocalRing_maximalIdeal_eq_under_of_forall_isMaximal_exists_smul_eq
+import P2M.Sol.S_IsLocalRing_isAdicComplete_of_module_finite
+import P2M.Sol.S_Algebra_finrank_tensorProduct_eq_finrank_of_isFractionRing_of_finite
+import P2M.Sol.S_Algebra_IsInvariant_exists_forall_smul_eq_and_sub_mem_of_le_inertia
+import P2M.Sol.S_IsGaloisGroup_finrank_eq_index_of_isFractionRing_fixedPoints
 import P2M.Util
 import Definitions.Def_Compat_Mathlib430
+
 namespace P2MW.S_IsGaloisGroup_exists_subalgebra_fixedPoints_inertia_etale_and_isLocalRing_and_finrank_eq
 
 set_option autoImplicit false
@@ -218,3 +219,31 @@ theorem solution
     rw [atom_finrank_eq_finrank_fractionRing (R := A) (S := B₁) (FractionRing A) (FractionRing B₁), hfrac, hindex]
   exact ⟨B₁, hmem, atom_isGaloisGroup_fixedPoints (A := A) (B := B) D I, hetale, hloc, hres, hfree, hrank, hindex⟩
 
+end S_IsGaloisGroup_exists_subalgebra_fixedPoints_inertia_etale_and_isLocalRing_and_finrank_eq
+end P2MW
+
+-- merged from Theorems/Thm_IsGaloisGroup_exists_subalgebra_fixedPoints_inertia_etale_and_isLocalRing_and_finrank_eq.lean
+section
+set_option autoImplicit false
+
+open scoped Pointwise
+
+theorem IsGaloisGroup.exists_subalgebra_fixedPoints_inertia_etale_and_isLocalRing_and_finrank_eq
+    {A B : Type*} [CommRing A] [IsDomain A] [IsNoetherianRing A] [IsLocalRing A]
+    [IsAdicComplete (IsLocalRing.maximalIdeal A) A] [IsIntegrallyClosed A]
+    [CommRing B] [IsDomain B] [IsLocalRing B]
+    [Algebra A B] [Module.Finite A B] [FaithfulSMul A B] [IsLocalHom (algebraMap A B)]
+    (D : Type*) [Group D] [Finite D] [MulSemiringAction D B] [IsGaloisGroup D A B]
+    [Algebra.IsSeparable (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)] :
+    ∃ B₁ : Subalgebra A B,
+      (∀ b : B, b ∈ B₁ ↔ ∀ d ∈ (IsLocalRing.maximalIdeal B).inertia D, d • b = b) ∧
+      IsGaloisGroup ↥((IsLocalRing.maximalIdeal B).inertia D) ↥B₁ B ∧
+      Algebra.Etale A ↥B₁ ∧ IsLocalRing ↥B₁ ∧
+      Function.Surjective (fun b₁ : ↥B₁ => IsLocalRing.residue B (b₁ : B)) ∧
+      Module.Free A ↥B₁ ∧
+      Module.finrank A ↥B₁ =
+        Module.finrank (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B) ∧
+      ((IsLocalRing.maximalIdeal B).inertia D).index =
+        Module.finrank (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B) := by p2m_exact_reverting @_root_.P2MW.S_IsGaloisGroup_exists_subalgebra_fixedPoints_inertia_etale_and_isLocalRing_and_finrank_eq.solution
+
+end

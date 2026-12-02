@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_PowerSeries_norm_coeff_mul_mul_pow_le
 
 set_option autoImplicit false
@@ -43,3 +44,16 @@ theorem solution {L : Type*} [NontriviallyNormedField L] [CompleteSpace L] [IsUl
       _ ≤ M * M' := mul_le_mul (hF p.1) (hG p.2) (by positivity) hM
   exact (le_div_iff₀ hpos).mp h
 
+end S_PowerSeries_norm_coeff_mul_mul_pow_le
+end P2MW
+
+-- merged from Theorems/Thm_PowerSeries_norm_coeff_mul_mul_pow_le.lean
+section
+set_option autoImplicit false
+
+theorem PowerSeries.norm_coeff_mul_mul_pow_le {L : Type*} [NontriviallyNormedField L] [CompleteSpace L] [IsUltrametricDist L]
+    (F G : PowerSeries L) {ρ M M' : ℝ} (hρ : 0 ≤ ρ)
+    (hF : ∀ n, ‖PowerSeries.coeff n F‖ * ρ ^ n ≤ M) (hG : ∀ n, ‖PowerSeries.coeff n G‖ * ρ ^ n ≤ M')
+    (n : ℕ) : ‖PowerSeries.coeff n (F * G)‖ * ρ ^ n ≤ M * M' := by p2m_exact_reverting @_root_.P2MW.S_PowerSeries_norm_coeff_mul_mul_pow_le.solution
+
+end

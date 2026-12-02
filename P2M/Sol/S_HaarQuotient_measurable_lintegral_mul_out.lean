@@ -3,6 +3,7 @@ import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.MeasureTheory.Group.FundamentalDomain
 import Mathlib.Topology.Algebra.Group.ClosedSubgroup
 import P2M.Util
+
 namespace P2MW.S_HaarQuotient_measurable_lintegral_mul_out
 
 set_option autoImplicit false
@@ -611,5 +612,25 @@ theorem solution
     (f : G → ℝ≥0∞) (hf : Measurable f) :
     Measurable fun q : MulAction.orbitRel.Quotient H G => ∫⁻ x, f ((x : G) * q.out) ∂μH :=
   HaarDisM65.measurable_lintegral_mul_out H hH μH f hf
+
+end
+
+end S_HaarQuotient_measurable_lintegral_mul_out
+end P2MW
+
+-- merged from Theorems/Thm_HaarQuotient_measurable_lintegral_mul_out.lean
+section
+set_option autoImplicit false
+
+open MeasureTheory
+open scoped ENNReal
+
+theorem HaarQuotient.measurable_lintegral_mul_out
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G]
+    [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G]
+    (H : Subgroup G) (hH : IsClosed (H : Set G))
+    (μH : Measure H) [μH.IsHaarMeasure] [μH.IsMulRightInvariant]
+    (f : G → ℝ≥0∞) (hf : Measurable f) :
+    Measurable fun q : MulAction.orbitRel.Quotient H G => ∫⁻ x, f ((x : G) * q.out) ∂μH := by p2m_exact_reverting @_root_.P2MW.S_HaarQuotient_measurable_lintegral_mul_out.solution
 
 end

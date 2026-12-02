@@ -2,6 +2,7 @@ import Mathlib.Analysis.MellinTransform
 import Definitions.Def_LanglandsTunnell_ArchBessel
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_LanglandsTunnell_ArchBessel_integrableOn_exp_neg_mul_add_inv_mul_cpow
 
 set_option autoImplicit false
@@ -64,3 +65,18 @@ theorem solution (ν : ℂ) (x : ℝ) (hx : 0 < x) :
         exact Real.rpow_nonneg ht'.le _
     _ = C * ((t ^ m * t ^ (a - 1)) * Real.exp (-(x / 2) * t)) := by rw [hC]; ring
     _ = C * (t ^ ((m : ℝ) + a - 1) * Real.exp (-(x / 2) * t)) := by rw [hpow]
+
+end S_LanglandsTunnell_ArchBessel_integrableOn_exp_neg_mul_add_inv_mul_cpow
+end P2MW
+
+-- merged from Theorems/Thm_LanglandsTunnell_ArchBessel_integrableOn_exp_neg_mul_add_inv_mul_cpow.lean
+section
+set_option autoImplicit false
+
+open LanglandsTunnell.ArchBessel
+
+theorem LanglandsTunnell.ArchBessel.integrableOn_exp_neg_mul_add_inv_mul_cpow (ν : ℂ) (x : ℝ) (hx : 0 < x) :
+    MeasureTheory.IntegrableOn
+      (fun t : ℝ => (Real.exp (-(x * (t + t⁻¹) / 2)) : ℂ) * ((t : ℂ) ^ (ν - 1))) (Set.Ioi 0) := by p2m_exact_reverting @_root_.P2MW.S_LanglandsTunnell_ArchBessel_integrableOn_exp_neg_mul_add_inv_mul_cpow.solution
+
+end

@@ -10,6 +10,8 @@ import Mathlib.RingTheory.Polynomial.Tower
 import Mathlib.Algebra.Polynomial.SpecificDegree
 import Mathlib.Tactic.ComputeDegree
 import P2M.Util
+import Mathlib
+
 namespace P2MW.S_IsCyclotomicExtension_Rat_thirteen_pid
 
 p2m_open "NumberField Polynomial Ideal NumberField.Ideal"
@@ -730,3 +732,13 @@ open scoped NumberField in
 theorem solution (K : Type*) [Field K] [NumberField K] [IsCyclotomicExtension {13} ℚ K] :
     IsPrincipalIdealRing (𝓞 K) :=
   M3aS12.thirteen_pid K
+
+end S_IsCyclotomicExtension_Rat_thirteen_pid
+end P2MW
+
+-- merged from Theorems/Thm_IsCyclotomicExtension_Rat_thirteen_pid.lean
+section
+open scoped NumberField
+theorem IsCyclotomicExtension.Rat.thirteen_pid (K : Type*) [Field K] [NumberField K] [IsCyclotomicExtension {13} ℚ K] : IsPrincipalIdealRing (𝓞 K) := by p2m_exact_reverting @_root_.P2MW.S_IsCyclotomicExtension_Rat_thirteen_pid.solution
+
+end

@@ -12,6 +12,11 @@ import Mathlib.RingTheory.TensorProduct.Maps
 import Mathlib.LinearAlgebra.FreeModule.PID
 import Mathlib.RingTheory.Noetherian.Basic
 import P2M.Util
+import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
+import Mathlib.RingTheory.Finiteness.Defs
+import Mathlib.RingTheory.Ideal.Maps
+import Mathlib.Data.Complex.Basic
+
 namespace P2MW.S_Ideal_exists_ringHom_integralClosure_ker_eq
 
 open Ideal
@@ -74,3 +79,12 @@ theorem solution {T : Type*} [CommRing T] [Module.Finite ℤ T] (𝔓 : Ideal T)
     apply Subtype.ext
     show φ (Ideal.Quotient.mk 𝔓 t) = 0
     rw [h, map_zero]
+
+end S_Ideal_exists_ringHom_integralClosure_ker_eq
+end P2MW
+
+-- merged from Theorems/Thm_Ideal_exists_ringHom_integralClosure_ker_eq.lean
+section
+theorem Ideal.exists_ringHom_integralClosure_ker_eq {T : Type*} [CommRing T] [Module.Finite ℤ T] (𝔓 : Ideal T) (h𝔓 : 𝔓.IsPrime) (hint : ∀ n : ℤ, (n : T) ∈ 𝔓 → n = 0) : ∃ f : T →+* integralClosure ℤ ℂ, RingHom.ker f = 𝔓 := by p2m_exact_reverting @_root_.P2MW.S_Ideal_exists_ringHom_integralClosure_ker_eq.solution
+
+end

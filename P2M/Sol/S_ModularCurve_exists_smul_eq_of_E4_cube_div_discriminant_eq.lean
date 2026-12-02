@@ -1,7 +1,8 @@
 import Mathlib
 import Definitions.Def_PeriodPair_Uniformization
-import Theorems.Thm_PeriodPair_lattice_eq_of_g2_eq_of_g3_eq
+import P2M.Sol.S_PeriodPair_lattice_eq_of_g2_eq_of_g3_eq
 import P2M.Util
+
 namespace P2MW.S_ModularCurve_exists_smul_eq_of_E4_cube_div_discriminant_eq
 
 set_option autoImplicit false
@@ -246,3 +247,21 @@ theorem solution (τ τ' : ℍ)
     simpa only [PeriodPair.ofTau_ω₁, PeriodPair.ofTau_ω₂, PeriodPair.scale_ω₂, mul_one,
       huc] using h
   exact exists_sl2z_of_lattice_rel τ τ' hu h1 h2 h3 h4
+
+end
+end S_ModularCurve_exists_smul_eq_of_E4_cube_div_discriminant_eq
+end P2MW
+
+-- merged from Theorems/Thm_ModularCurve_exists_smul_eq_of_E4_cube_div_discriminant_eq.lean
+section
+attribute [-simp] PeriodPair.weierstrassCurve_a₆ PeriodPair.weierstrassCurve_a₃ PeriodPair.weierstrassCurve_a₁ PeriodPair.ofTau_ω₂ PeriodPair.scale_ω₂ PeriodPair.ofTau_ω₁ PeriodPair.toPoint_zero PeriodPair.toPoint_of_mem PeriodPair.weierstrassCurve_a₂ PeriodPair.ofTau_lattice PeriodPair.scale_ω₁ PeriodPair.weierstrassCurve_a₄
+
+open UpperHalfPlane
+open scoped MatrixGroups
+
+theorem ModularCurve.exists_smul_eq_of_E4_cube_div_discriminant_eq (τ τ' : ℍ)
+    (h : (ModularForm.E₄ : ℍ → ℂ) τ ^ 3 / ModularForm.discriminant τ =
+      (ModularForm.E₄ : ℍ → ℂ) τ' ^ 3 / ModularForm.discriminant τ') :
+    ∃ γ : SL(2, ℤ), γ • τ = τ' := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_exists_smul_eq_of_E4_cube_div_discriminant_eq.solution
+
+end

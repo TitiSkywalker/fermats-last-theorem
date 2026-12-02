@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_surjective_of_closedPoints_subset_range
 
 set_option autoImplicit false
@@ -108,3 +109,20 @@ theorem solution {X Y : Scheme.{u}} (f : X ⟶ Y)
     [LocallyOfFinitePresentation f] [QuasiCompact f] [JacobsonSpace Y]
     (h : closedPoints Y ⊆ Set.range f.base) : Surjective f :=
   surjective_of_closedPoints_subset_range f h
+
+end S_AlgebraicGeometry_surjective_of_closedPoints_subset_range
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_surjective_of_closedPoints_subset_range.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Topology
+
+universe u
+
+theorem AlgebraicGeometry.surjective_of_closedPoints_subset_range {X Y : Scheme.{u}} (f : X ⟶ Y)
+    [LocallyOfFinitePresentation f] [QuasiCompact f] [JacobsonSpace Y]
+    (h : closedPoints Y ⊆ Set.range f.base) : Surjective f := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_surjective_of_closedPoints_subset_range.solution
+
+end

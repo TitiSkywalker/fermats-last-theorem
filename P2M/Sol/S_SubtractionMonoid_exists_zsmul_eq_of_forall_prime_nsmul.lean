@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_SubtractionMonoid_exists_zsmul_eq_of_forall_prime
+import P2M.Sol.S_SubtractionMonoid_exists_zsmul_eq_of_forall_prime
 import P2M.Util
 namespace P2MW.S_SubtractionMonoid_exists_zsmul_eq_of_forall_prime_nsmul
 

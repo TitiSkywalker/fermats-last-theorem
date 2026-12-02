@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_MvPolynomial_lmul_eq_pderiv_of_tmul_one_sub_one_tmul_eq_sum_mul
+import P2M.Sol.S_MvPolynomial_lmul_eq_pderiv_of_tmul_one_sub_one_tmul_eq_sum_mul
 import P2M.Util
 namespace P2MW.S_Algebra_lmul_bezoutian_eq_jacobianDet
 

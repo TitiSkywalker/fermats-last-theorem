@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_IsAdicComplete_of_module_finite_free_map
+import P2M.Sol.S_IsAdicComplete_of_module_finite_free_map
 import P2M.Util
 namespace P2MW.S_AdjoinRoot_exists_isLocalRing_etale_residueField_algEquiv_of_isAdicComplete
 

@@ -1,8 +1,9 @@
 import Mathlib
-import Theorems.Thm_IsRegularLocalRing_quotient_span_singleton_of_notMem_sq_of_forall_minimalPrimes_notMem
-import Theorems.Thm_IsRegularLocalRing_isDomain
+import P2M.Sol.S_IsRegularLocalRing_quotient_span_singleton_of_notMem_sq_of_forall_minimalPrimes_notMem
+import P2M.Sol.S_IsRegularLocalRing_isDomain
 import Definitions.Def_AlgebraicGeometry_RegularLocalRingQuotientNonZeroDivisorAscent
 import P2M.Util
+
 namespace P2MW.S_IsRegularLocalRing_adjoinRoot_X_pow_sub_C_of_notMem_sq
 
 open IsLocalRing Polynomial
@@ -214,3 +215,24 @@ theorem solution
         (maximalIdeal R).map (AdjoinRoot.of (X ^ n - C t : R[X]))) ∧
     IsSMulRegular (AdjoinRoot (X ^ n - C t : R[X])) (AdjoinRoot.root (X ^ n - C t : R[X])) :=
   KummerRegSol.main ht ht2 hn
+
+end S_IsRegularLocalRing_adjoinRoot_X_pow_sub_C_of_notMem_sq
+end P2MW
+
+-- merged from Theorems/Thm_IsRegularLocalRing_adjoinRoot_X_pow_sub_C_of_notMem_sq.lean
+section
+attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
+
+open IsLocalRing Polynomial
+
+theorem IsRegularLocalRing.adjoinRoot_X_pow_sub_C_of_notMem_sq
+    {R : Type*} [CommRing R] [IsRegularLocalRing R] {t : R}
+    (ht : t ∈ maximalIdeal R) (ht2 : t ∉ maximalIdeal R ^ 2) {n : ℕ} (hn : 0 < n) :
+    IsRegularLocalRing (AdjoinRoot (X ^ n - C t : R[X])) ∧
+    ringKrullDim (AdjoinRoot (X ^ n - C t : R[X])) = ringKrullDim R ∧
+    (∀ N : Ideal (AdjoinRoot (X ^ n - C t : R[X])), N.IsMaximal →
+      N = Ideal.span {AdjoinRoot.root (X ^ n - C t : R[X])} ⊔
+        (maximalIdeal R).map (AdjoinRoot.of (X ^ n - C t : R[X]))) ∧
+    IsSMulRegular (AdjoinRoot (X ^ n - C t : R[X])) (AdjoinRoot.root (X ^ n - C t : R[X])) := by p2m_exact_reverting @_root_.P2MW.S_IsRegularLocalRing_adjoinRoot_X_pow_sub_C_of_notMem_sq.solution
+
+end

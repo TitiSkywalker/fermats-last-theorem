@@ -2,6 +2,7 @@ import Mathlib.NumberTheory.NumberField.Discriminant.Different
 import Mathlib.RingTheory.DedekindDomain.Different
 import Mathlib.RingTheory.Localization.Integral
 import P2M.Util
+
 namespace P2MW.S_NumberField_finrank_eq_one_of_forall_isUnramifiedAt
 
 set_option autoImplicit false
@@ -60,3 +61,16 @@ theorem solution
     Module.finrank ℚ K = 1 :=
   NumberField.finrank_eq_one_of_forall_not_dvd' K
     (NumberField.forall_not_dvd_differentIdeal_of_forall_isUnramifiedAt' K H)
+
+end S_NumberField_finrank_eq_one_of_forall_isUnramifiedAt
+end P2MW
+
+-- merged from Theorems/Thm_NumberField_finrank_eq_one_of_forall_isUnramifiedAt.lean
+section
+open scoped NumberField in
+theorem NumberField.finrank_eq_one_of_forall_isUnramifiedAt
+    (K : Type*) [Field K] [NumberField K]
+    (H : ∀ (P : Ideal (𝓞 K)) [P.IsMaximal], Algebra.IsUnramifiedAt ℤ P) :
+    Module.finrank ℚ K = 1 := by p2m_exact_reverting @_root_.P2MW.S_NumberField_finrank_eq_one_of_forall_isUnramifiedAt.solution
+
+end

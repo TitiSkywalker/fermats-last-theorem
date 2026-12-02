@@ -1,5 +1,5 @@
 import Mathlib
-import Definitions.Def_DedekindDomain_IntegralClosure
+import Definitions.Def_Mathlib_RingTheory_Localization_BaseChange
 
 section
 

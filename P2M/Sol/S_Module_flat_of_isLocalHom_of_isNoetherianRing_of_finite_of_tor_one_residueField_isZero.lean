@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Module_flat_of_isLocalHom_of_isNoetherianRing_of_finite_of_tor_one_residueField_isZero
 
 set_option autoImplicit false
@@ -640,3 +641,22 @@ theorem solution
     Module.Flat R M := by
   exact ar_flat_of_finiteLength_tor1_isZero_00MK R S M ‹_› ‹_› ‹_› ‹_›
     (fun N _ _ hN => dv_tor1_isZero_of_isFiniteLength_00MK R M hκ N hN)
+
+end S_Module_flat_of_isLocalHom_of_isNoetherianRing_of_finite_of_tor_one_residueField_isZero
+end P2MW
+
+-- merged from Theorems/Thm_Module_flat_of_isLocalHom_of_isNoetherianRing_of_finite_of_tor_one_residueField_isZero.lean
+section
+open CategoryTheory CategoryTheory.Limits
+
+theorem Module.flat_of_isLocalHom_of_isNoetherianRing_of_finite_of_tor_one_residueField_isZero
+    {R : Type} [CommRing R] {S : Type} [CommRing S] [Algebra R S]
+    [IsLocalRing R] [IsLocalRing S] [IsLocalHom (algebraMap R S)]
+    [IsNoetherianRing R] [IsNoetherianRing S]
+    {M : Type} [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M]
+    [Module.Finite S M]
+    (hκ : IsZero (((Tor (ModuleCat.{0} R) 1).obj
+      (ModuleCat.of R (IsLocalRing.ResidueField R))).obj (ModuleCat.of R M))) :
+    Module.Flat R M := by p2m_exact_reverting @_root_.P2MW.S_Module_flat_of_isLocalHom_of_isNoetherianRing_of_finite_of_tor_one_residueField_isZero.solution
+
+end

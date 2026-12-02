@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Scheme_mem_asIdeal_base_iff_residue_germ_appTop_eq_zero
 
 set_option autoImplicit false
@@ -23,3 +24,21 @@ theorem solution
   show _ ∈ IsLocalRing.maximalIdeal _ ↔ _
   rw [← IsLocalRing.residue_eq_zero_iff]
   exact Iff.rfl
+
+end S_AlgebraicGeometry_Scheme_mem_asIdeal_base_iff_residue_germ_appTop_eq_zero
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_mem_asIdeal_base_iff_residue_germ_appTop_eq_zero.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicGeometry.Scheme.mem_asIdeal_base_iff_residue_germ_appTop_eq_zero
+    {X : Scheme.{u}} {R : CommRingCat.{u}} (f : X ⟶ Spec R) (y : X) (c : R) :
+    c ∈ (f.base y).asIdeal ↔
+      X.residue y ((X.presheaf.germ ⊤ y trivial) (f.appTop ((Scheme.ΓSpecIso R).inv c))) = 0 := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_mem_asIdeal_base_iff_residue_germ_appTop_eq_zero.solution
+
+end

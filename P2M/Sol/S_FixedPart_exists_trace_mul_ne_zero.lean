@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_FixedPart_exists_trace_mul_ne_zero
 
 set_option autoImplicit false
@@ -125,3 +126,18 @@ theorem solution
   rcases h1 with h1 | h1
   · exact hn0 (by exact_mod_cast h1)
   · exact ht h1
+
+end S_FixedPart_exists_trace_mul_ne_zero
+end P2MW
+
+-- merged from Theorems/Thm_FixedPart_exists_trace_mul_ne_zero.lean
+section
+set_option autoImplicit false
+
+open Submodule
+
+theorem FixedPart.exists_trace_mul_ne_zero
+    (R : Type) [CommRing R] [Module.Free ℤ R] [Module.Finite ℤ R] [IsReduced R] (r : R) (hr : r ≠ 0) :
+    ∃ s : R, Algebra.trace ℤ R (r * s) ≠ 0 := by p2m_exact_reverting @_root_.P2MW.S_FixedPart_exists_trace_mul_ne_zero.solution
+
+end

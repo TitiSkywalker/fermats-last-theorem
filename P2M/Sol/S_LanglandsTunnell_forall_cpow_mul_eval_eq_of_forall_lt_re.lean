@@ -5,6 +5,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import P2M.Util
+
 namespace P2MW.S_LanglandsTunnell_forall_cpow_mul_eval_eq_of_forall_lt_re
 
 theorem solution
@@ -43,3 +44,16 @@ theorem solution
   have := hzero (Set.mem_univ u)
   simp only [hf] at this
   exact sub_eq_zero.1 this
+
+end S_LanglandsTunnell_forall_cpow_mul_eval_eq_of_forall_lt_re
+end P2MW
+
+-- merged from Theorems/Thm_LanglandsTunnell_forall_cpow_mul_eval_eq_of_forall_lt_re.lean
+section
+theorem LanglandsTunnell.forall_cpow_mul_eval_eq_of_forall_lt_re
+    (N : ℕ) (hN : 1 < N) (P Q : Polynomial ℂ) (m n : ℤ) (c : ℝ)
+    (h : ∀ u : ℂ, c < u.re →
+      (N : ℂ) ^ ((m : ℂ) * u) * P.eval ((N : ℂ) ^ (-u)) = (N : ℂ) ^ ((n : ℂ) * u) * Q.eval ((N : ℂ) ^ (-u))) :
+    ∀ u : ℂ, (N : ℂ) ^ ((m : ℂ) * u) * P.eval ((N : ℂ) ^ (-u)) = (N : ℂ) ^ ((n : ℂ) * u) * Q.eval ((N : ℂ) ^ (-u)) := by p2m_exact_reverting @_root_.P2MW.S_LanglandsTunnell_forall_cpow_mul_eval_eq_of_forall_lt_re.solution
+
+end

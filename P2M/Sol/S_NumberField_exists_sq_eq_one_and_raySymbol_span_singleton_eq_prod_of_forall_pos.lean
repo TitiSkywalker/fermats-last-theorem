@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_NarrowRayClassGroup
-import Theorems.Thm_NumberField_exists_ne_zero_and_sub_one_mem_and_lt_zero_iff
+import P2M.Sol.S_NumberField_exists_ne_zero_and_sub_one_mem_and_lt_zero_iff
 import P2M.Util
 namespace P2MW.S_NumberField_exists_sq_eq_one_and_raySymbol_span_singleton_eq_prod_of_forall_pos
 

@@ -7,7 +7,7 @@ import Definitions.Def_NumberField_AdelicHaar
 import Mathlib.NumberTheory.Padics.HeightOneSpectrum
 import Mathlib.NumberTheory.Padics.RingHoms
 import Mathlib.NumberTheory.NumberField.Units.Basic
-import Theorems.Thm_NumberField_AdelicLevel_finiteIdeleClassNumberOne_rat
+import P2M.Sol.S_NumberField_AdelicLevel_finiteIdeleClassNumberOne_rat
 import P2M.Util
 namespace P2MW.S_AutomorphicForm_IdeleChar_exists_finiteOrderHeckeChar_chiNegThree
 

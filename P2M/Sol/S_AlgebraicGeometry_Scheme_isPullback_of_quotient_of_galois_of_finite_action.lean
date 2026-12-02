@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_Algebra_bijective_tensorProduct_lift_of_forall_iff_mem_range_of_galois
+import P2M.Sol.S_Algebra_bijective_tensorProduct_lift_of_forall_iff_mem_range_of_galois
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_isPullback_of_quotient_of_galois_of_finite_action
 

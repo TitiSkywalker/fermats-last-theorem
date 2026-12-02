@@ -7,6 +7,7 @@ import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
 import Mathlib.RingTheory.Adjoin.Polynomial.Basic
 import Mathlib.Data.Complex.Basic
 import P2M.Util
+
 namespace P2MW.S_ModularCurve_exists_int_ne_zero_isIntegral_adjoin_int_of_isIntegral_adjoin_rat
 
 set_option autoImplicit false
@@ -90,3 +91,15 @@ theorem solution (t x : LaurentSeries ℚ) (hx : IsIntegral (Algebra.adjoin ℚ 
     exact ⟨⟨r.coeff i, hrcoef i⟩, rfl⟩
   obtain ⟨r', hr'map, -, hr'm⟩ := lifts_and_degree_eq_and_monic hlifts hrm
   exact ⟨r', hr'm, by rw [← eval_map, hr'map, hr0]⟩
+
+end S_ModularCurve_exists_int_ne_zero_isIntegral_adjoin_int_of_isIntegral_adjoin_rat
+end P2MW
+
+-- merged from Theorems/Thm_ModularCurve_exists_int_ne_zero_isIntegral_adjoin_int_of_isIntegral_adjoin_rat.lean
+section
+theorem ModularCurve.exists_int_ne_zero_isIntegral_adjoin_int_of_isIntegral_adjoin_rat (t x : LaurentSeries ℚ) (hx : IsIntegral (Algebra.adjoin ℚ ({t} : Set (LaurentSeries ℚ))) x) :
+    ∃ d : ℤ, d ≠ 0 ∧
+      IsIntegral (Algebra.adjoin ℤ ({t} : Set (LaurentSeries ℚ)))
+        (algebraMap ℚ (LaurentSeries ℚ) (d : ℚ) * x) := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_exists_int_ne_zero_isIntegral_adjoin_int_of_isIntegral_adjoin_rat.solution
+
+end

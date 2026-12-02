@@ -5,6 +5,7 @@ import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.Group
 import P2M.Util
+
 namespace P2MW.S_ModularCurve_SerreImage_contains_SL2
 
 set_option autoImplicit false
@@ -352,3 +353,18 @@ theorem solution {p : ℕ} [Fact p.Prime]
     (hunip : ∃ u ∈ H, ((u : Matrix (Fin 2) (Fin 2) (ZMod p)) - 1) ^ 2 = 0 ∧ u ≠ 1) :
     (Matrix.SpecialLinearGroup.toGL (n := Fin 2) (R := ZMod p)).range ≤ H :=
   ModularCurve.SerreImage.contains_SL2 H hirr hunip
+
+end S_ModularCurve_SerreImage_contains_SL2
+end P2MW
+
+-- merged from Theorems/Thm_ModularCurve_SerreImage_contains_SL2.lean
+section
+open Matrix MatrixGroups Subgroup
+theorem ModularCurve.SerreImage.contains_SL2 {p : ℕ} [Fact p.Prime]
+    (H : Subgroup (GL (Fin 2) (ZMod p)))
+    (hirr : ∀ v : Fin 2 → ZMod p, v ≠ 0 → ∃ g ∈ H, ∀ c : ZMod p,
+      ((g : GL (Fin 2) (ZMod p)) : Matrix (Fin 2) (Fin 2) (ZMod p)).mulVec v ≠ c • v)
+    (hunip : ∃ u ∈ H, ((u : Matrix (Fin 2) (Fin 2) (ZMod p)) - 1) ^ 2 = 0 ∧ u ≠ 1) :
+    (Matrix.SpecialLinearGroup.toGL (n := Fin 2) (R := ZMod p)).range ≤ H := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_SerreImage_contains_SL2.solution
+
+end

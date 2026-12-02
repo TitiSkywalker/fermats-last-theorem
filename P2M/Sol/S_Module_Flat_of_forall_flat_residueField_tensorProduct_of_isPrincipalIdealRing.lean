@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_IsSMulRegular_tensorProduct_of_flat_quotSMulTop
+import P2M.Sol.S_IsSMulRegular_tensorProduct_of_flat_quotSMulTop
 import P2M.Util
 namespace P2MW.S_Module_Flat_of_forall_flat_residueField_tensorProduct_of_isPrincipalIdealRing
 

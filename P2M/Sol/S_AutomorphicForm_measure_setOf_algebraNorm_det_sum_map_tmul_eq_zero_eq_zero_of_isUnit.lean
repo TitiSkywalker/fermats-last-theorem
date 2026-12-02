@@ -8,7 +8,7 @@ import Definitions.Def_NumberField_AdelicHaar
 import Definitions.Def_NumberField_TateGlobalZeta
 import Definitions.Def_AutomorphicForm_TwistedCommutant
 
-import Theorems.Thm_MvPolynomial_measure_setOf_eval_eq_zero_of_ne_zero
+import P2M.Sol.S_MvPolynomial_measure_setOf_eval_eq_zero_of_ne_zero
 import P2M.Util
 namespace P2MW.S_AutomorphicForm_measure_setOf_algebraNorm_det_sum_map_tmul_eq_zero_eq_zero_of_isUnit
 

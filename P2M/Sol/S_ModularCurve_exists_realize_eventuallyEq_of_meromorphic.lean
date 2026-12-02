@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_ComplexPlaceDictionary
-import Theorems.Thm_ModularCurve_exists_modularForm_eventuallyEq_div_of_meromorphic
+import P2M.Sol.S_ModularCurve_exists_modularForm_eventuallyEq_div_of_meromorphic
 import Theorems.Thm_ModularCurve_qExpansion_div_mem_laurentBaseChange
 import Theorems.Thm_ModularCurve_realize_eq_div
 import P2M.Util

@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_ModularCurve_LevelNFunctionField
 import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Theorems.Thm_WLight_levelN_structure_package
+import P2M.Sol.S_WLight_levelN_structure_package
 import P2M.Util
 namespace P2MW.S_ModularCurve_LevelN_exists_place_analyticOrderAt_eq_mul_ord
 

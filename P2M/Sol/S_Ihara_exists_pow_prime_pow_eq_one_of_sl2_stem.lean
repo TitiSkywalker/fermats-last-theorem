@@ -1,4 +1,4 @@
-import Theorems.Thm_Ihara_ker_inf_commutator_eq_bot_of_dicyclic_closure_pair
+import P2M.Sol.S_Ihara_ker_inf_commutator_eq_bot_of_dicyclic_closure_pair
 import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
 import Mathlib.FieldTheory.Finite.Basic

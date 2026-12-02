@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_ext_of_forall_comp_eq_of_isAlgClosed
 
 set_option autoImplicit false
@@ -61,3 +62,24 @@ theorem solution
     change (Spec.map ψ ≫ X.fromSpecResidueField x) ≫ f = (Spec.map ψ ≫ X.fromSpecResidueField x) ≫ g at hx₀'
     rw [Category.assoc, Category.assoc] at hx₀'
     exact (cancel_epi (Spec.map ψ)).1 hx₀'
+
+end S_AlgebraicGeometry_ext_of_forall_comp_eq_of_isAlgClosed
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_ext_of_forall_comp_eq_of_isAlgClosed.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicGeometry.ext_of_forall_comp_eq_of_isAlgClosed
+    {κ : Type u} [Field κ] [IsAlgClosed κ] {X Y : Scheme.{u}}
+    (fX : X ⟶ Spec (CommRingCat.of κ)) (fY : Y ⟶ Spec (CommRingCat.of κ))
+    [LocallyOfFiniteType fX] [IsReduced X] [IsSeparated fY]
+    {f g : X ⟶ Y} (hf : f ≫ fY = fX) (hg : g ≫ fY = fX)
+    (h : ∀ x : Spec (CommRingCat.of κ) ⟶ X, x ≫ fX = 𝟙 _ → x ≫ f = x ≫ g) :
+    f = g := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_ext_of_forall_comp_eq_of_isAlgClosed.solution
+
+end

@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_isPullback_of_openCover_of_isPullback_morphismRestrict
 
 set_option autoImplicit false
@@ -58,3 +59,22 @@ theorem solution
         fun i => (MorphismProperty.isomorphisms.iff _).mpr
           (isIso_morphismRestrict_pullbackLift_of_isPullback_morphismRestrict p q f g w _ (h i)))
   exact IsPullback.of_iso_pullback ⟨w⟩ (asIso (pullback.lift p q w)) hc₁ hc₂
+
+end S_AlgebraicGeometry_isPullback_of_openCover_of_isPullback_morphismRestrict
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_isPullback_of_openCover_of_isPullback_morphismRestrict.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+universe u
+theorem AlgebraicGeometry.isPullback_of_openCover_of_isPullback_morphismRestrict
+    {P X Y S : Scheme.{u}} (p : P ⟶ X) (q : P ⟶ Y) (f : X ⟶ S) (g : Y ⟶ S) (w : p ≫ f = q ≫ g)
+    (𝒰 : X.OpenCover)
+    (h : ∀ i : 𝒰.I₀, IsPullback (p ∣_ (𝒰.f i).opensRange) ((p ⁻¹ᵁ (𝒰.f i).opensRange).ι ≫ q)
+      ((𝒰.f i).opensRange.ι ≫ f) g) :
+    IsPullback p q f g := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_isPullback_of_openCover_of_isPullback_morphismRestrict.solution
+
+end

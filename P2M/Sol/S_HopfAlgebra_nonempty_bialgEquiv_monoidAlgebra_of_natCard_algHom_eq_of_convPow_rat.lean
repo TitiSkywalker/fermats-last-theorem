@@ -1,6 +1,7 @@
 import Mathlib
 import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
 import P2M.Util
+
 namespace P2MW.S_HopfAlgebra_nonempty_bialgEquiv_monoidAlgebra_of_natCard_algHom_eq_of_convPow_rat
 set_option maxHeartbeats 1600000
 set_option autoImplicit false
@@ -818,3 +819,20 @@ theorem solution
     Nonempty (A ≃ₐc[ℚ] MonoidAlgebra ℚ (Multiplicative (ZMod q))) := by
   exact HopfAlgebra.GenMu.nonempty_bialgEquiv_monoidAlgebra_of_natCard_algHom_eq_of_convPow_rat'
     q A hgenq hgal
+
+end S_HopfAlgebra_nonempty_bialgEquiv_monoidAlgebra_of_natCard_algHom_eq_of_convPow_rat
+end P2MW
+
+-- merged from Theorems/Thm_HopfAlgebra_nonempty_bialgEquiv_monoidAlgebra_of_natCard_algHom_eq_of_convPow_rat.lean
+section
+theorem HopfAlgebra.nonempty_bialgEquiv_monoidAlgebra_of_natCard_algHom_eq_of_convPow_rat
+    (q : ℕ) [Fact q.Prime]
+    (A : Type) [CommRing A] [HopfAlgebra ℚ A] [Module.Finite ℚ A]
+    (hgenq : Nat.card (A →ₐ[ℚ] AlgebraicClosure ℚ) = q)
+    (hgal : ∀ (σ : AlgebraicClosure ℚ ≃+* AlgebraicClosure ℚ) (nσ : ℕ),
+      (∀ ζ : AlgebraicClosure ℚ, ζ ^ q = 1 → σ ζ = ζ ^ nσ) →
+      ∀ (ψ : A →ₐ[ℚ] AlgebraicClosure ℚ) (a : A),
+        σ (ψ a) = (WithConv.ofConv (WithConv.toConv ψ ^ nσ)) a) :
+    Nonempty (A ≃ₐc[ℚ] MonoidAlgebra ℚ (Multiplicative (ZMod q))) := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_nonempty_bialgEquiv_monoidAlgebra_of_natCard_algHom_eq_of_convPow_rat.solution
+
+end

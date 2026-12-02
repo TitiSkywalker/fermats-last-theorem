@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicCurve_CellDissection_euler_count_grid
 
 set_option autoImplicit false
@@ -53,3 +54,21 @@ theorem solution (n J K np nc : ℕ) (g : ℤ) (hJK : np + nc = J * K)
         2 * ((n * np : ℤ) + (∑ b, (Fintype.card (fib b) : ℤ)) + Fintype.card ιp) =
       2 * (2 - 2 * g) := by
   exact EulerGridCount.euler_count_grid (n := n) (J := J) (K := K) (np := np) (nc := nc) (g := g) (hJK := hJK) (ιc := ιc) (hnc := hnc) (fib := fib) (ec := ec) (hec := hec) (ιp := ιp) (ep := ep) (hep := hep) (hRH := hRH)
+
+end S_AlgebraicCurve_CellDissection_euler_count_grid
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicCurve_CellDissection_euler_count_grid.lean
+section
+theorem AlgebraicCurve.CellDissection.euler_count_grid (n J K np nc : ℕ) (g : ℤ) (hJK : np + nc = J * K)
+    (ιc : Type*) [Fintype ιc] (hnc : Fintype.card ιc = nc)
+    (fib : ιc → Type*) [∀ b, Fintype (fib b)] (ec : ∀ b, fib b → ℕ)
+    (hec : ∀ b, ∑ w, ec b w = n)
+    (ιp : Type*) [Fintype ιp] (ep : ιp → ℕ) (hep : ∑ q, ep q = n)
+    (hRH : (∑ b, ∑ w, ((ec b w : ℤ) - 1)) + ∑ q, ((ep q : ℤ) - 1) = 2 * g - 2 + 2 * (n : ℤ)) :
+    2 * ((n : ℤ) * ((J + 1) * (K + 1) + J * K + K)) -
+        ((6 * n * np : ℤ) + (∑ b, ∑ w, (6 * ec b w : ℤ)) + ∑ q, ((ep q : ℤ) * (2 * J + 4 * K))) +
+        2 * ((n * np : ℤ) + (∑ b, (Fintype.card (fib b) : ℤ)) + Fintype.card ιp) =
+      2 * (2 - 2 * g) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicCurve_CellDissection_euler_count_grid.solution
+
+end

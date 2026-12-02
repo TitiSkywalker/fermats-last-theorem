@@ -10,6 +10,9 @@ import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.Algebra.Algebra.Rat
 import P2M.Util
+import Mathlib
+import Definitions.Def_GaloisRep_Residual
+
 namespace P2MW.S_BrauerNesbitt_case_irreducible_irreducible
 
 set_option autoImplicit false
@@ -537,3 +540,17 @@ theorem solution {k : Type*} {G : Type*} {V₁ : Type*}
   (htr : ∀ (g : G), (LinearMap.trace k V₁) (ρ₁ g) = (LinearMap.trace k V₂) (ρ₂ g)) :
   ∃ e : V₁ ≃ₗ[k] V₂, ∀ (g : G) (v : V₁), e ((ρ₁ g) v) = (ρ₂ g) (e v) :=
   BrauerNesbitt.case_irreducible_irreducible ρ₁ ρ₂ htr
+
+end S_BrauerNesbitt_case_irreducible_irreducible
+end P2MW
+
+-- merged from Theorems/Thm_BrauerNesbitt_case_irreducible_irreducible.lean
+section
+theorem BrauerNesbitt.case_irreducible_irreducible {k : Type*} {G : Type*} {V₁ : Type*}
+  {V₂ : Type*} [Field k] [Monoid G] [AddCommGroup V₁] [Module k V₁] [FiniteDimensional k V₁] [AddCommGroup V₂]
+  [Module k V₂] [FiniteDimensional k V₂] (ρ₁ : Representation k G V₁) (ρ₂ : Representation k G V₂)
+  [IsAlgClosed k] [ρ₁.IsIrreducible] [ρ₂.IsIrreducible]
+  (htr : ∀ (g : G), (LinearMap.trace k V₁) (ρ₁ g) = (LinearMap.trace k V₂) (ρ₂ g)) :
+  ∃ e : V₁ ≃ₗ[k] V₂, ∀ (g : G) (v : V₁), e ((ρ₁ g) v) = (ρ₂ g) (e v) := by p2m_exact_reverting @_root_.P2MW.S_BrauerNesbitt_case_irreducible_irreducible.solution
+
+end

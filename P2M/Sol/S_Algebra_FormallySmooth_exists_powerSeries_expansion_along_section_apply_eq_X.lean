@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_Algebra_FormallySmooth_exists_powerSeries_expansion_along_section
+import P2M.Sol.S_Algebra_FormallySmooth_exists_powerSeries_expansion_along_section
 import P2M.Util
 namespace P2MW.S_Algebra_FormallySmooth_exists_powerSeries_expansion_along_section_apply_eq_X
 

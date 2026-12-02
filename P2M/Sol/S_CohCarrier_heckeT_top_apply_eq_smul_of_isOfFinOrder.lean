@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_CohCarrier_Level
 import Theorems.Thm_CohCarrier_index_GammaHUpper_of_prime
-import Theorems.Thm_CohCarrier_transfer_restrict_eq_pow_index
+import P2M.Sol.S_CohCarrier_transfer_restrict_eq_pow_index
 import P2M.Util
 namespace P2MW.S_CohCarrier_heckeT_top_apply_eq_smul_of_isOfFinOrder
 

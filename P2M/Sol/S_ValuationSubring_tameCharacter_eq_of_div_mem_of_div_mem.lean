@@ -1,7 +1,7 @@
 import Definitions.Def_GaloisRep_TameCharacter
 import Definitions.Def_FLTPrelim_Ramification
 import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Theorems.Thm_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup
+import P2M.Sol.S_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup
 import Mathlib.FieldTheory.Minpoly.Basic
 import Mathlib.RingTheory.Algebraic.Integral
 import Mathlib.Data.Fintype.Pigeonhole

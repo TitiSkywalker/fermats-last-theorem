@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_exists_isAffineOpen_mem_forall_preimage_eq_of_finite_group
 
 set_option autoImplicit false
@@ -47,3 +48,20 @@ theorem solution
       show ((a h * a g).hom.base) y = ((a g).hom ≫ (a h).hom).base y
       congr 2
     rw [e] at this; exact this
+
+end S_AlgebraicGeometry_exists_isAffineOpen_mem_forall_preimage_eq_of_finite_group
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_exists_isAffineOpen_mem_forall_preimage_eq_of_finite_group.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.exists_isAffineOpen_mem_forall_preimage_eq_of_finite_group
+    (A : Type) [CommRing A] (X : Scheme.{0}) (f : X ⟶ Spec (CommRingCat.of A)) [IsSeparated f]
+    (haff : ∀ S : Set X, S.Finite → ∃ U : X.Opens, IsAffineOpen U ∧ S ⊆ (U : Set X))
+    (G : Type) [Group G] [Finite G] (a : G →* Aut X) (ha : ∀ g : G, (a g).hom ≫ f = f) (x : X) :
+    ∃ U : X.Opens, IsAffineOpen U ∧ x ∈ U ∧ ∀ g : G, (a g).hom ⁻¹ᵁ U = U := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_exists_isAffineOpen_mem_forall_preimage_eq_of_finite_group.solution
+
+end

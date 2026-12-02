@@ -1,5 +1,7 @@
 import Mathlib
 import P2M.Util
+import Mathlib.NumberTheory.ModularForms.Basic
+
 namespace P2MW.S_CuspForm_finiteDimensional_cuspForm
 
 set_option autoImplicit false
@@ -401,3 +403,15 @@ p2m_reactivate "P2MW.S_CuspForm_finiteDimensional_cuspForm.CuspForm"
 theorem solution (N : ℕ) [NeZero N] (k : ℤ) :
     FiniteDimensional ℂ (CuspForm (CongruenceSubgroup.Gamma0 N) k) :=
   CuspForm.finiteDimensional_Gamma0
+
+end S_CuspForm_finiteDimensional_cuspForm
+end P2MW
+
+-- merged from Theorems/Thm_CuspForm_finiteDimensional_cuspForm.lean
+section
+set_option autoImplicit false
+
+theorem CuspForm.finiteDimensional_cuspForm (N : ℕ) [NeZero N] (k : ℤ) :
+    FiniteDimensional ℂ (CuspForm (CongruenceSubgroup.Gamma0 N) k) := by p2m_exact_reverting @_root_.P2MW.S_CuspForm_finiteDimensional_cuspForm.solution
+
+end

@@ -2,6 +2,7 @@ import Mathlib
 import Definitions.Def_ModularForm_HeckeOperator
 import Theorems.Thm_CuspForm_exists_degeneracy_Gamma0
 import P2M.Util
+
 namespace P2MW.S_ModularForm_eta_neg_one_div_sq
 
 set_option autoImplicit false
@@ -442,3 +443,16 @@ p2m_reactivate "P2MW.S_ModularForm_eta_neg_one_div_sq.ModularCurve P2MW.S_Modula
 theorem solution {w : ℂ} (hw : w ∈ UpperHalfPlane.upperHalfPlaneSet) :
     ModularForm.eta (-1 / w) ^ 2 = -Complex.I * w * ModularForm.eta w ^ 2 :=
   ModularCurve.eta_sq_S hw
+
+end
+end S_ModularForm_eta_neg_one_div_sq
+end P2MW
+
+-- merged from Theorems/Thm_ModularForm_eta_neg_one_div_sq.lean
+section
+attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
+
+theorem ModularForm.eta_neg_one_div_sq {w : ℂ} (hw : w ∈ UpperHalfPlane.upperHalfPlaneSet) :
+    ModularForm.eta (-1 / w) ^ 2 = -Complex.I * w * ModularForm.eta w ^ 2 := by p2m_exact_reverting @_root_.P2MW.S_ModularForm_eta_neg_one_div_sq.solution
+
+end

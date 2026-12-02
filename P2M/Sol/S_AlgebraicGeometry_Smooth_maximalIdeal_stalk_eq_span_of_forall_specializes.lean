@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_ofIdealTop
+import P2M.Sol.S_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
+import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_comap_ofIdealTop
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Smooth_maximalIdeal_stalk_eq_span_of_forall_specializes
 
 set_option autoImplicit false
@@ -230,3 +231,25 @@ theorem solution
   · rw [← hIArad, Ideal.radical_eq_sInf]
     exact le_sInf (fun J hJ => (hprime J hJ.2 hJ.1).ge)
   · exact hIle
+
+end S_AlgebraicGeometry_Smooth_maximalIdeal_stalk_eq_span_of_forall_specializes
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Smooth_maximalIdeal_stalk_eq_span_of_forall_specializes.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory AlgebraicGeometry Topology
+
+theorem AlgebraicGeometry.Smooth.maximalIdeal_stalk_eq_span_of_forall_specializes
+    (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
+    (ϖ : R) (hϖ : IsLocalRing.maximalIdeal R = Ideal.span {ϖ})
+    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) [Smooth t]
+    (η : T) (hηs : t.base η = IsLocalRing.closedPoint R)
+    (hgen : ∀ y : T, y ⤳ η → t.base y = IsLocalRing.closedPoint R → y = η) :
+    IsLocalRing.maximalIdeal (T.presheaf.stalk η) =
+      Ideal.span {(T.presheaf.germ ⊤ η trivial).hom ((t.appTop).hom ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ϖ))} := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Smooth_maximalIdeal_stalk_eq_span_of_forall_specializes.solution
+
+end

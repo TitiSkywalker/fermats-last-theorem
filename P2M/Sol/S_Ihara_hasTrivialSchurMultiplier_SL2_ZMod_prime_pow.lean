@@ -11,7 +11,7 @@ import Mathlib.Data.ZMod.QuotientGroup
 import Mathlib.Data.Int.GCD
 import Theorems.Thm_Ihara_hasTrivialSchurMultiplier_SL2_ZMod_sq
 import Theorems.Thm_Ihara_exists_pow_prime_pow_eq_one_of_sl2_stem
-import Theorems.Thm_Ihara_isPerfect_SL2_ZMod_prime_pow
+import P2M.Sol.S_Ihara_isPerfect_SL2_ZMod_prime_pow
 import P2M.Util
 namespace P2MW.S_Ihara_hasTrivialSchurMultiplier_SL2_ZMod_prime_pow
 

@@ -1,6 +1,7 @@
 import Mathlib
 import P2M.Util
 import Definitions.Def_Compat_Mathlib430
+
 namespace P2MW.S_Monoid_CoprodI_exists_addMonoidHom_conj_pow_minimalPeriod_eq_of_finsum_eq_zero
 
 set_option autoImplicit false
@@ -540,3 +541,30 @@ theorem solution
   obtain ⟨φ, hφ⟩ := BassSerreCusp.engine H R a ha
   exact ⟨φ, fun g hg => hφ g⟩
 
+end
+end S_Monoid_CoprodI_exists_addMonoidHom_conj_pow_minimalPeriod_eq_of_finsum_eq_zero
+end P2MW
+
+-- merged from Theorems/Thm_Monoid_CoprodI_exists_addMonoidHom_conj_pow_minimalPeriod_eq_of_finsum_eq_zero.lean
+section
+set_option autoImplicit false
+theorem Monoid.CoprodI.exists_addMonoidHom_conj_pow_minimalPeriod_eq_of_finsum_eq_zero
+    (t : Monoid.CoprodI (fun i : Fin 2 => Multiplicative (ZMod (i.val + 2))))
+    (ht : t = Monoid.CoprodI.of (M := fun i : Fin 2 => Multiplicative (ZMod (i.val + 2))) (i := 0)
+                (Multiplicative.ofAdd 1) *
+              Monoid.CoprodI.of (M := fun i : Fin 2 => Multiplicative (ZMod (i.val + 2))) (i := 1)
+                (Multiplicative.ofAdd 1))
+    (H : Subgroup (Monoid.CoprodI (fun i : Fin 2 => Multiplicative (ZMod (i.val + 2)))))
+    [H.FiniteIndex] (R : Type) [AddCommGroup R]
+    (a : MulAction.orbitRel.Quotient (Subgroup.zpowers t)
+          (Monoid.CoprodI (fun i : Fin 2 => Multiplicative (ZMod (i.val + 2))) ⧸ H) → R)
+    (ha : ∑ᶠ c, a c = 0) :
+    ∃ φ : Additive H →+ R,
+      ∀ (g : Monoid.CoprodI (fun i : Fin 2 => Multiplicative (ZMod (i.val + 2))))
+        (hg : g⁻¹ * t ^ Function.minimalPeriod (fun x => t • x)
+                (g : Monoid.CoprodI (fun i : Fin 2 => Multiplicative (ZMod (i.val + 2))) ⧸ H) * g ∈ H),
+        φ (Additive.ofMul ⟨_, hg⟩)
+          = a (Quotient.mk (MulAction.orbitRel (Subgroup.zpowers t) _)
+              (g : Monoid.CoprodI (fun i : Fin 2 => Multiplicative (ZMod (i.val + 2))) ⧸ H)) := by p2m_exact_reverting @_root_.P2MW.S_Monoid_CoprodI_exists_addMonoidHom_conj_pow_minimalPeriod_eq_of_finsum_eq_zero.solution
+
+end

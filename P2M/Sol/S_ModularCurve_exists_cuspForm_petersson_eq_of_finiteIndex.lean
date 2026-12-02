@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
-import Theorems.Thm_CuspForm_finiteDimensional_of_isArithmetic
+import P2M.Sol.S_CuspForm_finiteDimensional_of_isArithmetic
 import P2M.Util
 namespace P2MW.S_ModularCurve_exists_cuspForm_petersson_eq_of_finiteIndex
 

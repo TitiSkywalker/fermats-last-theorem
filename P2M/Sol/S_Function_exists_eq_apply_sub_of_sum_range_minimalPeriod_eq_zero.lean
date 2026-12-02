@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Function_exists_eq_apply_sub_of_sum_range_minimalPeriod_eq_zero
 
 set_option autoImplicit false
@@ -129,3 +130,17 @@ theorem solution {X : Type*} {A : Type*} [AddCommGroup A]
     (hv : ∀ x : X, ∑ k ∈ Finset.range (Function.minimalPeriod f x), v (f^[k] x) = 0) :
     ∃ G : X → A, ∀ x : X, v x = G (f x) - G x :=
   Function.OrbitPrimitive.main f hf v hv
+
+end S_Function_exists_eq_apply_sub_of_sum_range_minimalPeriod_eq_zero
+end P2MW
+
+-- merged from Theorems/Thm_Function_exists_eq_apply_sub_of_sum_range_minimalPeriod_eq_zero.lean
+section
+set_option autoImplicit false
+
+theorem Function.exists_eq_apply_sub_of_sum_range_minimalPeriod_eq_zero {X : Type*} {A : Type*} [AddCommGroup A]
+    (f : X → X) (hf : ∀ x : X, 0 < Function.minimalPeriod f x) (v : X → A)
+    (hv : ∀ x : X, ∑ k ∈ Finset.range (Function.minimalPeriod f x), v (f^[k] x) = 0) :
+    ∃ G : X → A, ∀ x : X, v x = G (f x) - G x := by p2m_exact_reverting @_root_.P2MW.S_Function_exists_eq_apply_sub_of_sum_range_minimalPeriod_eq_zero.solution
+
+end

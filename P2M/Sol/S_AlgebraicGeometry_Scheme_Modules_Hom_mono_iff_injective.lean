@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_Hom_mono_iff_injective
 
 set_option autoImplicit false
@@ -28,3 +29,20 @@ theorem solution
     apply h U
     have := congr(($w).app U x)
     simpa [Scheme.Modules.Hom.comp_app] using this
+
+end S_AlgebraicGeometry_Scheme_Modules_Hom_mono_iff_injective
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_Modules_Hom_mono_iff_injective.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
+
+theorem AlgebraicGeometry.Scheme.Modules.Hom.mono_iff_injective
+    {X : Scheme.{u}} {M N : X.Modules} (φ : M ⟶ N) :
+    Mono φ ↔ ∀ U : X.Opens, Function.Injective (φ.app U) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_Modules_Hom_mono_iff_injective.solution
+
+end

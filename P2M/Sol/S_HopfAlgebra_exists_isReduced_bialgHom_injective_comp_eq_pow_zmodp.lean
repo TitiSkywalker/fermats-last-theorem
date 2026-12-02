@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_surjective_injective_comp_eq_and_comul_mem_and_antipode_mem
+import P2M.Sol.S_HopfAlgebra_exists_hopfAlgebra_surjective_injective_comp_eq_and_comul_mem_and_antipode_mem
 import P2M.Util
+
 namespace P2MW.S_HopfAlgebra_exists_isReduced_bialgHom_injective_comp_eq_pow_zmodp
 
 set_option autoImplicit false
@@ -139,3 +140,22 @@ theorem solution
     rw [← hker, RingHom.mem_ker] at hb
     exact hb
   exact ⟨M, Q, inferInstance, inferInstance, hcocomm, inferInstance, hred, π, ι, hπ, hι, hker, hιπ⟩
+
+end S_HopfAlgebra_exists_isReduced_bialgHom_injective_comp_eq_pow_zmodp
+end P2MW
+
+-- merged from Theorems/Thm_HopfAlgebra_exists_isReduced_bialgHom_injective_comp_eq_pow_zmodp.lean
+section
+universe v
+
+theorem HopfAlgebra.exists_isReduced_bialgHom_injective_comp_eq_pow_zmodp
+    (p : ℕ) [Fact p.Prime] (B : Type v) [CommRing B] [HopfAlgebra (ZMod p) B]
+    [Coalgebra.IsCocomm (ZMod p) B] [Module.Finite (ZMod p) B] :
+    ∃ (n : ℕ) (Hbar : Type v) (_ : CommRing Hbar) (_ : HopfAlgebra (ZMod p) Hbar)
+      (_ : Coalgebra.IsCocomm (ZMod p) Hbar) (_ : Module.Finite (ZMod p) Hbar) (_ : IsReduced Hbar)
+      (πbar : B →ₐc[ZMod p] Hbar) (jbar : Hbar →ₐc[ZMod p] B),
+      Function.Surjective πbar ∧ Function.Injective jbar ∧
+      RingHom.ker (πbar : B →ₐ[ZMod p] Hbar) = nilradical B ∧
+      ∀ b : B, jbar (πbar b) = b ^ p ^ n := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_exists_isReduced_bialgHom_injective_comp_eq_pow_zmodp.solution
+
+end

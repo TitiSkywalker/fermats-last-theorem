@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_ValuationSubring_exists_pow_valuation_eq_valuation_algebraMap_of_isAlgebraic
 
 namespace TorSol
@@ -83,3 +84,15 @@ theorem solution
   rw [map_pow, map_div₀ (algebraMap E F),
     map_div₀ v (algebraMap E F (p.coeff i)) (algebraMap E F (p.coeff j)), hkey,
     mul_div_cancel_left₀ _ haj]
+
+end S_ValuationSubring_exists_pow_valuation_eq_valuation_algebraMap_of_isAlgebraic
+end P2MW
+
+-- merged from Theorems/Thm_ValuationSubring_exists_pow_valuation_eq_valuation_algebraMap_of_isAlgebraic.lean
+section
+theorem ValuationSubring.exists_pow_valuation_eq_valuation_algebraMap_of_isAlgebraic
+    {E F : Type*} [Field E] [Field F] [Algebra E F] [Algebra.IsAlgebraic E F]
+    (O : ValuationSubring F) {g : F} (hg : g ≠ 0) :
+    ∃ n : ℕ, 0 < n ∧ ∃ c : E, c ≠ 0 ∧ O.valuation (g ^ n) = O.valuation (algebraMap E F c) := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_exists_pow_valuation_eq_valuation_algebraMap_of_isAlgebraic.solution
+
+end

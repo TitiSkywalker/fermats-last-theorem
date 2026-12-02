@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_RingHom_exists_forall_eq_pow_prime_pow_of_ker_eq_of_finite_range
 
 set_option autoImplicit false
@@ -117,3 +118,17 @@ theorem solution
   have h1 : f₁ t = g₁ (Ideal.Quotient.mk I t) := (Ideal.Quotient.lift_mk I f₁ _).symm
   have h2 : f₂ t = g₂ (Ideal.Quotient.mk I t) := (Ideal.Quotient.lift_mk I f₂ _).symm
   rw [h1, h2, hj]
+
+end S_RingHom_exists_forall_eq_pow_prime_pow_of_ker_eq_of_finite_range
+end P2MW
+
+-- merged from Theorems/Thm_RingHom_exists_forall_eq_pow_prime_pow_of_ker_eq_of_finite_range.lean
+section
+set_option autoImplicit false
+theorem RingHom.exists_forall_eq_pow_prime_pow_of_ker_eq_of_finite_range
+    {T L : Type} [CommRing T] [Field L] (p : ℕ) [Fact p.Prime] [CharP L p]
+    (f₁ f₂ : T →+* L) (hker : RingHom.ker f₁ = RingHom.ker f₂)
+    (hfin : (Set.range f₁).Finite) :
+    ∃ j : ℕ, ∀ t : T, f₂ t = f₁ t ^ p ^ j := by p2m_exact_reverting @_root_.P2MW.S_RingHom_exists_forall_eq_pow_prime_pow_of_ker_eq_of_finite_range.solution
+
+end

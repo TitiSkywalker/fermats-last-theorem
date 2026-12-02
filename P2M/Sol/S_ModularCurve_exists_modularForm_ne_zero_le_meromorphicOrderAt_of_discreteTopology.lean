@@ -1,8 +1,11 @@
 import Mathlib
-import Theorems.Thm_ModularCurve_exists_modularForm_separate_and_localParameter_of_discreteTopology
-import Theorems.Thm_UpperHalfPlane_finite_stabilizer_and_isCyclic_of_det_eq_one
-import Theorems.Thm_UpperHalfPlane_two_dvd_natCard_stabilizer_of_neg_one_mem
+import P2M.Sol.S_ModularCurve_exists_modularForm_separate_and_localParameter_of_discreteTopology
+import P2M.Sol.S_UpperHalfPlane_finite_stabilizer_and_isCyclic_of_det_eq_one
+import P2M.Sol.S_UpperHalfPlane_two_dvd_natCard_stabilizer_of_neg_one_mem
 import P2M.Util
+import Mathlib.NumberTheory.ModularForms.Basic
+import Mathlib.Analysis.Meromorphic.Order
+
 namespace P2MW.S_ModularCurve_exists_modularForm_ne_zero_le_meromorphicOrderAt_of_discreteTopology
 
 set_option autoImplicit false
@@ -212,3 +215,25 @@ theorem solution
       _ ≤ ∑ σ ∈ S, meromorphicOrderAt ((fun z : ℂ => gf σ (ofComplex z)) ^ (n σ)) (τ : ℂ) :=
           Finset.single_le_sum hterm hτS
       _ ≤ _ := le_add_of_nonneg_left (hhan UpperHalfPlane.I τ).meromorphicOrderAt_nonneg
+
+end
+end S_ModularCurve_exists_modularForm_ne_zero_le_meromorphicOrderAt_of_discreteTopology
+end P2MW
+
+-- merged from Theorems/Thm_ModularCurve_exists_modularForm_ne_zero_le_meromorphicOrderAt_of_discreteTopology.lean
+section
+set_option autoImplicit false
+
+open scoped MatrixGroups Topology Manifold
+open UpperHalfPlane
+
+theorem ModularCurve.exists_modularForm_ne_zero_le_meromorphicOrderAt_of_discreteTopology
+    (Γ : Subgroup (GL (Fin 2) ℝ))
+    (hdet : ∀ γ ∈ Γ, Matrix.GeneralLinearGroup.det γ = 1)
+    [hdisc : DiscreteTopology ↥Γ]
+    (hcusp : ∀ c : OnePoint ℝ, ¬ IsCusp c Γ)
+    (S : Finset ℍ) (n : ℍ → ℕ) :
+    ∃ k : ℤ, 4 ≤ k ∧ Even k ∧ ∃ P : ModularForm Γ k, (P : ℍ → ℂ) ≠ 0 ∧
+      ∀ τ ∈ S, ((n τ : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt (fun z : ℂ => P (ofComplex z)) (τ : ℂ) := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_exists_modularForm_ne_zero_le_meromorphicOrderAt_of_discreteTopology.solution
+
+end

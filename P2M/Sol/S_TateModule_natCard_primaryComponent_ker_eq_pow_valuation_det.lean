@@ -1,7 +1,7 @@
 import Mathlib.GroupTheory.Torsion
 import Mathlib.LinearAlgebra.Determinant
 import Definitions.Def_EllipticCurve_TateModule
-import Theorems.Thm_PadicInt_natCard_quotient_range_eq_pow_valuation_det
+import P2M.Sol.S_PadicInt_natCard_quotient_range_eq_pow_valuation_det
 import Theorems.Thm_TateModule_nonempty_basis_of_card_torsionBy
 import P2M.Util
 namespace P2MW.S_TateModule_natCard_primaryComponent_ker_eq_pow_valuation_det

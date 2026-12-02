@@ -1,5 +1,7 @@
 import Mathlib
 import P2M.Util
+import Mathlib.NumberTheory.ModularForms.Basic
+
 namespace P2MW.S_ModularCurve_modularForm_eq_const_and_eq_zero_of_isCompact
 
 set_option autoImplicit false
@@ -208,3 +210,22 @@ theorem solution
       calc M * (2 * y₀) ^ n * (4 * y₀) ^ n = M * ((2 * y₀) ^ n * (4 * y₀) ^ n) := by ring
         _ < M * ((3 * y₀) ^ n) ^ 2 := mul_lt_mul_of_pos_left hlt hMpos
     linarith
+
+end S_ModularCurve_modularForm_eq_const_and_eq_zero_of_isCompact
+end P2MW
+
+-- merged from Theorems/Thm_ModularCurve_modularForm_eq_const_and_eq_zero_of_isCompact.lean
+section
+set_option autoImplicit false
+
+open scoped MatrixGroups Topology Manifold
+open UpperHalfPlane
+
+theorem ModularCurve.modularForm_eq_const_and_eq_zero_of_isCompact
+    (Γ : Subgroup (GL (Fin 2) ℝ)) [Γ.HasDetOne]
+    [hdisc : DiscreteTopology ↥Γ]
+    (hcpt : ∃ K : Set ℍ, IsCompact K ∧ ∀ τ : ℍ, ∃ γ ∈ Γ, γ • τ ∈ K) :
+    (∀ f : ModularForm Γ 0, ∃ c : ℂ, (f : ℍ → ℂ) = fun _ => c) ∧
+    (∀ k : ℤ, k < 0 → ∀ f : ModularForm Γ k, (f : ℍ → ℂ) = 0) := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_modularForm_eq_const_and_eq_zero_of_isCompact.solution
+
+end

@@ -1,8 +1,9 @@
 import Mathlib
-import Theorems.Thm_IsDiscreteValuationRing_index_range_powMonoidHom_units_eq
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_isAdicComplete_adicCompletionIntegers
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_finite_residueField_adicCompletionIntegers
+import P2M.Sol.S_IsDiscreteValuationRing_index_range_powMonoidHom_units_eq
+import P2M.Sol.S_IsDedekindDomain_HeightOneSpectrum_isAdicComplete_adicCompletionIntegers
+import P2M.Sol.S_IsDedekindDomain_HeightOneSpectrum_finite_residueField_adicCompletionIntegers
 import P2M.Util
+
 namespace P2MW.S_NumberField_natCard_units_adicCompletionIntegers_quotient_range_powMonoidHom
 attribute [-simp] IsLocalRing.principalUnits_zero
 
@@ -64,3 +65,20 @@ theorem solution {K : Type*} [Field K] [NumberField K]
   have hG1 := IsDiscreteValuationRing.index_range_powMonoidHom_units_eq (R := v.adicCompletionIntegers K) hnR
   change (powMonoidHom n : (v.adicCompletionIntegers K)ˣ →* (v.adicCompletionIntegers K)ˣ).range.index = _
   rw [hG1, hζR.card_rootsOfUnity]
+
+end S_NumberField_natCard_units_adicCompletionIntegers_quotient_range_powMonoidHom
+end P2MW
+
+-- merged from Theorems/Thm_NumberField_natCard_units_adicCompletionIntegers_quotient_range_powMonoidHom.lean
+section
+attribute [-simp] IsLocalRing.principalUnits_zero
+
+set_option autoImplicit false
+theorem NumberField.natCard_units_adicCompletionIntegers_quotient_range_powMonoidHom {K : Type*} [Field K] [NumberField K]
+    (v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K))
+    {n : ℕ} (hμ : (primitiveRoots n (v.adicCompletion K)).Nonempty) :
+    Nat.card ((v.adicCompletionIntegers K)ˣ ⧸
+        (powMonoidHom n : (v.adicCompletionIntegers K)ˣ →* (v.adicCompletionIntegers K)ˣ).range)
+      = n * Nat.card (v.adicCompletionIntegers K ⧸ Ideal.span {(n : v.adicCompletionIntegers K)}) := by p2m_exact_reverting @_root_.P2MW.S_NumberField_natCard_units_adicCompletionIntegers_quotient_range_powMonoidHom.solution
+
+end

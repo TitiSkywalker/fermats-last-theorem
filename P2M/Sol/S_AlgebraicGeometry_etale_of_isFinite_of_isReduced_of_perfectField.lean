@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_etale_of_isFinite_of_isReduced_of_perfectField
 
 set_option autoImplicit false
@@ -51,3 +52,20 @@ theorem solution
   have : g = B.isoSpec.hom ≫ Spec.map φ := by rw [hφ, Iso.hom_inv_id_assoc]
   rw [this]
   infer_instance
+
+end S_AlgebraicGeometry_etale_of_isFinite_of_isReduced_of_perfectField
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_etale_of_isFinite_of_isReduced_of_perfectField.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.etale_of_isFinite_of_isReduced_of_perfectField
+    {K : Type u} [Field K] [PerfectField K]
+    {B : Scheme.{u}} (g : B ⟶ Spec (CommRingCat.of K)) [IsFinite g] [IsReduced B] : Etale g := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_etale_of_isFinite_of_isReduced_of_perfectField.solution
+
+end

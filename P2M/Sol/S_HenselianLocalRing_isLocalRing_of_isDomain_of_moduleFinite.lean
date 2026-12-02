@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_HenselianLocalRing_existsUnique_isIdempotentElem_mk_eq_of_moduleFinite
+import P2M.Sol.S_HenselianLocalRing_existsUnique_isIdempotentElem_mk_eq_of_moduleFinite
 import P2M.Util
+
 namespace P2MW.S_HenselianLocalRing_isLocalRing_of_isDomain_of_moduleFinite
 
 set_option autoImplicit false
@@ -136,3 +137,18 @@ theorem solution
     {R : Type u} [CommRing R] [HenselianLocalRing R]
     {S : Type v} [CommRing S] [IsDomain S] [Algebra R S] [Module.Finite R S] : IsLocalRing S :=
   S17Hens.isLocalRing_of_isDomain_of_moduleFinite (R := R)
+
+end S_HenselianLocalRing_isLocalRing_of_isDomain_of_moduleFinite
+end P2MW
+
+-- merged from Theorems/Thm_HenselianLocalRing_isLocalRing_of_isDomain_of_moduleFinite.lean
+section
+set_option autoImplicit false
+
+universe u v
+
+theorem HenselianLocalRing.isLocalRing_of_isDomain_of_moduleFinite
+    {R : Type u} [CommRing R] [HenselianLocalRing R]
+    {S : Type v} [CommRing S] [IsDomain S] [Algebra R S] [Module.Finite R S] : IsLocalRing S := by p2m_exact_reverting @_root_.P2MW.S_HenselianLocalRing_isLocalRing_of_isDomain_of_moduleFinite.solution
+
+end

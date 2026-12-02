@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import Theorems.Thm_Algebra_IsUnramifiedAt_isEtaleAt_of_ringKrullDim_le
+import P2M.Sol.S_Algebra_IsUnramifiedAt_isEtaleAt_of_ringKrullDim_le
 import P2M.Util
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_crossingChart_of_crossingPresentation_stalk
 

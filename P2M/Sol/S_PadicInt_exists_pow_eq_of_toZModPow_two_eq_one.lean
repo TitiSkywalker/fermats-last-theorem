@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_PadicInt_exists_pow_eq_of_exists_pow_eq_toZModPow_three
+import P2M.Sol.S_PadicInt_exists_pow_eq_of_exists_pow_eq_toZModPow_three
 import P2M.Util
 namespace P2MW.S_PadicInt_exists_pow_eq_of_toZModPow_two_eq_one
 

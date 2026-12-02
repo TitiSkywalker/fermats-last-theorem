@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AddMonoidAlgebra_ringKrullDim_pi_fin_int_eq
 
 set_option autoImplicit false
@@ -66,3 +67,15 @@ end DIM22
 
 theorem solution (κ : Type*) [Field κ] (t : ℕ) :
     ringKrullDim (AddMonoidAlgebra κ (Fin t → ℤ)) = t := (DIM22.noeth_and_dim κ t).2
+
+end S_AddMonoidAlgebra_ringKrullDim_pi_fin_int_eq
+end P2MW
+
+-- merged from Theorems/Thm_AddMonoidAlgebra_ringKrullDim_pi_fin_int_eq.lean
+section
+set_option autoImplicit false
+
+theorem AddMonoidAlgebra.ringKrullDim_pi_fin_int_eq (κ : Type*) [Field κ] (t : ℕ) :
+    ringKrullDim (AddMonoidAlgebra κ (Fin t → ℤ)) = t := by p2m_exact_reverting @_root_.P2MW.S_AddMonoidAlgebra_ringKrullDim_pi_fin_int_eq.solution
+
+end

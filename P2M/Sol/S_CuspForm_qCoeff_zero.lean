@@ -1,5 +1,5 @@
 import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
+import P2M.Sol.S_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
 import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.Algebra.Algebra.Rat
 import P2M.Util

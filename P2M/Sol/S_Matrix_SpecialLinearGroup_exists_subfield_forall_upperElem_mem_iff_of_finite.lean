@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_SL2Elementary
-import Theorems.Thm_Matrix_SpecialLinearGroup_card_sylow_eq_card_add_one_of_finite
+import P2M.Sol.S_Matrix_SpecialLinearGroup_card_sylow_eq_card_add_one_of_finite
 import P2M.Util
 namespace P2MW.S_Matrix_SpecialLinearGroup_exists_subfield_forall_upperElem_mem_iff_of_finite
 

@@ -4,6 +4,7 @@ import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
 import Theorems.Thm_WeierstrassCurve_Affine_adjoin_yCoord_eq_top
 import Theorems.Thm_WeierstrassCurve_Affine_finiteDimensional_ratFunc_functionField
 import P2M.Util
+
 namespace P2MW.S_WeierstrassCurve_nonempty_functionField_algEquiv_of_variableChange
 
 set_option autoImplicit false
@@ -742,3 +743,18 @@ universe u in
 theorem solution {F : Type u} [Field F] (W : WeierstrassCurve F) (C : WeierstrassCurve.VariableChange F) :
     Nonempty (W.toAffine.FunctionField ≃ₐ[F] (C • W).toAffine.FunctionField) :=
   ⟨(FLT.Mrtw60aVCPlaceSeamS3.mrtw60aVCPlaceSeamAlgEquiv (C := C) (W := W.toAffine) (V := (C • W).toAffine) rfl).symm⟩
+
+end S_WeierstrassCurve_nonempty_functionField_algEquiv_of_variableChange
+end P2MW
+
+-- merged from Theorems/Thm_WeierstrassCurve_nonempty_functionField_algEquiv_of_variableChange.lean
+section
+attribute [-instance] WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions
+attribute [-simp] WeierstrassCurve.Affine.ratFuncToFunctionField_algebraMap WeierstrassCurve.Affine.vcY_vcYInv WeierstrassCurve.Affine.vcXInv_vcX WeierstrassCurve.Affine.Point.vcFun_zero WeierstrassCurve.Affine.vcX_vcXInv WeierstrassCurve.Affine.vcYInv_vcY WeierstrassCurve.Affine.Point.vcInvFun_zero
+
+universe u
+theorem WeierstrassCurve.nonempty_functionField_algEquiv_of_variableChange
+    {F : Type u} [Field F] (W : WeierstrassCurve F) (C : WeierstrassCurve.VariableChange F) :
+    Nonempty (W.toAffine.FunctionField ≃ₐ[F] (C • W).toAffine.FunctionField) := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_nonempty_functionField_algEquiv_of_variableChange.solution
+
+end

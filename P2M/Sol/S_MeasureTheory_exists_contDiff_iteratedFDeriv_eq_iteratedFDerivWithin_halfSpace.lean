@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_MeasureTheory_exists_contDiff_forall_iteratedFDerivWithin_sub_sum_pow_smul_halfSpace_eq_zero
-import Theorems.Thm_MeasureTheory_exists_contDiff_forall_iteratedFDeriv_sub_sum_pow_smul_eq_zero
+import P2M.Sol.S_MeasureTheory_exists_contDiff_forall_iteratedFDerivWithin_sub_sum_pow_smul_halfSpace_eq_zero
+import P2M.Sol.S_MeasureTheory_exists_contDiff_forall_iteratedFDeriv_sub_sum_pow_smul_eq_zero
 import P2M.Util
+
 namespace P2MW.S_MeasureTheory_exists_contDiff_iteratedFDeriv_eq_iteratedFDerivWithin_halfSpace
 
 set_option autoImplicit false
@@ -53,3 +54,21 @@ theorem solution
   have h3 : iteratedFDerivWithin ℝ n P H (e, 0) = iteratedFDeriv ℝ n P (e, 0) :=
     iteratedFDerivWithin_eq_iteratedFDeriv hHu (hPc.of_le (by exact_mod_cast le_top)).contDiffAt hmem
   rw [h1, h2, h3, hflatB n n le_rfl e, hflatΨ n n le_rfl e, zero_add]
+
+end S_MeasureTheory_exists_contDiff_iteratedFDeriv_eq_iteratedFDerivWithin_halfSpace
+end P2MW
+
+-- merged from Theorems/Thm_MeasureTheory_exists_contDiff_iteratedFDeriv_eq_iteratedFDerivWithin_halfSpace.lean
+section
+set_option autoImplicit false
+
+theorem MeasureTheory.exists_contDiff_iteratedFDeriv_eq_iteratedFDerivWithin_halfSpace
+    {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+    (Ψ : E × ℝ → F) (hΨ : ContDiffOn ℝ (⊤ : ℕ∞) Ψ {p : E × ℝ | 0 ≤ p.2})
+    (C : Set E) (hC : IsCompact C) (hsupp : ∀ p : E × ℝ, p.1 ∉ C → Ψ p = 0) :
+    ∃ B : E × ℝ → F, ContDiff ℝ (⊤ : ℕ∞) B ∧
+      ∀ (n : ℕ) (e : E),
+        iteratedFDeriv ℝ n B (e, 0) = iteratedFDerivWithin ℝ n Ψ {p : E × ℝ | 0 ≤ p.2} (e, 0) := by p2m_exact_reverting @_root_.P2MW.S_MeasureTheory_exists_contDiff_iteratedFDeriv_eq_iteratedFDerivWithin_halfSpace.solution
+
+end

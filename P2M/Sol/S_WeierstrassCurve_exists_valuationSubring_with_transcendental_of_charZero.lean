@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_WeierstrassCurve_exists_valuationSubring_with_transcendental_of_charZero
 
 set_option autoImplicit false
@@ -64,3 +65,24 @@ theorem solution
     rw [show P.eval₂ φ (ψ PowerSeries.X) = ψ (P.eval₂ (PowerSeries.C (R := k)) PowerSeries.X)
       from (Polynomial.hom_eval₂ P _ ψ PowerSeries.X).symm, D0Aux.eval₂_C_X_powerSeries] at h0
     exact Polynomial.coe_eq_zero_iff.mp (hψ (by rw [h0, map_zero]))
+
+end S_WeierstrassCurve_exists_valuationSubring_with_transcendental_of_charZero
+end P2MW
+
+-- merged from Theorems/Thm_WeierstrassCurve_exists_valuationSubring_with_transcendental_of_charZero.lean
+section
+set_option autoImplicit false
+
+open Polynomial WeierstrassCurve
+
+universe u
+theorem WeierstrassCurve.exists_valuationSubring_with_transcendental_of_charZero
+    (k : Type u) [Field k] [CharZero k] :
+    ∃ (L : Type u) (_ : Field L) (_ : IsAlgClosed L) (_ : CharZero L)
+      (A : ValuationSubring L) (φ : k →+* L) (hφ : ∀ x, φ x ∈ A)
+      (ι : k →+* IsLocalRing.ResidueField A),
+      (∀ a : k, IsLocalRing.residue A ⟨φ a, hφ a⟩ = ι a) ∧
+      ∃ (t : L) (ht : t ∈ A), (⟨t, ht⟩ : A) ∈ IsLocalRing.maximalIdeal A ∧
+        ∀ P : Polynomial k, P ≠ 0 → P.eval₂ φ t ≠ 0 := by p2m_exact_reverting @_root_.P2MW.S_WeierstrassCurve_exists_valuationSubring_with_transcendental_of_charZero.solution
+
+end

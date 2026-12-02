@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_DrinfeldCurve_LocalChart
-import Theorems.Thm_MvPowerSeries_isNoetherianRing_fin
+import P2M.Sol.S_MvPowerSeries_isNoetherianRing_fin
 import P2M.Util
 namespace P2MW.S_DrinfeldCurve_LocalChart_exists_ringHom_forall_apply_eq_mk_C_of_apply_eq_mk_C_of_forall_pow_pow_eq
 

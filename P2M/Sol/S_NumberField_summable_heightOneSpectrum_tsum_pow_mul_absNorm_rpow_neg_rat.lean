@@ -1,6 +1,13 @@
-import Theorems.Thm_NumberField_summable_heightOneSpectrum_absNorm_rpow_neg_of_one_lt
+import P2M.Sol.S_NumberField_summable_heightOneSpectrum_absNorm_rpow_neg_of_one_lt
 import Mathlib
 import P2M.Util
+import Mathlib.NumberTheory.NumberField.Basic
+import Mathlib.RingTheory.DedekindDomain.AdicValuation
+import Mathlib.RingTheory.Ideal.Norm.AbsNorm
+import Mathlib.NumberTheory.SumPrimeReciprocals
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Topology.Algebra.InfiniteSum.Real
+
 namespace P2MW.S_NumberField_summable_heightOneSpectrum_tsum_pow_mul_absNorm_rpow_neg_rat
 
 set_option autoImplicit false
@@ -82,3 +89,20 @@ theorem solution
       ≤ ((Ideal.absNorm v.asIdeal : ℕ) : ℝ) ^ (-θ) * (((m : ℝ) + 2) ^ k * ρ ^ m) := hle v m
     _ = ((m : ℝ) + 2) ^ k * ρ ^ m * ((Ideal.absNorm v.asIdeal : ℕ) : ℝ) ^ (-θ) := by ring
 
+end S_NumberField_summable_heightOneSpectrum_tsum_pow_mul_absNorm_rpow_neg_rat
+end P2MW
+
+-- merged from Theorems/Thm_NumberField_summable_heightOneSpectrum_tsum_pow_mul_absNorm_rpow_neg_rat.lean
+section
+set_option autoImplicit false
+
+open IsDedekindDomain NumberField
+
+theorem NumberField.summable_heightOneSpectrum_tsum_pow_mul_absNorm_rpow_neg_rat
+    (θ C : ℝ) (hθ : 1 < θ) (hC : 0 ≤ C) (k : ℕ) :
+    (∀ v : HeightOneSpectrum (𝓞 ℚ),
+        Summable (fun m : ℕ => ((m : ℝ) + 2) ^ k * ((Ideal.absNorm v.asIdeal : ℕ) : ℝ) ^ (-((m : ℝ) + 1) * θ))) ∧
+      Summable (fun v : HeightOneSpectrum (𝓞 ℚ) =>
+        C * ∑' m : ℕ, ((m : ℝ) + 2) ^ k * ((Ideal.absNorm v.asIdeal : ℕ) : ℝ) ^ (-((m : ℝ) + 1) * θ)) := by p2m_exact_reverting @_root_.P2MW.S_NumberField_summable_heightOneSpectrum_tsum_pow_mul_absNorm_rpow_neg_rat.solution
+
+end

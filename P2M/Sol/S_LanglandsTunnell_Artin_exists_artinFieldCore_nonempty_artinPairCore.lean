@@ -44,7 +44,7 @@ import Mathlib.RingTheory.IntegralDomain
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
 import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Theorems.Thm_LanglandsTunnell_Artin_exists_badPrimes_finrank_sup_adjoin_eq_mul_totient
+import P2M.Sol.S_LanglandsTunnell_Artin_exists_badPrimes_finrank_sup_adjoin_eq_mul_totient
 import P2M.Util
 namespace P2MW.S_LanglandsTunnell_Artin_exists_artinFieldCore_nonempty_artinPairCore
 

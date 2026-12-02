@@ -1,10 +1,11 @@
 import Mathlib
-import Theorems.Thm_AlgebraicGeometry_bijective_appTop_of_isProper_of_flat_of_isNoetherianRing_of_isLocalRing
-import Theorems.Thm_AlgebraicGeometry_bijective_appTop_pullback_snd_of_bijective_appTop_fiberToSpecResidueField
-import Theorems.Thm_AlgebraicGeometry_bijective_appTop_of_forall_isMaximal
-import Theorems.Thm_AlgebraicGeometry_bijective_app_of_forall_isAffineOpen
-import Theorems.Thm_AlgebraicGeometry_bijective_app_of_bijective_appTop_morphismRestrict
+import P2M.Sol.S_AlgebraicGeometry_bijective_appTop_of_isProper_of_flat_of_isNoetherianRing_of_isLocalRing
+import P2M.Sol.S_AlgebraicGeometry_bijective_appTop_pullback_snd_of_bijective_appTop_fiberToSpecResidueField
+import P2M.Sol.S_AlgebraicGeometry_bijective_appTop_of_forall_isMaximal
+import P2M.Sol.S_AlgebraicGeometry_bijective_app_of_forall_isAffineOpen
+import P2M.Sol.S_AlgebraicGeometry_bijective_app_of_bijective_appTop_morphismRestrict
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_bijective_app_of_isProper_of_flat_of_forall_bijective_appTop_fiberToSpecResidueField_of_isLocallyNoetherian
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
 
@@ -85,3 +86,21 @@ theorem solution
   have he : Function.Bijective e.hom.appTop := (ConcreteCategory.isIso_iff_bijective _).mp inferInstance
   have : Function.Bijective ((p ∣_ V).appTop.hom ∘ e.hom.appTop.hom) := hq
   exact (Function.Bijective.of_comp_iff _ he).mp this
+
+end S_AlgebraicGeometry_bijective_app_of_isProper_of_flat_of_forall_bijective_appTop_fiberToSpecResidueField_of_isLocallyNoetherian
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_bijective_app_of_isProper_of_flat_of_forall_bijective_appTop_fiberToSpecResidueField_of_isLocallyNoetherian.lean
+section
+attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
+
+open AlgebraicGeometry CategoryTheory
+
+universe u
+
+theorem AlgebraicGeometry.bijective_app_of_isProper_of_flat_of_forall_bijective_appTop_fiberToSpecResidueField_of_isLocallyNoetherian
+    {X B : Scheme.{u}} [IsLocallyNoetherian B] (p : X ⟶ B) [IsProper p] [Flat p] [LocallyOfFinitePresentation p]
+    (h : ∀ b : B, Function.Bijective (p.fiberToSpecResidueField b).appTop) (U : B.Opens) :
+    Function.Bijective (p.app U) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_bijective_app_of_isProper_of_flat_of_forall_bijective_appTop_fiberToSpecResidueField_of_isLocallyNoetherian.solution
+
+end

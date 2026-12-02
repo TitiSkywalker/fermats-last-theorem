@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_MvPowerSeries_exists_eq_mul_of_sub_mul_prod_linear_mem_pow_of_det_ne_zero
+import P2M.Sol.S_MvPowerSeries_exists_eq_mul_of_sub_mul_prod_linear_mem_pow_of_det_ne_zero
 import P2M.Util
 namespace P2MW.S_MvPowerSeries_exists_isUnit_mul_prod_eq_of_sub_prod_linear_mem_pow
 

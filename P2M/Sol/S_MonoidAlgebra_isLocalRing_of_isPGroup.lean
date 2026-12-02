@@ -8,6 +8,13 @@ import Mathlib.GroupTheory.PGroup
 import Mathlib.Algebra.CharP.Lemmas
 import Mathlib.Algebra.Ring.GeomSum
 import P2M.Util
+import Mathlib.RingTheory.MvPowerSeries.Basic
+import Mathlib.RingTheory.AdicCompletion.Basic
+import Mathlib.RingTheory.Noetherian.Basic
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Algebra.Polynomial.Basic
+import Mathlib.RingTheory.Ideal.Quotient.Operations
+
 namespace P2MW.S_MonoidAlgebra_isLocalRing_of_isPGroup
 
 set_option autoImplicit false
@@ -144,3 +151,13 @@ theorem solution
     exact (maximalIdeal.isMaximal 𝒪).ne_top
       ((Ideal.eq_top_iff_one _).mpr (by simpa using (maximalIdeal 𝒪).add_mem h1 ha))
   · exact Or.inl (isUnit_of_counit_not_mem hp hG ha)
+
+end S_MonoidAlgebra_isLocalRing_of_isPGroup
+end P2MW
+
+-- merged from Theorems/Thm_MonoidAlgebra_isLocalRing_of_isPGroup.lean
+section
+universe u v
+theorem MonoidAlgebra.isLocalRing_of_isPGroup {𝒪 : Type u} [CommRing 𝒪] [IsLocalRing 𝒪] {p : ℕ} [Fact p.Prime] (hp : (p : 𝒪) ∈ IsLocalRing.maximalIdeal 𝒪) {G : Type v} [CommGroup G] [Finite G] (hG : IsPGroup p G) : IsLocalRing (MonoidAlgebra 𝒪 G) := by p2m_exact_reverting @_root_.P2MW.S_MonoidAlgebra_isLocalRing_of_isPGroup.solution
+
+end

@@ -23,6 +23,7 @@ import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.Analysis.Normed.Operator.Prod
 import P2M.Util
+
 namespace P2MW.S_exists_linear_contDiff_hasCompactSupport_apply_sq_eq_of_even_of_odd
 
 set_option autoImplicit false
@@ -1426,3 +1427,25 @@ theorem solution
     exact contDiff_Wop_family kpoly₁ kpoly₂ contDiff_whitPsi hH hHc
   · rw [whitW_eq_Wop]
     exact hasCompactSupport_Wop_family whitPsi_zero_of_le Wraw_sq_eq_zero hH hHc
+
+end S_exists_linear_contDiff_hasCompactSupport_apply_sq_eq_of_even_of_odd
+end P2MW
+
+-- merged from Theorems/Thm_exists_linear_contDiff_hasCompactSupport_apply_sq_eq_of_even_of_odd.lean
+section
+set_option autoImplicit false
+
+theorem exists_linear_contDiff_hasCompactSupport_apply_sq_eq_of_even_of_odd
+    (P : Type) [NormedAddCommGroup P] [NormedSpace ℝ P] :
+    ∃ W : (ℝ → ℂ) → (ℝ → ℂ),
+      (∀ f g : ℝ → ℂ, ContDiff ℝ (⊤ : ℕ∞) f → HasCompactSupport f → ContDiff ℝ (⊤ : ℕ∞) g →
+        HasCompactSupport g → ∀ a b : ℂ, W (fun x => a * f x + b * g x) = fun x => a * W f x + b * W g x) ∧
+      (∀ f : ℝ → ℂ, ContDiff ℝ (⊤ : ℕ∞) f → HasCompactSupport f →
+        ContDiff ℝ (⊤ : ℕ∞) (W f) ∧ HasCompactSupport (W f) ∧
+        ((∀ x : ℝ, f (-x) = f x) → ∀ x : ℝ, W f (x ^ 2) = f x) ∧
+        ((∀ x : ℝ, f (-x) = -f x) → ∀ x : ℝ, (x : ℂ) * W f (x ^ 2) = f x)) ∧
+      ∀ H : ℝ × P → ℂ, ContDiff ℝ (⊤ : ℕ∞) H → HasCompactSupport H →
+        ContDiff ℝ (⊤ : ℕ∞) (fun q : ℝ × P => W (fun x => H (x, q.2)) q.1) ∧
+          HasCompactSupport (fun q : ℝ × P => W (fun x => H (x, q.2)) q.1) := by p2m_exact_reverting @_root_.P2MW.S_exists_linear_contDiff_hasCompactSupport_apply_sq_eq_of_even_of_odd.solution
+
+end

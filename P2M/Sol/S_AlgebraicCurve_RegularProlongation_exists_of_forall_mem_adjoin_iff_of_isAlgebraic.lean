@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Theorems.Thm_ValuationSubring_exists_smul_mem_of_transcendental_residue
+import P2M.Sol.S_ValuationSubring_exists_smul_mem_of_transcendental_residue
 import P2M.Util
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_exists_of_forall_mem_adjoin_iff_of_isAlgebraic
 

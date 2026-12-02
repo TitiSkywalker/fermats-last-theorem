@@ -105,7 +105,7 @@ import Mathlib.Topology.Homeomorph.Lemmas
 import Mathlib.Topology.Instances.Matrix
 import Mathlib.Topology.LocallyConstant.Basic
 import Mathlib.Topology.Separation.Hausdorff
-import Theorems.Thm_BrauerNesbitt_case_irreducible_irreducible
+import P2M.Sol.S_BrauerNesbitt_case_irreducible_irreducible
 import Definitions.Def_EllipticCurve_FrobeniusTrace
 import Definitions.Def_FLTPrelim_FreyPackage
 import Definitions.Def_FLTPrelim_GaloisRep

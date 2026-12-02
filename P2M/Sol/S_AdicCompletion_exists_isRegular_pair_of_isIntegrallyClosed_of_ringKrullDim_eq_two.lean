@@ -2,10 +2,11 @@ import Mathlib
 import Definitions.Def_AdicCompletionGaloisAction
 import Definitions.Def_AdicCompletionRingFunctoriality
 import Definitions.Def_AdicCompletionLocalRing
-import Theorems.Thm_IsIntegrallyClosed_exists_isRegular_pair_of_two_le_ringKrullDim
-import Theorems.Thm_IsRegularLocalRing_isDomain
-import Theorems.Thm_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
+import P2M.Sol.S_IsIntegrallyClosed_exists_isRegular_pair_of_two_le_ringKrullDim
+import P2M.Sol.S_IsRegularLocalRing_isDomain
+import P2M.Sol.S_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
 import P2M.Util
+
 namespace P2MW.S_AdicCompletion_exists_isRegular_pair_of_isIntegrallyClosed_of_ringKrullDim_eq_two
 
 set_option autoImplicit false
@@ -203,3 +204,22 @@ theorem solution {O : Type} [CommRing O] [IsRegularLocalRing O] (hdimO : ringKru
     exact map_mul _ _ _
   · show e.symm (algebraMap S SH b * x) = e.symm (algebraMap S SH b) * e.symm x
     exact map_mul _ _ _
+
+end S_AdicCompletion_exists_isRegular_pair_of_isIntegrallyClosed_of_ringKrullDim_eq_two
+end P2MW
+
+-- merged from Theorems/Thm_AdicCompletion_exists_isRegular_pair_of_isIntegrallyClosed_of_ringKrullDim_eq_two.lean
+section
+attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
+
+set_option autoImplicit false
+
+open IsLocalRing
+open scoped AdicCompletion.GaloisAction
+
+theorem AdicCompletion.exists_isRegular_pair_of_isIntegrallyClosed_of_ringKrullDim_eq_two {O : Type} [CommRing O] [IsRegularLocalRing O] (hdimO : ringKrullDim O = 2)
+    {C : Type} [CommRing C] [IsDomain C] (hCic : IsIntegrallyClosed C) [Algebra O C] [Module.Finite O C] [FaithfulSMul O C]
+    (𝔫 : Ideal C) [𝔫.IsMaximal] [𝔫.LiesOver (maximalIdeal O)] :
+    ∃ a b : AdicCompletion 𝔫 C, RingTheory.Sequence.IsRegular (AdicCompletion 𝔫 C) [a, b] := by p2m_exact_reverting @_root_.P2MW.S_AdicCompletion_exists_isRegular_pair_of_isIntegrallyClosed_of_ringKrullDim_eq_two.solution
+
+end

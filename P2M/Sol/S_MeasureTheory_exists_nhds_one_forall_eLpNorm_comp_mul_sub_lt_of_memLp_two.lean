@@ -2,6 +2,7 @@ import Definitions.Def_NumberField_AdelicHaar
 import Mathlib.MeasureTheory.Function.LpSpace.ContinuousCompMeasurePreserving
 import Mathlib.MeasureTheory.Measure.Haar.Basic
 import P2M.Util
+
 namespace P2MW.S_MeasureTheory_exists_nhds_one_forall_eLpNorm_comp_mul_sub_lt_of_memLp_two
 
 set_option autoImplicit false
@@ -64,3 +65,22 @@ theorem solution
   refine ⟨_, hev, fun x hx => ?_⟩
   have h1 : (eLpNorm (fun g => F (g * x) - F g) 2 μ).toReal < ε := by rw [← hdist x]; exact hx
   exact (ENNReal.lt_ofReal_iff_toReal_lt (hfin x).ne).mpr h1
+
+end S_MeasureTheory_exists_nhds_one_forall_eLpNorm_comp_mul_sub_lt_of_memLp_two
+end P2MW
+
+-- merged from Theorems/Thm_MeasureTheory_exists_nhds_one_forall_eLpNorm_comp_mul_sub_lt_of_memLp_two.lean
+section
+set_option autoImplicit false
+
+open MeasureTheory Topology
+open scoped ENNReal
+
+theorem MeasureTheory.exists_nhds_one_forall_eLpNorm_comp_mul_sub_lt_of_memLp_two
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G]
+    [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G]
+    (μ : Measure G) [μ.IsHaarMeasure] [μ.IsMulRightInvariant]
+    (F : G → ℂ) (hF : MemLp F 2 μ) (ε : ℝ) (hε : 0 < ε) :
+    ∃ V ∈ 𝓝 (1 : G), ∀ x ∈ V, eLpNorm (fun g => F (g * x) - F g) 2 μ < ENNReal.ofReal ε := by p2m_exact_reverting @_root_.P2MW.S_MeasureTheory_exists_nhds_one_forall_eLpNorm_comp_mul_sub_lt_of_memLp_two.solution
+
+end

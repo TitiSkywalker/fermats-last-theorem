@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_CohCarrier_Level
-import Theorems.Thm_ModularGroup_exists_mulEquiv_freeProduct_quotient_center
+import P2M.Sol.S_ModularGroup_exists_mulEquiv_freeProduct_quotient_center
 import P2M.Util
 namespace P2MW.S_CohCarrier_mem_span_int_of_forall_isOfFinOrder_apply_eq_zero
 

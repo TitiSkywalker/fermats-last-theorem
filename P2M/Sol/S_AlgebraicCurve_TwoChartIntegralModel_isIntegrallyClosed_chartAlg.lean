@@ -4,7 +4,7 @@ import Mathlib.RingTheory.DedekindDomain.Basic
 import Mathlib.AlgebraicGeometry.Properties
 import Mathlib
 import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Theorems.Thm_IsIntegrallyClosed_of_isIntegrallyClosedIn_of_faithfulSMul
+import P2M.Sol.S_IsIntegrallyClosed_of_isIntegrallyClosedIn_of_faithfulSMul
 import P2M.Util
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_isIntegrallyClosed_chartAlg
 

@@ -12,6 +12,9 @@ import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 import Mathlib.LinearAlgebra.Dual.Basis
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 import P2M.Util
+import Mathlib.RingTheory.LocalRing.Defs
+import Mathlib.RingTheory.Finiteness.Basic
+
 namespace P2MW.S_FinFlatHopf_exists_left_integral_frobenius
 
 set_option Elab.async false
@@ -1011,3 +1014,18 @@ theorem solution
 
 end
 p2m_reactivate "P2MW.S_FinFlatHopf_exists_left_integral_frobenius.FinFlatHopf.S2 P2MW.S_FinFlatHopf_exists_left_integral_frobenius.FinFlatHopf"
+
+end S_FinFlatHopf_exists_left_integral_frobenius
+end P2MW
+
+-- merged from Theorems/Thm_FinFlatHopf_exists_left_integral_frobenius.lean
+section
+theorem FinFlatHopf.exists_left_integral_frobenius
+    (B : Type) [CommRing B] [IsLocalRing B]
+    (H : Type) [CommRing H] [HopfAlgebra B H] [Module.Free B H] [Module.Finite B H] :
+    ∃ l : WithConv (H →ₗ[B] B),
+      (∀ f : WithConv (H →ₗ[B] B), f * l = f 1 • l) ∧
+      Function.Bijective (fun h : H =>
+        WithConv.toConv (l.ofConv ∘ₗ LinearMap.mulRight B (HopfAlgebra.antipode B h))) := by p2m_exact_reverting @_root_.P2MW.S_FinFlatHopf_exists_left_integral_frobenius.solution
+
+end

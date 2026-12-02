@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgEquiv_isGalois_and_orderOf_eq_finrank_of_finrank_prime_of_ne_one
 
 set_option autoImplicit false
@@ -38,3 +39,17 @@ theorem solution (K L : Type*) [Field K] [Field L] [Algebra K L]
   haveI := hgal
   apply Subgroup.eq_top_of_card_eq
   rw [hH, Nat.card_zpowers, hord, IsGalois.card_aut_eq_finrank]
+
+end S_AlgEquiv_isGalois_and_orderOf_eq_finrank_of_finrank_prime_of_ne_one
+end P2MW
+
+-- merged from Theorems/Thm_AlgEquiv_isGalois_and_orderOf_eq_finrank_of_finrank_prime_of_ne_one.lean
+section
+set_option autoImplicit false
+
+theorem AlgEquiv.isGalois_and_orderOf_eq_finrank_of_finrank_prime_of_ne_one
+    (K L : Type*) [Field K] [Field L] [Algebra K L]
+    (hdeg : (Module.finrank K L).Prime) (σ : L ≃ₐ[K] L) (hσ : σ ≠ 1) :
+    IsGalois K L ∧ orderOf σ = Module.finrank K L ∧ Subgroup.zpowers σ = ⊤ := by p2m_exact_reverting @_root_.P2MW.S_AlgEquiv_isGalois_and_orderOf_eq_finrank_of_finrank_prime_of_ne_one.solution
+
+end

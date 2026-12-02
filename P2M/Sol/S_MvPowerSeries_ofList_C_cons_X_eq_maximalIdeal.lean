@@ -1,6 +1,7 @@
 import Mathlib.RingTheory.MvPowerSeries.Inverse
 import Mathlib.RingTheory.Regular.RegularSequence
 import P2M.Util
+
 namespace P2MW.S_MvPowerSeries_ofList_C_cons_X_eq_maximalIdeal
 
 set_option autoImplicit false
@@ -192,3 +193,16 @@ theorem solution {R : Type u} [CommRing R] [IsLocalRing R]
     Ideal.ofList (MvPowerSeries.C ϖ :: List.ofFn (MvPowerSeries.X : Fin n → MvPowerSeries (Fin n) R)) =
       IsLocalRing.maximalIdeal (MvPowerSeries (Fin n) R) :=
   M4cP4PSII.ofList_C_cons_X_eq_maximalIdeal n hϖ
+
+end S_MvPowerSeries_ofList_C_cons_X_eq_maximalIdeal
+end P2MW
+
+-- merged from Theorems/Thm_MvPowerSeries_ofList_C_cons_X_eq_maximalIdeal.lean
+section
+universe u
+theorem MvPowerSeries.ofList_C_cons_X_eq_maximalIdeal {R : Type u} [CommRing R] [IsLocalRing R]
+    (n : ℕ) {ϖ : R} (hϖ : IsLocalRing.maximalIdeal R = Ideal.span {ϖ}) :
+    Ideal.ofList (MvPowerSeries.C ϖ :: List.ofFn (MvPowerSeries.X : Fin n → MvPowerSeries (Fin n) R)) =
+      IsLocalRing.maximalIdeal (MvPowerSeries (Fin n) R) := by p2m_exact_reverting @_root_.P2MW.S_MvPowerSeries_ofList_C_cons_X_eq_maximalIdeal.solution
+
+end

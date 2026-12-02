@@ -1,6 +1,7 @@
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.NumberTheory.Cyclotomic.CyclotomicCharacter
 import P2M.Util
+
 namespace P2MW.S_AlgebraicClosure_exists_apply_eq_pow_of_pow_eq_one
 
 theorem solution (n : ℕ) (hn : n ≠ 0)
@@ -19,3 +20,14 @@ theorem solution (n : ℕ) (hn : n ≠ 0)
   have h := modularCyclotomicCharacter.toFun_spec'
     (σ : AlgebraicClosure ℚ ≃+* AlgebraicClosure ℚ) hmem
   simpa using h
+
+end S_AlgebraicClosure_exists_apply_eq_pow_of_pow_eq_one
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicClosure_exists_apply_eq_pow_of_pow_eq_one.lean
+section
+theorem AlgebraicClosure.exists_apply_eq_pow_of_pow_eq_one (n : ℕ) (hn : n ≠ 0)
+    (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
+    ∃ a : ℕ, ∀ μ : AlgebraicClosure ℚ, μ ^ n = 1 → σ μ = μ ^ a := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicClosure_exists_apply_eq_pow_of_pow_eq_one.solution
+
+end

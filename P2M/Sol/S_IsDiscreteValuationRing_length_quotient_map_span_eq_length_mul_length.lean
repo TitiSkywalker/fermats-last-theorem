@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_IsDiscreteValuationRing_length_quotient_map_span_eq_length_mul_length
 
 set_option autoImplicit false
@@ -111,3 +112,19 @@ theorem solution
   have hL : Module.length L (L ⧸ Ideal.span {φ ((u : D) * t ^ m)}) = m * Module.length L (L ⧸ Ideal.span {φ t}) := by
     rw [map_mul, map_pow, length_quotient_unit_mul (u.isUnit.map φ), length_quotient_pow (φ t) hφt0]
   rw [hL, hD, hmax, Ideal.map_span, Set.image_singleton]
+
+end S_IsDiscreteValuationRing_length_quotient_map_span_eq_length_mul_length
+end P2MW
+
+-- merged from Theorems/Thm_IsDiscreteValuationRing_length_quotient_map_span_eq_length_mul_length.lean
+section
+set_option autoImplicit false
+
+theorem IsDiscreteValuationRing.length_quotient_map_span_eq_length_mul_length
+    {D L : Type*} [CommRing D] [IsDomain D] [IsDiscreteValuationRing D] [CommRing L] [IsDomain L] [IsLocalRing L]
+    (φ : D →+* L) (hφ0 : Function.Injective φ)
+    (f : D) (hf : f ≠ 0) :
+    Module.length L (L ⧸ Ideal.span {φ f}) =
+      Module.length D (D ⧸ Ideal.span {f}) * Module.length L (L ⧸ Ideal.map φ (IsLocalRing.maximalIdeal D)) := by p2m_exact_reverting @_root_.P2MW.S_IsDiscreteValuationRing_length_quotient_map_span_eq_length_mul_length.solution
+
+end

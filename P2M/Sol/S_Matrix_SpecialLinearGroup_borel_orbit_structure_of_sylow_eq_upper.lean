@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_SL2Elementary
-import Theorems.Thm_Matrix_SpecialLinearGroup_centralizer_semisimple_structure_of_finite
+import P2M.Sol.S_Matrix_SpecialLinearGroup_centralizer_semisimple_structure_of_finite
 import P2M.Util
 namespace P2MW.S_Matrix_SpecialLinearGroup_borel_orbit_structure_of_sylow_eq_upper
 

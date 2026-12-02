@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Polynomial_exists_frobenius_iterate_eq_rational_of_comp_rational_eq_rational
 
 open Polynomial
@@ -497,3 +498,21 @@ theorem solution
     refine ⟨hfd'x, h2, ?_⟩
     rw [← h3, hfn', hfd', map_mul, map_mul, mul_div_mul_left _ _ hGx]
   exact PolyFrobDescent.core fn' fd' gn gd hcop hfd'0 hf' m S hS H'
+
+end S_Polynomial_exists_frobenius_iterate_eq_rational_of_comp_rational_eq_rational
+end P2MW
+
+-- merged from Theorems/Thm_Polynomial_exists_frobenius_iterate_eq_rational_of_comp_rational_eq_rational.lean
+section
+theorem Polynomial.exists_frobenius_iterate_eq_rational_of_comp_rational_eq_rational
+    {F : Type*} [Field F] (k : Type*) [Field k] [Algebra F k] [IsAlgClosed k]
+    (fn fd gn gd : Polynomial F) (hf : ∀ c : F, fn ≠ Polynomial.C c * fd)
+    (m : k → k) (S : Set k) (hS : S.Finite)
+    (H : ∀ x : k, x ∉ S → Polynomial.aeval x fd ≠ 0 ∧ Polynomial.aeval x gd ≠ 0 ∧
+      m (Polynomial.aeval x fn / Polynomial.aeval x fd) =
+        Polynomial.aeval x gn / Polynomial.aeval x gd) :
+    ∃ (t : ℕ) (hn hd : Polynomial F) (T : Set k), T.Finite ∧ ∀ u : k, u ∉ T →
+      Polynomial.aeval u hd ≠ 0 ∧
+        m u ^ ringExpChar F ^ t = Polynomial.aeval u hn / Polynomial.aeval u hd := by p2m_exact_reverting @_root_.P2MW.S_Polynomial_exists_frobenius_iterate_eq_rational_of_comp_rational_eq_rational.solution
+
+end

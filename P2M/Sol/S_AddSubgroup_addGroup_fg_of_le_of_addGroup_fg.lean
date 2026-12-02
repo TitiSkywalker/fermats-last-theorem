@@ -1,5 +1,6 @@
 import Mathlib.GroupTheory.Finiteness
 import P2M.Util
+
 namespace P2MW.S_AddSubgroup_addGroup_fg_of_le_of_addGroup_fg
 
 namespace MWRedA
@@ -150,3 +151,13 @@ theorem solution {A : Type} [AddCommGroup A] {H₁ H₂ : AddSubgroup A}
   obtain ⟨S, hScl, hSfin⟩ := (AddSubgroup.fg_iff H₂).mp hfg
   refine MWRedA.fg_of_le_closure hSfin.toFinset H₁ ?_
   rwa [Set.Finite.coe_toFinset, hScl]
+
+end S_AddSubgroup_addGroup_fg_of_le_of_addGroup_fg
+end P2MW
+
+-- merged from Theorems/Thm_AddSubgroup_addGroup_fg_of_le_of_addGroup_fg.lean
+section
+theorem AddSubgroup.addGroup_fg_of_le_of_addGroup_fg {A : Type} [AddCommGroup A] {H₁ H₂ : AddSubgroup A}
+    (hle : H₁ ≤ H₂) (hfg : AddGroup.FG ↥H₂) : AddGroup.FG ↥H₁ := by p2m_exact_reverting @_root_.P2MW.S_AddSubgroup_addGroup_fg_of_le_of_addGroup_fg.solution
+
+end

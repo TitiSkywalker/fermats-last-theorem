@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Subfield_relfinrank_closure_le_finrank_of_comp
 
 set_option autoImplicit false
@@ -117,3 +118,22 @@ theorem solution
   have h := DegreeDrops9.finrank_adjoin_le E E' C Ω ι ι' hι' hLL
   rw [← IntermediateField.relfinrank_eq_finrank_of_le hLL] at h
   exact h
+
+end S_Subfield_relfinrank_closure_le_finrank_of_comp
+end P2MW
+
+-- merged from Theorems/Thm_Subfield_relfinrank_closure_le_finrank_of_comp.lean
+section
+set_option autoImplicit false
+
+theorem Subfield.relfinrank_closure_le_finrank_of_comp
+    (k : Type) [Field k]
+    (E E' : Type) [Field E] [Field E'] [Algebra k E] [Algebra k E'] [Algebra E E']
+    [IsScalarTower k E E'] [Module.Finite E E']
+    (C Ω : Type) [Field C] [Field Ω] [Algebra k C] [Algebra C Ω] [Algebra k Ω] [IsScalarTower k C Ω]
+    (ι : E →+* Ω) (ι' : E' →+* Ω)
+    (hι' : ∀ x : E, ι' (algebraMap E E' x) = ι x) :
+    Subfield.relfinrank (Subfield.closure (Set.range (algebraMap C Ω) ∪ Set.range ι))
+        (Subfield.closure (Set.range (algebraMap C Ω) ∪ Set.range ι')) ≤ Module.finrank E E' := by p2m_exact_reverting @_root_.P2MW.S_Subfield_relfinrank_closure_le_finrank_of_comp.solution
+
+end

@@ -1,7 +1,8 @@
 import Mathlib
-import Theorems.Thm_ValuationSubring_toSubring_eq_integralClosure_and_finite_and_isDiscreteValuationRing_of_henselian
-import Theorems.Thm_HenselianLocalRing_of_isIntegral_of_isLocalRing
+import P2M.Sol.S_ValuationSubring_toSubring_eq_integralClosure_and_finite_and_isDiscreteValuationRing_of_henselian
+import P2M.Sol.S_HenselianLocalRing_of_isIntegral_of_isLocalRing
 import P2M.Util
+
 namespace P2MW.S_ValuationSubring_isDiscreteValuationRing_and_henselianLocalRing_comap_of_finiteDimensional
 
 set_option autoImplicit false
@@ -68,3 +69,21 @@ theorem solution
     rfl
   exact HenselLayerAux.core (A.comap (algebraMap ↥k₀ E)) (A.comap (algebraMap ↥K E)) hO'
 
+end S_ValuationSubring_isDiscreteValuationRing_and_henselianLocalRing_comap_of_finiteDimensional
+end P2MW
+
+-- merged from Theorems/Thm_ValuationSubring_isDiscreteValuationRing_and_henselianLocalRing_comap_of_finiteDimensional.lean
+section
+set_option autoImplicit false
+
+open IsLocalRing
+
+theorem ValuationSubring.isDiscreteValuationRing_and_henselianLocalRing_comap_of_finiteDimensional
+    {F E : Type} [Field F] [Field E] [CharZero F] [Algebra F E] (halg : Algebra.IsAlgebraic F E)
+    (A : ValuationSubring E) (k₀ : IntermediateField F E)
+    (hdvr : IsDiscreteValuationRing ↥(A.comap (algebraMap ↥k₀ E)))
+    (hhens : HenselianLocalRing ↥(A.comap (algebraMap ↥k₀ E)))
+    (K : IntermediateField ↥k₀ E) (hK : FiniteDimensional ↥k₀ ↥K) :
+    IsDiscreteValuationRing ↥(A.comap (algebraMap ↥K E)) ∧ HenselianLocalRing ↥(A.comap (algebraMap ↥K E)) := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_isDiscreteValuationRing_and_henselianLocalRing_comap_of_finiteDimensional.solution
+
+end

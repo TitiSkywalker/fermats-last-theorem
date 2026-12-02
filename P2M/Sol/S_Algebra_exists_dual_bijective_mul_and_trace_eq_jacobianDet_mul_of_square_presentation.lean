@@ -1,10 +1,11 @@
 import Mathlib
-import Theorems.Thm_MvPolynomial_exists_tmul_one_sub_one_tmul_eq_sum_mul
-import Theorems.Thm_Algebra_bijective_rTensor_dual_bezoutian_of_square_presentation
-import Theorems.Thm_Algebra_tmul_one_mul_bezoutian_eq_one_tmul_mul
+import P2M.Sol.S_MvPolynomial_exists_tmul_one_sub_one_tmul_eq_sum_mul
+import P2M.Sol.S_Algebra_bijective_rTensor_dual_bezoutian_of_square_presentation
+import P2M.Sol.S_Algebra_tmul_one_mul_bezoutian_eq_one_tmul_mul
 import Theorems.Thm_Algebra_lmul_bezoutian_eq_jacobianDet
-import Theorems.Thm_Algebra_trace_eq_dual_lmul_of_bijective_rTensor
+import P2M.Sol.S_Algebra_trace_eq_dual_lmul_of_bijective_rTensor
 import P2M.Util
+
 namespace P2MW.S_Algebra_exists_dual_bijective_mul_and_trace_eq_jacobianDet_mul_of_square_presentation
 
 set_option autoImplicit false
@@ -89,3 +90,26 @@ theorem solution
       | add u v hu hv => simp only [map_add, hu, hv]
     rw [Algebra.trace_eq_dual_lmul_of_bijective_rTensor R A τ Δ hbal hθ hτ x, hmul,
       Algebra.lmul_bezoutian_eq_jacobianDet R f a ha]
+
+end S_Algebra_exists_dual_bijective_mul_and_trace_eq_jacobianDet_mul_of_square_presentation
+end P2MW
+
+-- merged from Theorems/Thm_Algebra_exists_dual_bijective_mul_and_trace_eq_jacobianDet_mul_of_square_presentation.lean
+section
+set_option autoImplicit false
+
+open scoped TensorProduct
+
+theorem Algebra.exists_dual_bijective_mul_and_trace_eq_jacobianDet_mul_of_square_presentation
+    (R : Type*) [CommRing R] {m : ℕ} (f : Fin m → MvPolynomial (Fin m) R)
+    [Module.Finite R (MvPolynomial (Fin m) R ⧸ Ideal.span (Set.range f))]
+    [Module.Free R (MvPolynomial (Fin m) R ⧸ Ideal.span (Set.range f))] :
+    ∃ τ : (MvPolynomial (Fin m) R ⧸ Ideal.span (Set.range f)) →ₗ[R] R,
+      Function.Bijective (fun a : MvPolynomial (Fin m) R ⧸ Ideal.span (Set.range f) =>
+        τ.comp (LinearMap.mulLeft R a)) ∧
+      ∀ a : MvPolynomial (Fin m) R ⧸ Ideal.span (Set.range f),
+        Algebra.trace R _ a =
+          τ (Ideal.Quotient.mk (Ideal.span (Set.range f))
+              (Matrix.det (Matrix.of fun i j => MvPolynomial.pderiv j (f i))) * a) := by p2m_exact_reverting @_root_.P2MW.S_Algebra_exists_dual_bijective_mul_and_trace_eq_jacobianDet_mul_of_square_presentation.solution
+
+end

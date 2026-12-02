@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AnalyticOnNhd_log_norm_le_circleAverage_log_norm
 
 open Real MeasureTheory Metric
@@ -26,3 +27,14 @@ theorem solution {F : ℂ → ℂ} {c : ℂ} {R : ℝ}
   · have : (MeromorphicOn.divisor F (Metric.closedBall c |R|)) u = 0 :=
       Function.locallyFinsuppWithin.apply_eq_zero_of_notMem _ hu
     simp [this]
+
+end S_AnalyticOnNhd_log_norm_le_circleAverage_log_norm
+end P2MW
+
+-- merged from Theorems/Thm_AnalyticOnNhd_log_norm_le_circleAverage_log_norm.lean
+section
+theorem AnalyticOnNhd.log_norm_le_circleAverage_log_norm {F : ℂ → ℂ} {c : ℂ} {R : ℝ}
+    (hF : AnalyticOnNhd ℂ F (Metric.closedBall c |R|)) (hc : F c ≠ 0) :
+    Real.log ‖F c‖ ≤ Real.circleAverage (fun z ↦ Real.log ‖F z‖) c R := by p2m_exact_reverting @_root_.P2MW.S_AnalyticOnNhd_log_norm_le_circleAverage_log_norm.solution
+
+end

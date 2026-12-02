@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_WeierstrassCurve_RationalEnd
 import Theorems.Thm_WeierstrassCurve_exists_polynomial_rep_of_injective_of_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_finite_stabilizer_variableChange
+import P2M.Sol.S_WeierstrassCurve_finite_stabilizer_variableChange
 import P2M.Util
 namespace P2MW.S_WeierstrassCurve_finite_rationalHomSet_units
 

@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_IsLocalRing_exists_isPrime_not_mem_ringKrullDim_quotient_eq_one
 
 set_option autoImplicit false
@@ -133,3 +134,21 @@ theorem solution
   have h1 : (maximalIdeal (R ⧸ q)).height = 1 := le_antisymm hle (ENat.one_le_iff_ne_zero.mpr hne)
   rw [← IsLocalRing.maximalIdeal_height_eq_ringKrullDim, h1]
   rfl
+
+end S_IsLocalRing_exists_isPrime_not_mem_ringKrullDim_quotient_eq_one
+end P2MW
+
+-- merged from Theorems/Thm_IsLocalRing_exists_isPrime_not_mem_ringKrullDim_quotient_eq_one.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open IsLocalRing
+
+theorem IsLocalRing.exists_isPrime_not_mem_ringKrullDim_quotient_eq_one
+    {R : Type u} [CommRing R] [IsDomain R] [IsNoetherianRing R] [IsLocalRing R] (hR : ¬ IsField R)
+    (s : R) (hs : s ≠ 0) :
+    ∃ q : Ideal R, q.IsPrime ∧ s ∉ q ∧ ringKrullDim (R ⧸ q) = 1 := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_exists_isPrime_not_mem_ringKrullDim_quotient_eq_one.solution
+
+end

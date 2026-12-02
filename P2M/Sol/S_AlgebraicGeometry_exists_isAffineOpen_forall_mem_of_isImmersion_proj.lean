@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_HomogeneousIdeal_exists_homogeneous_pos_mem_forall_notMem
+import P2M.Sol.S_HomogeneousIdeal_exists_homogeneous_pos_mem_forall_notMem
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_isImmersion_proj
 
 universe u v
@@ -112,3 +113,19 @@ theorem solution
     ∃ W : X.Opens, AlgebraicGeometry.IsAffineOpen W ∧ ∀ x ∈ S, x ∈ W :=
   AlgebraicGeometry.exists_isAffineOpen_forall_mem_of_isImmersion ι
     (fun U T hT => AlgebraicGeometry.Proj.exists_isAffineOpen_le_forall_mem_of_finset 𝒜 U T hT) S
+
+end S_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_isImmersion_proj
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_isImmersion_proj.lean
+section
+universe u v
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.exists_isAffineOpen_forall_mem_of_isImmersion_proj
+    {A : Type u} {σ : Type v} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A] (𝒜 : ℕ → σ) [GradedRing 𝒜]
+    {X : Scheme.{u}} (ι : X ⟶ Proj 𝒜) [IsImmersion ι] (S : Finset X) :
+    ∃ W : X.Opens, IsAffineOpen W ∧ ∀ x ∈ S, x ∈ W := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_isImmersion_proj.solution
+
+end

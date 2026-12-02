@@ -1,9 +1,10 @@
 import Mathlib
-import Theorems.Thm_HopfAlgebra_bijective_translate_and_map_mem_and_exists_comp_translate_eq
-import Theorems.Thm_PrimeSpectrum_eq_univ_of_isOpen_of_nonempty_of_forall_isMaximal
-import Theorems.Thm_HopfAlgebra_faithfullyFlat_of_flat_of_injective_of_isAlgClosed
-import Theorems.Thm_Module_Flat_isOpen_setOf_flat_localization_atPrime
+import P2M.Sol.S_HopfAlgebra_bijective_translate_and_map_mem_and_exists_comp_translate_eq
+import P2M.Sol.S_PrimeSpectrum_eq_univ_of_isOpen_of_nonempty_of_forall_isMaximal
+import P2M.Sol.S_HopfAlgebra_faithfullyFlat_of_flat_of_injective_of_isAlgClosed
+import P2M.Sol.S_Module_Flat_isOpen_setOf_flat_localization_atPrime
 import P2M.Util
+
 namespace P2MW.S_HopfAlgebra_faithfullyFlat_subalgebra_of_isReduced_of_fg_of_isAlgClosed
 
 set_option autoImplicit false
@@ -441,3 +442,25 @@ theorem solution
 
   exact HopfAlgebra.faithfullyFlat_of_flat_of_injective_of_isAlgClosed ↥K H hinj
     (fun x => TakK.val_comul K hΔ hS x) (fun x => TakK.val_counit K hΔ hS x)
+
+end S_HopfAlgebra_faithfullyFlat_subalgebra_of_isReduced_of_fg_of_isAlgClosed
+end P2MW
+
+-- merged from Theorems/Thm_HopfAlgebra_faithfullyFlat_subalgebra_of_isReduced_of_fg_of_isAlgClosed.lean
+section
+set_option autoImplicit false
+
+open scoped TensorProduct
+
+universe u v w
+
+theorem HopfAlgebra.faithfullyFlat_subalgebra_of_isReduced_of_fg_of_isAlgClosed
+    {k : Type u} [Field k] [IsAlgClosed k] {H : Type v} [CommRing H] [HopfAlgebra k H] [Algebra.FiniteType k H]
+    (K : Subalgebra k H)
+    (hΔ : ∀ x ∈ K, Coalgebra.comul (R := k) x ∈
+      Submodule.span k {t : H ⊗[k] H | ∃ a ∈ K, ∃ b ∈ K, t = a ⊗ₜ[k] b})
+    (hS : ∀ x ∈ K, HopfAlgebra.antipode k x ∈ K)
+    (hfg : K.FG) [IsReduced ↥K] :
+    Module.FaithfullyFlat ↥K H := by p2m_exact_reverting @_root_.P2MW.S_HopfAlgebra_faithfullyFlat_subalgebra_of_isReduced_of_fg_of_isAlgClosed.solution
+
+end

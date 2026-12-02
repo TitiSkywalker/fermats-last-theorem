@@ -3,6 +3,7 @@ import Mathlib.RingTheory.Coprime.Basic
 import Mathlib.RingTheory.Coprime.Lemmas
 import Mathlib.Data.Nat.Factorization.Basic
 import P2M.Util
+
 namespace P2MW.S_ModularCurve_dvd_sq_sub_one_div_of_isCoprime_of_not_dvd
 set_option Elab.async false
 
@@ -72,3 +73,12 @@ private theorem ModularCurve.dvd_sq_sub_one_div_of_isCoprime_of_not_dvd (p m : �
 
 theorem solution (p m : ℕ) (hp : p.Prime) (a1 tau : ℤ) (h1 : IsCoprime a1 (m : ℤ)) (hpm : ¬ p ∣ m) (hC1 : (24 * m : ℤ) ∣ a1 * ((p : ℤ) - 1) * tau) (hC2 : (24 * m : ℤ) ∣ a1 * ((p : ℤ) - 1) * (tau ^ 2 - (p : ℤ) ^ 11 * ((p : ℤ) + 1))) : m ∣ (p ^ 2 - 1) / 24 :=
   ModularCurve.dvd_sq_sub_one_div_of_isCoprime_of_not_dvd p m hp a1 tau h1 hpm hC1 hC2
+
+end S_ModularCurve_dvd_sq_sub_one_div_of_isCoprime_of_not_dvd
+end P2MW
+
+-- merged from Theorems/Thm_ModularCurve_dvd_sq_sub_one_div_of_isCoprime_of_not_dvd.lean
+section
+theorem ModularCurve.dvd_sq_sub_one_div_of_isCoprime_of_not_dvd (p m : ℕ) (hp : p.Prime) (a1 tau : ℤ) (h1 : IsCoprime a1 (m : ℤ)) (hpm : ¬ p ∣ m) (hC1 : (24 * m : ℤ) ∣ a1 * ((p : ℤ) - 1) * tau) (hC2 : (24 * m : ℤ) ∣ a1 * ((p : ℤ) - 1) * (tau ^ 2 - (p : ℤ) ^ 11 * ((p : ℤ) + 1))) : m ∣ (p ^ 2 - 1) / 24 := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_dvd_sq_sub_one_div_of_isCoprime_of_not_dvd.solution
+
+end

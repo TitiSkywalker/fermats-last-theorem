@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_IsLocalRing_exists_isNoetherianRing_faithfullyFlat_map_maximalIdeal_eq_residueField_algEquiv_of_isAlgebraic
+import P2M.Sol.S_IsLocalRing_exists_isNoetherianRing_faithfullyFlat_map_maximalIdeal_eq_residueField_algEquiv_of_isAlgebraic
 import P2M.Util
+
 namespace P2MW.S_IsArtinianRing_exists_isArtinianRing_faithfullyFlat_map_maximalIdeal_eq_isAlgClosed_residueField
 
 set_option autoImplicit false
@@ -35,3 +36,21 @@ theorem solution
   haveI : IsAlgClosed (ResidueField B) :=
     IsAlgClosed.of_ringEquiv (AlgebraicClosure (ResidueField C)) (ResidueField B) e.symm.toRingEquiv
   exact ⟨B, iB, iLB, inferInstance, iAlg, hFF, iLoc, hmap, inferInstance⟩
+
+end S_IsArtinianRing_exists_isArtinianRing_faithfullyFlat_map_maximalIdeal_eq_isAlgClosed_residueField
+end P2MW
+
+-- merged from Theorems/Thm_IsArtinianRing_exists_isArtinianRing_faithfullyFlat_map_maximalIdeal_eq_isAlgClosed_residueField.lean
+section
+set_option autoImplicit false
+
+p2m_open "IsLocalRing~exists_isNoetherianRing_faithfullyFlat_map_maximalIdeal_eq_residueField_algEquiv_of_isAlgebraic"
+
+theorem IsArtinianRing.exists_isArtinianRing_faithfullyFlat_map_maximalIdeal_eq_isAlgClosed_residueField
+    (C : Type) [CommRing C] [IsLocalRing C] [IsArtinianRing C] :
+    ∃ (D : Type) (_ : CommRing D) (_ : IsLocalRing D) (_ : IsArtinianRing D) (_ : Algebra C D),
+      Module.FaithfullyFlat C D ∧ IsLocalHom (algebraMap C D) ∧
+      Ideal.map (algebraMap C D) (maximalIdeal C) = maximalIdeal D ∧
+      IsAlgClosed (ResidueField D) := by p2m_exact_reverting @_root_.P2MW.S_IsArtinianRing_exists_isArtinianRing_faithfullyFlat_map_maximalIdeal_eq_isAlgClosed_residueField.solution
+
+end

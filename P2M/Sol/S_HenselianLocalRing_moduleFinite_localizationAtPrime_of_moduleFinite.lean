@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_HenselianLocalRing_exists_completeOrthogonalIdempotents_forall_isLocalRing_quotient_of_moduleFinite
+import P2M.Sol.S_HenselianLocalRing_exists_completeOrthogonalIdempotents_forall_isLocalRing_quotient_of_moduleFinite
 import P2M.Util
+
 namespace P2MW.S_HenselianLocalRing_moduleFinite_localizationAtPrime_of_moduleFinite
 
 set_option autoImplicit false
@@ -62,3 +63,20 @@ theorem solution
     rw [this, hs', hidem.eq, sub_self, mul_zero, mul_zero, add_zero]
   exact Module.Finite.of_surjective
     ((Algebra.linearMap B (Localization.AtPrime 𝔫)).restrictScalars A) hsurj
+
+end S_HenselianLocalRing_moduleFinite_localizationAtPrime_of_moduleFinite
+end P2MW
+
+-- merged from Theorems/Thm_HenselianLocalRing_moduleFinite_localizationAtPrime_of_moduleFinite.lean
+section
+set_option autoImplicit false
+
+open IsLocalRing
+
+theorem HenselianLocalRing.moduleFinite_localizationAtPrime_of_moduleFinite
+    {A : Type*} [CommRing A] [IsLocalRing A] [HenselianLocalRing A]
+    {B : Type*} [CommRing B] [Algebra A B] [Module.Finite A B]
+    (𝔫 : Ideal B) [𝔫.IsMaximal] :
+    Module.Finite A (Localization.AtPrime 𝔫) := by p2m_exact_reverting @_root_.P2MW.S_HenselianLocalRing_moduleFinite_localizationAtPrime_of_moduleFinite.solution
+
+end

@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_map_germ_ideal_eq_and_ext_and_support_dichotomy
+import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_map_germ_ideal_eq_and_ext_and_support_dichotomy
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_not_map_germ_ideal_le_of_specializes_of_notMem_support_of_mem_support
 
 set_option autoImplicit false
@@ -29,3 +30,21 @@ theorem solution
   rw [hIξ hξI] at hle'
   have := (hJξ hξJ).trans' hle'
   exact (IsLocalRing.maximalIdeal.isMaximal _).ne_top (top_le_iff.mp this)
+
+end S_AlgebraicGeometry_Scheme_IdealSheafData_not_map_germ_ideal_le_of_specializes_of_notMem_support_of_mem_support
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_IdealSheafData_not_map_germ_ideal_le_of_specializes_of_notMem_support_of_mem_support.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
+
+universe u
+
+theorem AlgebraicGeometry.Scheme.IdealSheafData.not_map_germ_ideal_le_of_specializes_of_notMem_support_of_mem_support
+    {X : Scheme.{u}} (I J : X.IdealSheafData) (U : X.affineOpens) (x ξ : ↥X) (hx : x ∈ (U : X.Opens)) (hξx : ξ ⤳ x)
+    (hξI : ξ ∉ (I.support : Set ↥X)) (hξJ : ξ ∈ (J.support : Set ↥X)) :
+    ¬ (I.ideal U).map (X.presheaf.germ (U : X.Opens) x hx).hom ≤ (J.ideal U).map (X.presheaf.germ (U : X.Opens) x hx).hom := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_not_map_germ_ideal_le_of_specializes_of_notMem_support_of_mem_support.solution
+
+end

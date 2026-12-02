@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_ModularCurve_IgusaScheme
-import Theorems.Thm_IsIntegrallyClosed_of_isIntegrallyClosedIn_of_faithfulSMul
+import P2M.Sol.S_IsIntegrallyClosed_of_isIntegrallyClosedIn_of_faithfulSMul
 import P2M.Util
 namespace P2MW.S_ModularCurve_IgusaScheme_isIntegrallyClosed_chartAlgFin
 

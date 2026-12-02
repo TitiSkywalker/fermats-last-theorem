@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_PrimeSpectrum_apply_eq_apply_of_forall_le_of_connectedSpace
 
 set_option autoImplicit false
@@ -65,3 +66,17 @@ theorem solution
   have huniv : S = Set.univ := hclopen.eq_univ ⟨p, rfl⟩
   have hq : q ∈ S := by rw [huniv]; trivial
   exact hq.symm
+
+end S_PrimeSpectrum_apply_eq_apply_of_forall_le_of_connectedSpace
+end P2MW
+
+-- merged from Theorems/Thm_PrimeSpectrum_apply_eq_apply_of_forall_le_of_connectedSpace.lean
+section
+universe u v
+theorem PrimeSpectrum.apply_eq_apply_of_forall_le_of_connectedSpace
+    {R : Type u} [CommRing R] [IsNoetherianRing R] [ConnectedSpace (PrimeSpectrum R)]
+    {α : Type v} (φ : PrimeSpectrum R → α)
+    (h : ∀ p q : PrimeSpectrum R, p ≤ q → φ p = φ q) (p q : PrimeSpectrum R) :
+    φ p = φ q := by p2m_exact_reverting @_root_.P2MW.S_PrimeSpectrum_apply_eq_apply_of_forall_le_of_connectedSpace.solution
+
+end

@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Polynomial_abv_eval_le_gaussNorm
 
 set_option autoImplicit false
@@ -19,3 +20,18 @@ theorem solution {R : Type*} [CommRing R] (v : AbsoluteValue R ℝ)
     _ = v (p.coeff j) * v z ^ j := by rw [map_mul, map_pow]
     _ ≤ v (p.coeff j) * c ^ j := by gcongr
     _ ≤ p.gaussNorm v c := p.le_gaussNorm v hc j
+
+end S_Polynomial_abv_eval_le_gaussNorm
+end P2MW
+
+-- merged from Theorems/Thm_Polynomial_abv_eval_le_gaussNorm.lean
+section
+set_option autoImplicit false
+
+open Polynomial
+
+theorem Polynomial.abv_eval_le_gaussNorm {R : Type*} [CommRing R] (v : AbsoluteValue R ℝ)
+    (hv : IsNonarchimedean v) {c : ℝ} (hc : 0 ≤ c) (p : R[X]) {z : R} (hz : v z ≤ c) :
+    v (p.eval z) ≤ p.gaussNorm v c := by p2m_exact_reverting @_root_.P2MW.S_Polynomial_abv_eval_le_gaussNorm.solution
+
+end

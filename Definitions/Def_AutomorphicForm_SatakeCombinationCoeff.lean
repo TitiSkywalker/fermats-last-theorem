@@ -1,5 +1,5 @@
 import Definitions.Def_AutomorphicForm_HeckeEigensystem
-import Definitions.Def_DedekindDomain_IntegralClosure
+import Definitions.Def_Mathlib_RingTheory_Localization_BaseChange
 
 set_option autoImplicit false
 

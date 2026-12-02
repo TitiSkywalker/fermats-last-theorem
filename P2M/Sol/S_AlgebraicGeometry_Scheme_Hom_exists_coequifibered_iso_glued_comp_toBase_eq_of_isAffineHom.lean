@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Scheme_Hom_exists_coequifibered_iso_glued_comp_toBase_eq_of_isAffineHom
 
 set_option autoImplicit false
@@ -132,3 +133,24 @@ theorem solution
       ∀ U : Y.AffineZariskiSite, (f ⁻¹ᵁ U.1).ι ≫ e.hom =
         (f ⁻¹ᵁ U.1).toSpecΓ ≫ (Scheme.AffineZariskiSite.relativeGluingData H).cover.f U :=
   ⟨coequifibered f, isoGlued f, toGlued_toBase f, fun U ↦ ι_toGlued f U⟩
+
+end S_AlgebraicGeometry_Scheme_Hom_exists_coequifibered_iso_glued_comp_toBase_eq_of_isAffineHom
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_Hom_exists_coequifibered_iso_glued_comp_toBase_eq_of_isAffineHom.lean
+section
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory Opposite AlgebraicGeometry
+
+theorem AlgebraicGeometry.Scheme.Hom.exists_coequifibered_iso_glued_comp_toBase_eq_of_isAffineHom
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsAffineHom f] :
+    ∃ (H : ((Scheme.AffineZariskiSite.toOpensFunctor Y).op.whiskerLeft f.c).Coequifibered)
+      (e : X ≅ (Scheme.AffineZariskiSite.relativeGluingData H).glued),
+      e.hom ≫ (Scheme.AffineZariskiSite.relativeGluingData H).toBase = f ∧
+      ∀ U : Y.AffineZariskiSite, (f ⁻¹ᵁ U.1).ι ≫ e.hom =
+        (f ⁻¹ᵁ U.1).toSpecΓ ≫ (Scheme.AffineZariskiSite.relativeGluingData H).cover.f U := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_Hom_exists_coequifibered_iso_glued_comp_toBase_eq_of_isAffineHom.solution
+
+end

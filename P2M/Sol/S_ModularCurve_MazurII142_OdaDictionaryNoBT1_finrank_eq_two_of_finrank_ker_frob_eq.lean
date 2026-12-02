@@ -1,5 +1,5 @@
 import Mathlib
-import Definitions.Def_HeckeGalois_MazurCase1BundleNoBT1
+import Definitions.Def_HeckeGalois_MazurCase1Bundle
 import P2M.Util
 namespace P2MW.S_ModularCurve_MazurII142_OdaDictionaryNoBT1_finrank_eq_two_of_finrank_ker_frob_eq
 

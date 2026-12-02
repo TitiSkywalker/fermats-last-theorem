@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_LanglandsTunnell_QuatH
 import Definitions.Def_LanglandsTunnell_C8Tower
-import Theorems.Thm_LanglandsTunnell_P2_Artin_exists_ne_bot_forall_inertia_ne_bot_dvd
+import P2M.Sol.S_LanglandsTunnell_P2_Artin_exists_ne_bot_forall_inertia_ne_bot_dvd
 import P2M.Util
 namespace P2MW.S_LanglandsTunnell_exists_resolventSignChar_sylowH
 set_option autoImplicit false

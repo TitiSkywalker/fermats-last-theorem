@@ -4,6 +4,7 @@ import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 import Mathlib.Analysis.AbsoluteValue.Equivalence
 import P2M.Util
+
 namespace P2MW.S_NumberField_FinitePlace_exists_finitePlace_inclusion_eq_rpow
 
 set_option autoImplicit false
@@ -99,3 +100,18 @@ theorem solution
       ∀ x : ↥L, ν' (IntermediateField.inclusion h x) = ν x ^ d := by
   letI : Algebra (↥L) (↥L') := (IntermediateField.inclusion h).toRingHom.toAlgebra
   exact DescPowerLaw.exists_finitePlace_eq_rpow (K' := ↥L') ν
+
+end S_NumberField_FinitePlace_exists_finitePlace_inclusion_eq_rpow
+end P2MW
+
+-- merged from Theorems/Thm_NumberField_FinitePlace_exists_finitePlace_inclusion_eq_rpow.lean
+section
+set_option autoImplicit false
+
+theorem NumberField.FinitePlace.exists_finitePlace_inclusion_eq_rpow
+    {L L' : IntermediateField ℚ (AlgebraicClosure ℚ)} [NumberField ↥L] [NumberField ↥L'] (h : L ≤ L')
+    (ν : NumberField.FinitePlace ↥L) :
+    ∃ (ν' : NumberField.FinitePlace ↥L') (d : ℝ), 0 < d ∧
+      ∀ x : ↥L, ν' (IntermediateField.inclusion h x) = ν x ^ d := by p2m_exact_reverting @_root_.P2MW.S_NumberField_FinitePlace_exists_finitePlace_inclusion_eq_rpow.solution
+
+end

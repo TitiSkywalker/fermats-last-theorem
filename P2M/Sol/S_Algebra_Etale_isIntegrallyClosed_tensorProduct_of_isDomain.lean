@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_Algebra_Etale_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
+import P2M.Sol.S_Algebra_Etale_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
 import P2M.Util
+
 namespace P2MW.S_Algebra_Etale_isIntegrallyClosed_tensorProduct_of_isDomain
 
 set_option autoImplicit false
@@ -47,3 +48,19 @@ theorem solution
   apply IsIntegrallyClosed.of_localization_maximal
   intro q _ hq
   exact (isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime' B (B ⊗[W] W') q (Localization.AtPrime q)).2
+
+end S_Algebra_Etale_isIntegrallyClosed_tensorProduct_of_isDomain
+end P2MW
+
+-- merged from Theorems/Thm_Algebra_Etale_isIntegrallyClosed_tensorProduct_of_isDomain.lean
+section
+set_option autoImplicit false
+
+open scoped TensorProduct
+
+theorem Algebra.Etale.isIntegrallyClosed_tensorProduct_of_isDomain
+    {W : Type*} [CommRing W] (B W' : Type*) [CommRing B] [CommRing W'] [Algebra W B] [Algebra W W']
+    [Algebra.Etale W W'] [IsDomain B] [IsIntegrallyClosed B] [IsDomain (B ⊗[W] W')] :
+    IsIntegrallyClosed (B ⊗[W] W') := by p2m_exact_reverting @_root_.P2MW.S_Algebra_Etale_isIntegrallyClosed_tensorProduct_of_isDomain.solution
+
+end

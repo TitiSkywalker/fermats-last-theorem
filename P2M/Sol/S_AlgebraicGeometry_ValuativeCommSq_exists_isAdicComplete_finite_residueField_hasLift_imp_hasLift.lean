@@ -1,6 +1,7 @@
 import Mathlib
 import Theorems.Thm_IsDiscreteValuationRing_adicCompletion_isDomain_isDiscreteValuationRing_isAdicComplete
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_ValuativeCommSq_exists_isAdicComplete_finite_residueField_hasLift_imp_hasLift
 
 set_option autoImplicit false
@@ -214,3 +215,24 @@ theorem solution
       haveI : Mono (CommRingCat.ofHom ι) := ConcreteCategory.mono_of_injective _ hι
       rw [cancel_mono] at key'
       rw [key']
+
+end S_AlgebraicGeometry_ValuativeCommSq_exists_isAdicComplete_finite_residueField_hasLift_imp_hasLift
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_ValuativeCommSq_exists_isAdicComplete_finite_residueField_hasLift_imp_hasLift.lean
+section
+attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
+
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+universe u
+
+theorem AlgebraicGeometry.ValuativeCommSq.exists_isAdicComplete_finite_residueField_hasLift_imp_hasLift
+    {X Y : Scheme.{u}} (f : X ⟶ Y) (S : ValuativeCommSq f)
+    [IsDiscreteValuationRing S.R] [Finite (IsLocalRing.ResidueField S.R)] :
+    ∃ S' : ValuativeCommSq f, IsDiscreteValuationRing S'.R ∧ IsAdicComplete (IsLocalRing.maximalIdeal S'.R) S'.R ∧
+      Finite (IsLocalRing.ResidueField S'.R) ∧ (S'.commSq.HasLift → S.commSq.HasLift) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_ValuativeCommSq_exists_isAdicComplete_finite_residueField_hasLift_imp_hasLift.solution
+
+end

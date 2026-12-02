@@ -9,6 +9,7 @@ import Mathlib.RingTheory.Ideal.GoingUp
 import Mathlib.RingTheory.FiniteType
 import Mathlib.Algebra.Polynomial.Bivariate
 import P2M.Util
+
 namespace P2MW.S_ModularCurve_CharPModel_isDiscreteValuationRing_localizationAtPrime_of_derivative_evalEval_ne_zero
 
 open Polynomial IsLocalRing
@@ -234,3 +235,27 @@ theorem solution
        Ideal.Quotient.mk (Ideal.span {P}) (Y - CC b)})) :=
   CharpS10bB.isDiscreteValuationRing_localizationAtPrime_of_derivative_evalEval_ne_zero
     (P := P) (hP := hP) (a := a) (b := b) (hder := hder)
+
+end S_ModularCurve_CharPModel_isDiscreteValuationRing_localizationAtPrime_of_derivative_evalEval_ne_zero
+end P2MW
+
+-- merged from Theorems/Thm_ModularCurve_CharPModel_isDiscreteValuationRing_localizationAtPrime_of_derivative_evalEval_ne_zero.lean
+section
+set_option autoImplicit false
+
+open Polynomial
+open scoped Polynomial.Bivariate
+set_option maxSynthPendingDepth 3 in
+theorem ModularCurve.CharPModel.isDiscreteValuationRing_localizationAtPrime_of_derivative_evalEval_ne_zero
+    {k : Type*} [Field k] (P : k[X][Y]) (hP : P.Monic) (a b : k)
+    (hder : (Polynomial.derivative P).evalEval a b ≠ 0)
+    [hm : (Ideal.span {Ideal.Quotient.mk (Ideal.span {P}) (C (X - C a)),
+        Ideal.Quotient.mk (Ideal.span {P}) (Y - CC b)}).IsMaximal] :
+    ∃ _ : IsDomain (Localization.AtPrime (Ideal.span
+      {Ideal.Quotient.mk (Ideal.span {P}) (C (X - C a)),
+       Ideal.Quotient.mk (Ideal.span {P}) (Y - CC b)})),
+    IsDiscreteValuationRing (Localization.AtPrime (Ideal.span
+      {Ideal.Quotient.mk (Ideal.span {P}) (C (X - C a)),
+       Ideal.Quotient.mk (Ideal.span {P}) (Y - CC b)})) := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_CharPModel_isDiscreteValuationRing_localizationAtPrime_of_derivative_evalEval_ne_zero.solution
+
+end

@@ -7,7 +7,7 @@ import Mathlib.NumberTheory.Cyclotomic.Discriminant
 import Mathlib.NumberTheory.Cyclotomic.Basic
 import Mathlib.FieldTheory.Galois.IsGaloisGroup
 import Mathlib.FieldTheory.Galois.Basic
-import Theorems.Thm_NumberField_finrank_cyclotomicField_three_eq_one_of_forall_isUnramifiedAt
+import P2M.Sol.S_NumberField_finrank_cyclotomicField_three_eq_one_of_forall_isUnramifiedAt
 import P2M.Util
 namespace P2MW.S_NumberField_stabilizer_primitiveRoot_three_le_of_forall_inertia_inf_le
 

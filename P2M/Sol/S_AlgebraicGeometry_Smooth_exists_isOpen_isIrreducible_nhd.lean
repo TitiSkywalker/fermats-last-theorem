@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_AlgebraicGeometry_isIntegral_of_smooth_of_preconnectedSpace
+import P2M.Sol.S_AlgebraicGeometry_isIntegral_of_smooth_of_preconnectedSpace
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Smooth_exists_isOpen_isIrreducible_nhd
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
@@ -65,3 +66,22 @@ theorem solution
     have h := (IrreducibleSpace.isIrreducible_univ (X := ↥(V : Scheme.{u}))).image V.ι.base V.ι.continuous.continuousOn
     rwa [Set.image_univ, Scheme.Opens.range_ι] at h
   exact hV.image _ U.ι.continuous.continuousOn
+
+end S_AlgebraicGeometry_Smooth_exists_isOpen_isIrreducible_nhd
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Smooth_exists_isOpen_isIrreducible_nhd.lean
+section
+attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
+
+set_option autoImplicit false
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+
+theorem AlgebraicGeometry.Smooth.exists_isOpen_isIrreducible_nhd
+    {k : Type u} [Field k] {Y : Scheme.{u}} (f : Y ⟶ Spec (CommRingCat.of k)) [Smooth f] (y : ↥Y) :
+    ∃ Ω : Y.Opens, y ∈ Ω ∧ IsIrreducible (Ω : Set ↥Y) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Smooth_exists_isOpen_isIrreducible_nhd.solution
+
+end

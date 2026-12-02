@@ -18,7 +18,6 @@ import Mathlib.Algebra.FiveLemma
 import Mathlib.Order.Hom.Set
 import Mathlib.RingTheory.Nakayama
 import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-
 import Mathlib.LinearAlgebra.Span.Basic
 import Mathlib.LinearAlgebra.Pi
 import Mathlib.LinearAlgebra.Quotient.Basic
@@ -30,6 +29,7 @@ import Mathlib.RingTheory.Ideal.Defs
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Tactic.Ring
 import P2M.Util
+
 namespace P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span
 
 open Finset
@@ -2259,3 +2259,20 @@ theorem solution
     (hf : ∀ i, f i ∈ IsLocalRing.maximalIdeal P) :
     RingTheory.Sequence.IsWeaklyRegular M (List.ofFn f) :=
   Koszul.isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span M f y hy hyf hf
+
+end S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span
+end P2MW
+
+-- merged from Theorems/Thm_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.lean
+section
+universe u v
+theorem RingTheory.Sequence.isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span
+    {P : Type u} [CommRing P] [IsLocalRing P] [IsNoetherianRing P]
+    {M : Type v} [AddCommGroup M] [Module P M] [Module.Finite P M]
+    {n : ℕ} (f y : Fin n → P)
+    (hy : RingTheory.Sequence.IsWeaklyRegular M (List.ofFn y))
+    (hyf : ∀ k, y k ∈ Ideal.span (Set.range f))
+    (hf : ∀ i, f i ∈ IsLocalRing.maximalIdeal P) :
+    RingTheory.Sequence.IsWeaklyRegular M (List.ofFn f) := by p2m_exact_reverting @_root_.P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.solution
+
+end

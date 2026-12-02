@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_AlgebraicGeometry_topologicalKrullDim_eq_ringKrullDim_of_isAffineOpen_of_isIntegral
+import P2M.Sol.S_AlgebraicGeometry_topologicalKrullDim_eq_ringKrullDim_of_isAffineOpen_of_isIntegral
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_topologicalKrullDim_eq_of_iso_opens
 
 set_option autoImplicit false
@@ -32,3 +33,22 @@ theorem solution
   rw [AlgebraicGeometry.topologicalKrullDim_eq_ringKrullDim_of_isAffineOpen_of_isIntegral fX hVX hneX,
     AlgebraicGeometry.topologicalKrullDim_eq_ringKrullDim_of_isAffineOpen_of_isIntegral fY hVY hneY]
   exact ringKrullDim_eq_of_ringEquiv ε.commRingCatIsoToRingEquiv
+
+end S_AlgebraicGeometry_topologicalKrullDim_eq_of_iso_opens
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_topologicalKrullDim_eq_of_iso_opens.lean
+section
+set_option autoImplicit false
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
+
+universe u
+
+theorem AlgebraicGeometry.topologicalKrullDim_eq_of_iso_opens
+    {k : Type u} [Field k] {X Y : Scheme.{u}} (fX : X ⟶ Spec (.of k)) (fY : Y ⟶ Spec (.of k))
+    [LocallyOfFiniteType fX] [LocallyOfFiniteType fY] [IsIntegral X] [IsIntegral Y]
+    (U : X.Opens) (U' : Y.Opens) (hU : (U : Set X).Nonempty) (e : (U : Scheme.{u}) ≅ (U' : Scheme.{u})) :
+    topologicalKrullDim ↥X = topologicalKrullDim ↥Y := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_topologicalKrullDim_eq_of_iso_opens.solution
+
+end

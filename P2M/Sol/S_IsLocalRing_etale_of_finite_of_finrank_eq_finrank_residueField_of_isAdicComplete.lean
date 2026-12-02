@@ -1,10 +1,11 @@
 import Mathlib
 import Theorems.Thm_AdjoinRoot_exists_isLocalRing_etale_residueField_algEquiv_of_isAdicComplete
-import Theorems.Thm_IsLocalRing_exists_isRoot_residue_eq_of_isAdicComplete
-import Theorems.Thm_Algebra_IsIntegral_injective_of_injective_algebraMap
-import Theorems.Thm_AdjoinRoot_isDomain_and_isIntegrallyClosed_of_isUnit_derivative
-import Theorems.Thm_IsIntegrallyClosed_bijective_algebraMap_of_finrank_eq_finrank_fractionRing
+import P2M.Sol.S_IsLocalRing_exists_isRoot_residue_eq_of_isAdicComplete
+import P2M.Sol.S_Algebra_IsIntegral_injective_of_injective_algebraMap
+import P2M.Sol.S_AdjoinRoot_isDomain_and_isIntegrallyClosed_of_isUnit_derivative
+import P2M.Sol.S_IsIntegrallyClosed_bijective_algebraMap_of_finrank_eq_finrank_fractionRing
 import P2M.Util
+
 namespace P2MW.S_IsLocalRing_etale_of_finite_of_finrank_eq_finrank_residueField_of_isAdicComplete
 
 set_option autoImplicit false
@@ -116,3 +117,26 @@ theorem solution
   have hbij : Function.Bijective (algebraMap (AdjoinRoot f) C) :=
     IsIntegrallyClosed.bijective_algebraMap_of_finrank_eq_finrank_fractionRing K₁ K hrank
   exact Algebra.Etale.of_equiv (AlgEquiv.ofBijective φ hbij)
+
+end S_IsLocalRing_etale_of_finite_of_finrank_eq_finrank_residueField_of_isAdicComplete
+end P2MW
+
+-- merged from Theorems/Thm_IsLocalRing_etale_of_finite_of_finrank_eq_finrank_residueField_of_isAdicComplete.lean
+section
+set_option autoImplicit false
+
+open IsLocalRing in
+
+theorem IsLocalRing.etale_of_finite_of_finrank_eq_finrank_residueField_of_isAdicComplete
+    {O C : Type*} [CommRing O] [IsDomain O] [IsLocalRing O] [IsIntegrallyClosed O]
+    [IsAdicComplete (maximalIdeal O) O]
+    [CommRing C] [IsDomain C] [IsLocalRing C] [IsAdicComplete (maximalIdeal C) C]
+    [Algebra O C] [Module.Finite O C] [FaithfulSMul O C] [IsLocalHom (algebraMap O C)]
+    (K₁ K : Type*) [Field K₁] [Field K] [Algebra O K₁] [IsFractionRing O K₁]
+    [Algebra C K] [IsFractionRing C K] [Algebra K₁ K] [Algebra O K]
+    [IsScalarTower O C K] [IsScalarTower O K₁ K]
+    [Algebra.IsSeparable (ResidueField O) (ResidueField C)]
+    (hcount : Module.finrank K₁ K = Module.finrank (ResidueField O) (ResidueField C)) :
+    Algebra.Etale O C := by p2m_exact_reverting @_root_.P2MW.S_IsLocalRing_etale_of_finite_of_finrank_eq_finrank_residueField_of_isAdicComplete.solution
+
+end

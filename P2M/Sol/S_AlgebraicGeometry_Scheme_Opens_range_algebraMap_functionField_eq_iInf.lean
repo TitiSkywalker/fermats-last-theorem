@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_AlgebraicGeometry_IsAffineOpen_range_algebraMap_functionField_eq_iInf
+import P2M.Sol.S_AlgebraicGeometry_IsAffineOpen_range_algebraMap_functionField_eq_iInf
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_Scheme_Opens_range_algebraMap_functionField_eq_iInf
 
 set_option autoImplicit false
@@ -78,3 +79,19 @@ theorem solution
     change (X.germToFunctionField U).hom s = f
     rw [← germToFunctionField_map (homOfLE (hWU i0)) s]
     exact (congrArg (fun t => (X.germToFunctionField (W i0)).hom t) hres).trans (hsf i0)
+
+end S_AlgebraicGeometry_Scheme_Opens_range_algebraMap_functionField_eq_iInf
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_Scheme_Opens_range_algebraMap_functionField_eq_iInf.lean
+section
+universe u
+
+open CategoryTheory AlgebraicGeometry Polynomial
+
+theorem AlgebraicGeometry.Scheme.Opens.range_algebraMap_functionField_eq_iInf
+    {X : Scheme.{u}} [IsIntegral X] (U : X.Opens) [Nonempty U] :
+    (algebraMap Γ(X, U) X.functionField).range =
+      ⨅ (x : X) (_ : x ∈ U), (algebraMap (X.presheaf.stalk x) X.functionField).range := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_Opens_range_algebraMap_functionField_eq_iInf.solution
+
+end

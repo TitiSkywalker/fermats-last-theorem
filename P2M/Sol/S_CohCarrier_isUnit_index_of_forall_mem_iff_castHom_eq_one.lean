@@ -4,6 +4,7 @@ import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 import Mathlib.FieldTheory.Finite.Basic
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_CohCarrier_isUnit_index_of_forall_mem_iff_castHom_eq_one
 
 set_option autoImplicit false
@@ -38,3 +39,21 @@ theorem solution
   apply (maximalIdeal.isMaximal 𝒪).ne_top
   rw [Ideal.eq_top_iff_one, ← hab]
   exact Ideal.add_mem _ (Ideal.mul_mem_left _ _ hp𝒪) (Ideal.mul_mem_left _ _ hmem)
+
+end S_CohCarrier_isUnit_index_of_forall_mem_iff_castHom_eq_one
+end P2MW
+
+-- merged from Theorems/Thm_CohCarrier_isUnit_index_of_forall_mem_iff_castHom_eq_one.lean
+section
+set_option autoImplicit false
+
+open IsLocalRing
+
+theorem CohCarrier.isUnit_index_of_forall_mem_iff_castHom_eq_one
+    {𝒪 : Type} [CommRing 𝒪] [IsLocalRing 𝒪] (p : ℕ) [Fact p.Prime] (hp𝒪 : (p : 𝒪) ∈ maximalIdeal 𝒪)
+    (N r : ℕ) [NeZero N] (hr : r.Prime) (hr1 : ¬ p ∣ r - 1) [NeZero (N * r)]
+    (H₀ : Subgroup (ZMod (N * r))ˣ)
+    (hH₀ : ∀ v : (ZMod (N * r))ˣ, v ∈ H₀ ↔ ZMod.castHom (dvd_mul_left r N) (ZMod r) (v : ZMod (N * r)) = 1) :
+    IsUnit ((H₀.index : ℕ) : 𝒪) := by p2m_exact_reverting @_root_.P2MW.S_CohCarrier_isUnit_index_of_forall_mem_iff_castHom_eq_one.solution
+
+end

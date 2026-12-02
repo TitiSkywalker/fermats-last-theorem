@@ -1,6 +1,7 @@
 import Mathlib
 import Definitions.Def_QuaternionAlgebra_Order
 import P2M.Util
+
 namespace P2MW.S_QuaternionAlgebra_commute_iff_exists_eq_smul_one_add_smul
 
 open QuaternionAlgebra Polynomial
@@ -204,3 +205,17 @@ theorem solution {a b : ℚ} (ha : a ≠ 0) (hb : b ≠ 0) (α : ℍ[ℚ, a, b])
   · exact fun h => q15_mem_plane_of_commute_of_ne ha hb hnc h
   · rintro ⟨c, e, rfl⟩
     simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul, mul_one]
+
+end S_QuaternionAlgebra_commute_iff_exists_eq_smul_one_add_smul
+end P2MW
+
+-- merged from Theorems/Thm_QuaternionAlgebra_commute_iff_exists_eq_smul_one_add_smul.lean
+section
+open scoped Quaternion
+
+theorem QuaternionAlgebra.commute_iff_exists_eq_smul_one_add_smul
+    {a b : ℚ} (ha : a ≠ 0) (hb : b ≠ 0) (α : ℍ[ℚ, a, b])
+    (hnc : ¬ (α.imI = 0 ∧ α.imJ = 0 ∧ α.imK = 0)) (x : ℍ[ℚ, a, b]) :
+    x * α = α * x ↔ ∃ c e : ℚ, x = c • (1 : ℍ[ℚ, a, b]) + e • α := by p2m_exact_reverting @_root_.P2MW.S_QuaternionAlgebra_commute_iff_exists_eq_smul_one_add_smul.solution
+
+end

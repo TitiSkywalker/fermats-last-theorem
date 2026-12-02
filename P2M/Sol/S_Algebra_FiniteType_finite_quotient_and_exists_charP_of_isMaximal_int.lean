@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_Ideal_finite_quotient_of_isMaximal_of_finiteType_of_finite_quotient
+import P2M.Sol.S_Ideal_finite_quotient_of_isMaximal_of_finiteType_of_finite_quotient
 import P2M.Util
+
 namespace P2MW.S_Algebra_FiniteType_finite_quotient_and_exists_charP_of_isMaximal_int
 
 set_option autoImplicit false
@@ -75,3 +76,16 @@ theorem solution
   obtain ⟨ℓ, hℓ⟩ := CharP.exists (A ⧸ 𝔮)
   haveI := hℓ
   exact ⟨ℓ, (CharP.char_is_prime_or_zero (A ⧸ 𝔮) ℓ).resolve_right (CharP.char_ne_zero_of_finite (A ⧸ 𝔮) ℓ), hℓ⟩
+
+end S_Algebra_FiniteType_finite_quotient_and_exists_charP_of_isMaximal_int
+end P2MW
+
+-- merged from Theorems/Thm_Algebra_FiniteType_finite_quotient_and_exists_charP_of_isMaximal_int.lean
+section
+set_option autoImplicit false
+
+theorem Algebra.FiniteType.finite_quotient_and_exists_charP_of_isMaximal_int
+    (A : Type) [CommRing A] [Algebra.FiniteType ℤ A] (𝔮 : Ideal A) [𝔮.IsMaximal] :
+    Finite (A ⧸ 𝔮) ∧ ∃ ℓ : ℕ, ℓ.Prime ∧ CharP (A ⧸ 𝔮) ℓ := by p2m_exact_reverting @_root_.P2MW.S_Algebra_FiniteType_finite_quotient_and_exists_charP_of_isMaximal_int.solution
+
+end

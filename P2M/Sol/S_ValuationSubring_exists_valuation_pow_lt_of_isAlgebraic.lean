@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_ValuationSubring_exists_valuation_pow_eq_valuation_zpow_of_isAlgebraic
+import P2M.Sol.S_ValuationSubring_exists_valuation_pow_eq_valuation_zpow_of_isAlgebraic
 import P2M.Util
+
 namespace P2MW.S_ValuationSubring_exists_valuation_pow_lt_of_isAlgebraic
 
 set_option autoImplicit false
@@ -32,3 +33,17 @@ theorem solution
     _ < O.valuation π₀ ^ Kn * 1 := mul_lt_mul_of_pos_left h1 (pow_pos (zero_lt_iff.mpr h0) _)
     _ = O.valuation y ^ m := by rw [mul_one, hk, hKn, zpow_natCast]
     _ ≤ O.valuation y := hym
+
+end S_ValuationSubring_exists_valuation_pow_lt_of_isAlgebraic
+end P2MW
+
+-- merged from Theorems/Thm_ValuationSubring_exists_valuation_pow_lt_of_isAlgebraic.lean
+section
+set_option autoImplicit false
+
+theorem ValuationSubring.exists_valuation_pow_lt_of_isAlgebraic
+    {F : Type*} [Field F] [Algebra ℚ F] [Algebra.IsAlgebraic ℚ F] (O : ValuationSubring F)
+    {π₀ : F} (h0 : O.valuation π₀ ≠ 0) (h1 : O.valuation π₀ < 1) (γ : O.ValueGroup) (hγ : γ ≠ 0) :
+    ∃ n : ℕ, O.valuation π₀ ^ n < γ := by p2m_exact_reverting @_root_.P2MW.S_ValuationSubring_exists_valuation_pow_lt_of_isAlgebraic.solution
+
+end

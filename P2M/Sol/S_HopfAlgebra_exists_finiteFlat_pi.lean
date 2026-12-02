@@ -2,7 +2,7 @@ import Mathlib.RingTheory.HopfAlgebra.TensorProduct
 import Mathlib.RingTheory.Bialgebra.Convolution
 import Mathlib.RingTheory.Flat.Basic
 import Mathlib.RingTheory.TensorProduct.Finite
-import Theorems.Thm_HopfAlgebra_finiteFlat_tensorProduct
+import P2M.Sol.S_HopfAlgebra_finiteFlat_tensorProduct
 import P2M.Util
 namespace P2MW.S_HopfAlgebra_exists_finiteFlat_pi
 

@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_Mathlib_RingTheory_RegularLocalRingQuotientRegular
-import Theorems.Thm_IsRegularLocalRing_isDomain
+import P2M.Sol.S_IsRegularLocalRing_isDomain
 import Definitions.Def_AlgebraicGeometry_RegularLocalRingRegularSequenceAscent
 
 set_option autoImplicit false

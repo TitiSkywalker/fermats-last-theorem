@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Ideal_exists_ringEquiv_adicCompletion_quotient_of_mem_minimalPrimes_of_isDomain_adicCompletion
 
 set_option autoImplicit false
@@ -140,3 +141,21 @@ theorem solution
   rw [show algebraMap (S ⧸ 𝔮) (AdicCompletion xq (S ⧸ 𝔮)) (mq s) = AdicCompletion.of xq (S ⧸ 𝔮) (mq s) from rfl,
     show algebraMap S (AdicCompletion x S) s = AdicCompletion.of x S s from rfl,
     AdicCompletion.evalₐ_of, AdicCompletion.evalₐ_of, hτ]
+
+end S_Ideal_exists_ringEquiv_adicCompletion_quotient_of_mem_minimalPrimes_of_isDomain_adicCompletion
+end P2MW
+
+-- merged from Theorems/Thm_Ideal_exists_ringEquiv_adicCompletion_quotient_of_mem_minimalPrimes_of_isDomain_adicCompletion.lean
+section
+set_option autoImplicit false
+
+theorem Ideal.exists_ringEquiv_adicCompletion_quotient_of_mem_minimalPrimes_of_isDomain_adicCompletion
+    (S : Type) [CommRing S] [IsNoetherianRing S]
+    (𝔮 : Ideal S) (h𝔮 : 𝔮 ∈ minimalPrimes S)
+    (x : Ideal S) [x.IsMaximal] (hle : 𝔮 ≤ x)
+    (hdom : IsDomain (AdicCompletion x S)) :
+    ∃ e : AdicCompletion (x.map (Ideal.Quotient.mk 𝔮)) (S ⧸ 𝔮) ≃+* AdicCompletion x S,
+      ∀ s : S, e (algebraMap (S ⧸ 𝔮) (AdicCompletion (x.map (Ideal.Quotient.mk 𝔮)) (S ⧸ 𝔮)) (Ideal.Quotient.mk 𝔮 s)) =
+        algebraMap S (AdicCompletion x S) s := by p2m_exact_reverting @_root_.P2MW.S_Ideal_exists_ringEquiv_adicCompletion_quotient_of_mem_minimalPrimes_of_isDomain_adicCompletion.solution
+
+end

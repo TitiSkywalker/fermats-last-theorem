@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_AlgebraicGeometry_bijective_appTop_pullback_snd_of_bijective_appTop
+import P2M.Sol.S_AlgebraicGeometry_bijective_appTop_pullback_snd_of_bijective_appTop
 import P2M.Util
+
 namespace P2MW.S_AlgebraicGeometry_bijective_appTop_pullback_snd_of_bijective_appTop_fiberToSpecResidueField
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
@@ -67,3 +68,20 @@ theorem solution
     erw [pullback.lift_snd, Category.comp_id, pullbackLeftPullbackSndIso_hom_snd]
     rfl
   exact FibreIdentGC3.bijective_appTop_of_iso_over e.symm _ _ (by rw [Iso.symm_hom, Iso.inv_comp_eq, he]) h2
+
+end S_AlgebraicGeometry_bijective_appTop_pullback_snd_of_bijective_appTop_fiberToSpecResidueField
+end P2MW
+
+-- merged from Theorems/Thm_AlgebraicGeometry_bijective_appTop_pullback_snd_of_bijective_appTop_fiberToSpecResidueField.lean
+section
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+
+universe u
+
+theorem AlgebraicGeometry.bijective_appTop_pullback_snd_of_bijective_appTop_fiberToSpecResidueField
+    {X Y : Scheme.{u}} (q : X ⟶ Y) [QuasiCompact q] [QuasiSeparated q]
+    {K : Type u} [Field K] (k : Spec (CommRingCat.of K) ⟶ Y)
+    (h : Function.Bijective (q.fiberToSpecResidueField (k.base (IsLocalRing.closedPoint K))).appTop) :
+    Function.Bijective (pullback.snd q k).appTop := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_bijective_appTop_pullback_snd_of_bijective_appTop_fiberToSpecResidueField.solution
+
+end

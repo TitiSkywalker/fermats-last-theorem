@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_contDiff_iteratedDeriv_slice_and_norm_iteratedFDeriv_le_norm_iteratedFDeriv_add
 
 set_option autoImplicit false
@@ -108,3 +109,21 @@ theorem solution
       _ ≤ 1 * (‖iteratedFDeriv ℝ N (iteratedFDeriv ℝ j Φ) (x, y)‖ * 1) := by gcongr
       _ = ‖iteratedFDeriv ℝ (N + j) Φ (x, y)‖ := by
           rw [one_mul, mul_one, SliceDeriv.norm_iteratedFDeriv_iteratedFDeriv]
+
+end S_contDiff_iteratedDeriv_slice_and_norm_iteratedFDeriv_le_norm_iteratedFDeriv_add
+end P2MW
+
+-- merged from Theorems/Thm_contDiff_iteratedDeriv_slice_and_norm_iteratedFDeriv_le_norm_iteratedFDeriv_add.lean
+section
+set_option autoImplicit false
+
+open MeasureTheory
+
+theorem contDiff_iteratedDeriv_slice_and_norm_iteratedFDeriv_le_norm_iteratedFDeriv_add
+    {n : ℕ} (Φ : ℝ × (Fin n → ℝ) → ℂ) (hΦ : ContDiff ℝ (⊤ : ℕ∞) Φ) (j : ℕ) (x : ℝ) :
+    ContDiff ℝ (⊤ : ℕ∞) (fun y' : Fin n → ℝ => iteratedDeriv j (fun t : ℝ => Φ (t, y')) x) ∧
+    ∀ (N : ℕ) (y : Fin n → ℝ),
+      ‖iteratedFDeriv ℝ N (fun y' : Fin n → ℝ => iteratedDeriv j (fun t : ℝ => Φ (t, y')) x) y‖ ≤
+        ‖iteratedFDeriv ℝ (N + j) Φ (x, y)‖ := by p2m_exact_reverting @_root_.P2MW.S_contDiff_iteratedDeriv_slice_and_norm_iteratedFDeriv_le_norm_iteratedFDeriv_add.solution
+
+end

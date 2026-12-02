@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
+import P2M.Sol.S_ModularCurve_surjective_specialLinearGroup_map_zmod
 import P2M.Util
+
 namespace P2MW.S_CongruenceSubgroup_index_gamma1_mul_eq_of_prime_of_not_dvd
 
 set_option autoImplicit false
@@ -267,3 +268,18 @@ theorem solution
     rw [Subgroup.relIndex, ← hcomap, Subgroup.index_comap_of_surjective _ hfs]
     exact index_unipotent p
   rw [← Subgroup.relIndex_mul_index (gamma1_mul_le M p hMp), hrel]
+
+end S_CongruenceSubgroup_index_gamma1_mul_eq_of_prime_of_not_dvd
+end P2MW
+
+-- merged from Theorems/Thm_CongruenceSubgroup_index_gamma1_mul_eq_of_prime_of_not_dvd.lean
+section
+set_option autoImplicit false
+
+open scoped MatrixGroups
+
+theorem CongruenceSubgroup.index_gamma1_mul_eq_of_prime_of_not_dvd
+    (M : ℕ) [NeZero M] (p : ℕ) [Fact p.Prime] (hpM : ¬ p ∣ M) :
+    (CongruenceSubgroup.Gamma1 (M * p)).index = (p ^ 2 - 1) * (CongruenceSubgroup.Gamma1 M).index := by p2m_exact_reverting @_root_.P2MW.S_CongruenceSubgroup_index_gamma1_mul_eq_of_prime_of_not_dvd.solution
+
+end

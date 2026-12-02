@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Module_span_det_submatrix_eq_of_ker_eq_span_range
 
 set_option autoImplicit false
@@ -354,3 +355,22 @@ theorem solution
   show minorsG X = minorsG X'
   rw [← minorsG_adjoin X A, ← minorsG_adjoin X' B, minorsG_eq_of_span_col_eq _ _ hspan]
   exact minorsG_submatrix_equiv (adjoin X' B) _ _
+
+end S_Module_span_det_submatrix_eq_of_ker_eq_span_range
+end P2MW
+
+-- merged from Theorems/Thm_Module_span_det_submatrix_eq_of_ker_eq_span_range.lean
+section
+set_option autoImplicit false
+
+theorem Module.span_det_submatrix_eq_of_ker_eq_span_range
+    {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
+    {k l : ℕ} (π : (Fin k → R) →ₗ[R] M) (hπ : Function.Surjective π)
+    (X : Matrix (Fin k) (Fin l) R) (hX : LinearMap.ker π = Submodule.span R (Set.range fun j : Fin l => fun i => X i j))
+    {k' l' : ℕ} (π' : (Fin k' → R) →ₗ[R] M) (hπ' : Function.Surjective π')
+    (X' : Matrix (Fin k') (Fin l') R)
+    (hX' : LinearMap.ker π' = Submodule.span R (Set.range fun j : Fin l' => fun i => X' i j)) :
+    Ideal.span (Set.range fun c : Fin k → Fin l => (X.submatrix id c).det) =
+      Ideal.span (Set.range fun c : Fin k' → Fin l' => (X'.submatrix id c).det) := by p2m_exact_reverting @_root_.P2MW.S_Module_span_det_submatrix_eq_of_ker_eq_span_range.solution
+
+end

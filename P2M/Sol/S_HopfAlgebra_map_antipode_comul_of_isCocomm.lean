@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_HopfAlgebra_comul_antipode
+import P2M.Sol.S_HopfAlgebra_comul_antipode
 import P2M.Util
 namespace P2MW.S_HopfAlgebra_map_antipode_comul_of_isCocomm
 

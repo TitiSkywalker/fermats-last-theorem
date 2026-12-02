@@ -1,8 +1,9 @@
 import Mathlib
-import Theorems.Thm_Ideal_isSeparable_quotient_of_forall_prime_not_dvd_card_inertia
-import Theorems.Thm_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
-import Theorems.Thm_IsRegularLocalRing_isDomain
+import P2M.Sol.S_Ideal_isSeparable_quotient_of_forall_prime_not_dvd_card_inertia
+import P2M.Sol.S_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
+import P2M.Sol.S_IsRegularLocalRing_isDomain
 import P2M.Util
+
 namespace P2MW.S_Algebra_IsInvariant_isSeparable_of_isFractionRing_quotient_of_lt_of_isUnit_card_inertia
 
 set_option autoImplicit false
@@ -311,3 +312,30 @@ theorem solution
     rw [he₁', Ideal.Quotient.algebraMap_mk_of_liesOver, hOS, he₂', ← IsScalarTower.algebraMap_apply,
       ← Ideal.Quotient.algebraMap_mk_of_liesOver 𝔮 𝔰, ← IsScalarTower.algebraMap_apply]
   exact Algebra.IsSeparable.of_equiv_equiv e₁ e₂ he
+
+end S_Algebra_IsInvariant_isSeparable_of_isFractionRing_quotient_of_lt_of_isUnit_card_inertia
+end P2MW
+
+-- merged from Theorems/Thm_Algebra_IsInvariant_isSeparable_of_isFractionRing_quotient_of_lt_of_isUnit_card_inertia.lean
+section
+set_option autoImplicit false
+
+open IsLocalRing
+open scoped Pointwise
+
+theorem Algebra.IsInvariant.isSeparable_of_isFractionRing_quotient_of_lt_of_isUnit_card_inertia
+    {O : Type} [CommRing O] [IsRegularLocalRing O] (hdimO : ringKrullDim O = 2)
+    (e : ℕ) (he : 0 < e) (heO : IsUnit (e : O))
+    {C : Type} [CommRing C] [IsDomain C] [IsIntegrallyClosed C] [Algebra O C] [Module.Finite O C] [FaithfulSMul O C]
+    {G : Type} [Group G] [Finite G] [MulSemiringAction G C] [SMulCommClass G O C] [FaithfulSMul G C]
+    [Algebra.IsInvariant O C G]
+    (𝔫 : Ideal C) [𝔫.IsMaximal] [𝔫.LiesOver (maximalIdeal O)]
+    (hI : Nat.card ↥((𝔫.inertia G).subgroupOf (MulAction.stabilizer G 𝔫)) = e)
+    (𝔮 : Ideal C) [𝔮.IsPrime] (h𝔮0 : 𝔮 ≠ ⊥) (h𝔮𝔫 : 𝔮 ≤ 𝔫) (h𝔮ne : 𝔮 ≠ 𝔫)
+    (𝔰 : Ideal O) [𝔰.IsPrime] [𝔮.LiesOver 𝔰]
+    (k ℓ : Type) [Field k] [Field ℓ] [Algebra (O ⧸ 𝔰) k] [IsFractionRing (O ⧸ 𝔰) k]
+    [Algebra (C ⧸ 𝔮) ℓ] [IsFractionRing (C ⧸ 𝔮) ℓ] [Algebra k ℓ] [Algebra (O ⧸ 𝔰) ℓ]
+    [IsScalarTower (O ⧸ 𝔰) k ℓ] [IsScalarTower (O ⧸ 𝔰) (C ⧸ 𝔮) ℓ] :
+    Algebra.IsSeparable k ℓ := by p2m_exact_reverting @_root_.P2MW.S_Algebra_IsInvariant_isSeparable_of_isFractionRing_quotient_of_lt_of_isUnit_card_inertia.solution
+
+end

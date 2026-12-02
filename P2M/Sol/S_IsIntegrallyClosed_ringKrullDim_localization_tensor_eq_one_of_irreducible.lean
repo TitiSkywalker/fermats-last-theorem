@@ -1,8 +1,9 @@
 import Mathlib
-import Theorems.Thm_Algebra_TensorProduct_nonempty_algEquiv_tensor_quotient_of_isScalarTower
-import Theorems.Thm_ringKrullDim_localization_eq_one_of_isPrincipalIdealRing_of_flat
-import Theorems.Thm_IsIntegrallyClosed_mem_span_singleton_of_mul_mem_of_isIntegral
+import P2M.Sol.S_Algebra_TensorProduct_nonempty_algEquiv_tensor_quotient_of_isScalarTower
+import P2M.Sol.S_ringKrullDim_localization_eq_one_of_isPrincipalIdealRing_of_flat
+import P2M.Sol.S_IsIntegrallyClosed_mem_span_singleton_of_mul_mem_of_isIntegral
 import P2M.Util
+
 namespace P2MW.S_IsIntegrallyClosed_ringKrullDim_localization_tensor_eq_one_of_irreducible
 
 open scoped TensorProduct Polynomial
@@ -200,3 +201,23 @@ theorem solution
     (m : Ideal (k ⊗[Λ] A)) [m.IsMaximal] :
     ringKrullDim (Localization.AtPrime m) = 1 :=
   DimOneFibreAux.ringKrullDim_localization_tensor_eq_one Λ p A hp k hk m
+
+end S_IsIntegrallyClosed_ringKrullDim_localization_tensor_eq_one_of_irreducible
+end P2MW
+
+-- merged from Theorems/Thm_IsIntegrallyClosed_ringKrullDim_localization_tensor_eq_one_of_irreducible.lean
+section
+open scoped TensorProduct Polynomial
+
+universe u v
+
+theorem IsIntegrallyClosed.ringKrullDim_localization_tensor_eq_one_of_irreducible
+    {Λ A : Type u} [CommRing Λ] [IsDomain Λ] [IsPrincipalIdealRing Λ] {p : Λ} (hp : Irreducible p)
+    [CommRing A] [IsDomain A] [IsNoetherianRing A] [IsIntegrallyClosed A]
+    [Algebra Λ A] [Algebra Λ[X] A] [IsScalarTower Λ Λ[X] A]
+    [Module.Finite Λ[X] A] [FaithfulSMul Λ[X] A]
+    (k : Type v) [Field k] [Algebra Λ k] (hk : algebraMap Λ k p = 0)
+    (m : Ideal (k ⊗[Λ] A)) [m.IsMaximal] :
+    ringKrullDim (Localization.AtPrime m) = 1 := by p2m_exact_reverting @_root_.P2MW.S_IsIntegrallyClosed_ringKrullDim_localization_tensor_eq_one_of_irreducible.solution
+
+end

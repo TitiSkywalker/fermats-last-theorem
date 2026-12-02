@@ -9,6 +9,7 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import P2M.Util
+
 namespace P2MW.S_ZLattice_summable_fourierIntegral_mul_fourierChar_dualSubmodule
 
 set_option autoImplicit false
@@ -203,5 +204,22 @@ theorem solution
     ‖VectorFourier.fourierIntegral 𝐞 μ B f y * (𝐞 (B t y) : ℂ)‖)).mp hsum
 
 end LatticeSummable
+
+end
+
+end S_ZLattice_summable_fourierIntegral_mul_fourierChar_dualSubmodule
+end P2MW
+
+-- merged from Theorems/Thm_ZLattice_summable_fourierIntegral_mul_fourierChar_dualSubmodule.lean
+section
+open scoped FourierTransform SchwartzMap
+theorem ZLattice.summable_fourierIntegral_mul_fourierChar_dualSubmodule
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [MeasurableSpace V] [BorelSpace V]
+    (μ : MeasureTheory.Measure V) [μ.IsAddHaarMeasure]
+    (B : LinearMap.BilinForm ℝ V) (hB : B.Nondegenerate)
+    (L : Submodule ℤ V) [DiscreteTopology L] [IsZLattice ℝ L] (f : 𝓢(V, ℂ)) (t : V) :
+    Summable fun y : LinearMap.BilinForm.dualSubmodule B.flip L =>
+      VectorFourier.fourierIntegral 𝐞 μ B f y * (𝐞 (B t y) : ℂ) := by p2m_exact_reverting @_root_.P2MW.S_ZLattice_summable_fourierIntegral_mul_fourierChar_dualSubmodule.solution
 
 end

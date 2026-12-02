@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_RingTheory_AffineDilatation
-import Theorems.Thm_Algebra_Etale_of_basis_eq_D
+import P2M.Sol.S_Algebra_Etale_of_basis_eq_D
 import Theorems.Thm_AffineDilatation_nonempty_algEquiv_mvPolynomial_sum
 import Theorems.Thm_AffineDilatation_nonempty_algEquiv_tensorProduct_of_flat_of_map_eq
 import P2M.Util

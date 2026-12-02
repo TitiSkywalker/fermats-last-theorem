@@ -3,6 +3,7 @@ import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.RingTheory.Ideal.Norm.RelNorm
 import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 import P2M.Util
+
 namespace P2MW.S_Height_logHeight_algebraMap
 
 open Height NumberField
@@ -317,3 +318,15 @@ theorem solution {K L : Type*} [Field K] [NumberField K]
       = (Module.finrank K L : ℝ) * logHeight x := by
   rw [Height.logHeight_eq_log_mulHeight, Height.logHeight_eq_log_mulHeight, mwabs_core,
     Real.log_pow]
+
+end S_Height_logHeight_algebraMap
+end P2MW
+
+-- merged from Theorems/Thm_Height_logHeight_algebraMap.lean
+section
+theorem Height.logHeight_algebraMap {K L : Type*} [Field K] [NumberField K]
+    [Field L] [NumberField L] [Algebra K L] {ι : Type*} [Finite ι] (x : ι → K) :
+    logHeight (fun i => algebraMap K L (x i))
+      = (Module.finrank K L : ℝ) * logHeight x := by p2m_exact_reverting @_root_.P2MW.S_Height_logHeight_algebraMap.solution
+
+end

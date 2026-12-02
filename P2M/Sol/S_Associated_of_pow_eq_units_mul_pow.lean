@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Associated_of_pow_eq_units_mul_pow
 
 set_option autoImplicit false
@@ -31,3 +32,17 @@ theorem solution
   rw [UniqueFactorizationMonoid.normalizedFactors_pow, UniqueFactorizationMonoid.normalizedFactors_pow,
     nsmul_right_inj hn] at key
   exact (UniqueFactorizationMonoid.associated_iff_normalizedFactors_eq_normalizedFactors ha hb).mpr key
+
+end S_Associated_of_pow_eq_units_mul_pow
+end P2MW
+
+-- merged from Theorems/Thm_Associated_of_pow_eq_units_mul_pow.lean
+section
+set_option autoImplicit false
+
+theorem Associated.of_pow_eq_units_mul_pow
+    {R : Type*} [CommRing R] [IsDomain R] [UniqueFactorizationMonoid R]
+    (a b : R) (n : ℕ) (hn : n ≠ 0) (u : Rˣ) (h : a ^ n = (u : R) * b ^ n) :
+    Associated a b := by p2m_exact_reverting @_root_.P2MW.S_Associated_of_pow_eq_units_mul_pow.solution
+
+end

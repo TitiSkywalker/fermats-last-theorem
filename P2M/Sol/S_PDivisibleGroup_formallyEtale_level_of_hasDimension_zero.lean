@@ -1,6 +1,6 @@
 import Mathlib
 import Definitions.Def_PDivisibleGroup_Dimension
-import Theorems.Thm_HopfAlgebra_formallyUnramified_of_isIdempotentElem_ker_counit
+import P2M.Sol.S_HopfAlgebra_formallyUnramified_of_isIdempotentElem_ker_counit
 import P2M.Util
 namespace P2MW.S_PDivisibleGroup_formallyEtale_level_of_hasDimension_zero
 

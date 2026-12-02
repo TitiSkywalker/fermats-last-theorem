@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_ModularForm_exists_gamma_weight_two_forall_tendsto_slash_atImInfty
+import P2M.Sol.S_ModularForm_exists_gamma_weight_two_forall_tendsto_slash_atImInfty
 import P2M.Util
 namespace P2MW.S_ModularForm_exists_gamma0_weight_two_forall_tendsto_slash_atImInfty
 

@@ -1,5 +1,5 @@
 import Mathlib
-import Theorems.Thm_isSMulRegular_iff_of_free
+import P2M.Sol.S_isSMulRegular_iff_of_free
 import P2M.Util
 namespace P2MW.S_RingTheory_Sequence_isWeaklyRegular_of_free_aux
 

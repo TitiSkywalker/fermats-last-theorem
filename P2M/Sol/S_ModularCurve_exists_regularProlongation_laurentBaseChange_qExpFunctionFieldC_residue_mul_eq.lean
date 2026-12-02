@@ -1,7 +1,7 @@
 import Mathlib
 import Definitions.Def_ModularCurve_X1
 import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Theorems.Thm_PowerSeries_exists_eq_C_mul_map_of_mem_span_of_saturated
+import P2M.Sol.S_PowerSeries_exists_eq_C_mul_map_of_mem_span_of_saturated
 import P2M.Util
 namespace P2MW.S_ModularCurve_exists_regularProlongation_laurentBaseChange_qExpFunctionFieldC_residue_mul_eq
 

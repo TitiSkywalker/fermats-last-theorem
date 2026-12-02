@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
+import P2M.Sol.S_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
 import P2M.Util
+
 namespace P2MW.S_MvPowerSeries_exists_eq_sum_subst_mul_of_span_quotient_eq_top
 
 set_option autoImplicit false
@@ -315,3 +316,19 @@ theorem solution
   apply (toV ρ hρ0).injective
   rw [hc, map_sum]
   exact Finset.sum_congr rfl fun j _ => by rw [smul_def ρ hρ0]; rfl
+
+end S_MvPowerSeries_exists_eq_sum_subst_mul_of_span_quotient_eq_top
+end P2MW
+
+-- merged from Theorems/Thm_MvPowerSeries_exists_eq_sum_subst_mul_of_span_quotient_eq_top.lean
+section
+set_option autoImplicit false
+theorem MvPowerSeries.exists_eq_sum_subst_mul_of_span_quotient_eq_top
+    {B : Type} [CommRing B] {n d : ℕ} (ρ : Fin n → MvPowerSeries (Fin n) B)
+    (hρ0 : ∀ i, MvPowerSeries.constantCoeff (ρ i) = 0)
+    (b : Fin d → MvPowerSeries (Fin n) B)
+    (hgen : Submodule.span B (Set.range (fun j => Ideal.Quotient.mk (Ideal.span (Set.range ρ)) (b j))) = ⊤)
+    (f : MvPowerSeries (Fin n) B) :
+    ∃ c : Fin d → MvPowerSeries (Fin n) B, f = ∑ j, MvPowerSeries.subst ρ (c j) * b j := by p2m_exact_reverting @_root_.P2MW.S_MvPowerSeries_exists_eq_sum_subst_mul_of_span_quotient_eq_top.solution
+
+end

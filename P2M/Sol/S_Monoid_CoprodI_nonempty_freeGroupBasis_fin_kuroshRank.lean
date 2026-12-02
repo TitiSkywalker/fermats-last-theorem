@@ -1,8 +1,9 @@
 import Mathlib
-import Theorems.Thm_Monoid_CoprodI_isTree_cosetGraph
-import Theorems.Thm_Subgroup_card_orbitRelQuotient_mul_card_eq_index
-import Theorems.Thm_SimpleGraph_exists_walkConnected_transversal_of_preconnected
+import P2M.Sol.S_Monoid_CoprodI_isTree_cosetGraph
+import P2M.Sol.S_Subgroup_card_orbitRelQuotient_mul_card_eq_index
+import P2M.Sol.S_SimpleGraph_exists_walkConnected_transversal_of_preconnected
 import P2M.Util
+
 namespace P2MW.S_Monoid_CoprodI_nonempty_freeGroupBasis_fin_kuroshRank
 
 set_option autoImplicit false
@@ -1314,3 +1315,17 @@ theorem solution {G : Fin 2 → Type*} [∀ i, Group (G i)] [∀ i, Finite (G i)
     rintro i g x ⟨a, rfl⟩ h
     rw [hH i g a h, map_one]
   exact GroupTheory.Kurosh.kuroshRankFormula G H inferInstance hCT
+
+end S_Monoid_CoprodI_nonempty_freeGroupBasis_fin_kuroshRank
+end P2MW
+
+-- merged from Theorems/Thm_Monoid_CoprodI_nonempty_freeGroupBasis_fin_kuroshRank.lean
+section
+set_option autoImplicit false
+theorem Monoid.CoprodI.nonempty_freeGroupBasis_fin_kuroshRank {G : Fin 2 → Type*} [∀ i, Group (G i)] [∀ i, Finite (G i)]
+    (H : Subgroup (Monoid.CoprodI G)) [H.FiniteIndex]
+    (hH : ∀ (i : Fin 2) (g : Monoid.CoprodI G) (x : G i), g⁻¹ * Monoid.CoprodI.of x * g ∈ H → x = 1) :
+    Nonempty (FreeGroupBasis
+      (Fin (1 + H.index - H.index / Nat.card (G 0) - H.index / Nat.card (G 1))) H) := by p2m_exact_reverting @_root_.P2MW.S_Monoid_CoprodI_nonempty_freeGroupBasis_fin_kuroshRank.solution
+
+end

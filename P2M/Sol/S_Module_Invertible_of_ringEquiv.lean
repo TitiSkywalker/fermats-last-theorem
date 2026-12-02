@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_Module_Invertible_of_ringEquiv
 
 set_option autoImplicit false
@@ -27,3 +28,20 @@ theorem solution
   haveI : IsLocalizedModule (⊥ : Submonoid R') (LinearMap.id : M →ₗ[R'] M) :=
     isLocalizedModule_id (S := (⊥ : Submonoid R')) (M := M) (R' := R)
   exact Module.Invertible.of_isLocalization (⊥ : Submonoid R') (LinearMap.id : M →ₗ[R'] M)
+
+end S_Module_Invertible_of_ringEquiv
+end P2MW
+
+-- merged from Theorems/Thm_Module_Invertible_of_ringEquiv.lean
+section
+set_option autoImplicit false
+
+universe u v
+
+theorem Module.Invertible.of_ringEquiv
+    {R R' : Type u} [CommRing R] [CommRing R'] (σ : R ≃+* R')
+    (M : Type v) [AddCommGroup M] [Module R' M] [Module.Invertible R' M]
+    [Module R M] (hσ : ∀ (r : R) (m : M), r • m = σ r • m) :
+    Module.Invertible R M := by p2m_exact_reverting @_root_.P2MW.S_Module_Invertible_of_ringEquiv.solution
+
+end

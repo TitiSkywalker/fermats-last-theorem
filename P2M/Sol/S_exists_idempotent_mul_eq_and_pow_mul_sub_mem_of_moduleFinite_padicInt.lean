@@ -1,6 +1,7 @@
 import Mathlib
-import Theorems.Thm_HenselianLocalRing_existsUnique_isIdempotentElem_mk_eq_of_moduleFinite
+import P2M.Sol.S_HenselianLocalRing_existsUnique_isIdempotentElem_mk_eq_of_moduleFinite
 import P2M.Util
+
 namespace P2MW.S_exists_idempotent_mul_eq_and_pow_mul_sub_mem_of_moduleFinite_padicInt
 
 set_option autoImplicit false
@@ -154,3 +155,22 @@ theorem solution
     rw [this, ← hs]
     simp only [Subalgebra.coe_mul, SubringClass.coe_natCast]
     exact Ideal.mul_mem_left _ _ (Ideal.mem_span_singleton_self _)
+
+end S_exists_idempotent_mul_eq_and_pow_mul_sub_mem_of_moduleFinite_padicInt
+end P2MW
+
+-- merged from Theorems/Thm_exists_idempotent_mul_eq_and_pow_mul_sub_mem_of_moduleFinite_padicInt.lean
+section
+set_option autoImplicit false
+
+open scoped Padic
+
+universe u
+
+theorem exists_idempotent_mul_eq_and_pow_mul_sub_mem_of_moduleFinite_padicInt
+    (p : ℕ) [Fact p.Prime] (A : Type u) [CommRing A] [Algebra ℤ_[p] A] [Module.Finite ℤ_[p] A] (a : A) :
+    ∃ e : A, IsIdempotentElem e ∧ e ∈ Algebra.adjoin ℤ_[p] ({a} : Set A) ∧
+      (∃ b ∈ Algebra.adjoin ℤ_[p] ({a} : Set A), a * b = e) ∧
+      ∃ N : ℕ, a ^ N * (1 - e) ∈ Ideal.span {(p : A)} := by p2m_exact_reverting @_root_.P2MW.S_exists_idempotent_mul_eq_and_pow_mul_sub_mem_of_moduleFinite_padicInt.solution
+
+end

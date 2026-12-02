@@ -2,6 +2,9 @@ import Mathlib.Data.Complex.Basic
 import Mathlib.LinearAlgebra.Matrix.Charpoly.LinearMap
 import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 import P2M.Util
+import Mathlib.RingTheory.Finiteness.Defs
+import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
+
 namespace P2MW.S_IsIntegral_of_mem_span_of_apply_eq_smul
 
 namespace W3A
@@ -60,3 +63,12 @@ theorem solution {V : Type*} [AddCommGroup V] [Module ℂ V] (L : Submodule ℤ 
     (T : V →ₗ[ℂ] V) (hTL : ∀ x ∈ L, T x ∈ L) {v : V} (hv : v ∈ Submodule.span ℂ (L : Set V))
     (hv0 : v ≠ 0) {c : ℂ} (hTv : T v = c • v) : IsIntegral ℤ c :=
   W3A.isIntegral_of_mem_span_of_apply_eq_smul L hfg T hTL hv hv0 hTv
+
+end S_IsIntegral_of_mem_span_of_apply_eq_smul
+end P2MW
+
+-- merged from Theorems/Thm_IsIntegral_of_mem_span_of_apply_eq_smul.lean
+section
+theorem IsIntegral.of_mem_span_of_apply_eq_smul {V : Type*} [AddCommGroup V] [Module ℂ V] (L : Submodule ℤ V) (hfg : L.FG) (T : V →ₗ[ℂ] V) (hTL : ∀ x ∈ L, T x ∈ L) {v : V} (hv : v ∈ Submodule.span ℂ (L : Set V)) (hv0 : v ≠ 0) {c : ℂ} (hTv : T v = c • v) : IsIntegral ℤ c := by p2m_exact_reverting @_root_.P2MW.S_IsIntegral_of_mem_span_of_apply_eq_smul.solution
+
+end

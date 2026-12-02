@@ -1,5 +1,6 @@
 import Mathlib
 import P2M.Util
+
 namespace P2MW.S_NumberField_InfinitePlace_isOpen_range_powMonoidHom_units_completion
 
 set_option autoImplicit false
@@ -97,3 +98,15 @@ theorem solution {K : Type*} [Field K]
       simp only [Subgroup.mem_top]
     rw [htop]
     exact isOpen_univ
+
+end S_NumberField_InfinitePlace_isOpen_range_powMonoidHom_units_completion
+end P2MW
+
+-- merged from Theorems/Thm_NumberField_InfinitePlace_isOpen_range_powMonoidHom_units_completion.lean
+section
+set_option autoImplicit false
+theorem NumberField.InfinitePlace.isOpen_range_powMonoidHom_units_completion {K : Type*} [Field K]
+    (w : NumberField.InfinitePlace K) {n : ℕ} (hn : 0 < n) :
+    IsOpen ((powMonoidHom n : (w.Completion)ˣ →* (w.Completion)ˣ).range : Set (w.Completion)ˣ) := by p2m_exact_reverting @_root_.P2MW.S_NumberField_InfinitePlace_isOpen_range_powMonoidHom_units_completion.solution
+
+end

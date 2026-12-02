@@ -39,7 +39,7 @@ import Mathlib.FieldTheory.Galois.Infinite
 import Theorems.Thm_ModularCurve_deg_cuspInftyBar
 import Theorems.Thm_AlgebraicCurve_Place_deg_ne_zero_of_finiteDimensional_adjoin
 import Theorems.Thm_ModularCurve_jCoordinate_spec_modularFunctionFieldBar
-import Theorems.Thm_Height_logHeight_coeff_factor_le
+import P2M.Sol.S_Height_logHeight_coeff_factor_le
 import Mathlib.RingTheory.MvPolynomial.Symmetric.FundamentalTheorem
 import Mathlib.RingTheory.Polynomial.Vieta
 import Mathlib.RingTheory.MvPolynomial.Tower
