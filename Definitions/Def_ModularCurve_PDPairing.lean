@@ -592,8 +592,6 @@ variable (Γ : Subgroup SL(2, ℤ)) [Γ.FiniteIndex] {R : Type*} [CommRing R]
 instance isFreeGroup_inf : IsFreeGroup ↥(Γ ⊓ Λ) :=
   IsFreeGroup.ofMulEquiv (Subgroup.subgroupOfEquivOfLe (inf_le_right : Γ ⊓ Λ ≤ Λ))
 
-example : (Γ ⊓ Λ).FiniteIndex := inferInstance
-
 def resInf (φ : Additive Γ →+ R) : Additive ↥(Γ ⊓ Λ) →+ R :=
   φ.comp (MonoidHom.toAdditive (Subgroup.inclusion (inf_le_left : Γ ⊓ Λ ≤ Γ)))
 

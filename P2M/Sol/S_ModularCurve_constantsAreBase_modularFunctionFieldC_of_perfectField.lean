@@ -43,7 +43,3 @@ theorem solution (K : Type*) [Field K] [PerfectField K]
   haveI := hasPrincipalDivisors_modularFunctionFieldC_of_perfectField K N
   AlgebraicCurve.RCABc.constantsAreBase_of_mem K (modularFunctionFieldC K N) (jqModC_mem K N) (order_jqModC K)
 
-example : ∀ (K : Type*) [Field K] [PerfectField K] (N : ℕ) [NeZero N],
-    ConstantsAreBase K (modularFunctionFieldC K N) := @solution
-
-#print axioms solution

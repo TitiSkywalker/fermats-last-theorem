@@ -870,8 +870,6 @@ theorem rationalSlash_level (M : ℕ) (H : Subgroup (ZMod M)ˣ) (ℓ : ℕ) [NeZ
     exact hp₁
   · rw [ModularForm.IsGLPos.coe_smul, coe_slashForm_SL]
 
-example : True := trivial
-
 theorem ringHom_ext_adjoin {S : Set (LaurentSeries ℚ)} {R : Type*} [DivisionRing R]
     (φ ψ : IntermediateField.adjoin ℚ S →+* R)
     (h : ∀ (x : LaurentSeries ℚ) (hx : x ∈ S),

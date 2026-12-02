@@ -1070,16 +1070,11 @@ end HopfInstance
 section BidualSanity
 variable (R : Type u) (A : Type v) [CommRing R] [CommRing A] [Bialgebra R A]
 variable [Module.Finite R A] [Module.Free R A] [IsCocomm R A]
-example : Ring (CartierDual R (CartierDual R A)) := inferInstance
-example : CommRing (CartierDual R (CartierDual R A)) := inferInstance
-example : Bialgebra R (CartierDual R (CartierDual R A)) := inferInstance
-example : IsCocomm R (CartierDual R (CartierDual R A)) := inferInstance
 end BidualSanity
 
 section BidualSanityHopf
 variable (R : Type u) (A : Type v) [CommRing R] [CommRing A] [HopfAlgebra R A]
 variable [Module.Finite R A] [Module.Free R A] [IsCocomm R A]
-example : HopfAlgebra R (CartierDual R (CartierDual R A)) := inferInstance
 end BidualSanityHopf
 
 end
@@ -1100,7 +1095,4 @@ end MonoidAlgebra
 
 section
 variable (R : Type*) [CommRing R] (Γ : Type*) [CommGroup Γ] [Fintype Γ]
-noncomputable example : CommRing (CartierDual R (MonoidAlgebra R Γ)) := inferInstance
-noncomputable example : HopfAlgebra R (CartierDual R (MonoidAlgebra R Γ)) := inferInstance
-example : Coalgebra.IsCocomm R (CartierDual R (MonoidAlgebra R Γ)) := inferInstance
 end

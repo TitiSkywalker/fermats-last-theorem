@@ -159,14 +159,6 @@ instance fppfSheavesIsGrothendieckAbelian :
   have : EssentiallySmall.{u + 1} Scheme.{u} := inferInstance
   exact Sheaf.isGrothendieckAbelian_of_essentiallySmall Scheme.fppfTopology Ab.{u + 1}
 
-example : HasExt.{u + 1} (Sheaf Scheme.fppfTopology.{u} Ab.{u + 1}) := inferInstance
-
-example : HasSheafify Scheme.fppfTopology.{u} Ab.{u + 1} := inferInstance
-
-example : Scheme.fppfTopology.{u}.Subcanonical := inferInstance
-
-noncomputable example : IsTerminal (Spec (CommRingCat.of ℤ)) := specZIsTerminal
-
 section WithLocalInstances
 
 variable [HasSheafify Scheme.fppfTopology.{u} Ab.{u + 1}]

@@ -447,8 +447,6 @@ namespace NumberField
 p2m_export "NumberField" "abs_discr_gt_two integralBasis_apply discr mk integralBasis to_finiteDimensional RingOfIntegers RingOfIntegers.basis absNorm_differentIdeal discr_ne_zero to_charZero RingOfIntegers.algebraMap.injective integralBasis_repr_apply coe_discr"
 p2m_open "NumberField"
 
-p2m_open_scoped "NumberField P2MW.S_NumberField_finrank_le_two_of_isGalois_of_isUnramifiedAt_of_finrank_dvd_sixteen.NumberField"
-
 variable (F : Type*) [Field F] [NumberField F] [Normal ℚ F]
 
 theorem exists_isMaximal_dvd_differentIdeal_of_prime_dvd_discr (K : Type*) [Field K]
@@ -623,8 +621,6 @@ namespace NumberField
 p2m_export "NumberField" "abs_discr_gt_two integralBasis_apply discr mk integralBasis to_finiteDimensional RingOfIntegers RingOfIntegers.basis absNorm_differentIdeal discr_ne_zero to_charZero RingOfIntegers.algebraMap.injective integralBasis_repr_apply coe_discr"
 p2m_open "NumberField"
 
-p2m_open_scoped "NumberField P2MW.S_NumberField_finrank_le_two_of_isGalois_of_isUnramifiedAt_of_finrank_dvd_sixteen.NumberField"
-
 variable (K : Type*) [Field K] [NumberField K]
 
 def IsUnramifiedOutside (S : Set ℕ) : Prop :=
@@ -747,8 +743,6 @@ p2m_reactivate "P2MW.S_NumberField_finrank_le_two_of_isGalois_of_isUnramifiedAt_
 namespace NumberField
 p2m_export "NumberField" "abs_discr_gt_two integralBasis_apply discr mk integralBasis to_finiteDimensional RingOfIntegers RingOfIntegers.basis absNorm_differentIdeal discr_ne_zero to_charZero RingOfIntegers.algebraMap.injective integralBasis_repr_apply coe_discr"
 p2m_open "NumberField"
-
-p2m_open_scoped "NumberField P2MW.S_NumberField_finrank_le_two_of_isGalois_of_isUnramifiedAt_of_finrank_dvd_sixteen.NumberField"
 
 variable (K : Type*) [Field K] [NumberField K]
 

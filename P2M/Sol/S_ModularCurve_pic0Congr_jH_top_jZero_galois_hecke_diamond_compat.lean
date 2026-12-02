@@ -26,8 +26,6 @@ local notation "Qb" => AlgebraicClosure ℚ
 
 example (M : ℕ) (H : Subgroup (ZMod M)ˣ) :
     JH M H = Pic0 Qb (laurentBaseChange Qb (xHFunctionField M H)) := rfl
-example (M : ℕ) [NeZero M] :
-    JZero M = Pic0 Qb (laurentBaseChange Qb (modularFunctionFieldFull M)) := rfl
 
 section Fields
 

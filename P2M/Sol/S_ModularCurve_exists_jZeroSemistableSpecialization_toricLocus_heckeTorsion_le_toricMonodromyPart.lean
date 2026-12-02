@@ -210,9 +210,6 @@ private theorem ModularCurve.exists_jZeroSemistableSpecialization_toricLocus_hec
       B2P3.heckeTorsion_eq_bot_of_not_isEventuallyEisenstein M hM hsc 𝔪 hm hE)
     (B2P3.p3_scalar_law N q hq A)
 
-#check @ModularCurve.heckeTorsion_le_toricMonodromyPart_of_fences
-#check @ModularCurve.exists_jZeroSemistableSpecialization_toricLocus_heckeTorsion_le_toricMonodromyPart_aux
-
 set_option synthInstance.maxHeartbeats 1600000
 open _root_.ModularCurve _root_.P2MW.S_ModularCurve_exists_jZeroSemistableSpecialization_toricLocus_heckeTorsion_le_toricMonodromyPart.ModularCurve in
 
@@ -236,4 +233,3 @@ theorem solution (N q : ℕ) [NeZero N] (hq : q.Prime)
                       (A.inertiaSubgroupIn ℚ) :=
   ModularCurve.exists_jZeroSemistableSpecialization_toricLocus_heckeTorsion_le_toricMonodromyPart_aux N q hq hqN A hA
 
-#print axioms solution

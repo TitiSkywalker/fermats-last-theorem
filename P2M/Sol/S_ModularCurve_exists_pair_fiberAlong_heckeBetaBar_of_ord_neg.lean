@@ -81,19 +81,6 @@ private theorem modEq_cancel_ell (N ℓ g x y : ℕ) (hℓ : ℓ.Prime) (hℓN :
     exact (Nat.Prime.coprime_iff_not_dvd hℓ).mpr fun hℓg => hℓN (hℓg.trans hg)
   exact Nat.ModEq.cancel_left_of_coprime hcop h
 
-example : (5 : ℕ) ∣ 25 * 2 ∧ 2 * 1 < 25 * 2 / 5 ∧ Nat.gcd (Nat.gcd 5 (2 * 1)) (25 * 2 / 5) = 1 :=
-  arith_slot_one 25 2 5 1 Nat.prime_two (by decide) (by decide) (by decide) (by decide)
-
-example : (5 : ℕ) * 2 ∣ 25 * 2 ∧ 1 < 25 * 2 / (5 * 2) ∧
-    Nat.gcd (Nat.gcd (5 * 2) 1) (25 * 2 / (5 * 2)) = 1 :=
-  arith_slot_ell 25 2 5 1 Nat.prime_two (by decide) (by decide) (by decide) (by decide)
-
-example : (3 : ℕ) ≡ 3 [MOD 5] :=
-  modEq_cancel_ell 25 2 5 3 3 Nat.prime_two (by decide) (by decide) (by decide)
-
-example : (qExpand (AlgebraicClosure ℚ) 25 (coeffEmb (AlgebraicClosure ℚ) jq)).order ≠ 0 :=
-  order_chart_jq_ne_zero 25
-
 private theorem exists_primitiveRoot_unit (n : ℕ) [NeZero n] :
     ∃ ζ : (AlgebraicClosure ℚ)ˣ, IsPrimitiveRoot (ζ : AlgebraicClosure ℚ) n := by
   obtain ⟨z, hz⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure ℚ) n

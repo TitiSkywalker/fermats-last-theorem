@@ -689,12 +689,3 @@ theorem solution
   rw [ModularCurve.CuspTransport.natCard_place_ord_lt_zero_laurentBaseChange_eq K M y hy y₀ rfl]
   exact ModularCurve.CuspFibreGamma1.natCard_place_ord_lt_zero_eq M y₀ rfl
 
-example
-    (K : Type*) [Field K] [Algebra ℚ K] [IsAlgClosed K]
-    (M : ℕ) [NeZero M]
-    (y : ↥(ModularCurve.laurentBaseChange K (ModularCurve.qExpFunctionFieldC ℚ (CongruenceSubgroup.Gamma1 M))))
-    (hy : (y : LaurentSeries K) = ModularCurve.jqModC K) :
-    Nat.card {P : AlgebraicCurve.Place K ↥(ModularCurve.laurentBaseChange K (ModularCurve.qExpFunctionFieldC ℚ (CongruenceSubgroup.Gamma1 M))) // P.ord y < 0} =
-      Nat.card (DoubleCoset.Quotient (CongruenceSubgroup.Gamma1 M : Set SL(2, ℤ))
-        ((Subgroup.zpowers ModularGroup.T ⊔ Subgroup.zpowers (-1) : Subgroup SL(2, ℤ)) : Set SL(2, ℤ))) :=
-  solution K M y hy

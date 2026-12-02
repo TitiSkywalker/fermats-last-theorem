@@ -117,9 +117,6 @@ theorem archWeightCharFamily_apply_of_isComplex (n : ℤ) {w : InfinitePlace F}
     (hw : w.IsComplex) : archWeightCharFamily F n w = 1 :=
   dif_neg (by rwa [← not_isReal_iff_isComplex] at hw)
 
-example : HasArchType₀ F (archWeightCharFamily F 1) (fun _ => 0) :=
-  hasArchType₀_zero F (archWeightCharFamily F 1)
-
 theorem archWeightCharFamily_rat_one_ne_one :
     archWeightCharFamily ℚ 1 Rat.infinitePlace ≠ 1 := by
   rw [archWeightCharFamily_apply_of_isReal ℚ 1 Rat.isReal_infinitePlace]

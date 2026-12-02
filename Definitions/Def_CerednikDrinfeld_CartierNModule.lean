@@ -238,9 +238,6 @@ def u (V Pi : M →+ M) (L : M →+ NMod V Pi) (hL : L.comp V = (inl V Pi).comp 
 example : lambda (AddMonoidHom.id ℤ) (AddMonoidHom.id ℤ) rfl
     (cls (AddMonoidHom.id ℤ) (AddMonoidHom.id ℤ) 2 3) = 5 := rfl
 
-example : cls (AddMonoidHom.id ℤ) (AddMonoidHom.id ℤ) 1 (-1) = 0 :=
-  cls_beta (AddMonoidHom.id ℤ) (AddMonoidHom.id ℤ) 1
-
 end CartierN
 
 end CerednikDrinfeld

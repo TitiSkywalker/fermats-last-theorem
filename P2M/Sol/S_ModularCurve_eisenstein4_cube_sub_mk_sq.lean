@@ -63,36 +63,10 @@ private theorem eisenstein4_cube_sub_mk_sq :
   rw [map_sub, map_pow, map_pow, map_mul, map_ofNat]
   exact hC
 
-example : PowerSeries.coeff 1
-    (PowerSeries.mk fun n => if n = 0 then 1 else -504 * ∑ d ∈ n.divisors, (d : ℤ) ^ 5) = -504 := by
-  rw [coeff_mk]
-  norm_num [Nat.divisors_one]
-
 example : PowerSeries.coeff 2
     (PowerSeries.mk fun n => if n = 0 then 1 else -504 * ∑ d ∈ n.divisors, (d : ℤ) ^ 5) = -16632 := by
   rw [coeff_mk, if_neg (by norm_num), Nat.Prime.divisors Nat.prime_two,
     Finset.sum_pair (by norm_num : (1 : ℕ) ≠ 2)]
-  norm_num
-
-example : PowerSeries.coeff 1 (eisenstein4 ^ 3 -
-    (PowerSeries.mk fun n => if n = 0 then 1 else -504 * ∑ d ∈ n.divisors, (d : ℤ) ^ 5) ^ 2) = 1728 := by
-  have h4 : PowerSeries.coeff 1 eisenstein4 = 240 := by
-    rw [eisenstein4, coeff_mk]
-    norm_num [Nat.divisors_one]
-  have h6 : PowerSeries.coeff 1
-      (PowerSeries.mk fun n => if n = 0 then 1 else -504 * ∑ d ∈ n.divisors, (d : ℤ) ^ 5) = -504 := by
-    rw [coeff_mk]
-    norm_num [Nat.divisors_one]
-  have h60 : PowerSeries.constantCoeff
-      (PowerSeries.mk fun n => if n = 0 then 1 else -504 * ∑ d ∈ n.divisors, (d : ℤ) ^ 5) = 1 := by
-    rw [← coeff_zero_eq_constantCoeff, coeff_mk, if_pos rfl]
-  rw [map_sub, coeff_one_pow, coeff_one_pow, h4, h6, constantCoeff_eisenstein4, h60]
-  norm_num
-
-example : PowerSeries.coeff 1 ((1728 : PowerSeries ℤ) * (PowerSeries.X * dedekindEtaUnit)) = 1728 := by
-  rw [show (1728 : PowerSeries ℤ) = PowerSeries.C (1728 : ℤ) from (map_ofNat PowerSeries.C 1728).symm,
-    coeff_C_mul, show (1 : ℕ) = 0 + 1 from rfl, coeff_succ_X_mul, coeff_zero_eq_constantCoeff,
-    constantCoeff_dedekindEtaUnit]
   norm_num
 
 def eisenstein6 : PowerSeries ℤ :=
@@ -118,4 +92,3 @@ theorem solution :
       1728 * (PowerSeries.X * dedekindEtaUnit) :=
   ModularCurve.eisenstein4_cube_sub_mk_sq
 
-#print axioms solution

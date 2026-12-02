@@ -159,12 +159,6 @@ theorem NumberField.AdelicFourier.exists_smul_eq_of_isAddHaarMeasure_adeleRing_i
     NumberField.AdelicFourier.HHaarSupply.instSecondCountableAdeleRing (𝓞 F) F
   exact ⟨addHaarScalarFactor μ ν, addHaarScalarFactor_pos_of_isAddHaarMeasure μ ν, isAddLeftInvariant_eq_smul μ ν⟩
 
-example : ∀ (F : Type) [Field F] [NumberField F]
-    [MeasurableSpace (AdeleRing (𝓞 F) F)] [BorelSpace (AdeleRing (𝓞 F) F)]
-    (μ ν : MeasureTheory.Measure (AdeleRing (𝓞 F) F)) [μ.IsAddHaarMeasure] [ν.IsAddHaarMeasure],
-    ∃ c : NNReal, 0 < c ∧ μ = c • ν :=
-  fun F _ _ _ _ μ ν _ _ => NumberField.AdelicFourier.exists_smul_eq_of_isAddHaarMeasure_adeleRing_impl F μ ν
-
 end
 p2m_reactivate "P2MW.S_NumberField_AdelicFourier_exists_smul_eq_of_isAddHaarMeasure_adeleRing.NumberField P2MW.S_NumberField_AdelicFourier_exists_smul_eq_of_isAddHaarMeasure_adeleRing.NumberField.AdelicFourier P2MW.S_NumberField_AdelicFourier_exists_smul_eq_of_isAddHaarMeasure_adeleRing.NumberField.AdelicFourier.HHaarSupply"
 

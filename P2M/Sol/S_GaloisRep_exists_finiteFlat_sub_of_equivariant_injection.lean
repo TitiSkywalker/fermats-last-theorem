@@ -646,12 +646,6 @@ scoped instance ratLocalizedAt.isFractionRing : IsFractionRing (ratLocalizedAt p
     (ratLocalizedAt p) ℚ
 
 p2m_reactivate "P2MW.S_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection.B1Gal P2MW.S_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection.B1Pts P2MW.S_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection.B1HI P2MW.S_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection.GaloisRep.ratLocalizedAt"
-example : IsNoetherianRing (ratLocalizedAt p) := inferInstance
-
-example : IsScalarTower (ratLocalizedAt p) ℚ (AlgebraicClosure ℚ) := inferInstance
-
-example : SMulCommClass (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
-    (ratLocalizedAt p) (AlgebraicClosure ℚ) := inferInstance
 
 end GaloisRep
 p2m_reactivate "P2MW.S_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection.B1Gal P2MW.S_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection.B1Pts P2MW.S_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection.B1HI P2MW.S_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection.GaloisRep.ratLocalizedAt P2MW.S_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection.GaloisRep"

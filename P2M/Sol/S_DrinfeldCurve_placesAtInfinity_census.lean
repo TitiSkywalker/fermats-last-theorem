@@ -593,7 +593,6 @@ theorem ord_wFF_eq_of_eq_placeInfty (v : Place k (drinfeldFunctionField q k))
   have : (0 : ℤ) < q + 1 := by positivity
   nlinarith [h]
 
-#print "INF-core-ok"
 end InftyCensus
 
 section InftyCensus2
@@ -755,7 +754,6 @@ theorem not_mem_or_not_mem_iff_direction (v : Place k (drinfeldFunctionField q k
     · rw [(ord_uFF_sub_pos_iff q k v a).mp hpos]
       exact (placeOfPoint_mem_S_iff q k a).mpr ((isRoot_P0_iff q k a).mpr ha)
 
-#print "CENSUS-ok"
 end InftyCensus2
 
 section InftyCensus3

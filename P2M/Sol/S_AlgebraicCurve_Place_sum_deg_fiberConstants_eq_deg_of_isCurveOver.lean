@@ -243,11 +243,6 @@ def toFK : K₁ →+* FK F F' K₁ where
 
 noncomputable scoped instance algKFK : Algebra K₁ (FK F F' K₁) := (toFK F F' K₁).toAlgebra
 
-example : Algebra K (FK F F' K₁) := inferInstance
-example : Algebra F (FK F F' K₁) := inferInstance
-example : Algebra (FK F F' K₁) F' := inferInstance
-example : IsScalarTower F (FK F F' K₁) F' := inferInstance
-example : IsScalarTower K F (FK F F' K₁) := inferInstance
 scoped instance towerKFKF' : IsScalarTower K (FK F F' K₁) F' :=
   IsScalarTower.of_algebraMap_eq fun k => by
     show algebraMap K F' k = ((algebraMap K (FK F F' K₁) k : FK F F' K₁) : F')
@@ -262,9 +257,6 @@ scoped instance towerKK1FK : IsScalarTower K K₁ (FK F F' K₁) :=
     show algebraMap K F' k = algebraMap K' F' (algebraMap K K' k)
     exact IsScalarTower.algebraMap_apply K K' F' k)
 
-example : Algebra K₁ F' := inferInstance
-example : IsScalarTower K₁ K' F' := inferInstance
-example : IsScalarTower K K₁ F' := inferInstance
 theorem algebraMap_K1_F' (k : K₁) : algebraMap K₁ F' k = algebraMap K' F' (k : K') := rfl
 
 scoped instance towerK1FKF' : IsScalarTower K₁ (FK F F' K₁) F' :=

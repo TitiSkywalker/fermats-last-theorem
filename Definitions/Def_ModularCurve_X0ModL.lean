@@ -147,8 +147,6 @@ variable (K : Type*) [Field K] (N : ℕ) [NeZero N]
 
 abbrev JZeroC : Type _ := Pic0 K (modularFunctionFieldFullC K N)
 
-example : AddCommGroup (JZeroC K N) := inferInstance
-
 end Jacobian
 
 end ModularCurve

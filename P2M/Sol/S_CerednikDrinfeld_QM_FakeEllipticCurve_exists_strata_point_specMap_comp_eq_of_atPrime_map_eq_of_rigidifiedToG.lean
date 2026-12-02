@@ -68,9 +68,6 @@ theorem act_zΛ_comp_act_zΛ (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b])
   show ((zΛ hΛℤ m' : ↥Λ) : ℍ[ℚ, a, b]) * (zΛ hΛℤ m : ↥Λ) = ((zΛ hΛℤ (m' * m) : ↥Λ) : ℍ[ℚ, a, b])
   rw [coe_zΛ, coe_zΛ, coe_zΛ]; push_cast; rfl
 
-example (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ) (r j : ℕ) :
-    (zΛ hΛℤ ((r ^ j : ℕ) : ℤ) : ↥Λ) = ⟨(((r ^ j : ℕ) : ℤ) : ℚ), hΛℤ _⟩ := rfl
-
 section Pad
 
 variable {r : ℕ} {𝒪 : Type} [CommRing 𝒪] {π : 𝒪} {Onr : Type} [CommRing Onr] [Algebra 𝒪 Onr]

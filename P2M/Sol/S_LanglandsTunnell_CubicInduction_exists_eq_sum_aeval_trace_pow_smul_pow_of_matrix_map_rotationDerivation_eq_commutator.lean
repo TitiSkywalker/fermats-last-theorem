@@ -866,19 +866,6 @@ theorem exists_eq_aeval_traces {p : admP} (hp : ∀ i j : Fin 3, admD i j p = 0)
     rw [map_sub, h2, hG, sub_self]
   exact sub_eq_zero.1 (eq_zero_of_restrictDiag_eq_zero hinv hres)
 
-example : restrictDiag (traces 0) = X 0 + X 1 + X 2 := by
-  rw [restrictDiag_traces, psums, psum]
-  simp [Fin.sum_univ_three]
-
-example : ∃ G : MvPolynomial (Fin 3) ℂ, (admY ^ 2).trace + 5 * admY.trace ^ 3 = aeval traces G := by
-  refine exists_eq_aeval_traces fun i j => ?_
-  have h1 : admD i j admY.trace = 0 := by simpa using D_trace_Y_pow i j 1
-  have h5 : admD i j (5 : admP) = 0 := by
-    rw [← map_ofNat (algebraMap ℂ admP) 5]
-    exact Derivation.map_algebraMap _ _
-  rw [map_add, D_trace_Y_pow, Derivation.leibniz, Derivation.leibniz_pow, h1, h5]
-  simp only [smul_zero, add_zero]
-
 end SymRestriction
 
 namespace SymRestriction

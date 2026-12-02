@@ -136,27 +136,6 @@ theorem addOrderOf_veluPointMap2 {F : Type*} [Field F] [DecidableEq F] (hchar : 
   have h := addOrderOf_map_of_ker_eq_zmultiples φ hM hQ hker
   rwa [congrFun hφ Q] at h
 
-example : addOrderOf (AddMonoidHom.mulLeft (2 : ZMod 4) 1) = 2 :=
-  addOrderOf_map_of_ker_eq_zmultiples (AddMonoidHom.mulLeft (2 : ZMod 4)) (Q := 1) (M := 2)
-    two_ne_zero (by rw [ZMod.addOrderOf_one]) (by
-      ext x
-      rw [AddMonoidHom.mem_ker, AddMonoidHom.coe_mulLeft,
-        mem_zmultiples_iff_of_two_nsmul_eq_zero (by decide)]
-      revert x
-      decide)
-
-example : ((AddMonoidHom.mulLeft (2 : ZMod 4)).comp (AddMonoidHom.mulLeft (2 : ZMod 4))).ker =
-    AddSubgroup.zmultiples (1 : ZMod 4) := by
-  have hker : (AddMonoidHom.mulLeft (2 : ZMod 4)).ker = AddSubgroup.zmultiples (2 • (1 : ZMod 4)) := by
-    ext x
-    rw [AddMonoidHom.mem_ker, AddMonoidHom.coe_mulLeft,
-      mem_zmultiples_iff_of_two_nsmul_eq_zero (by decide)]
-    revert x
-    decide
-  refine ker_comp_eq_zmultiples _ _ (ker_le_zmultiples_of_ker_eq _ hker) ?_
-  rw [hker, AddMonoidHom.coe_mulLeft]
-  rfl
-
 end KernelTower
 
 namespace WeierstrassCurve
@@ -910,4 +889,3 @@ theorem solution {F : Type*} [Field F] [DecidableEq F] [CharZero F] [IsAlgClosed
           = AddSubgroup.zmultiples Q :=
   WeierstrassCurve.exists_functionFieldHom_fullKernelQuotient_pointMapOfPushforward_ker_eq_zmultiples_aux hord hΔ'
 
-#print axioms solution

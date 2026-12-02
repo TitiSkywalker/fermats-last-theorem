@@ -283,7 +283,6 @@ end Gauss
 
 end ModularCurve.ChartInclusionEngine
 
-#check @ModularCurve.ChartInclusionEngine.coeff_mem_integers_of_mem_integers
 end
 
 section

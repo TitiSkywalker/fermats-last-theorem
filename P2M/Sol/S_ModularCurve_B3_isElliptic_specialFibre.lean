@@ -1179,9 +1179,6 @@ universe u
 def CycOf (A : Type u) [AddGroup A] (N : ℕ) : Type u :=
   {G : AddSubgroup A // ∃ g : A, addOrderOf g = N ∧ G = AddSubgroup.zmultiples g}
 
-example (E : WeierstrassCurve H) (N : ℕ) : CycSubH E N = CycOf E.toAffine.Point N := rfl
-example (E₀ : WeierstrassCurve Qbar) (N : ℕ) : CycSub E₀ N = CycOf E₀.toAffine.Point N := rfl
-
 def cycOfCongr {A B : Type*} [AddCommGroup A] [AddCommGroup B] (e : A ≃+ B) (N : ℕ) :
     CycOf A N ≃ CycOf B N where
   toFun G := ⟨G.1.map (e : A →+ B), by
@@ -2840,4 +2837,3 @@ theorem solution (W : WeierstrassCurve H)
     (hW : IntegralCoeffs W) (hΔ : W.Δ.orderTop = 0) : (specialFibre W).IsElliptic :=
   ModularCurve.B3.isElliptic_specialFibre W hW hΔ
 
-#print axioms solution

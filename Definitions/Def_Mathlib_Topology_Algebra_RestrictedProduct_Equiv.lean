@@ -261,10 +261,6 @@ theorem Equiv.restrictedProductCongr_symm_apply {e : ι₁ ≃ ι₂} {h : 𝓕�
     (e.restrictedProductCongr h φ hφ).symm x = fun a => (φ a).symm (x (e a)) :=
   rfl
 
-#adaptation_note /-- to_additive started failing in 4.28.0.
-This should be fixed
-in current mathlib; these lines to 200 can be deleted. See
-https://github.com/ImperialCollegeLondon/FLT/pull/859/changes  -/
 section add_equiv
 
 variable [(i : ι₁) → AddMonoid (R₁ i)] [(i : ι₂) → AddMonoid (R₂ i)]

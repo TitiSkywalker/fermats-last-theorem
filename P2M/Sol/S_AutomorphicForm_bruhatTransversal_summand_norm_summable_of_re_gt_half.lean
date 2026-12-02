@@ -2713,33 +2713,6 @@ p2m_open "MeasureTheory NumberField P2MW.S_AutomorphicForm_bruhatTransversal_sum
 p2m_open "AutomorphicForm P2MW.S_AutomorphicForm_bruhatTransversal_summand_norm_summable_of_re_gt_half.AutomorphicForm"
 open scoped NNReal
 
-example : ∀ (F : Type) [Field F] [NumberField F],
-    let α : (AdeleRing (𝓞 F) F)ˣ →* ℝˣ :=
-      ((NNReal.toRealHom : ℝ≥0 →+* ℝ).toMonoidHom.comp
-        (distribHaarChar (AdeleRing (𝓞 F) F))).toHomUnits
-    ∀ (hα : ∀ x, 0 < ((α x : ℝˣ) : ℝ))
-      (μ ν : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ)
-      (_hμ : IsUnitaryChar (𝓞 F) F μ) (_hν : IsUnitaryChar (𝓞 F) F ν)
-      (s : ℂ) (_hs : 1 / 2 < s.re) (φ : AdelicGL2 (𝓞 F) F → ℂ)
-      (_hφ : IsInducedSection (𝓞 F) F (etaFst μ α hα s) (etaSnd ν α hα s) φ)
-      (_hφc : Continuous φ)
-      (g : AdelicGL2 (𝓞 F) F),
-    Summable (fun ξ : F => ‖φ (adelicWeyl (𝓞 F) F
-      * unipotentGL2 (algebraMap F (AdeleRing (𝓞 F) F) ξ) * g)‖) :=
-  fun F _ _ => AutomorphicForm.bruhatTransversal_summand_norm_summable_of_re_gt_half_impl F
-
-#print axioms AutomorphicForm.bruhatTransversal_summand_norm_summable_of_re_gt_half_impl
-#print axioms AutomorphicForm.WeylIntegrable.bruhatTransversal_norm_le_summable_uniform
-#print axioms AutomorphicForm.WeylIntegrable.bruhatTransversal_summand_norm_summable
-#print axioms AutomorphicForm.WeylIntegrable.jE1_hole
-#print axioms AutomorphicForm.WeylIntegrable.summable_rpow_Dy_algebraMap
-#print axioms AutomorphicForm.WeylIntegrable.S2_finite
-#print axioms AutomorphicForm.WeylIntegrable.Dy_translate_le
-#print axioms AutomorphicForm.WeylIntegrable.norm_apply_weyl_unipotent_le
-#print axioms AutomorphicForm.WeylIntegrable.lintegral_domG_lt_top
-#print axioms AutomorphicForm.WeylIntegrable.weylIntertwiningIntegrand_integrable_of_re_gt_half_impl
-#print axioms NumberField.AdeleRing.distribHaarChar_eq_prod_norm_pow_mult_of_snd_eq_one_impl
-
 p2m_open "MeasureTheory NumberField P2MW.S_AutomorphicForm_bruhatTransversal_summand_norm_summable_of_re_gt_half.NumberField NumberField.AdelicHaar"
 p2m_open "AutomorphicForm P2MW.S_AutomorphicForm_bruhatTransversal_summand_norm_summable_of_re_gt_half.AutomorphicForm"
 open scoped NNReal

@@ -2464,5 +2464,3 @@ theorem solution
     exact HeckeWordCut.cutTrace_heckeShift_wordFamily K W tysK N' SK ξK S' f hf hfc fa ff fS hfact v hv hvS
       hvN ϖK hϖK hϖK0 rT hrT z hz k j π
 
-#check @solution
-#print axioms solution

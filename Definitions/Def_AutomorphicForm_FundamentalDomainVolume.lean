@@ -162,17 +162,6 @@ theorem volume_fd_lt_volume_univ : volume 𝒟 < volume (Set.univ : Set ℍ) := 
 theorem volume_fd_ne_zero_ne_top : volume 𝒟 ≠ 0 ∧ volume 𝒟 ≠ ⊤ :=
   ⟨volume_fd_pos.ne', volume_fd_lt_top.ne⟩
 
-example : volume ((1 : SL(2, ℤ)) • 𝒟 ∪ ModularGroup.S • 𝒟) < ⊤ := by
-  have := volume_biUnion_smul_fd_lt_top {1, ModularGroup.S}
-  refine lt_of_le_of_lt (measure_mono ?_) this
-  intro z hz
-  rcases hz with hz | hz
-  · exact Set.mem_biUnion (Finset.mem_insert_self _ _) hz
-  · exact Set.mem_biUnion (Finset.mem_insert_of_mem (Finset.mem_singleton_self _)) hz
-
-example : volume (⋃ γ ∈ (∅ : Finset SL(2, ℤ)), γ • 𝒟) < ⊤ := by
-  simp
-
 end FLT.FundamentalDomainVolume
 
 end

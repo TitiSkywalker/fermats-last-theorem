@@ -1461,19 +1461,6 @@ theorem entry11_eq_one_of (I : Set G) (hI : ∀ τ ∈ I, F τ 1 1 = 1) : ∀ τ
 end PRungEntries
 p2m_reactivate "P2MW.S_GaloisRep_DeformationRingData_exists_localInvariant_of_ordinaryLine.PRungD P2MW.S_GaloisRep_DeformationRingData_exists_localInvariant_of_ordinaryLine.PRungInvDict"
 
-example {G A : Type} [Group G] [CommRing A] (F : G → Matrix (Fin 2) (Fin 2) A)
-    (hmul : ∀ g h, F (g * h) = F g * F h) (hone : F 1 = 1)
-    (D I : Subgroup G) (hID : I ≤ D) (hD : ∀ g ∈ D, F g 1 0 = 0) (hI : ∀ τ ∈ I, F τ 1 1 = 1) :
-    (∀ g ∈ D, ∀ h ∈ D, (fun x => F x 0 0) (g * h) = (fun x => F x 0 0) g * (fun x => F x 0 0) h) ∧
-    (∀ g ∈ D, ∀ h ∈ D, (fun x => F x 1 1) (g * h) = (fun x => F x 1 1) g * (fun x => F x 1 1) h) ∧
-    (∀ g ∈ D, ∀ h ∈ D, (fun x => F x 0 1) (g * h) =
-      (fun x => F x 0 0) g * (fun x => F x 0 1) h + (fun x => F x 0 1) g * (fun x => F x 1 1) h) ∧
-    (∀ g ∈ D, IsUnit ((fun x => F x 0 0) g)) ∧ (∀ g ∈ D, IsUnit ((fun x => F x 1 1) g)) ∧
-    (∀ τ ∈ I, (fun x => F x 1 1) τ = 1) :=
-  ⟨PRungEntries.entry00_mul F hmul D hD, PRungEntries.entry11_mul F hmul D hD,
-    PRungEntries.entry01_mul F hmul D, PRungEntries.isUnit_entry00 F hmul hone D hD,
-    PRungEntries.isUnit_entry11 F hmul hone D hD, hI⟩
-
 namespace PRungL2
 namespace Obj
 

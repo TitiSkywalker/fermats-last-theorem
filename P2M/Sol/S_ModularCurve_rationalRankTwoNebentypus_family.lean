@@ -252,19 +252,6 @@ def RankTwoPkg : Prop :=
 
 end Motive
 
-example (H : Subgroup (ZMod M)ˣ) (d : (ZMod M)ˣ) (σ) :
-    IsDiamondAutHBar M H d σ ↔ IsDiamondAutG M (CohCarrier.GammaH M H) d σ := Iff.rfl
-
-example (H : Subgroup (ZMod M)ˣ) (d : (ZMod M)ˣ) :
-    diamondHBar M H d = diamondGBar M (CohCarrier.GammaH M H) d := rfl
-
-example (H : Subgroup (ZMod M)ˣ) (S : Set ℕ) (p : ℕ) [Fact p.Prime] (g : CohCarrier.Gen M S) :
-    tateGenOpH M H S p g = tateGenOpG M (CohCarrier.GammaH M H) S p g := by
-  cases g <;> rfl
-
-example (H : Subgroup (ZMod M)ˣ) :
-    HeckeDiamondInputsHAll M H ↔ HeckeDiamondInputsG M (CohCarrier.GammaH M H) := Iff.rfl
-
 theorem rankTwoPkg_gammaH (p : ℕ) [Fact p.Prime] [NeZero M] (H : Subgroup (ZMod M)ˣ) :
     RankTwoPkg M p (CohCarrier.GammaH M H) := by
   intro hin
@@ -276,23 +263,6 @@ theorem rankTwoPkg_gammaH (p : ℕ) [Fact p.Prime] [NeZero M] (H : Subgroup (ZMo
 theorem rankTwoPkg_gamma1 (p : ℕ) [Fact p.Prime] [NeZero M] : RankTwoPkg M p (Gamma1 M) := by
   rw [← ModularCurve.GammaH_bot M]
   exact rankTwoPkg_gammaH M p ⊥
-
-example (H : Subgroup (ZMod M)ˣ) :
-    HeckeInputsHAlong L M H ℓ ↔ HeckeInputsG L M (CohCarrier.GammaH M H) ℓ := Iff.rfl
-
-example : HeckeInputsOneAlong L M ℓ ↔ HeckeInputsG L M (Gamma1 M) ℓ := Iff.rfl
-
-example (H : Subgroup (ZMod M)ˣ) :
-    heckeOperatorHAlong L M H ℓ = heckeOperatorG L M (CohCarrier.GammaH M H) ℓ := rfl
-
-example : heckeOperatorOneAlong L M ℓ = heckeOperatorG L M (Gamma1 M) ℓ := rfl
-
-example (H : Subgroup (ZMod M)ˣ) :
-    JH M H = Pic0 (AlgebraicClosure ℚ)
-      (laurentBaseChange (AlgebraicClosure ℚ) (qExpFunctionFieldC ℚ (CohCarrier.GammaH M H))) := rfl
-
-example : JOne M = Pic0 (AlgebraicClosure ℚ)
-      (laurentBaseChange (AlgebraicClosure ℚ) (qExpFunctionFieldC ℚ (Gamma1 M))) := rfl
 
 section InputsOne
 

@@ -11,11 +11,7 @@ open UpperHalfPlane
 
 example : MeasureSpace ℍ := inferInstance
 
-example : SigmaFinite (volume : Measure ℍ) := inferInstance
-
 example : SMulInvariantMeasure (GL (Fin 2) ℝ) ℍ volume := inferInstance
-
-example : IsFiniteMeasureOnCompacts (volume : Measure ℍ) := inferInstance
 
 theorem volume_smul_gl (g : GL (Fin 2) ℝ) (s : Set ℍ) : volume (g • s) = volume s :=
   MeasureTheory.measure_smul (volume : Measure ℍ) g s

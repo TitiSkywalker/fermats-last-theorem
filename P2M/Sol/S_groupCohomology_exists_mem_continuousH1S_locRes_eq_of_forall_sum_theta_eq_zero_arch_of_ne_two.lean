@@ -5674,8 +5674,6 @@ section check
 variable {p : ℕ} [Fact p.Prime] (F F₁ : IntermediateField ℚ (AlgebraicClosure ℚ))
   [NumberField ↥F] [IsGalois ℚ ↥F] [NumberField ↥F₁] [IsGalois ℚ ↥F₁] [hle : Fact (F ≤ F₁)] (hp2 : p ≠ 2)
 
-example := invinfl_sys F F₁ hp2 (InvSys.stdp p hp2 F₁) (InvSys.stdp_iii' p hp2 F₁)
-
 end check
 p2m_reactivate "P2MW.S_groupCohomology_exists_mem_continuousH1S_locRes_eq_of_forall_sum_theta_eq_zero_arch_of_ne_two.Reduce95 P2MW.S_groupCohomology_exists_mem_continuousH1S_locRes_eq_of_forall_sum_theta_eq_zero_arch_of_ne_two.Reduce95.Infl"
 

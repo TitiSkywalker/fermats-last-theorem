@@ -27,8 +27,6 @@ variable {X Y Z : Scheme.{u}}
 scoped instance opensMapFinal (f : X ⟶ Y) : (Opens.map f.base).Final :=
   CategoryTheory.final_of_representablyFlat _
 
-example (f : X ⟶ Y) : IsIso (SheafOfModules.pullbackObjUnitToUnit.{u} f.toRingCatSheafHom) := inferInstance
-
 abbrev OO (X : Scheme.{u}) : X.Modules := SheafOfModules.unit X.ringCatSheaf
 
 abbrev uu (f : X ⟶ Y) : OO Y ⟶ (Scheme.Modules.pushforward f).obj (OO X) :=

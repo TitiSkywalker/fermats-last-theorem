@@ -7215,8 +7215,6 @@ p2m_reactivate "P2MW.S_QuadraticForm_forall_exists_ternary_pureNrd_eq_of_exists_
 
 section Main
 
-p2m_open_scoped "Function P2MW.S_QuadraticForm_forall_exists_ternary_pureNrd_eq_of_exists_ne_zero_eq_zero.Function"
-
 theorem kw_hg1fc_sqClass_weakApprox_proved : kw_hg1fc_sqClass_weakApprox := by
   intro T hv2T tgt htgt σ hσ
   classical

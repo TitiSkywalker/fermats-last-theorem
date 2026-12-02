@@ -481,8 +481,6 @@ theorem mem_zpowers_of_orderOf_eq {G : Type*} [CommGroup G] [Finite G] [IsCyclic
     (h : orderOf a = orderOf b) : a ∈ Subgroup.zpowers b :=
   mem_zpowers_of_orderOf_dvd a b (h ▸ dvd_rfl)
 
-example (q : ℕ) [Fact q.Prime] : IsCyclic ↥(rootsOfUnity (q + 1) (GaloisField q 2)) := inferInstance
-
 end C3GlueKit
 p2m_reactivate "P2MW.S_ModularCurve_FullLevel_Diamond_AuxLevel_isIntegrallyClosed_invariants_quotient_of_rigidChart_linkedScalars_of_eq_two_of_dvd.C3GlueKit"
 

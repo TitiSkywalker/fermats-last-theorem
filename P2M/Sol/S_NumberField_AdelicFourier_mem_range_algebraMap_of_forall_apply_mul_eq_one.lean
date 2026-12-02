@@ -1161,11 +1161,6 @@ theorem mem_range_algebraMap_of_forall_apply_mul_eq_one_impl {ψ : AddChar 𝔸 
   AdelicR2Global.mem_range_algebraMap_of_forall_apply_mul_eq_one_of_faithful hψ
     (hfaith_of_isGlobalAddChar hψ) y hy
 
-example {ψ : AddChar 𝔸 ℂ} (hψ : IsGlobalAddChar F ψ) (y : 𝔸)
-    (hy : ∀ ξ : F, ψ (y * algebraMap F 𝔸 ξ) = 1) :
-    y ∈ Set.range (algebraMap F 𝔸) :=
-  mem_range_algebraMap_of_forall_apply_mul_eq_one_impl hψ y hy
-
 end NumberField.AdelicR2Density
 
 p2m_open "NumberField P2MW.S_NumberField_AdelicFourier_mem_range_algebraMap_of_forall_apply_mul_eq_one.NumberField NumberField.InfinitePlace.NumberField AutomorphicForm"

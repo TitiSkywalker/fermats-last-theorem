@@ -192,11 +192,6 @@ private example : admRel fun i j : Fin 3 => (Matrix.single i j (1 : ℤ) : Matri
     · simp [h, Matrix.single_mul_single_of_ne]
   rw [h1, h2]
 
-private example (e : Fin 3 → Fin 3 → A) :
-    cas e 2 = ∑ i : Fin 3, (e i 0 * e 0 i + e i 1 * e 1 i + e i 2 * e 2 i) := by
-  rw [cas_two]
-  simp [Fin.sum_univ_three, add_assoc]
-
 end CasimirCentral
 
 open MvPolynomial Matrix
@@ -1058,19 +1053,6 @@ private theorem exists_eq_aeval_traces {p : admP} (hp : ∀ i j : Fin 3, admD i 
     rw [map_sub, h2, hG, sub_self]
   exact sub_eq_zero.1 (eq_zero_of_restrictDiag_eq_zero hinv hres)
 
-private example : restrictDiag (traces 0) = X 0 + X 1 + X 2 := by
-  rw [restrictDiag_traces, psums, psum]
-  simp [Fin.sum_univ_three]
-
-private example : ∃ G : MvPolynomial (Fin 3) ℂ, (admY ^ 2).trace + 5 * admY.trace ^ 3 = aeval traces G := by
-  refine exists_eq_aeval_traces fun i j => ?_
-  have h1 : admD i j admY.trace = 0 := by simpa using D_trace_Y_pow i j 1
-  have h5 : admD i j (5 : admP) = 0 := by
-    rw [← map_ofNat (algebraMap ℂ admP) 5]
-    exact Derivation.map_algebraMap _ _
-  rw [map_add, D_trace_Y_pow, Derivation.leibniz, Derivation.leibniz_pow, h1, h5]
-  simp only [smul_zero, add_zero]
-
 end SymRestriction
 
 namespace SymbolLemma
@@ -1429,23 +1411,6 @@ private theorem bracket_op_L_sub_mem (hg : ∀ i j : ι, g i * g j - g j * g i �
   exact op_sub_op_L_sym_mem g hg ha
 
 end Bracket
-
-private example (g : ι → Module.End ℂ V) (x : ι) : admop g (admL (MvPolynomial.X x : MvPolynomial ι ℂ)) = g x := by
-  rw [L_X, op_ι]
-
-private example (x y : ι) :
-    sym (fword [x, y]) = MvPolynomial.X x * MvPolynomial.X y ∧
-      sym (fword [y, x]) = MvPolynomial.X x * MvPolynomial.X y := by
-  constructor
-  · rw [sym_fword, wordSym_cons, wordSym_cons, wordSym, List.map_nil, List.prod_nil, mul_one]
-  · rw [sym_fword, wordSym_cons, wordSym_cons, wordSym, List.map_nil, List.prod_nil, mul_one, mul_comm]
-
-private example (g : ι → Module.End ℂ V)
-    (hg : ∀ i j : ι, g i * g j - g j * g i ∈ Submodule.span ℂ (Set.range g)) (x y : ι) :
-    g x * g y - admop g (admL (MvPolynomial.X x * MvPolynomial.X y)) ∈ lengthSpan g 1 := by
-  have h := op_sub_op_L_sym_mem g hg (fword_mem_filt (l := [x, y]) (n := 2) le_rfl)
-  rwa [sym_fword, wordSym_cons, wordSym_cons, wordSym, List.map_nil, List.prod_nil, mul_one, op_fword, wordOp_cons,
-    wordOp_cons, wordOp_nil, mul_one] at h
 
 end SymbolLemma
 
@@ -1892,19 +1857,6 @@ private theorem op_L_emb_apply_mem_of_invariant {Z : Submodule ℂ V} (hFZ : F �
 
 end OnF
 
-private example : ∃ G : MvPolynomial (Fin 3) ℂ, IsWeightedHomogeneous tw G 2 ∧ aeval traces G = (admY ^ 2).trace :=
-  exists_isWeightedHomogeneous_aeval_traces_eq
-    (IsHomogeneous.sum _ _ _ fun a _ => isHomogeneous_pow_entry admY isHomogeneous_Y_entry 2 a a)
-    (fun i j => D_trace_Y_pow i j 2)
-
-private example (e : Fin 3 → Fin 3 → Module.End ℂ V) :
-    admop (letters e) (casMon (Finsupp.single 0 1 + Finsupp.single 2 1)) = cas e 1 * cas e 3 := by
-  rw [op_casMon]
-  simp
-
-private example (i j : Fin 3) : psym (admfe i j) = psym (admfe j i) := by
-  rw [psym_fe, psym_fe, Y_symm]
-
 end Adm0
 
 namespace Adm0
@@ -2077,14 +2029,6 @@ private theorem rot_bracket_mem (i j : Fin 3) {n : ℕ} {t : admP} (ht : t.IsHom
   exact h
 
 end Brackets
-
-private example : rot 0 1 (X (Sum.inl (pIdx 0 0) : Letter)) = -((2 : ℂ) • X (Sum.inl (pIdx 0 1) : Letter)) := by
-  rw [rot_X_inl, ← Y_eq_X_pIdx, D_Y_eq]
-  simp [emb_Y, Y_symm, two_smul]
-
-private example : rot 0 1 (X (Sum.inr (1, 2) : Letter)) = X (Sum.inr (0, 2) : Letter) := by
-  rw [rot_X_inr, ktab]
-  simp
 
 end Adm0
 
@@ -2344,28 +2288,6 @@ private theorem form_der_der_symm {A : σ → σ → ℂ} (hA : ∀ i j, star (A
   rw [form_der_skew hA, form_der_skew hA, neg_neg]
 
 end Skew
-
-private example [DecidableEq σ] (i : σ) : admform (X i ^ 2 : MvPolynomial σ ℂ) (X i ^ 2) = 2 := by
-  have hX : (X i ^ 2 : MvPolynomial σ ℂ) = monomial (Finsupp.single i 2) 1 := by
-    rw [X_pow_eq_monomial]
-  rw [hX]
-  unfold admform
-  rw [Finset.union_self, support_monomial, if_neg one_ne_zero, Finset.sum_singleton, coeff_monomial, if_pos rfl]
-  unfold wt
-  rw [Finsupp.prod_single_index (by simp)]
-  simp [Nat.factorial]
-
-private example [Fintype σ] [DecidableEq σ] (A : σ → σ → ℂ) (k : σ) :
-    admder A (X k) = ∑ j : σ, A k j • (X j : MvPolynomial σ ℂ) := by
-  rw [der_apply]
-  simp only [pderiv_X, Pi.single_apply]
-  rw [Finset.sum_eq_single k]
-  · refine Finset.sum_congr rfl fun j _ => ?_
-    simp
-  · intro i _ hik
-    simp [Ne.symm hik]
-  · intro h
-    exact absurd (Finset.mem_univ k) h
 
 end FischerForm
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_finiteDimensional_ker_rotationCasimir_add_two_gKSpan_of_isCentreFinite.FischerForm"
@@ -2878,13 +2800,6 @@ private theorem exists_splitting {n : ℕ} {p : admP} (hp : p.IsHomogeneous n) :
 end Six
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_finiteDimensional_ker_rotationCasimir_add_two_gKSpan_of_isCentreFinite.FischerForm"
 
-private example : a9 0 1 (0, 0) (1, 0) = 1 ∧ a9 0 1 (0, 0) (0, 1) = 1 ∧ a9 0 1 (0, 0) (0, 0) = 0 := by decide
-
-private example : toP (X (0, 1)) = toP (X (1, 0)) := by
-  rw [toP_X, toP_X, Y_symm]
-
-private example (v : admIdx) : toP (ofP (X v)) = X v := toP_ofP _
-
 end S5Split
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_finiteDimensional_ker_rotationCasimir_add_two_gKSpan_of_isCentreFinite.FischerForm P2MW.S_LanglandsTunnell_CubicInduction_finiteDimensional_ker_rotationCasimir_add_two_gKSpan_of_isCentreFinite.S5Split"
 
@@ -3013,11 +2928,6 @@ private theorem Qall_le_sup : Qall e F ≤ Z ⊔ KQ e F := iSup_le fun n => QF_l
 
 end Main
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_finiteDimensional_ker_rotationCasimir_add_two_gKSpan_of_isCentreFinite.FischerForm P2MW.S_LanglandsTunnell_CubicInduction_finiteDimensional_ker_rotationCasimir_add_two_gKSpan_of_isCentreFinite.S5Split"
-
-private example (x y : Letter) : (wordSym [x, y] : MvPolynomial Letter ℂ).IsHomogeneous 2 := isHomogeneous_wordSym _
-
-private example (ij : Fin 3 × Fin 3) : (admproj (X (Sum.inr ij : Letter))).IsHomogeneous 1 :=
-  isHomogeneous_proj (isHomogeneous_X ℂ _)
 
 end Induct
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_finiteDimensional_ker_rotationCasimir_add_two_gKSpan_of_isCentreFinite.FischerForm P2MW.S_LanglandsTunnell_CubicInduction_finiteDimensional_ker_rotationCasimir_add_two_gKSpan_of_isCentreFinite.S5Split"
@@ -3280,17 +3190,6 @@ private theorem finiteDimensional_zSpan {C₁ C₂ C₃ : Module.End ℂ V} (h�
       ∃ (N : ℕ) (a : Fin (N + 1) → ℂ), a (Fin.last N) = 1 ∧ ∑ m : Fin (N + 1), a m • (C₃ ^ (m : ℕ)) f = 0) :
     FiniteDimensional ℂ (zSpan C₁ C₂ C₃ F) :=
   (fg_iff_finiteDimensional _).1 (zSpan_fg h₁₂ h₁₃ h₂₃ ((fg_iff_finiteDimensional F).2 ‹_›) hrel)
-
-private example (C : Module.End ℂ V) {v : V} (hrel : ∑ m : Fin 1, (fun _ => (1 : ℂ)) m • (C ^ (m : ℕ)) v = 0)
-    (k : ℕ) : (C ^ k) v = 0 := by
-  have h := pow_apply_mem_span_of_monic C (N := 0) (a := fun _ => (1 : ℂ)) rfl hrel k
-  have hempty : (Set.range fun i : Fin 0 => (C ^ (i : ℕ)) v) = ∅ := Set.range_eq_empty _
-  rw [hempty, span_empty, mem_bot] at h
-  exact h
-
-private example (C : Module.End ℂ V) {v : V} (h : (C ^ 2) v = v) : IsFin C v := by
-  refine isFin_of_monic C ⟨2, ![-1, 0, 1], rfl, ?_⟩
-  simp [Fin.sum_univ_succ, h]
 
 end ZFinite
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_finiteDimensional_ker_rotationCasimir_add_two_gKSpan_of_isCentreFinite.FischerForm P2MW.S_LanglandsTunnell_CubicInduction_finiteDimensional_ker_rotationCasimir_add_two_gKSpan_of_isCentreFinite.S5Split"
@@ -4101,10 +4000,6 @@ private theorem finiteDimensional_Ker1_of_symbolSplit
 
 end Assembly1b
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_finiteDimensional_ker_rotationCasimir_add_two_gKSpan_of_isCentreFinite.FischerForm P2MW.S_LanglandsTunnell_CubicInduction_finiteDimensional_ker_rotationCasimir_add_two_gKSpan_of_isCentreFinite.S5Split"
-
-private example (e : Fin 3 → Fin 3 → Module.End ℂ V) (F : Submodule ℂ V)
-    (hF : ∀ ij : Fin 3 × Fin 3, ∀ f ∈ F, letters e (Sum.inr ij) f = 0) : F ≤ admInv e F := fun f hf =>
-  mem_Inv.2 ⟨mem_Qall (n := 0) (by simpa [wordOp] using wordOp_apply_mem_QF e F (w := []) le_rfl hf), fun ij => hF ij f hf⟩
 
 end Adm0Assembly
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_finiteDimensional_ker_rotationCasimir_add_two_gKSpan_of_isCentreFinite.FischerForm P2MW.S_LanglandsTunnell_CubicInduction_finiteDimensional_ker_rotationCasimir_add_two_gKSpan_of_isCentreFinite.S5Split"

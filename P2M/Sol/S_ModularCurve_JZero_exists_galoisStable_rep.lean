@@ -25,11 +25,6 @@ set_option autoImplicit false
 
 open ModularCurve AlgebraicCurve
 
-#check @ModularCurve.deg_eq_one_modularFunctionFieldBar
-#check @ModularCurve.arithmeticGalois_smul_cuspInftyBar
-#check @ModularCurve.hasPrincipalDivisors_modularFunctionFieldBar_unconditional
-#check @MWFL.exists_finiteDimensional_fixingSubgroup_smul_eq_fun
-
 namespace P4M
 
 open AlgebraicCurve ModularCurve
@@ -572,7 +567,6 @@ private theorem cure_isAlgebraic : Algebra.IsAlgebraic ℚ (AlgebraicClosure ℚ
 private theorem cure_isAlgClosure : IsAlgClosure ℚ (AlgebraicClosure ℚ) :=
   (isAlgClosure_iff (k := ℚ) (K := AlgebraicClosure ℚ)).mpr ⟨inferInstance, cure_isAlgebraic⟩
 attribute [local instance] cure_isAlgClosure
-#synth IsGalois ℚ (AlgebraicClosure ℚ)
 
 section Aux2A2
 variable (N : ℕ) [NeZero N]
@@ -614,8 +608,6 @@ private theorem P4_finite_level (D : Divisor ℚ̄ F̄) (f₀ : F̄) :
     exact hLvFix v σ (IntermediateField.fixingSubgroup_le hle hσ)
   · intro σ hσ
     exact hLf σ (IntermediateField.fixingSubgroup_le le_sup_right hσ)
-
-#check @P4_finite_level
 
 private theorem P4_fixingSubgroup_finiteIndex (L₀ : IntermediateField ℚ ℚ̄) [FiniteDimensional ℚ L₀] :
     L₀.fixingSubgroup.FiniteIndex :=

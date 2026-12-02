@@ -222,9 +222,6 @@ theorem uniformContinuousConstSMul_int : UniformContinuousConstSMul ℤ_[p] (Pad
 
 attribute [local instance] uniformContinuousConstSMul_int
 
-noncomputable example : Module ℤ_[p] ℂ_[p] := inferInstance
-example : IsScalarTower ℤ_[p] ℚ_[p] ℂ_[p] := inferInstance
-
 theorem int_smul_eq (a : ℤ_[p]) (c : ℂ_[p]) : a • c = (a : ℚ_[p]) • c :=
   (IsScalarTower.algebraMap_smul ℚ_[p] a c).symm
 

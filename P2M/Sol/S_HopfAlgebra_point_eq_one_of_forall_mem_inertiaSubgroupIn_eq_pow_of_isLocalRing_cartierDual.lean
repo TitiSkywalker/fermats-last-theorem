@@ -410,9 +410,6 @@ p2m_reactivate "P2MW.S_HopfAlgebra_point_eq_one_of_forall_mem_inertiaSubgroupIn_
 end A2Glue
 p2m_reactivate "P2MW.S_HopfAlgebra_point_eq_one_of_forall_mem_inertiaSubgroupIn_eq_pow_of_isLocalRing_cartierDual.A2Glue.AlgEquiv P2MW.S_HopfAlgebra_point_eq_one_of_forall_mem_inertiaSubgroupIn_eq_pow_of_isLocalRing_cartierDual.A2Glue"
 
-example {R L H : Type} [CommRing R] [CommRing L] [CommRing H] [Algebra R L] [Bialgebra R H]
-    (g : WithConv (H →ₐ[R] L)) (h : H) : g h = g.ofConv h := rfl
-
 namespace A2Glue
 
 section S4

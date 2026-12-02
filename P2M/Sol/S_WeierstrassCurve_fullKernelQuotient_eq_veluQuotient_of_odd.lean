@@ -132,11 +132,6 @@ end ModularCurve.TatePoint
 
 end
 
-noncomputable example (data : ModularCurve.ModularPolynomialData 3) (j₀ : ModularCurve.TatePoint.Qbar) :
-    ModularCurve.TatePoint.RootsAt data (ModularCurve.TatePoint.nearCurve j₀).j ≃
-      ModularCurve.TatePoint.CycSubH (ModularCurve.TatePoint.nearCurve j₀) 3 :=
-  ModularCurve.TatePoint.dictNOdd 3 (by decide) data j₀
-
 open scoped Classical
 open _root_.WeierstrassCurve _root_.P2MW.S_WeierstrassCurve_fullKernelQuotient_eq_veluQuotient_of_odd.WeierstrassCurve in
 
@@ -145,4 +140,3 @@ theorem solution {F : Type*} [Field F] [DecidableEq F] (W : WeierstrassCurve F)
     W.fullKernelQuotient Q N = W.veluQuotient (W.oddOrderSummingSet Q ((N - 1) / 2)) :=
   WeierstrassCurve.fullKernelQuotient_eq_veluQuotient_of_odd_aux W Q hN hQ
 
-#print axioms solution

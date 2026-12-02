@@ -190,5 +190,3 @@ theorem solution {K L : Type*} [Field K] [Field L] [Algebra K L] (A : ValuationS
   rw [inv_div_inv, div_eq_iff hσbne]
   exact hbeq.symm
 
-#check @solution
-#print axioms solution

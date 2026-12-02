@@ -2574,10 +2574,6 @@ scoped instance [IsNoetherianRing 𝒪] : IsNoetherianRing (Coeff 𝒪 r) :=
 
 scoped instance : WithIdeal (Coeff 𝒪 r) := IsLocalRing.withIdeal
 
-example : IsAdicTopology (Coeff 𝒪 r) := inferInstance
-example : NonarchimedeanRing (Coeff 𝒪 r) := inferInstance
-example [IsNoetherianRing 𝒪] : T2Space (Coeff 𝒪 r) := inferInstance
-
 scoped instance [IsAdicComplete (maximalIdeal 𝒪) 𝒪] :
     IsAdicComplete (maximalIdeal (Coeff 𝒪 r)) (Coeff 𝒪 r) :=
   (MvPowerSeries.isAdicComplete_maximalIdeal :

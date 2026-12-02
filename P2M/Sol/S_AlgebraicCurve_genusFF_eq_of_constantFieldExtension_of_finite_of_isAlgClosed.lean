@@ -717,10 +717,6 @@ scoped instance towerkΩ : IsScalarTower k Ω (FΩ (k := k) (F₀ := F₀) (F :=
     show algebraMap k F a = algebraMap Ω F (algebraMap k Ω a)
     exact IsScalarTower.algebraMap_apply k Ω F a)
 
-example : IsScalarTower k F₀ (FΩ (k := k) (F₀ := F₀) (F := F) Ω) := inferInstance
-example : IsScalarTower F₀ (FΩ (k := k) (F₀ := F₀) (F := F) Ω) F := inferInstance
-example : IsScalarTower Ω K F := inferInstance
-
 @[scoped simp] theorem coe_algebraMap_F₀ (y : F₀) :
     ((algebraMap F₀ (FΩ (k := k) (F₀ := F₀) (F := F) Ω) y : FΩ (k := k) (F₀ := F₀) (F := F) Ω) : F)
       = algebraMap F₀ F y := rfl

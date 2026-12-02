@@ -172,13 +172,6 @@ example : ((X ^ 2 - X : Polynomial Kbar2).comp (X ^ 2)) ∣ C 1 * (X ^ 2 - X) ^ 
   rw [hcomp, C_1, one_mul]
   exact pow_dvd_pow _ (by norm_num)
 
-example : ¬ ∃ β₀ : Kbar2, (∀ β : Kbar2, (X ^ 2 - X : Polynomial Kbar2).IsRoot β → β = β₀) ∧
-    (X ^ 2 : Polynomial Kbar2) = (X - C β₀) ^ 2 + C β₀ := by
-  rintro ⟨β₀, huniq, -⟩
-  have h0 : (X ^ 2 - X : Polynomial Kbar2).IsRoot 0 := by simp [IsRoot]
-  have h1 : (X ^ 2 - X : Polynomial Kbar2).IsRoot 1 := by simp [IsRoot]
-  exact one_ne_zero ((huniq 1 h1).trans (huniq 0 h0).symm)
-
 open Polynomial in
 
 theorem solution {K : Type*} [Field K] [IsAlgClosed K] {p : ℕ}
@@ -189,4 +182,3 @@ theorem solution {K : Type*} [Field K] [IsAlgClosed K] {p : ℕ}
       R = (Polynomial.X - Polynomial.C β₀) ^ p + Polynomial.C β₀ :=
   ModularCurve.StarBank.count hp0 hp2 hR hRdeg hG hc hdvd
 
-#print axioms solution

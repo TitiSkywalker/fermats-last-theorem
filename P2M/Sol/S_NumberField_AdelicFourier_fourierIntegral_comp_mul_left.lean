@@ -189,14 +189,6 @@ theorem fourierIntegral_comp_mul_left_impl [MeasurableSpace 𝔸] [BorelSpace �
     Complex.ofReal_inv]
   rfl
 
-#print axioms fourierIntegral_comp_mul_left_impl
-
-example : ∀ [MeasurableSpace 𝔸] [BorelSpace 𝔸] (μ : Measure 𝔸) [μ.IsAddHaarMeasure] (ψ : AddChar 𝔸 ℂ) (f : 𝔸 → ℂ)
-    (a : 𝔸ˣ) (w : 𝔸),
-    fourierIntegral ψ μ (fun v => f (a * v)) w
-      = ((distribHaarChar 𝔸 a : ℝ) : ℂ)⁻¹ * fourierIntegral ψ μ f (↑a⁻¹ * w) :=
-  fun μ _ ψ f a w => fourierIntegral_comp_mul_left_impl F μ ψ f a w
-
 end NumberField.AdelicFourier
 p2m_reactivate "P2MW.S_NumberField_AdelicFourier_fourierIntegral_comp_mul_left.NumberField P2MW.S_NumberField_AdelicFourier_fourierIntegral_comp_mul_left.NumberField.AdelicFourier P2MW.S_NumberField_AdelicFourier_fourierIntegral_comp_mul_left.NumberField.AdelicFourier.R8Supply"
 p2m_reactivate "P2MW.S_NumberField_AdelicFourier_fourierIntegral_comp_mul_left.NumberField P2MW.S_NumberField_AdelicFourier_fourierIntegral_comp_mul_left.NumberField.AdelicFourier P2MW.S_NumberField_AdelicFourier_fourierIntegral_comp_mul_left.NumberField.AdelicFourier.R8Supply"

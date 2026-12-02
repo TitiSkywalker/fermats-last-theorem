@@ -8216,7 +8216,7 @@ private structure Input (h : G2 → ℂ) : Prop where
 
 variable {D U gen S₁ ω lam1 lam2}
 
-namespace Input p2m_export "CentralProjection.Input" "exists_projection_growth" end Input
+namespace Input  end Input
 
 private theorem Input.mono {S₂ : Finset (HeightOneSpectrum (𝓞 ℚ))} (hS : S₁ ⊆ S₂) {h : G2 → ℂ}
     (hh : Input D U gen S₁ ω lam1 lam2 h) : Input D U gen S₂ ω lam1 lam2 h where
@@ -11040,4 +11040,3 @@ theorem solution
   exact MaximalParabolics.isCuspidalAlong_of_projectionContradiction ψ S a ω _hω W lam1 lam2 D U gen A e₁ e₂ _he1
     _he2 _htemp _hE hB hBθ (ProjectedEulerData.projectionContradiction D U gen)
 
-#print axioms solution

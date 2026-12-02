@@ -148,9 +148,6 @@ theorem SmoothCuspRealizationAt.level_ne_top_ne_bot {pins : CarrierPins F}
   ⟨fun h => not_isHeckeCosetEigenfunctionAt_top F _ v _ _ (h ▸ R.hecke_eigen v hv),
    fun h => not_isHeckeCosetEigenfunctionAt_bot F _ v _ _ (h ▸ R.hecke_eigen v hv)⟩
 
-example (pins : ∀ (F : Type) [Field F] [NumberField F], CarrierPins F) :
-    CuspidalityNotion ℂ := smoothCuspNotionOf pins
-
 theorem SmoothCuspRealizationAt.centralChar_apply_eq {pins : CarrierPins F}
     {Φ : HeckeEigensystem F ℂ} (R : SmoothCuspRealizationAt F pins Φ)
     (z : pins.Z) {g : AdelicGL2 (𝓞 F) F} (hg : R.toFun g ≠ 0) :

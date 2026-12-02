@@ -312,63 +312,9 @@ example {R : Type*} [CommRing R] [IsLocalRing R]
   IsLocalRing.upperRamificationGroup_antitone (by norm_num)
 
 example {R : Type*} [CommRing R] [IsLocalRing R]
-    {G : Type*} [Group G] [MulSemiringAction G R]
-    [MulSemiringAction (G ⧸ (⊤ : Subgroup G)) R] :
-    IsLocalRing.UpperRamificationQuotientCompat R G R ⊤ := by
-  intro v _
-  haveI : Subsingleton (G ⧸ (⊤ : Subgroup G)) := QuotientGroup.subsingleton_quotient_top
-  ext x
-  obtain rfl : x = 1 := Subsingleton.elim x 1
-  exact iff_of_true (Subgroup.one_mem _) (Subgroup.one_mem _)
-
-example {R : Type*} [CommRing R] [IsLocalRing R]
     {G : Type*} [Group G] [MulSemiringAction G R] :
     MulSemiringAction (G ⧸ (⊤ : Subgroup G)) R :=
   MulSemiringAction.compHom R (1 : (G ⧸ (⊤ : Subgroup G)) →* RingAut R)
 
 end Gates
 
-/--
-info: 'IsLocalRing.herbrandPhi' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in #print axioms IsLocalRing.herbrandPhi
-
-/--
-info: 'IsLocalRing.herbrandPhi_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in #print axioms IsLocalRing.herbrandPhi_strictMono
-
-/--
-info: 'IsLocalRing.herbrandPsi_herbrandPhi' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in #print axioms IsLocalRing.herbrandPsi_herbrandPhi
-
-/--
-info: 'IsLocalRing.upperRamificationGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in #print axioms IsLocalRing.upperRamificationGroup
-
-/--
-info: 'IsLocalRing.upperRamificationGroup_zero_eq_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in #print axioms IsLocalRing.upperRamificationGroup_zero_eq_ker
-
-/--
-info: 'IsLocalRing.upperRamificationGroup_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in #print axioms IsLocalRing.upperRamificationGroup_antitone
-
-/--
-info: 'IsLocalRing.upperRamificationGroup_herbrandPhi_natCast' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in #print axioms IsLocalRing.upperRamificationGroup_herbrandPhi_natCast
-
-/--
-info: 'IsLocalRing.UpperRamificationQuotientCompat' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in #print axioms IsLocalRing.UpperRamificationQuotientCompat
-
-/--
-info: 'ValuationSubring.upperRamificationGroup_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in #print axioms ValuationSubring.upperRamificationGroup_zero

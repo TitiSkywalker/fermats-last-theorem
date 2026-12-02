@@ -51,14 +51,6 @@ example (N r : ℕ) [NeZero N] (S : Set ℕ) (𝒪 : Type) [CommRing 𝒪] [IsLo
     (θ : ↥(CuspForm.heckeAlgebra N 2 S) →+* IsLocalRing.ResidueField 𝒪) (hc : OpComm N r S 𝒪) :
     Module 𝒪 (ML N r S 𝒪 θ hc) := by infer_instance
 
-example (N r : ℕ) [NeZero N] (S : Set ℕ) (𝒪 : Type) [CommRing 𝒪] [IsLocalRing 𝒪]
-    (θ : ↥(CuspForm.heckeAlgebra N 2 S) →+* IsLocalRing.ResidueField 𝒪) (hc : OpComm N r S 𝒪) :
-    Module (heckeData N r S 𝒪 θ hc).FreeAlg (ML N r S 𝒪 θ hc) := by infer_instance
-
-example (N r : ℕ) [NeZero N] (S : Set ℕ) (𝒪 : Type) [CommRing 𝒪] [IsLocalRing 𝒪]
-    (θ : ↥(CuspForm.heckeAlgebra N 2 S) →+* IsLocalRing.ResidueField 𝒪) (hc : OpComm N r S 𝒪) :
-    IsScalarTower 𝒪 (heckeData N r S 𝒪 θ hc).FreeAlg (ML N r S 𝒪 θ hc) := by infer_instance
-
 end CuspForm.AuxLevel
 
 end

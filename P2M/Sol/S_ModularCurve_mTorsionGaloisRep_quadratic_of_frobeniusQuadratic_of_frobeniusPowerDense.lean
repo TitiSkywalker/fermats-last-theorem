@@ -183,8 +183,6 @@ private theorem mTorsionGaloisRep_quadratic_of_frobeniusQuadratic_of_frobeniusPo
 
 end ModularCurve
 
-#check @ModularCurve.mTorsionGaloisRep_quadratic_of_frobeniusQuadratic_of_frobeniusPowerDense
-
 set_option autoImplicit false
 p2m_open "ModularCurve P2MW.S_ModularCurve_mTorsionGaloisRep_quadratic_of_frobeniusQuadratic_of_frobeniusPowerDense.ModularCurve"
 

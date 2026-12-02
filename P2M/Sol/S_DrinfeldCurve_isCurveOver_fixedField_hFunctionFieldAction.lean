@@ -830,11 +830,3 @@ theorem solution (q : ℕ) [Fact q.Prime] (k : Type) [Field k]
   obtain ⟨t, ht, hfd⟩ := TR.exists_transcendental_finiteDimensional_EC q k C
   exact AlgebraicCurve.isCurveOver_of_transcendental_of_perfectField ht hfd
 
-example (q : ℕ) [Fact q.Prime] (k : Type) [Field k]
-    [Algebra (GaloisField q 2) k] [IsAlgClosed k] [IsDomain (DrinfeldCurve.CoordRing q k)]
-    (C : Subgroup (rootsOfUnity (q + 1) (GaloisField q 2))) :
-    AlgebraicCurve.IsCurveOver k
-      ↥(IntermediateField.fixedField (Subgroup.closure (Set.range fun ζ : C =>
-            DrinfeldCurve.hFunctionFieldAction q k ⟨_, DrinfeldCurve.one_mem_hSubgroup_of_mem q ζ⟩))) := by
-  haveI := solution q k C
-  infer_instance

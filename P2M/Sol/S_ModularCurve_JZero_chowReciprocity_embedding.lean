@@ -422,31 +422,5 @@ theorem solution (N : ℕ) [NeZero N] {r : ℕ}
     rw [Finsupp.smul_apply, smul_eq_mul] at hle ⊢
     linarith
 
-example (N : ℕ) [NeZero N] : True := by
-  obtain ⟨r, s, hs⟩ := exists_isEmbBasis N
-  have huL : (1 : modularFunctionFieldBar N) ∈ riemannRochSpace (((0 : ℕ) : ℤ) • embDivisor N) := by
-    rw [mem_riemannRochSpace_iff]
-    exact fun v => .inr (by simp [v.ord_one])
-  have hB : ∀ w : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N),
-      (0 : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar N)) w
-        = w.ord 1 + (((0 : ℕ) : ℤ) • embDivisor N) w := fun w => by simp [w.ord_one]
-  have := solution N s hs 0 1 one_ne_zero huL 0 hB
-  trivial
-
-example (N : ℕ) [NeZero N] :
-    ∃ (r : ℕ) (s : Fin r → modularFunctionFieldBar N) (_ : IsEmbBasis N s) (k : ℕ)
-      (u : modularFunctionFieldBar N) (_ : u ≠ 0) (_ : u ∈ riemannRochSpace ((k : ℤ) • embDivisor N))
-      (B : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar N))
-      (_ : ∀ w, B w = w.ord u + ((k : ℤ) • embDivisor N) w), ChowReciprocity s (embDivisor N) k u B := by
-  obtain ⟨r, s, hs⟩ := exists_isEmbBasis N
-  have huL : (1 : modularFunctionFieldBar N) ∈ riemannRochSpace (((0 : ℕ) : ℤ) • embDivisor N) := by
-    rw [mem_riemannRochSpace_iff]
-    exact fun v => .inr (by simp [v.ord_one])
-  have hB : ∀ w : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N),
-      (0 : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar N)) w
-        = w.ord 1 + (((0 : ℕ) : ℤ) • embDivisor N) w := fun w => by simp [w.ord_one]
-  exact ⟨r, s, hs, 0, 1, one_ne_zero, huL, 0, hB, solution N s hs 0 1 one_ne_zero huL 0 hB⟩
-
 end
 
-#print axioms solution

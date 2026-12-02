@@ -32,8 +32,6 @@ scoped instance instIsCentralScalar (U : P.Opens) : IsCentralScalar Γ(P, U) (F.
 
 abbrev T (U : P.Opens) : Type u := TrivSqZeroExt Γ(P, U) (F.obj U)
 
-example (U : P.Opens) : CommRing (T F U) := inferInstance
-
 abbrev rmap {U V : P.Opens} (h : V ≤ U) : Γ(P, U) →+* Γ(P, V) := (P.presheaf.map (homOfLE h).op).hom
 
 def ρ {U V : P.Opens} (h : V ≤ U) : T F U →+* T F V where

@@ -319,13 +319,6 @@ private theorem ModularCurve.StarBank.hassePolyDescent {N : ℕ}
         exact (map_sum (Int.castRingHom ℂ) _ _).symm
   exact_mod_cast hfinal
 
-example : (PowerSeries.X * ModularCurve.dedekindEtaUnit).map (Int.castRingHom ℂ)
-    = UpperHalfPlane.qExpansion 1 ModularForm.discriminant :=
-  ModularCurve.qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit.symm
-
-example : PowerSeries.constantCoeff (PowerSeries.X * ModularCurve.dedekindEtaUnit) = (0 : ℤ) := by
-  simp
-
 example : ¬ ∃ G : Polynomial ℤ, G.natDegree = 1 ∧
     HahnSeries.ofPowerSeries ℤ ℤ (PowerSeries.X * ModularCurve.dedekindEtaUnit)
       = Polynomial.aeval (ModularCurve.jqModC ℤ) G
@@ -404,4 +397,3 @@ theorem solution {N : ℕ}
               * HahnSeries.ofPowerSeries ℤ ℤ ModularCurve.etaProd ^ 24) ^ N :=
   ModularCurve.StarBank.hassePolyDescent F hT h0
 
-#print axioms solution

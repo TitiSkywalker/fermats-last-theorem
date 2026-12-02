@@ -731,35 +731,6 @@ theorem c1_coeff_expand (N : ℕ) :
     Finset.Nat.sum_antidiagonal_eq_sum_range_succ fun i j =>
       PowerSeries.coeff i c1X * PowerSeries.coeff j c1X]
 
-example : PowerSeries.coeff 1 (6 * c1X ^ 2 + c1X + 2 * c1A4) = 1 := by
-  rw [c1_coeff_expand]
-  simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, Nat.sub_zero, Nat.sub_self,
-    c1X_coeff_zero, c1X_coeff_one, c1A4_coeff_one]
-  norm_num
-
-example : PowerSeries.coeff 2 (6 * c1X ^ 2 + c1X + 2 * c1A4) = 9 := by
-  rw [c1_coeff_expand]
-  simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, Nat.sub_zero, Nat.sub_self,
-    Nat.reduceSub, c1X_coeff_zero, c1X_coeff_one, c1X_coeff_two, c1A4_coeff_two]
-  norm_num
-
-example : PowerSeries.coeff 3 (6 * c1X ^ 2 + c1X + 2 * c1A4) = 27 := by
-  rw [c1_coeff_expand]
-  simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, Nat.sub_zero, Nat.sub_self,
-    Nat.reduceSub, c1X_coeff_zero, c1X_coeff_one, c1X_coeff_two, c1X_coeff_three, c1A4_coeff_three]
-  norm_num
-
-example : PowerSeries.coeff 4 (6 * c1X ^ 2 + c1X + 2 * c1A4) = 73 := by
-  rw [c1_coeff_expand]
-  simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, Nat.sub_zero, Nat.sub_self,
-    Nat.reduceSub, c1X_coeff_zero, c1X_coeff_one, c1X_coeff_two, c1X_coeff_three, c1X_coeff_four,
-    c1A4_coeff_four]
-  norm_num
-
-example : PowerSeries.coeff 3 tateA4 = -140 := by
-  rw [coeff_tateA4, Nat.Prime.divisors Nat.prime_three, Finset.sum_pair (by decide)]
-  norm_num
-
 end SpecS6
 
 section SpecS7
@@ -798,23 +769,6 @@ theorem c1_tateBase_a₄_coeff_three : (tateBase ℚ 3).a₄.coeff 3 = -5 := by
     HahnSeries.ofPowerSeries_apply_coeff, PowerSeries.coeff_map, coeff_one_tateA4, eq_intCast]
   norm_num
 
-example : ((tateBase ℚ 3).veluT (nonToricPoint ℚ 3 1 1).1 (nonToricPoint ℚ 3 1 1).2).coeff 3 =
-    27 := by
-  rw [c1_veluT_eq, show (3 : ℤ) = ((3 : ℕ) : ℤ) from rfl, HahnSeries.ofPowerSeries_apply_coeff,
-    c1_coeff_three]
-
-example : ((tateBase ℚ 3).veluQuotient (nonToricSlotSet ℚ 3 1 0)).a₄.coeff 3 = -140 := by
-  rw [WeierstrassCurve.veluQuotient_a₄, HahnSeries.coeff_sub, c1_tateBase_a₄_coeff_three,
-    c1_veluTSum, show (5 : LaurentSeries ℚ) = HahnSeries.C (5 : ℚ) from (map_ofNat _ 5).symm,
-    HahnSeries.C_mul_eq_smul, HahnSeries.coeff_smul, smul_eq_mul,
-    show (3 : ℤ) = ((3 : ℕ) : ℤ) from rfl, HahnSeries.ofPowerSeries_apply_coeff, c1_coeff_three]
-  norm_num
-
-example : (tateLaurent ℚ).a₄.coeff 3 = -140 := by
-  rw [tateLaurent_a₄, laurentOfInt_apply, show (3 : ℤ) = ((3 : ℕ) : ℤ) from rfl,
-    HahnSeries.ofPowerSeries_apply_coeff, PowerSeries.coeff_map, c1_tateA4_coeff_three, eq_intCast]
-  norm_num
-
 end SpecS7
 
 section SpecS9
@@ -827,15 +781,6 @@ def c9core (e : ℕ × ℕ) : ℤ :=
 def c9lhs (p N : ℕ) : ℤ := ∑ k ∈ Finset.Icc 1 (p / 2), ∑ e ∈ reidxLineSet k (p - k) N, c9core e
 
 def c9rhs (p N : ℕ) : ℤ := ∑ d ∈ N.divisors.filter (fun d => ¬ p ∣ N / d), ((d : ℕ) : ℤ) ^ 3
-
-example : ∀ N ∈ Finset.range 13, c9lhs 3 N = c9rhs 3 N := by decide +kernel
-example : ∀ N ∈ Finset.range 13, c9lhs 5 N = c9rhs 5 N := by decide +kernel
-example : ∀ N ∈ Finset.range 11, c9lhs 7 N = c9rhs 7 N := by decide +kernel
-example : ∀ N ∈ Finset.range 19, c9lhs 9 N = c9rhs 9 N := by decide +kernel
-
-example : c9lhs 2 2 ≠ c9rhs 2 2 := by decide +kernel
-
-example : c9rhs 3 3 = 27 := by decide +kernel
 
 end SpecS9
 
@@ -1312,12 +1257,6 @@ p2m_reactivate "P2MW.S_ModularCurve_veluQuotient_nonToricSlotSet.ModularCurve"
 end
 p2m_reactivate "P2MW.S_ModularCurve_veluQuotient_nonToricSlotSet.ModularCurve"
 
-#check @ModularCurve.veluQuotient_nonToricSlotSet
-#check @ModularCurve.sum_slotSubst_tateUnivEven
-#check @ModularCurve.veluT_tateUniv
-#check @ModularCurve.veluW_tateUniv
-example : NoZeroDivisors (MvPowerSeries (Fin 2) ℤ) := inferInstance
-
 open _root_.ModularCurve _root_.P2MW.S_ModularCurve_veluQuotient_nonToricSlotSet.ModularCurve in
 
 theorem solution (K : Type*) [CommRing K] (p : ℕ) [NeZero p]
@@ -1327,4 +1266,3 @@ theorem solution (K : Type*) [CommRing K] (p : ℕ) [NeZero p]
       (tateLaurent K).map (qTwist (ζ ^ b)) :=
   ModularCurve.veluQuotient_nonToricSlotSet K p hp ζ hζ b hE
 
-#print axioms solution

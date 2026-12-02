@@ -97,8 +97,6 @@ scoped instance isUltrametricDist : IsUltrametricDist (HahnSeries ℚ K) :=
 
 scoped instance (priority := low) decidableEq : DecidableEq (HahnSeries ℚ K) := Classical.decEq _
 
-example : (nontriviallyNormedField K).toNormedField.toField = (inferInstance : Field (HahnSeries ℚ K)) := rfl
-
 private theorem _root_.HahnSeries.XAdicRatSlot.norm_lt_one_iff (x : HahnSeries ℚ K) : ‖x‖ < 1 ↔ 0 < x.orderTop := by
   rw [Valued.toNormedField.norm_lt_one_iff, valued_lt_one_iff]
 

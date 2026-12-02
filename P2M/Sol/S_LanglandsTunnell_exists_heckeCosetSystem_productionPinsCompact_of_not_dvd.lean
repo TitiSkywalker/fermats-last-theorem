@@ -31,10 +31,6 @@ theorem padicPlace_primesEquiv (v : HeightOneSpectrum (𝓞 ℚ)) :
   rw [padicPlace_coe]
   exact Equiv.symm_apply_apply _ _
 
-example (v : HeightOneSpectrum (𝓞 ℚ)) :
-    (Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ) v : ℕ)
-      = Rat.HeightOneSpectrum.natGenerator v := rfl
-
 theorem absNorm_asIdeal (v : HeightOneSpectrum (𝓞 ℚ)) :
     Ideal.absNorm v.asIdeal = (Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ) v : ℕ) := by
   have e : (𝓞 ℚ ⧸ v.asIdeal) ≃+*

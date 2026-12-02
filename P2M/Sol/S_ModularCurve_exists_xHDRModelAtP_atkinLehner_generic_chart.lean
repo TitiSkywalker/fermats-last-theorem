@@ -2349,20 +2349,4 @@ theorem solution (p M : ℕ) [Fact p.Prime] [NeZero M] (H : Subgroup (ZMod M)ˣ)
   rw [h1, AlgebraicCurve.Place.restrictAlong_algEquiv_eq_ofAlgAut_symm_smul, smul_smul, ← map_mul, AlgEquiv.aut_mul,
     AlgEquiv.symm_trans_self, ← AlgEquiv.aut_one, map_one, one_smul]
 
-example (p M : ℕ) [Fact p.Prime] [NeZero M] (H : Subgroup (ZMod M)ˣ)
-    (hpM : p ∣ M) (hpM2 : ¬ p ^ 2 ∣ M)
-    (hHp : ∀ u : (ZMod M)ˣ, ZMod.unitsMap (Nat.div_dvd_of_dvd hpM) u = 1 → u ∈ H)
-    (hj : jqModC ℚ ∈ qExpFunctionFieldC ℚ (⊤ : Subgroup SL(2, ℤ))) :
-    ∃ (𝔛 : XHDRModelAtP p M H hpM hj) (θ : ↥(xHFunctionFieldBar M H) ≃ₐ[AlgebraicClosure ℚ] ↥(xHFunctionFieldBar M H)),
-
-      (haveI : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
-        ∀ (f : ↥(xHFunctionFieldBar M H)) (u : ↥(xHFunctionFieldBar (M / p) (infSubgroup p M H hpM))), (f : LaurentSeries (AlgebraicClosure ℚ)) = (u : LaurentSeries (AlgebraicClosure ℚ)) →
-          ((θ f : ↥(xHFunctionFieldBar M H)) : LaurentSeries (AlgebraicClosure ℚ)) = qExpand (AlgebraicClosure ℚ) p (u : LaurentSeries (AlgebraicClosure ℚ))) ∧
-
-      (∀ (y y' : {q : Spec (CommRingCat.of (AlgebraicClosure ℚ)) ⟶ 𝔛.Meta.C // q ≫ 𝔛.Meta.toBase = 𝟙 _}),
-        y'.1 ≫ 𝔛.eeta ≫ pullback.fst _ _ ≫ 𝔛.w.hom = y.1 ≫ 𝔛.eeta ≫ pullback.fst _ _ →
-        𝔛.Meta.pointEquivPlace y' = SemilinearAut.ofAlgAut θ • 𝔛.Meta.pointEquivPlace y) := by
-  obtain ⟨𝔛, θ, -, hθ, hwgen, -, -, -⟩ := solution p M H hpM hpM2 hHp hj
-  exact ⟨𝔛, θ, hθ, hwgen⟩
-
 end

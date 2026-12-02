@@ -209,8 +209,6 @@ theorem JOne.coe_torsionGaloisRep_apply {n : ℕ} (σ : AlgebraicClosure ℚ ≃
 abbrev JOneC (K : Type*) [Field K] : Type _ :=
   Pic0 K (x1FunctionFieldC K M)
 
-example (K : Type*) [Field K] : AddCommGroup (JOneC M K) := inferInstance
-
 end Jacobian
 
 end ModularCurve

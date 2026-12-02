@@ -131,17 +131,6 @@ structure SemistableModel where
 attribute [instance] SemistableModel.isIntegral SemistableModel.isProper SemistableModel.flat
   SemistableModel.locallyOfFinitePresentation
 
-example (M : SemistableModel A F Fbar C An src tgt xs xt) (i : ιV) : M.gen i ∈ M.toBase.smoothLocus :=
-  M.gen_mem_smoothLocus i
-
-example (M : SemistableModel A F Fbar C An src tgt xs xt) (e : ιE) (P : Place L F)
-    (hP : P ∈ (An e).dom) : M.pt P ⤳ M.nd e :=
-  M.pt_specializes_nd e P hP
-
-example (M : SemistableModel A F Fbar C An src tgt xs xt) (P : Place L F) :
-    SemistableModel.localRing M.X M.ffEquiv (M.pt P) = P.toValuationSubring.toSubring :=
-  M.localRing_pt P
-
 namespace SemistableModel
 
 variable {A F Fbar C An src tgt xs xt}
@@ -159,8 +148,6 @@ abbrev closedFibreι (M : SemistableModel A F Fbar C An src tgt xs xt) : M.close
 instance isClosedImmersion_specMap_residue (R : Type u) [CommRing R] [IsLocalRing R] :
     IsClosedImmersion (Spec.map (CommRingCat.ofHom (IsLocalRing.residue R))) :=
   IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
-
-example (A : ValuationSubring L) : IsClosedImmersion (closedPointι A) := inferInstance
 
 structure Descent (M : SemistableModel A F Fbar C An src tgt xs xt) where
 

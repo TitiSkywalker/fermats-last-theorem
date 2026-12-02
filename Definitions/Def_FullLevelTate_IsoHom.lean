@@ -219,10 +219,6 @@ example (q : ℕ) [Fact q.Prime] (M' : ℕ) (O' K : Type) [CommRing O'] [IsLocal
         K (Representation.trivial K (⊤ : Subgroup (CuspidalType.GL2 q)) K) φ) :=
   Datum.eigenIsoHomGal _ K _ φ
 
-example {K : Type} [Field K] : Representation K (borel 2) K :=
-  haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-  borelRep (1 : (ZMod 2)ˣ →* Kˣ) 1
-
 end FullLevelTate
 
 end

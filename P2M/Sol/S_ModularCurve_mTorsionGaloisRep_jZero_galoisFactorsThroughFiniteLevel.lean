@@ -49,8 +49,6 @@ private theorem mTorsionGaloisRep_jZero_galoisFactorsThroughFiniteLevel (M : ℕ
     (fun x : heckeTorsion (JZero M) 𝔪 => (x : JZero M)) _
     (fun σ hσ => LinearMap.ext fun x => Subtype.ext (by simpa using hσ x))
 
-#check @mTorsionGaloisRep_jZero_galoisFactorsThroughFiniteLevel
-
 end ModularCurve
 
 set_option autoImplicit false

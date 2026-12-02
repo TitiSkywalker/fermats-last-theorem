@@ -70,8 +70,6 @@ theorem transcendental_jF : Transcendental ℚ (jF p) := by
 scoped instance finiteDimensional_Kj : FiniteDimensional ↥(Kj p) (FF p) :=
   ModularCurve.finiteDimensional_adjoin_jFull_modularFunctionFieldFull p
 
-example : Algebra.IsSeparable ↥(Kj p) (FF p) := inferInstance
-
 @[reducible] noncomputable def algQXB : Algebra ℚ[X] (Bq p) := (Polynomial.aeval (jB p)).toRingHom.toAlgebra
 
 @[reducible] noncomputable def algQXF : Algebra ℚ[X] (FF p) := (Polynomial.aeval (jF p)).toRingHom.toAlgebra

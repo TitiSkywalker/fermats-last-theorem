@@ -535,15 +535,6 @@ p2m_reactivate "P2MW.S_W54_exists_galoisRepAdic_of_eigenPiece_flat.FlatPtSol.DCu
 
 section Flat
 
-example {A : Type} [CommRing A] [IsLocalRing A] (ρ : GaloisRepAdic A) (I : Ideal A)
-    (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
-    quotEnd ρ.ρ I σ = ρ.levelAction I σ := rfl
-
-example {A : Type} [CommRing A] [IsLocalRing A] (ρ : GaloisRepAdic A) (I : Ideal A)
-    (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (z : ρ.V ⧸ (I • (⊤ : Submodule A ρ.V))) :
-    @SMul.smul _ _ (quotAction ρ.ρ I).toMulAction.toSemigroupAction.toSMul σ z =
-      ρ.levelAction I σ z := rfl
-
 theorem isFlatAt_of_saturatedEmbedding
     {A : Type} [CommRing A] [IsLocalRing A] [Finite (IsLocalRing.ResidueField A)]
     (p : ℕ) (hpk : ∀ I : Ideal A, Finite (A ⧸ I) → ∃ k : ℕ, (p : A) ^ k ∈ I)

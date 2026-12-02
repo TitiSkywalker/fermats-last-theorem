@@ -928,9 +928,6 @@ scoped instance dvrO [h : Fact (∃ ℓ : ℕ, ℓ.Prime ∧ ((ℓ : ℕ) : ℚ�
 
 variable [Fact (∃ ℓ : ℕ, ℓ.Prime ∧ ((ℓ : ℕ) : ℚ̄) ∈ Aval.nonunits)]
 
-example : IsPrincipalIdealRing (P2MMultOR.decRing Aval) := inferInstance
-example : IsLocalRing (P2MMultOR.decRing Aval) := inferInstance
-
 variable (H : Type) [CommRing H] [HopfAlgebra (GaloisRep.ratLocalizedAt q) H]
   [Module.Finite (GaloisRep.ratLocalizedAt q) H] [Module.Flat (GaloisRep.ratLocalizedAt q) H]
   [Coalgebra.IsCocomm (GaloisRep.ratLocalizedAt q) H]

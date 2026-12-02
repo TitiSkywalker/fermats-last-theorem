@@ -53,8 +53,6 @@ namespace PlaceMatch
 section probes
 variable (Y : Scheme.{0})
 example : IsFinite (𝟙 Y) := inferInstance
-example : Flat (𝟙 Y) := inferInstance
-example : LocallyOfFinitePresentation (𝟙 Y) := inferInstance
 end probes
 
 section transport

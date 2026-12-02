@@ -210,33 +210,6 @@ section Falsifier
 
 variable (K : Type*) [CommRing K] (ℓ : ℕ) [Fact ℓ.Prime] [CharP K ℓ]
 
-example :
-    HahnSeries.ofPowerSeries ℤ K (PowerSeries.map (Int.castRingHom K) etaProd) ^ ℓ =
-      qExpand K ℓ (HahnSeries.ofPowerSeries ℤ K (PowerSeries.map (Int.castRingHom K) etaProd)) :=
-  ModularCurve.W1.etaC_pow_char K ℓ
-
-example :
-    HahnSeries.ofPowerSeries ℤ K (PowerSeries.map (Int.castRingHom K) etaProd) ^ (24 * ℓ) =
-      HahnSeries.C (1 : K) * qExpand K ℓ
-        (HahnSeries.ofPowerSeries ℤ K (PowerSeries.map (Int.castRingHom K) etaProd) ^ 24) := by
-  rw [HahnSeries.C_one, one_mul, mul_comm 24 ℓ, pow_mul, ModularCurve.W1.etaC_pow_char K ℓ,
-    ← map_pow]
-
-example :
-    (HahnSeries.single (1 : ℤ) (1 : K) *
-        HahnSeries.ofPowerSeries ℤ K (PowerSeries.map (Int.castRingHom K) etaProd) ^ 24) ^ ℓ =
-      HahnSeries.C (1 : K) * qExpand K ℓ (HahnSeries.single (1 : ℤ) (1 : K) *
-        HahnSeries.ofPowerSeries ℤ K (PowerSeries.map (Int.castRingHom K) etaProd) ^ 24) := by
-  rw [HahnSeries.C_one, one_mul, map_mul, map_pow, ← ModularCurve.W1.etaC_pow_char K ℓ,
-    qExpand_single, mul_one, mul_pow, HahnSeries.single_pow, one_pow, nsmul_eq_mul, mul_one,
-    ← pow_mul, ← pow_mul, mul_comm ℓ 24]
-
-example :
-    HahnSeries.ofPowerSeries ℤ K (PowerSeries.map (Int.castRingHom K) etaProd) ^ (24 * 1) =
-      HahnSeries.C (1 : K) * qExpand K 1
-        (HahnSeries.ofPowerSeries ℤ K (PowerSeries.map (Int.castRingHom K) etaProd) ^ 24) := by
-  rw [mul_one, HahnSeries.C_one, one_mul, qExpand_one_apply]
-
 end Falsifier
 
 end
@@ -251,4 +224,3 @@ theorem solution (K : Type*) [CommRing K] {ℓ : ℕ} [Fact ℓ.Prime]
         HahnSeries.ofPowerSeries ℤ K (PowerSeries.map (Int.castRingHom K) etaProd) ^ 24) :=
   ModularCurve.StarBank.delta_pow_ne K hpℓ γ
 
-#print axioms solution

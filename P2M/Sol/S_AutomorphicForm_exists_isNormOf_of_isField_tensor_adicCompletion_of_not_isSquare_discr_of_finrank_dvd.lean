@@ -294,9 +294,6 @@ abbrev Kq : Type := AdjoinRoot (poly K d)
 
 variable [Fact (Irreducible (poly K d))]
 
-noncomputable example : Field (Kq K d) := inferInstance
-noncomputable example : Algebra K (Kq K d) := inferInstance
-
 scoped instance finiteDimensional : FiniteDimensional K (Kq K d) :=
   (AdjoinRoot.powerBasis (poly_ne_zero K d)).finite
 

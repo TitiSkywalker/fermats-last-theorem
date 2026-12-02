@@ -21,9 +21,6 @@ variable {C₀ : Type u} [SmallCategory C₀] (J₀ : GrothendieckTopology C₀)
 noncomputable abbrev U : Sheaf J₀ AddCommGrpCat.{u} ⥤ Sheaf J₀ AddCommGrpCat.{u+1} :=
   sheafCompose J₀ AddCommGrpCat.uliftFunctor.{u+1, u}
 
-example : (U J₀).Full := inferInstance
-example : (U J₀).Faithful := inferInstance
-
 section S2
 
 variable {J₀}
@@ -70,9 +67,6 @@ section S3
 variable {D : Type*} [Category D] [Abelian D] [HasExt.{w'} D]
 variable (Φ : Sheaf J₀ AddCommGrpCat.{u} ⥤ D) [Φ.Additive] [PreservesFiniteLimits Φ] [PreservesFiniteColimits Φ]
   [Φ.Full] [Φ.Faithful] [Φ.PreservesInjectiveObjects]
-
-example : HasSheafify J₀ AddCommGrpCat.{u} := inferInstance
-example : IsGrothendieckAbelian.{u} (Sheaf J₀ AddCommGrpCat.{u}) := inferInstance
 
 theorem small_ext_obj (X₀ Y₀ : Sheaf J₀ AddCommGrpCat.{u}) (n : ℕ) :
     Small.{u} (Abelian.Ext.{w'} (Φ.obj X₀) (Φ.obj Y₀) n) := by
@@ -365,9 +359,6 @@ noncomputable def smallFppfSheafEquiv (S : Scheme.{u}) :
     Sheaf (AffineFppf.smallTopology S) Ab.{u + 1} ≌ Sheaf (smallFppfTopology S) Ab.{u + 1} :=
   (AffineFppf.smallSheafEquiv S).trans (AffineFppf.sheafEquiv S)
 
-example (S : Scheme.{u}) : IsGrothendieckAbelian.{u} (Sheaf (AffineFppf.smallTopology S) Ab.{u}) :=
-  inferInstance
-
 end AlgebraicGeometry.Scheme
 p2m_reactivate "P2MW.S_AlgebraicGeometry_Scheme_small_fppfCohomology_one_specInt_of_small_sections.RSmall P2MW.S_AlgebraicGeometry_Scheme_small_fppfCohomology_one_specInt_of_small_sections.AlgebraicGeometry.Scheme.AffineFppf P2MW.S_AlgebraicGeometry_Scheme_small_fppfCohomology_one_specInt_of_small_sections.AlgebraicGeometry P2MW.S_AlgebraicGeometry_Scheme_small_fppfCohomology_one_specInt_of_small_sections.AlgebraicGeometry.Scheme"
 p2m_reactivate "P2MW.S_AlgebraicGeometry_Scheme_small_fppfCohomology_one_specInt_of_small_sections.RSmall P2MW.S_AlgebraicGeometry_Scheme_small_fppfCohomology_one_specInt_of_small_sections.AlgebraicGeometry.Scheme.AffineFppf P2MW.S_AlgebraicGeometry_Scheme_small_fppfCohomology_one_specInt_of_small_sections.AlgebraicGeometry"
@@ -426,7 +417,6 @@ private noncomputable scoped instance _root_.AlgebraicGeometry.Scheme.AffineFppf
 end AffineFppf
 p2m_export "AlgebraicGeometry.Scheme" "AffineFppf.hasSheafify_small_ab"
 p2m_reactivate "P2MW.S_AlgebraicGeometry_Scheme_small_fppfCohomology_one_specInt_of_small_sections.RSmall P2MW.S_AlgebraicGeometry_Scheme_small_fppfCohomology_one_specInt_of_small_sections.AlgebraicGeometry.Scheme.AffineFppf P2MW.S_AlgebraicGeometry_Scheme_small_fppfCohomology_one_specInt_of_small_sections.AlgebraicGeometry P2MW.S_AlgebraicGeometry_Scheme_small_fppfCohomology_one_specInt_of_small_sections.AlgebraicGeometry.Scheme"
-noncomputable example : Abelian (Sheaf (AffineFppf.smallTopology S) Ab.{u + 1}) := inferInstance
 
 namespace AffineFppf
 private scoped instance _root_.AlgebraicGeometry.Scheme.AffineFppf.wEqualsLocallyBijective_ab :

@@ -900,5 +900,3 @@ theorem solution
   obtain ⟨i, -, rfl⟩ := hζ.eq_pow_of_pow_eq_one hμ
   rw [map_pow, hσζ, ← pow_mul, ← pow_mul, mul_comm]
 
-#check @solution
-#print axioms solution

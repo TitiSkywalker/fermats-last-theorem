@@ -49,10 +49,6 @@ scoped instance : CompactSpace (K n) := isCompact_iff_compactSpace.1 (isCompact_
 scoped instance : MeasurableSpace (K n) := borel (K n)
 scoped instance : BorelSpace (K n) := ⟨rfl⟩
 
-noncomputable example : Measure (K n) := Measure.haar
-example : LocallyCompactSpace (K n) := inferInstance
-example : IsTopologicalGroup (K n) := inferInstance
-
 end KFinPolyAux
 p2m_reactivate "P2MW.S_Matrix_exists_mvPolynomial_eval_eq_of_continuousOn_orthogonal_of_finite_span_translates.KFinPolyAux"
 
@@ -172,8 +168,6 @@ variable {n : ℕ}
 
 scoped instance : SecondCountableTopology (Matrix (Fin n) (Fin n) ℝ) :=
   show SecondCountableTopology (Fin n → Fin n → ℝ) from inferInstance
-
-example : MeasurableMul (K n) := inferInstance
 
 def cE (o : K n) (ij : Fin n × Fin n) : ℂ := (((o : Matrix (Fin n) (Fin n) ℝ) ij.1 ij.2 : ℝ) : ℂ)
 

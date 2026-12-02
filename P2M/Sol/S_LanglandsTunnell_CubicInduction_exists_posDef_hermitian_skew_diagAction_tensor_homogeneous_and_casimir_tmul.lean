@@ -154,11 +154,6 @@ example : admRel fun i j : Fin 3 => (Matrix.single i j (1 : ℤ) : Matrix (Fin 3
     · simp [h, Matrix.single_mul_single_of_ne]
   rw [h1, h2]
 
-example (e : Fin 3 → Fin 3 → A) :
-    cas e 2 = ∑ i : Fin 3, (e i 0 * e 0 i + e i 1 * e 1 i + e i 2 * e 2 i) := by
-  rw [cas_two]
-  simp [Fin.sum_univ_three, add_assoc]
-
 end CasimirCentral
 
 open MvPolynomial Matrix
@@ -1019,19 +1014,6 @@ theorem exists_eq_aeval_traces {p : admP} (hp : ∀ i j : Fin 3, admD i j p = 0)
     rw [map_sub, h2, hG, sub_self]
   exact sub_eq_zero.1 (eq_zero_of_restrictDiag_eq_zero hinv hres)
 
-example : restrictDiag (traces 0) = X 0 + X 1 + X 2 := by
-  rw [restrictDiag_traces, psums, psum]
-  simp [Fin.sum_univ_three]
-
-example : ∃ G : MvPolynomial (Fin 3) ℂ, (admY ^ 2).trace + 5 * admY.trace ^ 3 = aeval traces G := by
-  refine exists_eq_aeval_traces fun i j => ?_
-  have h1 : admD i j admY.trace = 0 := by simpa using D_trace_Y_pow i j 1
-  have h5 : admD i j (5 : admP) = 0 := by
-    rw [← map_ofNat (algebraMap ℂ admP) 5]
-    exact Derivation.map_algebraMap _ _
-  rw [map_add, D_trace_Y_pow, Derivation.leibniz, Derivation.leibniz_pow, h1, h5]
-  simp only [smul_zero, add_zero]
-
 end SymRestriction
 
 namespace SymbolLemma
@@ -1389,23 +1371,6 @@ theorem bracket_op_L_sub_mem (hg : ∀ i j : ι, g i * g j - g j * g i ∈ Submo
   exact op_sub_op_L_sym_mem g hg ha
 
 end Bracket
-
-example (g : ι → Module.End ℂ V) (x : ι) : admop g (admL (MvPolynomial.X x : MvPolynomial ι ℂ)) = g x := by
-  rw [L_X, op_ι]
-
-example (x y : ι) :
-    sym (fword [x, y]) = MvPolynomial.X x * MvPolynomial.X y ∧
-      sym (fword [y, x]) = MvPolynomial.X x * MvPolynomial.X y := by
-  constructor
-  · rw [sym_fword, wordSym_cons, wordSym_cons, wordSym, List.map_nil, List.prod_nil, mul_one]
-  · rw [sym_fword, wordSym_cons, wordSym_cons, wordSym, List.map_nil, List.prod_nil, mul_one, mul_comm]
-
-example (g : ι → Module.End ℂ V)
-    (hg : ∀ i j : ι, g i * g j - g j * g i ∈ Submodule.span ℂ (Set.range g)) (x y : ι) :
-    g x * g y - admop g (admL (MvPolynomial.X x * MvPolynomial.X y)) ∈ lengthSpan g 1 := by
-  have h := op_sub_op_L_sym_mem g hg (fword_mem_filt (l := [x, y]) (n := 2) le_rfl)
-  rwa [sym_fword, wordSym_cons, wordSym_cons, wordSym, List.map_nil, List.prod_nil, mul_one, op_fword, wordOp_cons,
-    wordOp_cons, wordOp_nil, mul_one] at h
 
 end SymbolLemma
 
@@ -1844,19 +1809,6 @@ theorem op_L_emb_apply_mem_of_invariant {Z : Submodule ℂ V} (hFZ : F ≤ Z)
 
 end OnF
 
-example : ∃ G : MvPolynomial (Fin 3) ℂ, IsWeightedHomogeneous tw G 2 ∧ aeval traces G = (admY ^ 2).trace :=
-  exists_isWeightedHomogeneous_aeval_traces_eq
-    (IsHomogeneous.sum _ _ _ fun a _ => isHomogeneous_pow_entry admY isHomogeneous_Y_entry 2 a a)
-    (fun i j => D_trace_Y_pow i j 2)
-
-example (e : Fin 3 → Fin 3 → Module.End ℂ V) :
-    admop (letters e) (casMon (Finsupp.single 0 1 + Finsupp.single 2 1)) = cas e 1 * cas e 3 := by
-  rw [op_casMon]
-  simp
-
-example (i j : Fin 3) : psym (admfe i j) = psym (admfe j i) := by
-  rw [psym_fe, psym_fe, Y_symm]
-
 end Adm0
 
 namespace Adm0
@@ -2029,14 +1981,6 @@ theorem rot_bracket_mem (i j : Fin 3) {n : ℕ} {t : admP} (ht : t.IsHomogeneous
   exact h
 
 end Brackets
-
-example : rot 0 1 (X (Sum.inl (pIdx 0 0) : Letter)) = -((2 : ℂ) • X (Sum.inl (pIdx 0 1) : Letter)) := by
-  rw [rot_X_inl, ← Y_eq_X_pIdx, D_Y_eq]
-  simp [emb_Y, Y_symm, two_smul]
-
-example : rot 0 1 (X (Sum.inr (1, 2) : Letter)) = X (Sum.inr (0, 2) : Letter) := by
-  rw [rot_X_inr, ktab]
-  simp
 
 end Adm0
 
@@ -2296,28 +2240,6 @@ theorem form_der_der_symm {A : σ → σ → ℂ} (hA : ∀ i j, star (A i j) = 
   rw [form_der_skew hA, form_der_skew hA, neg_neg]
 
 end Skew
-
-example [DecidableEq σ] (i : σ) : admform (X i ^ 2 : MvPolynomial σ ℂ) (X i ^ 2) = 2 := by
-  have hX : (X i ^ 2 : MvPolynomial σ ℂ) = monomial (Finsupp.single i 2) 1 := by
-    rw [X_pow_eq_monomial]
-  rw [hX]
-  unfold admform
-  rw [Finset.union_self, support_monomial, if_neg one_ne_zero, Finset.sum_singleton, coeff_monomial, if_pos rfl]
-  unfold wt
-  rw [Finsupp.prod_single_index (by simp)]
-  simp [Nat.factorial]
-
-example [Fintype σ] [DecidableEq σ] (A : σ → σ → ℂ) (k : σ) :
-    admder A (X k) = ∑ j : σ, A k j • (X j : MvPolynomial σ ℂ) := by
-  rw [der_apply]
-  simp only [pderiv_X, Pi.single_apply]
-  rw [Finset.sum_eq_single k]
-  · refine Finset.sum_congr rfl fun j _ => ?_
-    simp
-  · intro i _ hik
-    simp [Ne.symm hik]
-  · intro h
-    exact absurd (Finset.mem_univ k) h
 
 end FischerForm
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_exists_posDef_hermitian_skew_diagAction_tensor_homogeneous_and_casimir_tmul.FischerForm"
@@ -2829,13 +2751,6 @@ theorem exists_splitting {n : ℕ} {p : admP} (hp : p.IsHomogeneous n) :
 
 end Six
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_exists_posDef_hermitian_skew_diagAction_tensor_homogeneous_and_casimir_tmul.FischerForm"
-
-example : a9 0 1 (0, 0) (1, 0) = 1 ∧ a9 0 1 (0, 0) (0, 1) = 1 ∧ a9 0 1 (0, 0) (0, 0) = 0 := by decide
-
-example : toP (X (0, 1)) = toP (X (1, 0)) := by
-  rw [toP_X, toP_X, Y_symm]
-
-example (v : admIdx) : toP (ofP (X v)) = X v := toP_ofP _
 
 end S5Split
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_exists_posDef_hermitian_skew_diagAction_tensor_homogeneous_and_casimir_tmul.FischerForm P2MW.S_LanglandsTunnell_CubicInduction_exists_posDef_hermitian_skew_diagAction_tensor_homogeneous_and_casimir_tmul.S5Split"

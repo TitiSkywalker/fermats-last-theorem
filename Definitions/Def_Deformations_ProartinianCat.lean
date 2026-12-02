@@ -33,12 +33,6 @@ example (𝓞 : Type u) [CommRing 𝓞]
 
   exact Ideal.add_mem (IsLocalRing.maximalIdeal R) ha hb
 
-example (𝓞 : Type u) [CommRing 𝓞] [TopologicalSpace 𝓞] [IsTopologicalRing 𝓞]
-    [IsLocalRing 𝓞] [IsAdicTopology 𝓞]
-    (R : Type u) [CommRing R] [TopologicalSpace R]
-    [Algebra 𝓞 R] [IsLocalProartinianAlgebra 𝓞 R] : Continuous (algebraMap 𝓞 R) :=
-  isContinuous_of_isProartinian_of_isLocalHom _
-
 end 𝓞_is_local
 
 structure ProartinianCat where

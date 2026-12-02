@@ -1105,20 +1105,6 @@ section MaximalityGate
 
 open Polynomial
 
-example : Irreducible (X : Polynomial ℤ) := Polynomial.prime_X.irreducible
-
-example : ¬ (X : Polynomial ℤ) ∣ Polynomial.C 2 := by
-  rintro ⟨c, hc⟩
-  have h0 := congrArg (Polynomial.eval 0) hc
-  simp at h0
-
-example : ¬ ∃ t : Polynomial ℤ, (X : Polynomial ℤ) ∣ t * Polynomial.C 2 - 1 := by
-  rintro ⟨t, c, hc⟩
-  have h0 := congrArg (Polynomial.eval 0) hc
-  simp only [Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_C,
-    Polynomial.eval_one, Polynomial.eval_X, zero_mul, sub_eq_zero] at h0
-  omega
-
 end MaximalityGate
 p2m_reactivate "P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.LT P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.LT.QuadNorm"
 
@@ -1327,15 +1313,6 @@ p2m_reactivate "P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCoun
 section Gates
 
 variable {R : Type*} [CommRing R] {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
-
-example {ϖ : R} {c d : R} (hcd : ¬ (ϖ ∣ c ∧ ϖ ∣ d)) :
-    stdLattice R K ≠ interLattice R K ϖ c d :=
-  (interLattice_lt_stdLattice hcd).ne'
-
-example {ϖ : R} (hϖ : ϖ ≠ 0) {c d : R} (hcd : ¬ (ϖ ∣ c ∧ ϖ ∣ d)) :
-    latticeMap (scalarGL (unitOfNeZero (K := K) hϖ)) (stdLattice R K) ≠
-      interLattice R K ϖ c d :=
-  (latticeMap_scalarGL_lt_interLattice hϖ hcd).ne
 
 end Gates
 p2m_reactivate "P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.LT P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.LT.QuadNorm"
@@ -2487,7 +2464,6 @@ p2m_reactivate "P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCoun
 
 p2m_open "Module Matrix.Module Submodule P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.Submodule"
 open scoped TensorProduct
-p2m_open_scoped "Matrix P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.Matrix"
 
 namespace LinearMap
 p2m_export "LinearMap" "single_apply coe_comp toMatrix mem_range range sub_apply inverse rank add_apply range_zero id sum_apply ker_eq_bot' baseChange_sub baseChange_tmul finrank_range_add_finrank_ker det_smul range_comp map_span liftBaseChange baseChange_one inr neg_apply zero_apply smul_apply GeneralLinearGroup mk coe_coe id_apply mul ext range_eq_top comp trace rec mapMatrix_apply single baseChange restrictScalars ker liftBaseChange_tmul inl mem_ker comp_apply toMatrix_baseChange toMatrix_mulVec_repr restrict range_liftBaseChange isUnit_iff_isUnit_det conjugate"
@@ -3039,7 +3015,6 @@ p2m_reactivate "P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCoun
 
 set_option autoImplicit false
 
-p2m_open_scoped "Matrix P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.Matrix"
 p2m_open "Module Matrix.Module"
 
 namespace LT
@@ -3433,8 +3408,6 @@ p2m_reactivate "P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCoun
 end LT.LatticeTree
 p2m_reactivate "P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.LT P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.LT.QuadNorm P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.Submodule P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.LT.LatticeTree"
 p2m_reactivate "P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.LT P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.LT.QuadNorm P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.Submodule"
-
-p2m_open_scoped "Matrix P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.Matrix"
 
 namespace LT
 p2m_export "LT" "rec mk opposite LatticeTree.IntegralHom LatticeTree.mem_orbitalBall LatticeTree.mem_twistedOrbitalBall LatticeTree.mem_stdLattice LatticeTree.latticeMap_one LatticeTree.unitOfNeZero LatticeTree.IntegralAut LatticeTree.IntegralAut.symm_toField LatticeTree.IntegralAut.symm_toBase LatticeTree.galVec_symm_galVec LatticeTree.galVec_galVec_symm LatticeTree.latticeGal_symm_latticeGal LatticeTree.latticeGal_latticeGal_symm LatticeTree.mem_fixedVertexSet LatticeTree.unitOrbitalCount LatticeTree.mem_twistedFixedVertexSet LatticeTree.twistedUnitOrbitalCount TwistedNorm.sigmaPartialNorm TwistedNorm.sigmaPartialNorm_zero TwistedNorm.sigmaPartialNorm_succ' TwistedNorm.sigmaNormPow TwistedNorm.sigmaNormPow_def TwistedNorm.sigmaNormPow_sigmaConjElt TwistedNorm.hom_sigmaPartialNorm TwistedNorm.hom_sigmaNormPow TwistedNorm.iterate_generalLinearGroup_map_eq_self TwistedNorm.det_sigmaNormPow TwistedNorm.sigmaNormPow_sigmaConj_generalLinearGroup TwistedNorm.map_sigmaNormPow_generalLinearGroup TwistedNorm.coe_generalLinearGroup_map TwistedNorm.mem_range_algebraMap_of_generator_apply_eq TwistedNorm.GL2.entries_of_ne_smul_one"
@@ -5965,23 +5938,6 @@ private theorem isWithin_of_isTwistedFixedVertex_of_anisotropic_three {ϖ : R} (
     Vertex.IsWithin (unitOfNeZero (K := K) hϖ.ne_zero) d (stdVertex R K) v :=
   isWithin_of_isTwistedFixedVertex_of_norm hϖ hval hfin σ hσϖ hd δ lam hcentral _
     (fun M hM => by rw [← normThree_map, latticeMap_norm_eq_self_of_twisted_fixed _ hσ3 hM]) nu Z hZ hell hfix
-
-example {ϖ : R} (hϖ : Irreducible ϖ)
-    (hval : ∀ c : Kˣ, ∃ (k : ℕ) (w : Rˣ), c = unitOfNeZero (K := K) hϖ.ne_zero ^ k * Units.map (algebraMap R K : R →* K) w ∨
-      c = (unitOfNeZero (K := K) hϖ.ne_zero ^ k)⁻¹ * Units.map (algebraMap R K : R →* K) w)
-    (hfin : ∀ v : Vertex R K, ∃ k, Vertex.IsWithin (unitOfNeZero (K := K) hϖ.ne_zero) k (stdVertex R K) v)
-    (σ : IntegralAut R K) (hσ2 : σ.comp σ = IntegralAut.refl R K) (hσϖ : σ.toBase ϖ = ϖ)
-    {d : ℕ} (hd : 0 < d) (δ : Matrix.GeneralLinearGroup (Fin 2) R) (lam : Rˣ)
-    (hcentral : ∀ i j, ϖ ^ d ∣ (δ : Matrix (Fin 2) (Fin 2) R) i j - ((lam : R) • (1 : Matrix (Fin 2) (Fin 2) R)) i j)
-    (nu : R) (Z : Matrix (Fin 2) (Fin 2) R)
-    (hZ : ∀ i j, ((δ * Matrix.GeneralLinearGroup.map (σ.toBase : R →+* R) δ : Matrix.GeneralLinearGroup (Fin 2) R) :
-      Matrix (Fin 2) (Fin 2) R) i j = nu * (1 : Matrix (Fin 2) (Fin 2) R) i j + ϖ ^ d * Z i j)
-    (hell : ∀ N ∈ strictInterval (K := K) hϖ.ne_zero (stdLattice R K), latticeGal σ N = N →
-      ¬ matAct (Z.map (algebraMap R K)) N ≤ N)
-    {v : Vertex R K} (hfix : IsTwistedFixedVertex (Matrix.GeneralLinearGroup.map (algebraMap R K) δ) σ v) :
-    Vertex.IsWithin (unitOfNeZero (K := K) hϖ.ne_zero) d (stdVertex R K) v :=
-  isWithin_of_isTwistedFixedVertex_of_norm hϖ hval hfin σ hσϖ hd δ lam hcentral _
-    (fun M hM => by rw [← normTwo_map, ← twistedLatticeMap_two_of_orderTwo _ hσ2, hM, hM]) nu Z hZ hell hfix
 
 end TwistedEllipticNorm
 p2m_reactivate "P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.LT P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.LT.QuadNorm P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.Submodule P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.LT.LatticeTree"
@@ -10715,8 +10671,6 @@ p2m_open "LT.LatticeTree LT"
 
 section TwistedBallDescent
 
-p2m_open_scoped "Matrix P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.Matrix"
-
 variable {R : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] {K : Type*} [Field K] [Algebra R K]
   [IsFractionRing R K]
 variable {RE : Type*} [CommRing RE] [IsDomain RE] [IsDiscreteValuationRing RE] {E : Type*} [Field E] [Algebra RE E]
@@ -10911,8 +10865,6 @@ p2m_open "LT.LatticeTree LT"
 
 section ResidueTransport
 
-p2m_open_scoped "Matrix P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.Matrix"
-
 variable {k : Type*} [Field k] {F : Type*} [Field F] [Algebra k F] (φ : F →+* F)
 
 private theorem map_map_algebraMap_eq_self (hφk : ∀ x : k, φ (algebraMap k F x) = algebraMap k F x)
@@ -11040,8 +10992,6 @@ p2m_open "LT.LatticeTree LT"
 
 section ResidueTransportOfConjugates
 
-p2m_open_scoped "Matrix P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.Matrix"
-
 variable {R : Type*} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R] {K : Type*} [Field K] [Algebra R K]
 variable {RE : Type*} [CommRing RE] [IsDomain RE] [IsPrincipalIdealRing RE] {E : Type*} [Field E] [Algebra RE E]
 
@@ -11097,8 +11047,6 @@ p2m_export "LT.LatticeTree" "IntegralHom vecMap vecMap_apply vecMap_single_one I
 p2m_open "LT.LatticeTree LT"
 
 section TwistedCountTransfer
-
-p2m_open_scoped "Matrix P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.Matrix"
 
 variable {R : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] {K : Type*} [Field K] [Algebra R K]
   [IsFractionRing R K]
@@ -11345,8 +11293,6 @@ p2m_open "LT.LatticeTree LT"
 
 section OddDegreeTransport
 
-p2m_open_scoped "Matrix P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.Matrix"
-
 variable {k : Type*} [Field k] {F : Type*} [Field F] [Algebra k F] (φ : F →+* F)
 
 private theorem eq_zero_of_mulVec_eq_smul_of_odd (hφk : ∀ x : k, φ (algebraMap k F x) = algebraMap k F x)
@@ -11420,8 +11366,6 @@ end OddDegreeTransport
 p2m_reactivate "P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.LT P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.LT.QuadNorm P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.Submodule P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.LT.LatticeTree P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.LT.LatticeTree.QExt"
 
 section OddDegreeTransportOfResidues
-
-p2m_open_scoped "Matrix P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.Matrix"
 
 variable {R : Type*} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R] {K : Type*} [Field K] [Algebra R K]
 variable {RE : Type*} [CommRing RE] [IsDomain RE] [IsPrincipalIdealRing RE] {E : Type*} [Field E] [Algebra RE E]
@@ -11836,7 +11780,6 @@ p2m_open "LT.LatticeTree LT"
 section EvenDegreeSplitting
 
 open Polynomial
-p2m_open_scoped "Matrix P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.Matrix"
 
 variable {k : Type*} [Field k]
 
@@ -11913,8 +11856,6 @@ end EvenDegreeSplitting
 p2m_reactivate "P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.LT P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.LT.QuadNorm P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.Submodule P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.LT.LatticeTree P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.LT.LatticeTree.QExt"
 
 section EvenDegreeSplittingOfResidues
-
-p2m_open_scoped "Matrix P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.Matrix"
 
 variable {R : Type*} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R] {K : Type*} [Field K] [Algebra R K]
 variable {RE : Type*} [CommRing RE] [IsDomain RE] [IsPrincipalIdealRing RE] {E : Type*} [Field E] [Algebra RE E]
@@ -12178,8 +12119,6 @@ p2m_open "LT.LatticeTree LT"
 
 section DepthZeroTree
 
-p2m_open_scoped "Matrix P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.Matrix"
-
 variable {R : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] {K : Type*} [Field K] [Algebra R K]
 variable [IsFractionRing R K]
 
@@ -12259,8 +12198,6 @@ p2m_reactivate "P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCoun
 
 section DepthZeroResidue
 
-p2m_open_scoped "Matrix P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.Matrix"
-
 private theorem mul_map_eq_map_mul_of_sigmaNormPow_eq {R S : Type*} [CommRing R] [CommRing S] (ι : R →+* S)
     (σS : S →+* S) (hσι : ∀ r : R, σS (ι r) = ι r) (n : ℕ) (hσn : ∀ x : S, (⇑σS)^[n] x = x)
     (γ : Matrix.GeneralLinearGroup (Fin 2) R) (δ : Matrix.GeneralLinearGroup (Fin 2) S)
@@ -12332,8 +12269,6 @@ end DepthZeroResidue
 p2m_reactivate "P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.LT P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.LT.QuadNorm P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.Submodule P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.LT.LatticeTree P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.LT.LatticeTree.QExt"
 
 section DepthZero
-
-p2m_open_scoped "Matrix P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.Matrix"
 
 attribute [local instance] IntegralHom.residueAlgebra
 
@@ -12507,8 +12442,6 @@ p2m_export "LT.LatticeTree" "IntegralHom vecMap vecMap_apply vecMap_single_one I
 p2m_open "LT.LatticeTree LT"
 
 section DepthZeroCountTransfer
-
-p2m_open_scoped "Matrix P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_anisotropic.Matrix"
 
 variable {R : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] {K : Type*} [Field K] [Algebra R K]
   [IsFractionRing R K]

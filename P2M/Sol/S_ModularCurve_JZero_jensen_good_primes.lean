@@ -135,10 +135,6 @@ theorem exists_finitePlace_log_eq_mul {K K' : Type*} [Field K] [NumberField K] [
     · exact Real.log_rpow hpos c
   · rw [← map_natCast ι p, h, hp, Real.one_rpow]
 
-example {K : Type*} [Field K] [NumberField K] (ν : FinitePlace K) :
-    ∃ (ν' : FinitePlace K) (c : ℝ), 0 < c ∧ ∀ a : K, ν' (RingHom.id K a) = ν a ^ c :=
-  exists_finitePlace_rpow_eq (RingHom.id K) ν
-
 example (L L' : IntermediateField ℚ (AlgebraicClosure ℚ)) [NumberField ↥L] [NumberField ↥L']
     (ι : ↥L →+* ↥L') (ν : FinitePlace ↥L) :
     ∃ (ν' : FinitePlace ↥L') (c : ℝ), 0 < c ∧ ∀ a : ↥L, ν' (ι a) = ν a ^ c :=

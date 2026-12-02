@@ -141,8 +141,6 @@ theorem B_le_Z (p : ℕ) : B x M p ≤ Z x M p := by
 
 abbrev H (p : ℕ) : Type (max v 0) := Z x M p ⧸ (B x M p).comap (Z x M p).subtype
 
-example (p : ℕ) : Module P (H x M p) := inferInstance
-
 end Differential
 
 end Koszul

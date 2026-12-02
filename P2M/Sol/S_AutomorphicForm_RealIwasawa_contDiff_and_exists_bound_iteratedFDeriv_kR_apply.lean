@@ -474,17 +474,6 @@ theorem rad_one (u : ℝ) : rad (1 : Matrix (Fin 2) (Fin 2) ℝ) u = ‖(u : ℂ
     apply Complex.ext <;> simp [dir, Matrix.one_apply_ne]
   rw [this, norm_one, one_mul]
 
-example (u : ℝ) : Real.cos (angle (1 : Matrix (Fin 2) (Fin 2) ℝ) u) = u / rad (1 : Matrix (Fin 2) (Fin 2) ℝ) u := by
-  rw [cos_angle (g := (1 : Matrix (Fin 2) (Fin 2) ℝ)) (by simp)]
-  simp [Matrix.one_apply_ne]
-
-example (u : ℝ) : Real.sin (angle (1 : Matrix (Fin 2) (Fin 2) ℝ) u) = 1 / rad (1 : Matrix (Fin 2) (Fin 2) ℝ) u := by
-  rw [sin_angle (g := (1 : Matrix (Fin 2) (Fin 2) ℝ)) (by simp)]
-  simp [Matrix.one_apply_ne]
-
-example (u : ℝ) : deriv (angle (1 : Matrix (Fin 2) (Fin 2) ℝ)) u = -1 / rad (1 : Matrix (Fin 2) (Fin 2) ℝ) u ^ 2 := by
-  rw [deriv_angle (g := (1 : Matrix (Fin 2) (Fin 2) ℝ)) (by simp), Matrix.det_one]
-
 theorem weyl_control_cos : Real.cos (angle !![(0 : ℝ), 1; 1, 0] 0) = 1 := by
   have hg : Matrix.det !![(0 : ℝ), 1; 1, 0] ≠ 0 := by rw [Matrix.det_fin_two_of]; norm_num
   rw [cos_angle hg, rad_eq_sqrt]
@@ -497,10 +486,6 @@ theorem weyl_control_sin : Real.sin (angle !![(0 : ℝ), 1; 1, 0] 0) = 0 := by
 
 theorem weyl_control_borel : borel !![(0 : ℝ), 1; 1, 0] 0 = 1 := by
   rw [borel, rad_eq_sqrt, Matrix.det_fin_two_of, Matrix.one_fin_two]
-  simp
-
-example : weylUnip !![(0 : ℝ), 1; 1, 0] 0 = 1 := by
-  rw [weylUnip_eq, Matrix.one_fin_two]
   simp
 
 end M4aP3B.RealIwasawa
@@ -741,4 +726,3 @@ theorem solution
 end
 p2m_reactivate "P2MW.S_AutomorphicForm_RealIwasawa_contDiff_and_exists_bound_iteratedFDeriv_kR_apply.M4aP3B P2MW.S_AutomorphicForm_RealIwasawa_contDiff_and_exists_bound_iteratedFDeriv_kR_apply.M4aP3B.RealIwasawa"
 
-#print axioms solution

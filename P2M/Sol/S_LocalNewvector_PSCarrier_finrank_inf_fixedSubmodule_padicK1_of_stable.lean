@@ -9048,8 +9048,6 @@ end FLT.PrincipalSeriesGL2Padic
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_finrank_inf_fixedSubmodule_padicK1_of_stable.LocalGL2 P2MW.S_LocalNewvector_PSCarrier_finrank_inf_fixedSubmodule_padicK1_of_stable.FLT P2MW.S_LocalNewvector_PSCarrier_finrank_inf_fixedSubmodule_padicK1_of_stable.FLT.PrincipalSeriesGL2Padic P2MW.S_LocalNewvector_PSCarrier_finrank_inf_fixedSubmodule_padicK1_of_stable.FLT.PrincipalSeriesGL2Padic.PSCarrier P2MW.S_LocalNewvector_PSCarrier_finrank_inf_fixedSubmodule_padicK1_of_stable.FLT.EKAverage P2MW.S_LocalNewvector_PSCarrier_finrank_inf_fixedSubmodule_padicK1_of_stable.P6B"
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_finrank_inf_fixedSubmodule_padicK1_of_stable.LocalGL2 P2MW.S_LocalNewvector_PSCarrier_finrank_inf_fixedSubmodule_padicK1_of_stable.FLT P2MW.S_LocalNewvector_PSCarrier_finrank_inf_fixedSubmodule_padicK1_of_stable.FLT.PrincipalSeriesGL2Padic P2MW.S_LocalNewvector_PSCarrier_finrank_inf_fixedSubmodule_padicK1_of_stable.FLT.PrincipalSeriesGL2Padic.PSCarrier P2MW.S_LocalNewvector_PSCarrier_finrank_inf_fixedSubmodule_padicK1_of_stable.FLT.EKAverage P2MW.S_LocalNewvector_PSCarrier_finrank_inf_fixedSubmodule_padicK1_of_stable.P6B"
 
-#print axioms FLT.PrincipalSeriesGL2Padic.PSCarrier.finrank_inf_fixedSubmodule_padicK1_of_stable_impl
-
 theorem solution (p : ℕ) [Fact p.Prime] {μ₁ μ₂ : ℚ_[p]ˣ →* ℂˣ} {c : ℕ}
     (h₁ : LocalNewvector.HasCharConductor p μ₁ c) (h₂ : LocalNewvector.HasCharConductor p μ₂ c)
     (hγ : (μ₁ (Units.mk0 (p : ℚ_[p]) (Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero)) : ℂ) * ((μ₂ (Units.mk0 (p : ℚ_[p]) (Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero)) : ℂ))⁻¹ = ((p : ℂ))⁻¹)

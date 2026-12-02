@@ -35,15 +35,3 @@ theorem solution
     (ZMod.natCast_eq_natCast_iff _ _ _).mpr hmod
   rwa [ZMod.natCast_val, ZMod.cast_id] at hv
 
-example :
-    ∀ (m : ℕ)
-      (cyc : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) →* (ZMod m)ˣ),
-      (∀ σ (μ : AlgebraicClosure ℚ), μ ^ m = 1 → σ μ = μ ^ ((cyc σ : ZMod m)).val) →
-    ∀ (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓm : ¬ ℓ ∣ m),
-    ∀ A : ValuationSubring (AlgebraicClosure ℚ), A.LiesOverPrime ℓ →
-      ∀ τ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ, A.IsFrobeniusAt τ ℓ →
-        cyc τ = ZMod.unitOfCoprime ℓ (hℓ.coprime_iff_not_dvd.mpr hℓm) :=
-  solution
-
-#check @solution
-#print axioms solution

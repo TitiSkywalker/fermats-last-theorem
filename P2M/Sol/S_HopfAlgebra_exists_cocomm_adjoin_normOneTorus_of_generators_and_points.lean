@@ -130,9 +130,6 @@ lemma antipodeB_U : antipodeB K c (U K c) = U K c :=
 lemma antipodeB_V : antipodeB K c (V K c) = -(V K c) :=
   B₀.lift_V K c (U K c) (-(V K c)) (by linear_combination UVrel₀ K c)
 
-example : (c • (1:B₀ K c)) ⊗ₜ[K] (1:B₀ K c)
-    = c • ((1:B₀ K c) ⊗ₜ[K] (1:B₀ K c)) := TensorProduct.smul_tmul' c 1 1
-
 lemma CT_eq_smul_one : (C₀ K c) ⊗ₜ[K] (1:B₀ K c) = c • (1 : B₀ K c ⊗[K] B₀ K c) := by
   rw [show (C₀ K c : B₀ K c) = c • (1:B₀ K c) from Algebra.algebraMap_eq_smul_one c]
   rfl

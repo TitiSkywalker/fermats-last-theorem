@@ -43,11 +43,7 @@ instance isFiniteMeasure_gamma0 (N : ℕ) [NeZero N] :
     IsFiniteMeasure ((volume : Measure ℍ).restrict (gammaFundamentalSet (Gamma0 N))) :=
   isFiniteMeasure_restrict_of_lt_top (volume_gamma0_lt_top N)
 
-example (N : ℕ) : NormedAddCommGroup (Gamma0L2 N) := inferInstance
-
 example (N : ℕ) : InnerProductSpace ℂ (Gamma0L2 N) := inferInstance
-
-example (N : ℕ) : CompleteSpace (Gamma0L2 N) := inferInstance
 
 noncomputable def boundedToGamma0L2 (N : ℕ) [NeZero N] (f : ℍ → ℂ) (hf : Continuous f)
     (C : ℝ) (hC : ∀ z ∈ gammaFundamentalSet (Gamma0 N), ‖f z‖ ≤ C) : Gamma0L2 N :=

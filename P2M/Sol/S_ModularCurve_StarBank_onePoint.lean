@@ -195,10 +195,6 @@ example : (((1 : LaurentSeries (ZMod 2)) + HahnSeries.single (1 : ℤ) 1) ^ 2).c
   norm_num
   decide
 
-example : (((1 : LaurentSeries (ZMod 2)) + HahnSeries.single (1 : ℤ) 1) - 1).coeff 1 ≠ 0 := by
-  rw [add_sub_cancel_left, HahnSeries.coeff_single, if_pos rfl]
-  decide
-
 open Polynomial HahnSeries _root_.ModularCurve _root_.P2MW.S_ModularCurve_StarBank_onePoint.ModularCurve in
 
 theorem solution {K : Type*} [Field K] {M : ℕ}
@@ -217,4 +213,3 @@ theorem solution {K : Type*} [Field K] {M : ℕ}
         = HahnSeries.C γ :=
   ModularCurve.StarBank.onePoint hM hc hstar
 
-#print axioms solution

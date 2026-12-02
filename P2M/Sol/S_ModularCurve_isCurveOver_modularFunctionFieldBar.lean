@@ -157,6 +157,3 @@ theorem solution (N : ℕ) [NeZero N] :
     IsCurveOver (AlgebraicClosure ℚ) (modularFunctionFieldBar N) :=
   AlgebraicCurve.R0.isCurveOver_laurentBaseChange (AlgebraicClosure ℚ) N
 
-example : ∀ (N : ℕ) [NeZero N], IsCurveOver (AlgebraicClosure ℚ) (modularFunctionFieldBar N) := @solution
-
-#print axioms solution

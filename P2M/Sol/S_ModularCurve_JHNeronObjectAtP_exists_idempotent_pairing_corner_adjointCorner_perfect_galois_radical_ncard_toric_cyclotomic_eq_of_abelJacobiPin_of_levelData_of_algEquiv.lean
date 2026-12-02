@@ -861,9 +861,6 @@ theorem exists_sigma_block (p : ℕ) [Fact p.Prime] [NeZero M] (hpM : p ∣ M) [
 
 end Theta
 
-example (M : ℕ) (H : Subgroup (ZMod M)ˣ) (L : Type) [Field L] [CharZero L] :
-    laurentBaseChange L (qExpFunctionFieldC ℚ (ΓM M H)) = laurentBaseChange L (xHFunctionField M H) := rfl
-
 end WMConjure
 p2m_reactivate "P2MW.S_ModularCurve_JHNeronObjectAtP_exists_idempotent_pairing_corner_adjointCorner_perfect_galois_radical_ncard_toric_cyclotomic_eq_of_abelJacobiPin_of_levelData_of_algEquiv.WMConjure"
 

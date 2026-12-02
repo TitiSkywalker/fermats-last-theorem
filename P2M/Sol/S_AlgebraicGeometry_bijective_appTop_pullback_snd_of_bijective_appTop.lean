@@ -130,9 +130,6 @@ abbrev XA : Scheme.{u} := pullback (X ↘ Spec (CommRingCat.of k)) (bc A)
 
 abbrev fstA : XA k X A ⟶ X := pullback.fst (X ↘ Spec (CommRingCat.of k)) (bc A)
 
-example : (XA k X A ↘ Spec (CommRingCat.of A)) = pullback.snd (X ↘ Spec (CommRingCat.of k)) (bc A) :=
-  rfl
-
 scoped instance secAlgebraK (W : (XA k X A).Opens) : Algebra k Γ(XA k X A, W) :=
   ((algebraMap A Γ(XA k X A, W)).comp (algebraMap k A)).toAlgebra
 

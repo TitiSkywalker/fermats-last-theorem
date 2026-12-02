@@ -7,4 +7,3 @@ attribute [-simp] ModularCurve.qExpandAlgHomC_apply ModularCurve.coeffEmb_coeff 
 
 theorem P2M.Dup.ModularCurve.transcendental_jqNModC (K : Type*) [Field K] (N : ℕ) [NeZero N] :
     Transcendental K (ModularCurve.jqNModC K N) := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_transcendental_jqNModC.solution
-#p2m_type_eq_warn P2M.Dup.ModularCurve.transcendental_jqNModC ModularCurve.transcendental_jqNModC

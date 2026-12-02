@@ -39,12 +39,6 @@ abbrev admStablePred
     StablePred f (L.one (𝟙 _)) R₀ :=
   ⟨admPred L R₀, h⟩
 
-example
-    (h : ∀ {B B' : Under (CommRingCat.of R₀)} (φ : B ⟶ B') (N : RigidifiedLineBundle f (L.one (𝟙 _)) (ι S R₀ B)),
-      admPred L R₀ B N.L → admPred L R₀ B' (N.pullbackAlong (ψ S R₀ φ)).L)
-    (B : Under (CommRingCat.of R₀)) :
-    (admStablePred L R₀ h).P B = admPred L R₀ B := rfl
-
 end AlgebraicGeometry.SymmRoot
 
 end

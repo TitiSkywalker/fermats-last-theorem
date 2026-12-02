@@ -49,9 +49,6 @@ theorem isShimuraSubgroup_bot_of_eisensteinNumerator_eq_one
     rw [hx, map_zero, smul_zero]
   card_eq := by rw [hp, AddSubgroup.card_bot]
 
-example : @IsShimuraSubgroup 13 ⟨by decide⟩ ⊥ :=
-  @isShimuraSubgroup_bot_of_eisensteinNumerator_eq_one 13 ⟨by decide⟩ (by decide)
-
 end Shimura
 
 end ModularCurve

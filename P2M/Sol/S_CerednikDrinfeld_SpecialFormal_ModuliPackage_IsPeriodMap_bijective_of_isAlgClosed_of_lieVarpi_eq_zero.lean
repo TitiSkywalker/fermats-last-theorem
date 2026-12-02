@@ -34,8 +34,6 @@ example (p : ℕ) [Fact p.Prime] : Finite (ℤ_[p] ⧸ Ideal.span {(p : ℤ_[p])
   rw [← PadicInt.maximalIdeal_eq_span_p]
   exact Finite.of_equiv (ZMod p) (PadicInt.residueField (p := p)).symm.toEquiv
 
-example (p : ℕ) [Fact p.Prime] : Irreducible (p : ℤ_[p]) := PadicInt.irreducible_p
-example (p : ℕ) [Fact p.Prime] : IsDiscreteValuationRing ℤ_[p] := inferInstance
 example (p : ℕ) [Fact p.Prime] : IsFractionRing ℤ_[p] ℚ_[p] := inferInstance
 
 variable {p : ℕ} [Fact p.Prime] {k : Type} [Field k] [CharP k p] [IsAlgClosed k]

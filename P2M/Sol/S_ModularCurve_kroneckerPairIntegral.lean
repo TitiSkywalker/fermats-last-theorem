@@ -1516,11 +1516,4 @@ theorem _root_.P2MW.S_ModularCurve_kroneckerPairIntegral.solution (N ℓ : ℕ) 
       (fun {s} hs {q} h => exists_intCast_of_algebraMap_eq_of_isIntegral hs h)
       (fun {C'} Q hm hd h0 => isIntegral_adjoin_jq_inv_mul_of_annihilator ℓ Q hm hd h0)
 
-example (N ℓ : ℕ) [NeZero N] [Fact ℓ.Prime] (hℓN : ¬ ℓ ∣ N) :
-    IsIntegral (Algebra.adjoin ℤ ({jq} : Set (LaurentSeries ℚ)))
-        ((ℓ : LaurentSeries ℚ)⁻¹ * ((jqN ℓ - jq ^ ℓ) * qExpand ℚ N (jq - (jqN ℓ) ^ ℓ)))
-      ∧ IsIntegral (Algebra.adjoin ℤ ({jq} : Set (LaurentSeries ℚ)))
-        ((ℓ : LaurentSeries ℚ)⁻¹ * ((jq - (jqN ℓ) ^ ℓ) * qExpand ℚ N (jqN ℓ - jq ^ ℓ))) :=
-  solution N ℓ hℓN
-
 end ModularCurve

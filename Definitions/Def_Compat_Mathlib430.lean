@@ -184,10 +184,6 @@ theorem inv_apply_self' (e : AddAut A) (a : A) : e⁻¹ (e a) = a :=
 theorem apply_inv_self' (e : AddAut A) (a : A) : e (e⁻¹ a) = a :=
   AddEquiv.apply_symm_apply _ _
 
-example (e₁ e₂ : AddAut A) : e₁ * e₂ = e₁ + e₂ := rfl
-example : (1 : AddAut A) = 0 := rfl
-example (e : AddAut A) : e⁻¹ = -e := rfl
-
 end Compat430
 
 end AddAut

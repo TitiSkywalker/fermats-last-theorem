@@ -54,7 +54,3 @@ theorem solution (L : Type*) [Field L] [Algebra ℚ L]
     (N : ℕ) [NeZero N] : ConstantsAreBase L (laurentBaseChange L (modularFunctionFieldFull N)) :=
   AlgebraicCurve.RCAB.constantsAreBase_laurentBaseChange L N
 
-example : ∀ (L : Type*) [Field L] [Algebra ℚ L] (N : ℕ) [NeZero N],
-    ConstantsAreBase L (laurentBaseChange L (modularFunctionFieldFull N)) := @solution
-
-#print axioms solution

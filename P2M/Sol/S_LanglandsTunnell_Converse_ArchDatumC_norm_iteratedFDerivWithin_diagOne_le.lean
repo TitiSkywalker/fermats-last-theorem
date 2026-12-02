@@ -1422,10 +1422,6 @@ private theorem norm_reduce_factor (P : ComplexArchParam) (x : ℂ) {b : ℂ} (h
 private theorem isK_weyl_mul {k : Matrix (Fin 2) (Fin 2) ℂ} (hk : ArchC.IsK k) : ArchC.IsK (ArchC.weyl * k) :=
   isK_mul isK_weyl hk
 
-example : rowSq !![(1 : ℂ), I; I, 2] = 5 := by
-  simp [rowSq]
-  norm_num
-
 end GroupC
 p2m_reactivate "P2MW.S_LanglandsTunnell_Converse_ArchDatumC_norm_iteratedFDerivWithin_diagOne_le.ArchWhittakerGrowth"
 

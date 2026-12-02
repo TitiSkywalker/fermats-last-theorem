@@ -112,7 +112,7 @@ theorem T2.isUnit_Δ_curve (hW : IsUnit W.Δ) : IsUnit (T2.curve W p).Δ := by
 
 abbrev T3pre : Type u := TorsionPointRing (T2.curve W p) p
 
-namespace T3 p2m_export "ModularCurve.LevelP.T3" "isUnit_Δ_curve" end T3
+namespace T3  end T3
 
 def T3.denom : T3pre W p :=
   indepElt (torsionPtCurve (T2.curve W p) p) p (torsionPtX (T2.curve W p) p)

@@ -18,7 +18,6 @@ noncomputable section
 section CuspFormNorm
 
 open UpperHalfPlane SlashInvariantForm
-p2m_open_scoped "ModularForm P2MW.S_ModularForm_S2_Gamma0_2_eq_zero.ModularForm Topology Filter Manifold"
 
 variable {𝒢 ℋ : Subgroup (GL (Fin 2) ℝ)} {F : Type*} (f : F) [FunLike F ℍ ℂ] {k : ℤ}
 

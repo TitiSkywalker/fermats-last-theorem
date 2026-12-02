@@ -64,17 +64,10 @@ scoped instance instIsScalarTowerIntRlocQbar (ℓ : ℕ) :
 scoped instance instIsScalarTowerIntQbarQbar :
     @IsScalarTower ℤ ℚbar ℚbar Algebra.toSMul Algebra.toSMul Algebra.toSMul := IsScalarTower.right
 
-example (m : ℕ) : CommRing (ℚbar ⊗[ℤ] C.H m) := inferInstance
-example (m : ℕ) : HopfAlgebra ℚbar (ℚbar ⊗[ℤ] C.H m) := inferInstance
-
 theorem finite_Hff (m ℓ : ℕ) (hℓ : ℓ.Prime) (hℓp : ℓ ≠ p) :
     Module.Finite ↥(Rloc ℓ) (Hff C m ℓ) := by
   have h : FiniteBaseChange ↥(Rloc ℓ) (C.H m) _ := C.ff_finite m ℓ hℓ hℓp
   exact (finiteBaseChange_iff ↥(Rloc ℓ) (C.H m) _ (instModuleH C m)).mp h
-
-example (m ℓ : ℕ) : CommRing (Hff C m ℓ) := inferInstance
-example (m ℓ : ℕ) : HopfAlgebra ↥(Rloc ℓ) (Hff C m ℓ) := inferInstance
-example (m ℓ : ℕ) : Module.Flat ↥(Rloc ℓ) (Hff C m ℓ) := inferInstance
 
 omit [Fact p.Prime] in
 
@@ -95,8 +88,6 @@ scoped instance instIsReducedQbar (m : ℕ) : IsReduced (ℚbar ⊗[ℤ] C.H m) 
 scoped instance instIsCocommH (m : ℕ) : Coalgebra.IsCocomm ℤ (C.H m) :=
   HopfAlgebra.isCocomm_of_isReduced_baseChange_of_withConv_equiv ℤ ℚbar
     (algebraMap ℤ ℚbar).injective_int (C.H m) (C.genericPoints m) (C.genericConv m)
-
-example (m ℓ : ℕ) : Coalgebra.IsCocomm ↥(Rloc ℓ) (Hff C m ℓ) := inferInstance
 
 def ιW (m ℓ : ℕ) :
     WithConv (Hff C m ℓ →ₐ[↥(Rloc ℓ)] ℚbar) ≃ WithConv (C.H m →ₐ[ℤ] ℚbar) where
@@ -135,10 +126,6 @@ lemma ffPoints_galois (m ℓ : ℕ) (σ : ℚbar ≃ₐ[ℚ] ℚbar)
   exact hfg (1 ⊗ₜ[ℤ] h)
 
 abbrev HffBarQ (m : ℕ) : Type := ZMod q ⊗[↥(Rloc q)] Hff C m q
-
-example (m : ℕ) : CommRing (HffBarQ (q := q) C m) := inferInstance
-example (m : ℕ) : HopfAlgebra (ZMod q) (HffBarQ (q := q) C m) := inferInstance
-example (m : ℕ) : Coalgebra.IsCocomm (ZMod q) (HffBarQ (q := q) C m) := inferInstance
 
 def red (m : ℕ) : Hff C m q →+* HffBarQ (q := q) C m :=
   (Algebra.TensorProduct.includeRight : Hff C m q →ₐ[↥(Rloc q)] HffBarQ (q := q) C m).toRingHom

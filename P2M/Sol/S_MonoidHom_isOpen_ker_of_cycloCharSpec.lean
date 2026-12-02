@@ -33,12 +33,3 @@ theorem solution (m : ℕ) [NeZero m]
   exact Subgroup.isOpen_of_openSubgroup _
     (U := ⟨_, stabilizer_isOpen_of_isIntegral (K := ℚ) (L := AlgebraicClosure ℚ) ζ⟩) hsub
 
-example (m : ℕ) [NeZero m]
-    (cyc : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) →* (ZMod m)ˣ)
-    (hcyc : ∀ (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (μ : AlgebraicClosure ℚ),
-      μ ^ m = 1 → σ μ = μ ^ ((cyc σ : ZMod m)).val) :
-    IsOpen ((cyc.ker : Subgroup (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)) :
-      Set (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)) :=
-  solution m cyc hcyc
-
-#print axioms solution

@@ -50,15 +50,8 @@ example (K : Type*) [Field K] (N : ℕ) [NeZero N] :
 private noncomputable abbrev algebraCShortcut (K : Type*) [Field K] (N : ℕ) [NeZero N] :
     Algebra K ↥(modularFunctionFieldC K N) := inferInstance
 
-example (K : Type*) [Field K] (N : ℕ) [NeZero N] :
-    algebraCShortcut K N = (inferInstance : Algebra K ↥(modularFunctionFieldC K N)) := rfl
-
 private noncomputable abbrev algebraBarShortcut (M : ℕ) [NeZero M] :
     Algebra (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar M) := inferInstance
-
-example (M : ℕ) [NeZero M] :
-    algebraBarShortcut M
-      = (inferInstance : Algebra (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar M)) := rfl
 
 private theorem hasPrincipalDivisorsBarShortcut (M : ℕ) [NeZero M] :
     HasPrincipalDivisors (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar M) :=

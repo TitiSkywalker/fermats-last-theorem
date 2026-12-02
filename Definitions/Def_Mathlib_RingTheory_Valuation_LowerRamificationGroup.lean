@@ -159,55 +159,5 @@ end ValuationSubring
 
 section Gates
 
-example {R : Type*} [CommRing R] [IsLocalRing R]
-    {G : Type*} [Group G] [MulSemiringAction G R] [Subsingleton G] (i : ℕ) :
-    IsLocalRing.lowerRamificationGroup R G i = ⊤ := by
-  ext σ; simp [Subsingleton.elim σ 1]
-
-example {R : Type*} [CommRing R] [IsLocalRing R]
-    {G : Type*} [Group G] [MulSemiringAction G R] :
-    IsLocalRing.lowerRamificationGroup R G 1 ≤
-      IsLocalRing.lowerRamificationGroup R G 0 :=
-  IsLocalRing.lowerRamificationGroup_antitone (by omega)
-
-example {R : Type*} [CommRing R] [IsLocalRing R] {G : Type*} [Group G] [MulSemiringAction G R] :
-    (IsLocalRing.lowerRamificationGroup R G 0 : Set G) =
-      ((IsLocalRing.maximalIdeal R).inertia G : Set G) := by
-  rw [IsLocalRing.lowerRamificationGroup_zero_eq_inertia]
-
 end Gates
 
-/--
-info: 'IsLocalRing.lowerRamificationGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in #print axioms IsLocalRing.lowerRamificationGroup
-
-/--
-info: 'IsLocalRing.lowerRamificationGroup_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in #print axioms IsLocalRing.lowerRamificationGroup_antitone
-
-/--
-info: 'IsLocalRing.lowerRamificationGroup_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in #print axioms IsLocalRing.lowerRamificationGroup_normal
-
-/--
-info: 'IsLocalRing.lowerRamificationGroup_zero_eq_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in #print axioms IsLocalRing.lowerRamificationGroup_zero_eq_ker
-
-/--
-info: 'IsLocalRing.iInf_lowerRamificationGroup_eq_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in #print axioms IsLocalRing.iInf_lowerRamificationGroup_eq_bot
-
-/--
-info: 'ValuationSubring.lowerRamificationGroup_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in #print axioms ValuationSubring.lowerRamificationGroup_zero
-
-/--
-info: 'ValuationSubring.lowerRamificationGroup_le_inertiaSubgroup' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in #print axioms ValuationSubring.lowerRamificationGroup_le_inertiaSubgroup

@@ -11,7 +11,6 @@ p2m_open "CategoryTheory AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 noncomputable section
 
 namespace CerednikDrinfeld
-p2m_export "CerednikDrinfeld" "tree"
 namespace QM
 p2m_export "CerednikDrinfeld.QM" "geomPoint tangentBase tangentZero tangentScale IsTangentVector"
 namespace TangentChart

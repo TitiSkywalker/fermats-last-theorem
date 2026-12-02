@@ -54,6 +54,3 @@ theorem solution (N : ℕ) [NeZero N] :
     ConstantsAreBase (AlgebraicClosure ℚ) (modularFunctionFieldBar N) :=
   AlgebraicCurve.RCAB.constantsAreBase_laurentBaseChange (AlgebraicClosure ℚ) N
 
-example : ∀ (N : ℕ) [NeZero N], ConstantsAreBase (AlgebraicClosure ℚ) (modularFunctionFieldBar N) := @solution
-
-#print axioms solution

@@ -903,7 +903,6 @@ noncomputable def affEquiv :
     · exact (hasVal_evalAt q k hrat (HasVal.mem hc.1)).unique hc.1
     · exact (hasVal_evalAt q k hrat (HasVal.mem hc.2)).unique hc.2
 
-#print "GENC-aff-ok"
 end Affine
 p2m_reactivate "P2MW.S_DrinfeldCurve_natCard_place_restrictAlong_eq_hFunctionFieldAction_smul.DrinfeldCurve.GenusAux P2MW.S_DrinfeldCurve_natCard_place_restrictAlong_eq_hFunctionFieldAction_smul.DrinfeldCurve"
 
@@ -1104,7 +1103,6 @@ theorem uFF_not_mem_smul_of_not_mem {w : Place k (drinfeldFunctionField q k)} (h
   · apply det_ne_zero q k p; rw [h01, h11]; ring
   · exact GenusAux.uFF_ne_zero q k hu
 
-#print "GENC-inf1"
 end Infty
 p2m_reactivate "P2MW.S_DrinfeldCurve_natCard_place_restrictAlong_eq_hFunctionFieldAction_smul.DrinfeldCurve.GenusAux P2MW.S_DrinfeldCurve_natCard_place_restrictAlong_eq_hFunctionFieldAction_smul.DrinfeldCurve"
 end GenCount
@@ -1282,7 +1280,6 @@ theorem rel_iff_of_not_mem {w : Place k (drinfeldFunctionField q k)} (hw : Genus
   · intro h01
     exact GenusAux.eq_of_uFF_not_mem q k hFr (uFF_not_mem_smul_of_not_mem q k p hw h01)
 
-#print "GENC-inf2"
 end InftyRel
 p2m_reactivate "P2MW.S_DrinfeldCurve_natCard_place_restrictAlong_eq_hFunctionFieldAction_smul.DrinfeldCurve.GenusAux P2MW.S_DrinfeldCurve_natCard_place_restrictAlong_eq_hFunctionFieldAction_smul.DrinfeldCurve"
 end GenCount
@@ -1393,7 +1390,6 @@ theorem S_finite : (S q k p).Finite := by
   have hb : b = b ^ N := by simpa using congr_fun h 1
   exact ⟨hroot a ha.symm, hroot b hb.symm⟩
 
-#print "GENC-fin"
 end Finite
 p2m_reactivate "P2MW.S_DrinfeldCurve_natCard_place_restrictAlong_eq_hFunctionFieldAction_smul.DrinfeldCurve.GenusAux P2MW.S_DrinfeldCurve_natCard_place_restrictAlong_eq_hFunctionFieldAction_smul.DrinfeldCurve"
 end GenCount
@@ -1551,7 +1547,6 @@ theorem natCard_rel :
       (Equiv.subtypeSubtypeEquivSubtypeInter (fun w => Rel q k φ hφi p w) (fun w => Aff q k w))
       (Equiv.subtypeSubtypeEquivSubtypeInter (fun w => Rel q k φ hφi p w) (fun w => ¬ Aff q k w)))
 
-#print "GENC-count"
 end Count
 p2m_reactivate "P2MW.S_DrinfeldCurve_natCard_place_restrictAlong_eq_hFunctionFieldAction_smul.DrinfeldCurve.GenusAux P2MW.S_DrinfeldCurve_natCard_place_restrictAlong_eq_hFunctionFieldAction_smul.DrinfeldCurve"
 end GenCount

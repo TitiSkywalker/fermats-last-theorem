@@ -2857,5 +2857,3 @@ theorem solution
     exact HeckeWordTrace.twistedCutTrace_heckeShift_wordFamily K L ΦL D σ SL ξL N hN tysL S φ hφ hφc φa φf φS
       hfact v hv hvSL w w' hw' ϖ hϖ hϖ0 rT hrT z hz k j hperm Ψ
 
-#check @solution
-#print axioms solution

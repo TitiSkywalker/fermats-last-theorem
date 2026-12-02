@@ -354,7 +354,3 @@ theorem solution (K : Type*) [Field K] [PerfectField K] (N : ℕ) [NeZero N] :
     exact F10c.isSeparable_of_derivation (F10c.theta K) (transcendental_jqModC K)
       (F10c.theta_jqModC_ne_zero K) hy
 
-example : ∀ (K : Type*) [Field K] [PerfectField K] (N : ℕ) [NeZero N],
-    HasPrincipalDivisors K (modularFunctionFieldC K N) := @solution
-
-#print axioms solution

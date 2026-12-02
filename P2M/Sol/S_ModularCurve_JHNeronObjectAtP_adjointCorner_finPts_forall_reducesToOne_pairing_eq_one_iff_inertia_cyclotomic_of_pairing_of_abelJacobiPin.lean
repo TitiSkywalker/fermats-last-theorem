@@ -169,9 +169,6 @@ noncomputable scoped instance dvrO [h : Fact (∃ ℓ : ℕ, ℓ.Prime ∧ ((ℓ
 
 variable [Fact (∃ ℓ : ℕ, ℓ.Prime ∧ ((ℓ : ℕ) : ℚ̄) ∈ Pl.nonunits)]
 
-example : IsPrincipalIdealRing (GaloisRep.inertiaRing Pl) := inferInstance
-example : IsLocalRing (GaloisRep.inertiaRing Pl) := inferInstance
-
 variable (H : Type) [CommRing H] [HopfAlgebra R H] [Module.Finite R H] [Module.Flat R H] [Coalgebra.IsCocomm R H]
 
 abbrev GG : Type := (GaloisRep.inertiaRing Pl) ⊗[R] H

@@ -2717,20 +2717,6 @@ private theorem shiftEquiv_single (i : ZMod d) :
   · rw [Pi.single_eq_of_ne h, Pi.single_eq_of_ne]
     intro h'; apply h; rw [← h', sub_add_cancel]
 
-example : (unitsPair (shiftEquiv R d) (d * 1) (shiftEquiv_pow_d R d)).tateCard₀ =
-    (cornerUnitsPair (shiftEquiv R d) _ (coordinate_idempotents R d) (shiftEquiv_single R d) 1
-      (shiftEquiv_pow_d R d)).tateCard₀ :=
-  tateCard₀_units_eq_corner _ _ _ _ _ _
-
-example {C : Type*} [CommRing C] (e : ZMod 1 → C) (he : CompleteOrthogonalIdempotents e) : e 0 = 1 :=
-  (CompleteOrthogonalIdempotents.unique_iff.mp he)
-
-example {C : Type*} [CommRing C] (e : ZMod 1 → C) (he : CompleteOrthogonalIdempotents e) :
-    Function.Injective (cornerProj e he) := fun x y h => by
-  have h1 : e 0 = 1 := CompleteOrthogonalIdempotents.unique_iff.mp he
-  have := congrArg Subtype.val h
-  simpa only [cornerProj_val, h1, one_mul, mul_one] using this
-
 end Controls
 p2m_reactivate "P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aLocalCFT P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aLocalCFT.HerbrandTriple P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aLocalCFT.LocalUnitsCohomology P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aLocalCFT.InducedModule P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aLocalCFT.SemilocalHerbrand"
 
@@ -5753,10 +5739,6 @@ p2m_reactivate "P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_fin
 
 section Battery
 
-example : (M4aHerbrand.HerbrandPi.piPair (fun _ : Fin 3 =>
-    M4aLocalCFT.HerbrandPair.ofAddAut (1 : AddAut ℤ) 1 (pow_one _))).tateCard₁ = 1 :=
-  M4aHerbrand.HerbrandPi.tateCard₁_piPair_eq_one _ fun _ =>
-    (M4aLocalCFT.SemilocalHerbrand.isCohTrivial_ofAddAut_one (1 : AddAut ℤ) (pow_one _)).2
 end Battery
 p2m_reactivate "P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aLocalCFT P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aLocalCFT.HerbrandTriple P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aLocalCFT.LocalUnitsCohomology P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aLocalCFT.InducedModule P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aLocalCFT.SemilocalHerbrand P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aHerbrand P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aHerbrand.IdempotentCycle P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aHerbrand.AtomCycle P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aHerbrand.CyclicRational P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aHerbrand.FGTateFinite P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aHerbrand.Fibre"
 
@@ -6258,17 +6240,6 @@ end Shape
 p2m_reactivate "P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aLocalCFT P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aLocalCFT.HerbrandTriple P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aLocalCFT.LocalUnitsCohomology P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aLocalCFT.InducedModule P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aLocalCFT.SemilocalHerbrand P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aHerbrand P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aHerbrand.IdempotentCycle P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aHerbrand.AtomCycle P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aHerbrand.CyclicRational P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aHerbrand.FGTateFinite P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aHerbrand.Fibre"
 
 section Control
-
-example {A B : Type} [AddCommGroup A] [AddCommGroup B] [Finite B] (σ : AddAut A) (τ : AddAut B) {n N : ℕ}
-    (hσ : σ ^ n = 1) (hτ : τ ^ n = 1)
-    (hI : (ofAddAut σ n hσ).tateCard₀ = N * (ofAddAut σ n hσ).tateCard₁)
-    (hU : (ofAddAut σ n hσ).tateCard₀ * n = N * (ofAddAut σ n hσ).tateCard₁)
-    (hpos : (ofAddAut σ n hσ).tateCard₀ * (ofAddAut σ n hσ).tateCard₁ ≠ 0) :
-    (ofAddAut τ n hτ).tateCard₀ = n * (ofAddAut τ n hτ).tateCard₁ :=
-  tateCard₀_eq_of_shape σ σ τ hσ hσ hτ (AddMonoidHom.id A) 0 Function.injective_id (fun _ => rfl)
-    (fun _ => (map_zero τ).symm)
-    (by rw [AddMonoidHom.range_eq_top_of_surjective _ Function.surjective_id, AddMonoidHom.ker_zero])
-    (Finite.of_surjective _ (QuotientAddGroup.mk'_surjective _)) hI hU hpos
 
 end Control
 p2m_reactivate "P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aLocalCFT P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aLocalCFT.HerbrandTriple P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aLocalCFT.LocalUnitsCohomology P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aLocalCFT.InducedModule P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aLocalCFT.SemilocalHerbrand P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aHerbrand P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aHerbrand.IdempotentCycle P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aHerbrand.AtomCycle P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aHerbrand.CyclicRational P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aHerbrand.FGTateFinite P2MW.S_M4aHerbrand_ideleClassGroup_tateCard_zero_ne_zero_and_finrank_dvd.M4aHerbrand.Fibre"

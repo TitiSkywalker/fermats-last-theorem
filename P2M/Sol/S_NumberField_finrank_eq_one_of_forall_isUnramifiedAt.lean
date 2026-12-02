@@ -15,8 +15,6 @@ p2m_open "NumberField"
 
 variable (K : Type*) [Field K] [NumberField K]
 
-p2m_open_scoped "NumberField P2MW.S_NumberField_finrank_eq_one_of_forall_isUnramifiedAt.NumberField"
-
 theorem differentIdeal_eq_top_of_forall_not_dvd'
     (h : ∀ P : Ideal (𝓞 K), P.IsMaximal → ¬ P ∣ differentIdeal ℤ (𝓞 K)) :
     differentIdeal ℤ (𝓞 K) = ⊤ := by

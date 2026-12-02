@@ -381,13 +381,6 @@ example : (Matrix.of ![![(1 : ℤ), 1], ![0, 1]]).charpoly = (X - 1) ^ 2 := by
   simp [Matrix.trace_fin_two, Matrix.det_fin_two]
   ring
 
-example :
-    ¬ ((1 + Matrix.of ![![(1 : ℤ), 0], ![0, 0]]) ^ 2 =
-      1 + ((2 : ℕ) : ℤ) • Matrix.of ![![(1 : ℤ), 0], ![0, 0]]) := by
-  intro h
-  have h00 := congrFun (congrFun h 0) 0
-  simp [pow_two, Matrix.mul_apply, Fin.sum_univ_two, Matrix.add_apply, Matrix.one_apply] at h00
-
 end WCOTGlueBCore
 p2m_reactivate "P2MW.S_GaloisRepAdic_conj_mul_conj_eq_pow_of_isUnipotentOnInertiaAt.WCOTGlueBCore"
 

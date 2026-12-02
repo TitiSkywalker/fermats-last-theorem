@@ -201,11 +201,6 @@ scoped instance closureIdeal_isHopfIdeal (πK : K ⊗[𝒪] A →ₐc[K] C) : (c
       rw [TensorProduct.AlgebraTensorModule.map_tmul, CommSemiring.antipode_eq_id, LinearMap.id_apply]
     rw [h1, HopfAlgebra.HopfKerHopf.map_antipode πK, hx, map_zero]
 
-example (πK : K ⊗[𝒪] A →ₐc[K] C) : HopfAlgebra 𝒪 (Closure πK) := inferInstance
-example (πK : K ⊗[𝒪] A →ₐc[K] C) [Coalgebra.IsCocomm 𝒪 A] : Coalgebra.IsCocomm 𝒪 (Closure πK) :=
-  inferInstance
-example (πK : K ⊗[𝒪] A →ₐc[K] C) : A →ₐc[𝒪] Closure πK := HopfAlgebra.quotientBialgHom 𝒪 (closureIdeal πK)
-
 theorem points_iff (πK : K ⊗[𝒪] A →ₐc[K] C) (hπK : Function.Surjective πK)
     (Ω : Type) [CommRing Ω] [Algebra 𝒪 Ω] [Algebra K Ω] [IsScalarTower 𝒪 K Ω] (g : A →ₐ[𝒪] Ω) :
     (∃ g' : Closure πK →ₐ[𝒪] Ω,

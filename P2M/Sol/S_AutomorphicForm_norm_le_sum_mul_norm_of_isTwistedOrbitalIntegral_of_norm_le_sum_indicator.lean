@@ -130,17 +130,6 @@ section FinitePlace
 variable (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
   (v : HeightOneSpectrum (𝓞 K)) (σ : L ≃ₐ[K] L)
 
-example (δ : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) :
-    ∃ τ' : @Measure (AutomorphicForm.twistedCentralizer K L (v.adicCompletion K) σ δ)
-        (AutomorphicForm.twistedCentralizerBorel K L (v.adicCompletion K) σ δ),
-      @Measure.IsHaarMeasure _ _ _ (AutomorphicForm.twistedCentralizerBorel K L (v.adicCompletion K) σ δ) τ' :=
-  twist_exists_isHaarMeasure_twistedCentralizer K L (v.adicCompletion K) σ δ
-
-example (δ : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) :
-    IsClosed (AutomorphicForm.twistedCentralizer K L (v.adicCompletion K) σ δ :
-      Set (GL (Fin 2) (L ⊗[K] v.adicCompletion K))) :=
-  twist_isClosed_twistedCentralizer K L (v.adicCompletion K) σ δ
-
 example (S : Set (GL (Fin 2) (L ⊗[K] v.adicCompletion K))) (hS : IsCompact S) :
     IsCompact (AutomorphicForm.normString K L (v.adicCompletion K) σ '' S) :=
   hS.image (twist_continuous_normString K L (v.adicCompletion K) σ)
@@ -621,4 +610,3 @@ theorem solution
     _ = ∑ i ∈ s, c i * ∫ x, F i x ∂(AutomorphicForm.semiLocalHaar K L v) := h3
     _ = ∑ i ∈ s, c i * ‖J i‖ := Finset.sum_congr rfl fun i hi => by rw [h4 i hi]
 
-#print axioms solution

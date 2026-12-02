@@ -44,13 +44,6 @@ end TowerInstances
 section SynthProbe
 
 variable {L : Type} [Field L] [NumberField L] (e : (L ≃ₐ[ℚ] L) ≃* Matrix.GeneralLinearGroup (Fin 2) (ZMod 3))
-noncomputable example :
-    Algebra (NumberField.RingOfIntegers ↥(fixFld (sylowH e))) (NumberField.RingOfIntegers ↥(fixFld (P2.c8H e))) :=
-  inferInstance
-noncomputable example :
-    Algebra.IsIntegral (NumberField.RingOfIntegers ↥(fixFld (sylowH e)))
-      (NumberField.RingOfIntegers ↥(fixFld (P2.c8H e))) :=
-  inferInstance
 end SynthProbe
 
 private def redc (z : ℤ√(-2)) : ZMod 3 := ((z.re - z.im : ℤ) : ZMod 3)

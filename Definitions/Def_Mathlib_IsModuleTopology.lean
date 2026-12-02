@@ -107,16 +107,6 @@ end algebra
 
 section diamond_checks
 
-example {S A B : Type*} [CommSemiring S] [CommSemiring A] [CommSemiring B]
-    [Algebra S A] [Algebra S B] (f : A →ₐ[S] B) [IsBiscalar S S f] :
-    AlgHom.changeScalars S f = f := rfl
-
-example {A B : Type*} (S' : Type*) {S : Type*}
-    [CommSemiring A] [CommSemiring B] [CommSemiring S'] [CommSemiring S] [Algebra S A]
-    [Algebra S B] [Algebra S' A] [Algebra S' B] (f : A →ₐ[S] B) [IsBiscalar S S' f]
-    [IsBiscalar S' S (AlgHom.changeScalars S' f)] :
-    (AlgHom.changeScalars S' f).changeScalars S = f := rfl
-
 end diamond_checks
 
 end

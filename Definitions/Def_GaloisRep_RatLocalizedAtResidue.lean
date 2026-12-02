@@ -26,12 +26,6 @@ instance instAlgebraRatLocalizedAtZMod (q : ℕ) [Fact q.Prime] :
     Algebra ↥(ratLocalizedAt q) (ZMod q) :=
   (ratLocalizedAtResidue q).toAlgebra
 
-example (q : ℕ) [Fact q.Prime] : Algebra ↥(ratLocalizedAt q) (AlgebraicClosure (ZMod q)) :=
-  inferInstance
-example (q : ℕ) [Fact q.Prime] :
-    IsScalarTower ↥(ratLocalizedAt q) (ZMod q) (AlgebraicClosure (ZMod q)) :=
-  inferInstance
-
 end
 
 end GaloisRep

@@ -369,16 +369,6 @@ theorem Jc'_eq_mul_Φc (a : ℝ) (p q κ z : ℂ) (w r : ℝ) :
     Jc' a p q κ z w r = (((1 + ((w * r) ^ 2)⁻¹ : ℝ)) : ℂ) ^ (-((z + q + 1) / 2)) * Φc a p q κ w r := by
   unfold Jc' Φc; ring
 
-example (a : ℝ) (C p q κ : ℂ) (H : ℝ → ℂ)
-    (hH : H = fun σ' => (Real.exp (-(Real.pi * a ^ 2 * σ' ^ 2)) : ℂ) *
-        ∫ w in Set.Ioi (0 : ℝ),
-          (C * (((|a| * σ' / w : ℝ)) : ℂ) *
-              ((4 : ℂ) * ∫ r in Set.Ioi (0 : ℝ),
-                ((r : ℂ) ^ p * (Real.exp (-(Real.pi * r ^ 2)) : ℂ)) *
-                  ((((|a| * σ' / w) / r : ℝ) : ℂ) ^ q * (Real.exp (-(Real.pi * ((|a| * σ' / w) / r) ^ 2)) : ℂ)) / (r : ℂ))) *
-            ((w : ℝ) : ℂ) ^ κ * (Real.exp (-(Real.pi * ((w ^ 2)⁻¹ + a ^ 2 * w ^ 2))) : ℂ)) :
-    H = Hc a C p q κ := hH
-
 theorem mellin_integrand_eq_iter (a : ℝ) (C p q κ z : ℂ) (σ' : ℝ) :
     ((σ' : ℝ) : ℂ) ^ (z - 1) • Hc a C p q κ σ' = ∫ w in Ioi (0:ℝ), ∫ r in Ioi (0:ℝ), Fc a C p q κ z σ' w r := by
   simp only [Hc, Fc, Rc, smul_eq_mul]

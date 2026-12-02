@@ -7543,18 +7543,6 @@ section
 
 attribute [local instance] isAddHaarMeasure_selfDualHaarAt isHaarMeasure_comap_mulMeasure_selfDualHaarAt
 
-example (v : HeightOneSpectrum (𝓞 ℚ)) :
-    letI := localBorel ℚ v
-    (selfDualHaarAt ℚ v).IsAddHaarMeasure := by
-  letI := localBorel ℚ v
-  infer_instance
-
-example (v : HeightOneSpectrum (𝓞 ℚ)) :
-    letI := localBorel ℚ v
-    (Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ v))).IsHaarMeasure := by
-  letI := localBorel ℚ v
-  infer_instance
-
 end
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_exists_whittaker_zeta_fe_of_forall_not_mem_isInducedSphericalAt_of_arch.LanglandsTunnell P2MW.S_LanglandsTunnell_CubicInduction_exists_whittaker_zeta_fe_of_forall_not_mem_isInducedSphericalAt_of_arch.LanglandsTunnell.CubicInduction P2MW.S_LanglandsTunnell_CubicInduction_exists_whittaker_zeta_fe_of_forall_not_mem_isInducedSphericalAt_of_arch.LanglandsTunnell.CubicInduction.TPart P2MW.S_LanglandsTunnell_CubicInduction_exists_whittaker_zeta_fe_of_forall_not_mem_isInducedSphericalAt_of_arch.LanglandsTunnell.CubicInduction.TorusDilation"
 

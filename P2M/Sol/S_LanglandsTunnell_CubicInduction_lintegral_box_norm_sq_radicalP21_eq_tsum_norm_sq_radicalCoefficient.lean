@@ -350,8 +350,6 @@ private scoped instance : SecondCountableTopology 𝔸ℚ := NumberField.AdeleRi
 
 private scoped instance : IsProbabilityMeasure νℚ := AdelicBox.isProbabilityMeasure_cond_adelicBox ℚ
 
-example : BorelSpace (𝔸ℚ × 𝔸ℚ) := inferInstance
-
 variable {ψ : AddChar (AdeleRing (𝓞 ℚ) ℚ) ℂ}
 
 private theorem norm_apply_eq_one (hψ : IsGlobalAddChar ℚ ψ) (x : 𝔸ℚ) : ‖ψ x‖ = 1 :=

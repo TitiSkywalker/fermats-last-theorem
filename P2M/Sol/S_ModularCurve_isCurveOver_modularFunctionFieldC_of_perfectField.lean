@@ -384,7 +384,3 @@ theorem solution (K : Type*) [Field K] [PerfectField K]
       Module.finite_of_finrank_pos (Nat.pos_of_ne_zero (deg_ne_zero_modularFunctionFieldC K N w))
     kaehler_free_rank_one := hkae _ h }
 
-example : ∀ (K : Type*) [Field K] [PerfectField K] (N : ℕ) [NeZero N],
-    IsCurveOver K (modularFunctionFieldC K N) := @solution
-
-#print axioms solution

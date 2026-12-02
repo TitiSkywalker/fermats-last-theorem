@@ -460,16 +460,6 @@ theorem mem_iff_forall_apply_algebraMap_fixedField
     obtain ⟨τ, hτ, hτσ⟩ := Subgroup.mem_map.1 hmem
     rwa [← Subtype.ext hτσ]
 
-example (E F : Type) [Field E] [NumberField E] [Field F] [NumberField F] [Algebra E F] [IsGalois E F]
-    [IsMulCommutative (F ≃ₐ[E] F)]
-    (w : HeightOneSpectrum (𝓞 F)) (H' : Subgroup ↥(NumberField.PlaceDecomp.decomp E F w)) :
-    Normal E ↥(IntermediateField.fixedField (H'.map (NumberField.PlaceDecomp.decomp E F w).subtype)) := by
-  haveI : (H'.map (NumberField.PlaceDecomp.decomp E F w).subtype).Normal := Subgroup.normal_of_isMulCommutative _
-  exact (IsGalois.of_fixedField_normal_subgroup (H'.map (NumberField.PlaceDecomp.decomp E F w).subtype)).to_normal
-
-example (E F : Type) [Field E] [NumberField E] [Field F] [NumberField F] [Algebra E F]
-    (K : IntermediateField E F) : NumberField ↥K := inferInstance
-
 theorem exists_forall_smul_eq_and_finprod_quotient_smul_eq_fixedField
     (E F : Type) [Field E] [NumberField E] [Field F] [NumberField F] [Algebra E F] [IsGalois E F]
     [IsMulCommutative (F ≃ₐ[E] F)]

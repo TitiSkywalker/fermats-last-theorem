@@ -130,9 +130,6 @@ attribute [local instance] rankOneFrac
 
 open scoped Valued
 
-noncomputable example : NontriviallyNormedField (FractionRing W) := inferInstance
-example : IsUltrametricDist (FractionRing W) := inferInstance
-
 theorem dvd_of_v_le {x y : W}
     (h : Valued.v (algebraMap W (FractionRing W) x) ≤ Valued.v (algebraMap W (FractionRing W) y)) : y ∣ x := by
   by_cases hy : y = 0

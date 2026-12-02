@@ -95,12 +95,6 @@ noncomputable def yS : S K p := AdjoinRoot.root (q₁ K p)
 
 abbrev T : Type u := TensorProduct (MvPolynomial (Fin 5) K) (S K p) (S K p)
 
-example : Algebra (MvPolynomial (Fin 5) K) (T K p) := inferInstance
-example : Algebra K (T K p) := inferInstance
-example : IsScalarTower K (MvPolynomial (Fin 5) K) (T K p) := inferInstance
-example : IsScalarTower K (MvPolynomial (Fin 5) K) (S K p) := inferInstance
-example : IsScalarTower (MvPolynomial (Fin 5) K) (R₁ K p) (S K p) := inferInstance
-
 noncomputable def WT : WeierstrassCurve (T K p) :=
   (Generic.poly K).map (algebraMap (MvPolynomial (Fin 5) K) (T K p))
 
@@ -111,12 +105,6 @@ noncomputable def sT : T K p :=
   (WT K p).Δ * indepElt (WT K p) p (DT K p).xP (DT K p).xQ * indepElt (WT K p) p (DT K p).xQ (DT K p).xP
 
 abbrev U : Type u := Localization.Away (sT K p)
-
-example : Algebra (MvPolynomial (Fin 5) K) (U K p) := inferInstance
-example : Algebra K (U K p) := inferInstance
-example : IsScalarTower K (MvPolynomial (Fin 5) K) (U K p) := inferInstance
-example : IsScalarTower (MvPolynomial (Fin 5) K) (T K p) (U K p) := inferInstance
-example : IsScalarTower K (T K p) (U K p) := inferInstance
 
 noncomputable def WU : WeierstrassCurve (U K p) :=
   (Generic.poly K).map (algebraMap (MvPolynomial (Fin 5) K) (U K p))

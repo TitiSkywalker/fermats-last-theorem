@@ -328,9 +328,6 @@ variable {A Γ} in
 theorem reductionQExpModL_of_not (h : ¬ ReductionInputsQExpModL A Γ) : reductionQExpModL A Γ = 0 :=
   laurentReduction_of_not h
 
-example (M : ℕ) (z : JOne M) : JOneC M (IsLocalRing.ResidueField A) :=
-  reductionQExpModL A (CongruenceSubgroup.Gamma1 M) z
-
 end CharL
 
 end ModularCurve

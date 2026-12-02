@@ -133,11 +133,6 @@ noncomputable def fppfCohomologyZeroNatIso :
   NatIso.ofComponents (fun F => fppfH0SectionsIsoApp S F)
     (fun φ => fppfH0SectionsIsoApp_naturality S φ)
 
-noncomputable example : (Sheaf (smallFppfTopology S) Ab.{u + 1} ⥤ Ab.{u + 1}) :=
-  fppfCohomologyFunctor S 0
-noncomputable example : (Sheaf (smallFppfTopology S) Ab.{u + 1} ⥤ Ab.{u + 1}) :=
-  (sheafSections (smallFppfTopology S) Ab.{u + 1}).obj (op (fppfTerminal S))
-
 @[simp]
 theorem fppfCohomologyZeroNatIso_hom_app_apply (F : Sheaf (smallFppfTopology S) Ab.{u + 1})
     (α : fppfCohomology S F 0) :
@@ -181,11 +176,6 @@ theorem gate_naturality_fires_on_id (F : Sheaf (smallFppfTopology S) Ab.{u + 1})
       fppfCohomologyZeroAddEquiv S F α := by
   rw [fppfCohomologyZeroAddEquiv_naturality S (𝟙 F) α]
   rfl
-
-example (F : Sheaf (smallFppfTopology S) Ab.{u + 1}) (α : fppfCohomology S F 0) :
-    fppfCohomologyZeroAddEquiv S F (fppfCohomologyMap S (𝟙 F) 0 α) =
-      fppfCohomologyZeroAddEquiv S F α :=
-  congrArg (fppfCohomologyZeroAddEquiv S F) (fppfCohomologyMap_id S 0 α)
 
 open ZeroObject in
 
@@ -233,15 +223,6 @@ set_option linter.unusedSectionVars false
 open CategoryTheory Abelian Limits Opposite AlgebraicGeometry FppfCohomologyLES
 
 namespace EtaleCohomologyLES
-
-example : Scheme.etalePrecoverage.{u} ≤ Scheme.fppfPrecoverage :=
-  Scheme.etalePrecoverage_le_fppfPrecoverage
-
-example : Scheme.etaleTopology.{u} ≤ Scheme.fppfTopology :=
-  Scheme.etaleTopology_le_fppfTopology
-
-example : Scheme.zariskiTopology.{u} ≤ Scheme.etaleTopology :=
-  Scheme.zariskiTopology_le_etaleTopology
 
 instance etaleTopologySubcanonical : Scheme.etaleTopology.{u}.Subcanonical :=
   .of_le Scheme.etaleTopology_le_fppfTopology
@@ -315,12 +296,6 @@ instance etaleSheavesIsGrothendieckAbelian :
     IsGrothendieckAbelian.{u + 1} (Sheaf Scheme.etaleTopology.{u} Ab.{u + 1}) := by
   have : EssentiallySmall.{u + 1} Scheme.{u} := inferInstance
   exact Sheaf.isGrothendieckAbelian_of_essentiallySmall Scheme.etaleTopology Ab.{u + 1}
-
-example : HasExt.{u + 1} (Sheaf Scheme.etaleTopology.{u} Ab.{u + 1}) := inferInstance
-
-example : HasSheafify Scheme.etaleTopology.{u} Ab.{u + 1} := inferInstance
-
-noncomputable example : IsTerminal (Spec (CommRingCat.of ℤ)) := specZIsTerminal
 
 section WithLocalInstances
 

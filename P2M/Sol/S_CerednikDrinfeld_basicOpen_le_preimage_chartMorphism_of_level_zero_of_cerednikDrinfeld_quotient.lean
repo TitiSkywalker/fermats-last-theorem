@@ -12,7 +12,6 @@ open scoped TensorProduct MatrixGroups
 p2m_open "CategoryTheory AlgebraicGeometry LT.LatticeTree CerednikDrinfeld P2MW.S_CerednikDrinfeld_basicOpen_le_preimage_chartMorphism_of_level_zero_of_cerednikDrinfeld_quotient.CerednikDrinfeld CerednikDrinfeld.FormalOmega"
 
 namespace CerednikDrinfeld
-p2m_export "CerednikDrinfeld" "tree"
 namespace ChartPreimageLevel
 p2m_open "CerednikDrinfeld"
 

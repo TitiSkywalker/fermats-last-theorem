@@ -474,17 +474,6 @@ theorem rad_one (u : ℝ) : rad (1 : Matrix (Fin 2) (Fin 2) ℝ) u = ‖(u : ℂ
     apply Complex.ext <;> simp [dir, Matrix.one_apply_ne]
   rw [this, norm_one, one_mul]
 
-example (u : ℝ) : Real.cos (angle (1 : Matrix (Fin 2) (Fin 2) ℝ) u) = u / rad (1 : Matrix (Fin 2) (Fin 2) ℝ) u := by
-  rw [cos_angle (g := (1 : Matrix (Fin 2) (Fin 2) ℝ)) (by simp)]
-  simp [Matrix.one_apply_ne]
-
-example (u : ℝ) : Real.sin (angle (1 : Matrix (Fin 2) (Fin 2) ℝ) u) = 1 / rad (1 : Matrix (Fin 2) (Fin 2) ℝ) u := by
-  rw [sin_angle (g := (1 : Matrix (Fin 2) (Fin 2) ℝ)) (by simp)]
-  simp [Matrix.one_apply_ne]
-
-example (u : ℝ) : deriv (angle (1 : Matrix (Fin 2) (Fin 2) ℝ)) u = -1 / rad (1 : Matrix (Fin 2) (Fin 2) ℝ) u ^ 2 := by
-  rw [deriv_angle (g := (1 : Matrix (Fin 2) (Fin 2) ℝ)) (by simp), Matrix.det_one]
-
 theorem weyl_control_cos : Real.cos (angle !![(0 : ℝ), 1; 1, 0] 0) = 1 := by
   have hg : Matrix.det !![(0 : ℝ), 1; 1, 0] ≠ 0 := by rw [Matrix.det_fin_two_of]; norm_num
   rw [cos_angle hg, rad_eq_sqrt]
@@ -497,10 +486,6 @@ theorem weyl_control_sin : Real.sin (angle !![(0 : ℝ), 1; 1, 0] 0) = 0 := by
 
 theorem weyl_control_borel : borel !![(0 : ℝ), 1; 1, 0] 0 = 1 := by
   rw [borel, rad_eq_sqrt, Matrix.det_fin_two_of, Matrix.one_fin_two]
-  simp
-
-example : weylUnip !![(0 : ℝ), 1; 1, 0] 0 = 1 := by
-  rw [weylUnip_eq, Matrix.one_fin_two]
   simp
 
 end M4aP3B.RealIwasawa
@@ -677,9 +662,6 @@ theorem deriv_continuous_addChar (χ : ℝ → ℂ) (h0 : χ 0 = 1) (hadd : ∀ 
     (hc : Continuous χ) (t : ℝ) : deriv χ t = χ t * deriv χ 0 :=
   (IsOneParamGroup.mk h0 hadd hc).deriv_eq_mul t
 
-example : IsOneParamGroup (fun _ : ℝ => (1 : A)) :=
-  ⟨rfl, fun _ _ => (mul_one _).symm, continuous_const⟩
-
 theorem isOneParamGroup_cexp (c : ℂ) : IsOneParamGroup (fun t : ℝ => Complex.exp (t * c)) := by
   refine ⟨by simp, fun s t => ?_, Complex.continuous_exp.comp (Complex.continuous_ofReal.mul continuous_const)⟩
   rw [← Complex.exp_add]
@@ -694,11 +676,6 @@ theorem deriv_cexp_zero (c : ℂ) : deriv (fun t : ℝ => Complex.exp (t * c)) 0
   have h2 := h1.comp_ofReal
   rw [h2.deriv]
   simp
-
-example (c : ℂ) (k : ℕ) (t : ℝ) :
-    iteratedDeriv k (fun t : ℝ => Complex.exp (t * c)) t = Complex.exp (t * c) * c ^ k := by
-  have h := congrFun ((isOneParamGroup_cexp c).iteratedDeriv_eq k) t
-  rwa [deriv_cexp_zero] at h
 
 end M4aP3B.AutoSmooth
 p2m_reactivate "P2MW.S_AutomorphicForm_RealIwasawa_exists_forall_norm_fourierIntegral_cpow_rad_mul_le_polyDecay_of_isCompact.M4aP3B P2MW.S_AutomorphicForm_RealIwasawa_exists_forall_norm_fourierIntegral_cpow_rad_mul_le_polyDecay_of_isCompact.M4aP3B.RealIwasawa"
@@ -1174,16 +1151,6 @@ theorem hypotheses_inhabited :
   · simp
   · rw [iteratedFDeriv_const_of_ne hn]
     simp
-
-example (N : ℕ) : ∃ C : ℝ, 0 < C ∧ ∀ ξ : ℝ,
-    ‖VectorFourier.fourierIntegral 𝐞 volume (ContinuousLinearMap.mul ℝ ℝ).toLinearMap₁₂
-        (fun x => ((Real.sqrt (((1 : Matrix (Fin 2) (Fin 2) ℝ) 0 0 + x * (1 : Matrix (Fin 2) (Fin 2) ℝ) 1 0) ^ 2
-            + ((1 : Matrix (Fin 2) (Fin 2) ℝ) 0 1 + x * (1 : Matrix (Fin 2) (Fin 2) ℝ) 1 1) ^ 2) : ℂ) ^ (-(2 : ℂ)))
-            * (fun _ : ℝ => (1 : ℂ)) x) ξ‖
-      ≤ C * (1 + ‖ξ‖) ^ (-(N : ℝ)) :=
-  norm_fourierIntegral_cpow_radR_mul_le_polyDecay hypotheses_inhabited.1 hypotheses_inhabited.2.1
-    hypotheses_inhabited.2.2.1 hypotheses_inhabited.2.2.2.1 (ContinuousLinearMap.mul ℝ ℝ) hypotheses_inhabited.2.2.2.2.1
-    hypotheses_inhabited.2.2.2.2.2 N
 
 end M4aP3C.RealDecay
 p2m_reactivate "P2MW.S_AutomorphicForm_RealIwasawa_exists_forall_norm_fourierIntegral_cpow_rad_mul_le_polyDecay_of_isCompact.M4aP3B P2MW.S_AutomorphicForm_RealIwasawa_exists_forall_norm_fourierIntegral_cpow_rad_mul_le_polyDecay_of_isCompact.M4aP3B.RealIwasawa"

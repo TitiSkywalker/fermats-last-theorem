@@ -53,7 +53,3 @@ theorem solution
   exact ⟨AlgebraicCurve.isCurveOver_of_transcendental_of_perfectField htr hfd,
     AlgebraicCurve.essFiniteType_of_transcendental_of_finiteDimensional htr hfd⟩
 
-example (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ) : IsCurveOver (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H) :=
-  (solution (AlgebraicClosure ℚ) M H).1
-
-#print axioms solution

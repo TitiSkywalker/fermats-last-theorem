@@ -54,8 +54,6 @@ theorem mem_Fσ_iff (x : L) : x ∈ Fσ K L σ ↔ σ x = x := by
 
 scoped instance : NumberField (Fσ K L σ) := inferInstance
 
-example : Algebra (Fσ K L σ) L := inferInstance
-
 theorem algebraMap_Fσ (x : Fσ K L σ) : algebraMap (Fσ K L σ) L x = (x : L) := rfl
 
 def σF : L ≃ₐ[Fσ K L σ] L :=

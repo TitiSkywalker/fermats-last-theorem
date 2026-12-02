@@ -120,21 +120,7 @@ theorem mk_eq_mk_iff {B : Under (CommRingCat.of R₀)} (x y : Elem c ε R₀ P B
 @[simp] theorem classFunctor_obj (B : Under (CommRingCat.of R₀)) :
     (classFunctor c ε R₀ P).obj B = Quotient (setoid c ε R₀ P B) := rfl
 
-example (B : Under (CommRingCat.of R₀)) (x : (classFunctor c ε R₀ P).obj B) :
-    (classFunctor c ε R₀ P).map (𝟙 B) x = x := by
-  rw [(classFunctor c ε R₀ P).map_id]; rfl
-
 def truePred : StablePred c ε R₀ := ⟨fun _ _ => True, fun _ _ _ => trivial⟩
-
-example (B : Under (CommRingCat.of R₀)) : (classFunctor c ε R₀ (truePred c ε R₀)).obj B :=
-  mk c ε R₀ (truePred c ε R₀) ⟨RigidifiedLineBundle.unit (ι S R₀ B), trivial⟩
-
-example {B B' : Under (CommRingCat.of R₀)} (φ : B ⟶ B') :
-    (classFunctor c ε R₀ (truePred c ε R₀)).map φ
-        (mk c ε R₀ (truePred c ε R₀) ⟨RigidifiedLineBundle.unit (ι S R₀ B), trivial⟩) =
-      mk c ε R₀ (truePred c ε R₀) ⟨RigidifiedLineBundle.unit (ι S R₀ B'), trivial⟩ := by
-  rw [map_mk, mk_eq_mk_iff]
-  exact ⟨Scheme.Modules.pullbackUnitIso _⟩
 
 end functor
 

@@ -115,9 +115,6 @@ abbrev modularFunctionFieldBar : IntermediateField (AlgebraicClosure ℚ)
 abbrev JZero : Type _ :=
   Pic0 (AlgebraicClosure ℚ) (modularFunctionFieldBar N)
 
-example : DistribMulAction (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (JZero N) :=
-  inferInstance
-
 def JZero.torsionGaloisRep (n : ℕ) :
     (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) →*
       Module.End (ZMod n) (Pic0.torsion (AlgebraicClosure ℚ) (modularFunctionFieldBar N) n) :=

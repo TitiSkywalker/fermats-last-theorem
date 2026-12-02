@@ -162,9 +162,6 @@ theorem heckeOperatorHAlong_eq_opG (H : Subgroup (ZMod M)ˣ) :
 abbrev JG (Γ : Subgroup SL(2, ℤ)) : Type _ :=
   Pic0 (AlgebraicClosure ℚ) (laurentBaseChange (AlgebraicClosure ℚ) (botF Γ))
 
-example : JOne M = JG (Gamma1 M) := rfl
-example (H : Subgroup (ZMod M)ˣ) : JH M H = JG (CohCarrier.GammaH M H) := rfl
-
 variable (p : ℕ) [Fact p.Prime]
 
 def tateOpG : Module.End ℤ_[p] (TateModule p (JG Γ)) :=

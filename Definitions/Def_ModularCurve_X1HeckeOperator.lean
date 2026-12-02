@@ -231,14 +231,6 @@ section ModularInstance
 
 variable (M ℓ : ℕ) [NeZero ℓ]
 
-example :
-    x1FunctionFieldBar M →ₐ[AlgebraicClosure ℚ]
-      laurentBaseChange (AlgebraicClosure ℚ) (x1x0FunctionFieldC ℚ M (M * ℓ)) :=
-  heckeAlphaOneBar (AlgebraicClosure ℚ) M ℓ
-
-example : JOne M →+ JOne M :=
-  heckeOperatorOneAlong (AlgebraicClosure ℚ) M ℓ
-
 end ModularInstance
 
 end ModularCurve

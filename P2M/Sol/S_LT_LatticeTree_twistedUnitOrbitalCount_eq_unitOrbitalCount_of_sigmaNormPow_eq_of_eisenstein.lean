@@ -2950,23 +2950,6 @@ private theorem isWithin_of_isTwistedFixedVertex_of_norm {ϖ : R} (hϖ : Irreduc
   · exact h.symm
   · exact absurd h hM1.2.ne
 
-example {ϖ : R} (hϖ : Irreducible ϖ)
-    (hval : ∀ c : Kˣ, ∃ (k : ℕ) (w : Rˣ), c = unitOfNeZero (K := K) hϖ.ne_zero ^ k * Units.map (algebraMap R K : R →* K) w ∨
-      c = (unitOfNeZero (K := K) hϖ.ne_zero ^ k)⁻¹ * Units.map (algebraMap R K : R →* K) w)
-    (hfin : ∀ v : Vertex R K, ∃ k, Vertex.IsWithin (unitOfNeZero (K := K) hϖ.ne_zero) k (stdVertex R K) v)
-    (σ : IntegralAut R K) (hσ2 : σ.comp σ = IntegralAut.refl R K) (hσϖ : σ.toBase ϖ = ϖ)
-    {d : ℕ} (hd : 0 < d) (δ : Matrix.GeneralLinearGroup (Fin 2) R) (lam : Rˣ)
-    (hcentral : ∀ i j, ϖ ^ d ∣ (δ : Matrix (Fin 2) (Fin 2) R) i j - ((lam : R) • (1 : Matrix (Fin 2) (Fin 2) R)) i j)
-    (nu : R) (Z : Matrix (Fin 2) (Fin 2) R)
-    (hZ : ∀ i j, ((δ * Matrix.GeneralLinearGroup.map (σ.toBase : R →+* R) δ : Matrix.GeneralLinearGroup (Fin 2) R) :
-      Matrix (Fin 2) (Fin 2) R) i j = nu * (1 : Matrix (Fin 2) (Fin 2) R) i j + ϖ ^ d * Z i j)
-    (hell : ∀ N ∈ strictInterval (K := K) hϖ.ne_zero (stdLattice R K), latticeGal σ N = N →
-      ¬ matAct (Z.map (algebraMap R K)) N ≤ N)
-    {v : Vertex R K} (hfix : IsTwistedFixedVertex (Matrix.GeneralLinearGroup.map (algebraMap R K) δ) σ v) :
-    Vertex.IsWithin (unitOfNeZero (K := K) hϖ.ne_zero) d (stdVertex R K) v :=
-  isWithin_of_isTwistedFixedVertex_of_norm hϖ hval hfin σ hσϖ hd δ lam hcentral _
-    (fun M hM => by rw [← normTwo_map, ← twistedLatticeMap_two_of_orderTwo _ hσ2, hM, hM]) nu Z hZ hell hfix
-
 end TwistedEllipticNorm
 p2m_reactivate "P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_eisenstein.LT P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_eisenstein.LT.QuadNorm P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_eisenstein.Submodule P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_eisenstein.LT.LatticeTree"
 end LT.LatticeTree
@@ -5963,21 +5946,6 @@ private noncomputable abbrev resAutAlg :
     resF (ι.toBase ϖ) ≃ₐ[resF ϖ] resF (ι.toBase ϖ) :=
   IntegralAut.residueAlgEquiv ι ϖ σ hσ
 
-example : resHom R K ϖ RE E ι = IntegralHom.residueMap ι ϖ := rfl
-
-example : resAlgebra R K ϖ RE E ι = IntegralHom.residueAlgebra (ι := ι) (ϖ := ϖ) := rfl
-
-example : resAut R K ϖ RE E ι σ hσ = IntegralAut.residueEquiv σ (ι.toBase ϖ) (hσ ϖ) := rfl
-
-example :
-    letI := resAlgebra R K ϖ RE E ι
-    resAutAlg R K ϖ RE E ι σ hσ = IntegralAut.residueAlgEquiv ι ϖ σ hσ := rfl
-
-example (τ : letI := resAlgebra R K ϖ RE E ι; resF (ι.toBase ϖ) ≃ₐ[resF ϖ] resF (ι.toBase ϖ)) :
-    letI := resAlgebra R K ϖ RE E ι
-    (τ ∈ Subgroup.zpowers (resAutAlg R K ϖ RE E ι σ hσ)) =
-      (τ ∈ Subgroup.zpowers (IntegralAut.residueAlgEquiv ι ϖ σ hσ)) := rfl
-
 end CommonTelescope
 p2m_reactivate "P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_eisenstein.LT P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_eisenstein.LT.QuadNorm P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_eisenstein.Submodule P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_eisenstein.LT.LatticeTree P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_eisenstein.LT.LatticeTree.QExt"
 
@@ -6768,4 +6736,3 @@ theorem solution
   exact LT.LatticeTree.twistedUnitOrbitalCount_eq_unitOrbitalCount_of_eisenstein R K ϖ hϖ RE E ι hϖE n hres σ hσ hσn hfix d γ
     mu Y hY δ hnorm w hdet htr
 
-#print axioms solution

@@ -144,8 +144,6 @@ private theorem ModularCurve.StarBank.eisInt_series {ℓ : ℕ} [Fact ℓ.Prime]
     rw [PowerSeries.coeff_mk]
     exact (ModularCurve.StarBank.eisInt_coeff hℓ5 hk m).choose_spec.2.2 hm
 
-example : ¬ (7 : ℤ) ∣ (-240 : ℤ) := by decide
-
 open scoped ArithmeticFunction.sigma
 open Finset in
 
@@ -153,4 +151,3 @@ theorem solution {ℓ : ℕ} [Fact ℓ.Prime] (hℓ5 : 5 ≤ ℓ) :
     ¬ (ℓ : ℤ) ∣ (bernoulli (ℓ - 1)).num :=
   ModularCurve.StarBank.eisInt_not_dvd_num hℓ5
 
-#print axioms solution

@@ -59,13 +59,4 @@ theorem canonicalTruncationData_spec {α β : ℝ}
 
 end AutomorphicForm
 
-example (L : Type) [Field L] [NumberField L] (α β : ℝ) : Set (AutomorphicForm.AdelicGL2 (𝓞 L) L) :=
-  AutomorphicForm.canonicalTruncationDomain L α β
-
-example (L : Type) [Field L] [NumberField L]
-    (h : ∃ d, AutomorphicForm.IsTruncationDatum L 1 2 d) :
-    AutomorphicForm.canonicalTruncationDomain L 1 2 = (Classical.choose h).2.2 := by
-  unfold AutomorphicForm.canonicalTruncationDomain
-  rw [AutomorphicForm.canonicalTruncationData_eq_of_exists L h]
-
 end

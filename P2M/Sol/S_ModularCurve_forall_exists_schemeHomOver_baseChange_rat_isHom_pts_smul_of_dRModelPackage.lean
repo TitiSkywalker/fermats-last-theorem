@@ -311,9 +311,6 @@ scoped instance finiteDimensional_adjoin_jFull_inv :
       ↥(modularFunctionFieldFull N) :=
   CurveModel.finiteDimensional_congr ℚ (CurveModel.adjoin_simple_inv_eq ℚ (jFull N)).symm
 
-example (p q : ℕ) [NeZero p] [Fact q.Prime] : CurveModel ℚ ↥(modularFunctionFieldFull (p * q)) :=
-  CurveModel.ofGenerator ℚ (jFull (p * q)) (transcendental_jFull (p * q))
-
 end Inputs
 
 section BaseChangeCompat

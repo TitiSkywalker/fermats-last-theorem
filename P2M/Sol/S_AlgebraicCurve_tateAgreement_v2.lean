@@ -872,8 +872,6 @@ noncomputable section
 
 p2m_open "IsDedekindDomain P2MW.S_AlgebraicCurve_tateAgreement_v2.IsDedekindDomain IsLocalRing P2MW.S_AlgebraicCurve_tateAgreement_v2.IsLocalRing Polynomial P2MW.S_AlgebraicCurve_tateAgreement_v2.Polynomial"
 
-p2m_open_scoped "Polynomial P2MW.S_AlgebraicCurve_tateAgreement_v2.Polynomial"
-
 namespace Mp72a103T2
 p2m_export "Mp72a103T2" "mp72a103_t2_taylor_coeff_eq_zero_of_depth"
 p2m_open "Mp72a103T2"

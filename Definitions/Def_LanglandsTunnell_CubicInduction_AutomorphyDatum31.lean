@@ -231,13 +231,3 @@ end LanglandsTunnell.CubicInduction
 
 end
 
-#check @LanglandsTunnell.CubicInduction.localToAdelic3
-#check @LanglandsTunnell.CubicInduction.converseCongruenceSet3
-#check @LanglandsTunnell.CubicInduction.IsCongruenceEquivariantAt
-#check @LanglandsTunnell.CubicInduction.HasVanishingUnipotentIntegralAt
-#check @LanglandsTunnell.CubicInduction.AutomorphyDatum31
-#check @LanglandsTunnell.CubicInduction.HasVanishingUnipotentIntegralAlong
-#check @LanglandsTunnell.CubicInduction.IsCongruenceEquivariantAlong
-#print axioms LanglandsTunnell.CubicInduction.localToAdelicN
-#print axioms LanglandsTunnell.CubicInduction.one_mem_converseCongruenceSet3
-#print axioms LanglandsTunnell.CubicInduction.AutomorphyDatum31.zero

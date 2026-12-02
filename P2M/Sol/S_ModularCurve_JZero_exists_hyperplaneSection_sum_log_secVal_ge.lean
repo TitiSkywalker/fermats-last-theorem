@@ -4311,8 +4311,6 @@ open CUSPATLAS ATLINT
 variable {N : ℕ} [NeZero N] {r : ℕ}
 variable (D : ComplexPlaceDictionary N) (σ : AlgebraicClosure ℚ →+* ℂ) (s : Fin r → FB N)
 
-example : (ATLINT.Φint (N := N) σ s) = fun z i => ATLINT.ext (N := N) (phi N σ (s i)) z := rfl
-
 theorem exists_analyticOrderAt_eq_one (hs : IsEmbBasis N s) (τ₀ : ℍ) {F : ℂ → (Fin r → ℂ)}
     (hORD0 : ∀ b : Fin r → ℂ, (∑ i, b i • phi N σ (s i)) ≠ 0 →
       analyticOrderAt (fun u => ∑ i, b i * F u i) 0

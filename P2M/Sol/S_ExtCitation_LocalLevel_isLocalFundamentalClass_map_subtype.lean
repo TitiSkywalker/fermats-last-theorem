@@ -607,8 +607,6 @@ theorem map_congr_apply {G₁ G₃ : Type u} [Group G₁] [Group G₃] {A : Rep 
 end MapLemmas
 
 section Probe
-example {H : Type} [Group H] (T : Subgroup H) (Mu : Type) [CommGroup Mu] [MulDistribMulAction H Mu] :
-    Rep.ofMulDistribMulAction (↥T) Mu = Rep.res T.subtype (Rep.ofMulDistribMulAction H Mu) := rfl
 end Probe
 
 section IotaD

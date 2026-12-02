@@ -35,15 +35,6 @@ theorem test_bialgebra_mixins {C : Type w} [Semiring C] [Bialgebra R C] [Coalgeb
 theorem test_commring_hopf_mixins {C : Type w} [CommRing C] [HopfAlgebra R C] [Coalgebra.IsCocomm R C]
     [Module.Finite R C] [Module.Free R C] [Module.Flat R C] : True := trivial
 
-example [Bialgebra R A] [Module.Finite R A] [Module.Free R A] : True :=
-  test_bialgebra_mixins R (C := CartierDual R A)
-
-example [HopfAlgebra R A] [Module.Finite R A] [Module.Free R A] [Coalgebra.IsCocomm R A] : True :=
-  test_commring_hopf_mixins R (C := CartierDual R A)
-
-example [HopfAlgebra R A] [Module.Finite R A] [Module.Free R A] [Coalgebra.IsCocomm R A] : True :=
-  test_commring_hopf_mixins R (C := CartierDual R (CartierDual R A))
-
 end Test
 
 end CartierDual

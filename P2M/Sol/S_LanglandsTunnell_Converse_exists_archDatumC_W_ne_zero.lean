@@ -1868,7 +1868,7 @@ private inductive ClsC : (ℂ → ℂ → ℂ) → Prop
   | mulT {Ψ : ℂ → ℂ → ℂ} (hΨ : ClsC Ψ) : ClsC (fun z t => t * Ψ z t)
   | mulTbar {Ψ : ℂ → ℂ → ℂ} (hΨ : ClsC Ψ) : ClsC (fun z t => starRingEnd ℂ t * Ψ z t)
 
-namespace ClsC p2m_export "TateComplex.W3C.ClsC" "linear_mul conj_linear_mul linear_pow_mul conj_linear_pow_mul" end ClsC
+namespace ClsC  end ClsC
 private theorem ClsC.congr {Ψ Φ : ℂ → ℂ → ℂ} (h : ClsC Ψ) (e : Ψ = Φ) : ClsC Φ := by
   subst e
   exact h
@@ -7295,4 +7295,3 @@ theorem solution (P : ComplexArchParam) :
     ∃ D : ArchDatumC P, ∃ g : GL (Fin 2) ℂ, D.W g ≠ 0 :=
   TateComplex.Datum.exists_archDatumC_WmemC P
 
-#print axioms solution

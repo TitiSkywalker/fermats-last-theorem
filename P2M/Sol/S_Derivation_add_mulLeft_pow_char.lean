@@ -106,10 +106,6 @@ private theorem head_b_of_collapse (p : ℕ) [Fact p.Prime] [CharP F p] (d : Der
       = d.toLinearMap ^ p + LinearMap.mulLeft R (a ^ p + (d.toLinearMap ^ (p - 1)) a) := by
   rw [iterate_form, hcollapse]
 
-example (d : Derivation R F F) (a : F) : sseq d a 2 = a ^ 2 + d a := by
-  simp [sseq, Derivation.map_one_eq_zero, sq]
-  ring
-
 section layer2
 
 open Polynomial

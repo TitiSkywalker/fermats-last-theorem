@@ -15,4 +15,3 @@ theorem P2M.Dup.ArithFrobResidue.orderOf_arithFrob_eq_finrank_of_inertia_eq_bot
     (hP : P.inertia G = ⊥)
     (σ : MulAction.stabilizer G P) (hσ : IsArithFrobAt A (σ : G) P) :
     orderOf (σ : G) = Module.finrank (A ⧸ P.under A) (B ⧸ P) := by p2m_exact_reverting @_root_.P2MW.S_ArithFrobResidue_orderOf_arithFrob_eq_finrank_of_inertia_eq_bot.solution
-#p2m_type_eq_warn P2M.Dup.ArithFrobResidue.orderOf_arithFrob_eq_finrank_of_inertia_eq_bot ArithFrobResidue.orderOf_arithFrob_eq_finrank_of_inertia_eq_bot

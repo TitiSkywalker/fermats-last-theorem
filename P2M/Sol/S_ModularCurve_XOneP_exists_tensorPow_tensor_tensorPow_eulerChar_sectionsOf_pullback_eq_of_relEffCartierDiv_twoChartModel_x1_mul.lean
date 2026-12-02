@@ -127,8 +127,6 @@ end L6Asm
 
 namespace ChiIso
 
-example (Y : Scheme.{u}) : (𝟙_ Y.Modules) = SheafOfModules.unit Y.ringCatSheaf := rfl
-
 theorem finrank_sectionsOf_eq_of_iso {k : Type u} [Field k] {Y : Scheme.{u}} (y : Y ⟶ Spec (CommRingCat.of k))
     (𝒲 : Y.TwoAffineOpenCover) {M M' : Y.Modules} (e : M ≅ M') :
     Module.finrank k (𝒲.sectionsOf y M).H0 = Module.finrank k (𝒲.sectionsOf y M').H0 ∧

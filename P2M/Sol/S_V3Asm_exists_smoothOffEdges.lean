@@ -43,7 +43,6 @@ namespace ModelSmooth
 variable (R : Type u) [CommRing R]
 
 example : Algebra.FinitePresentation R R[X] := inferInstance
-example : Subsingleton (Algebra.H1Cotangent R R[X]) := inferInstance
 
 noncomputable def kaehlerBasisPolynomial : Module.Basis Unit R[X] (Ω[R[X]⁄R]) :=
   (Module.Basis.singleton Unit R[X]).map (KaehlerDifferential.polynomialEquiv R).symm

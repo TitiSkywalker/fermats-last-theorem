@@ -97,9 +97,6 @@ scoped instance isScalarTower_ZqAqQb : @IsScalarTower (Zq q) Aq Qb Algebra.toSMu
 
 abbrev κ : Type := IsLocalRing.ResidueField Aq
 
-example : Algebra (Zq q) (κ Aq) := inferInstance
-example : IsScalarTower (Zq q) Aq (κ Aq) := inferInstance
-
 end Place
 
 section Points

@@ -86,12 +86,6 @@ p2m_reactivate "P2MW.S_ModularCurve_coeffMap_pow_char_eq_qExpand_of_frobenius.Mo
 end
 p2m_reactivate "P2MW.S_ModularCurve_coeffMap_pow_char_eq_qExpand_of_frobenius.ModularCurve"
 
-#check @ModularCurve.coeffMap_pow_char_eq_qExpand_of_frobenius
-#print axioms ModularCurve.coeffMap_pow_char_eq_qExpand_of_frobenius
-#check @ModularCurve.coeffRed_coeffMap_pow_char_eq_qExpand
-#print axioms ModularCurve.coeffRed_coeffMap_pow_char_eq_qExpand
-#check @ModularCurve.coeffRed_coeffMap_eq_of_inertial
-
 open _root_.ModularCurve _root_.P2MW.S_ModularCurve_coeffMap_pow_char_eq_qExpand_of_frobenius.ModularCurve in
 theorem solution {A k : Type*} [CommRing A] [CommRing k] (ℓ : ℕ) [Fact ℓ.Prime]
     [CharP k ℓ] (red : A →+* k) (τ : A →+* A) (hτ : ∀ a : A, red (τ a) ^ ℓ = red a)

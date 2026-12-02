@@ -323,25 +323,6 @@ section assumptions
 
 variable [IsIntegralClosure B A L] [FiniteDimensional K L]
 
-example : IsDomain B := by
-  have foo : Function.Injective (algebraMap B L) := IsIntegralClosure.algebraMap_injective B A _
-  have bar : IsDomain L := inferInstance
-  exact Function.Injective.isDomain _ foo
-
-example : Algebra.IsIntegral A B := IsIntegralClosure.isIntegral_algebra A L
-
-example [IsDomain B] [Algebra.IsSeparable K L] : IsDedekindDomain B :=
-  IsIntegralClosure.isDedekindDomain A K L B
-
-example [IsDedekindDomain B] : IsFractionRing B L :=
-  IsIntegralClosure.isFractionRing_of_finite_extension A K L B
-
-example [Algebra.IsSeparable K L] : Module.Finite A B :=
-  have := IsIntegralClosure.isNoetherian A K L B
-  Module.IsNoetherian.finite A B
-
-example : FaithfulSMul A B := FaithfulSMul.of_field_isFractionRing A B K L
-
 end assumptions
 
 variable [Algebra.IsIntegral A B] [IsFractionRing B L] [IsDedekindDomain B]

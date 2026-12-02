@@ -856,8 +856,6 @@ variable (p : ℕ) [Fact p.Prime]
 
 private abbrev kb : Type := AlgebraicClosure (ZMod p)
 
-example : IsScalarTower (Zq p) (ZMod p) (kb p) := inferInstance
-
 private theorem ringHom_comp_algebraMap (X : Type) [CommRing X] [Algebra (Zq p) X] (f : X →+* kb p) :
     f.comp (algebraMap (Zq p) X) = algebraMap (Zq p) (kb p) := by
   haveI := GaloisRep.isLocalization_ratLocalizedAt (p := p) Fact.out
@@ -1075,4 +1073,3 @@ theorem solution
 end Assembly
 p2m_reactivate "P2MW.S_ModularCurve_inertia_smul_eq_nsmul_of_forall_exists_heckeOperatorBar_pow_apply_eq_of_reductionModL_eq_zero_of_ne_two.OrdConnEb1 P2MW.S_ModularCurve_inertia_smul_eq_nsmul_of_forall_exists_heckeOperatorBar_pow_apply_eq_of_reductionModL_eq_zero_of_ne_two.OrdConnEc"
 
-#print axioms solution

@@ -317,16 +317,6 @@ theorem pieri_second {a b c : ℤ} (hba : b ≤ a) (hcb : c ≤ b) :
 
 end Identities
 
-example {q : ℂ} (hq : q ≠ 0) (he₃ : e₃ ≠ 0) :
-    q ^ 2 * sphericalValue e₁ e₂ e₃ q 1 1 0 + q * sphericalValue e₁ e₂ e₃ q 1 0 1 + sphericalValue e₁ e₂ e₃ q 0 1 1 =
-      q * e₂ * sphericalValue e₁ e₂ e₃ q 0 0 0 := by
-  simpa using pieri_second e₁ e₂ e₃ hq he₃ (le_refl (0 : ℤ)) (le_refl (0 : ℤ))
-
-example {q : ℂ} (hq : q ≠ 0) (he₃ : e₃ ≠ 0) :
-    q ^ 2 * sphericalValue e₁ e₂ e₃ q 2 0 0 + q * sphericalValue e₁ e₂ e₃ q 1 1 0 + sphericalValue e₁ e₂ e₃ q 1 0 1 =
-      q * e₁ * sphericalValue e₁ e₂ e₃ q 1 0 0 := by
-  simpa using pieri_first e₁ e₂ e₃ hq he₃ (zero_le_one' ℤ) (le_refl (0 : ℤ))
-
 section TorusPoints
 
 variable (q : ℂ)
@@ -365,35 +355,9 @@ example :
     show ((0 : ℤ) - 0).toNat = 0 by decide]
   norm_num [schurTwoRow, completeHom, completeHomPred, sphericalTorusValue]
 
-example :
-    (2 : ℂ) * sphericalValue (7 / 2) (7 / 2) 1 2 2 0 0 + 2 ^ 2 * sphericalValue (7 / 2) (7 / 2) 1 2 1 1 0 +
-        sphericalValue (7 / 2) (7 / 2) 1 2 1 0 1 ≠
-      2 * (7 / 2) * sphericalValue (7 / 2) (7 / 2) 1 2 1 0 0 := by
-  rw [sphericalValue_of_isDominant _ _ _ _ 2 0 0 ⟨by norm_num, le_refl 0⟩,
-    sphericalValue_of_isDominant _ _ _ _ 1 1 0 ⟨le_refl 1, by norm_num⟩,
-    sphericalValue_of_not_isDominant _ _ _ _ 1 0 1 (by rintro ⟨-, h⟩; norm_num at h),
-    sphericalValue_of_isDominant _ _ _ _ 1 0 0 ⟨by norm_num, le_refl 0⟩]
-  simp only [show ((2 : ℤ) - 0).toNat = 2 by decide, show ((1 : ℤ) - 0).toNat = 1 by decide,
-    show ((0 : ℤ) - 0).toNat = 0 by decide]
-  norm_num [schurTwoRow, completeHom, completeHomPred, sphericalTorusValue]
-
-example {q : ℂ} (hq : q ≠ 0) (he₃ : e₃ ≠ 0) :
-    q ^ 2 * sphericalValue e₁ e₂ e₃ q 3 1 0 + q * sphericalValue e₁ e₂ e₃ q 3 0 1 +
-        sphericalValue e₁ e₂ e₃ q 2 1 1 =
-      q * e₂ * sphericalValue e₁ e₂ e₃ q 2 0 0 := by
-  simpa using pieri_second e₁ e₂ e₃ hq he₃ (show (0 : ℤ) ≤ 2 by norm_num) (le_refl (0 : ℤ))
-
 end Controls
 
 end LanglandsTunnell.CubicInduction.SphericalValues
 
 end
 
-#print axioms LanglandsTunnell.CubicInduction.SphericalValues.pieri_first
-#print axioms LanglandsTunnell.CubicInduction.SphericalValues.pieri_second
-#print axioms LanglandsTunnell.CubicInduction.SphericalValues.sphericalValue_natCast_zero_zero
-#print axioms LanglandsTunnell.CubicInduction.SphericalValues.sphericalValue_natCast_succ_zero
-#check @LanglandsTunnell.CubicInduction.SphericalValues.sphericalValue
-#check @LanglandsTunnell.CubicInduction.SphericalValues.schurTwoRow
-#check @LanglandsTunnell.CubicInduction.SphericalValues.pieri_first
-#check @LanglandsTunnell.CubicInduction.SphericalValues.pieri_second

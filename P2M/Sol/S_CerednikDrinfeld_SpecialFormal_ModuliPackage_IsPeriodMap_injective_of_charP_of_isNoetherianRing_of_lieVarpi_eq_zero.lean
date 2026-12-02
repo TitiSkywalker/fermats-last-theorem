@@ -136,8 +136,6 @@ theorem isAlgClosed_k₀ : @IsAlgClosed k₀ (fieldK₀ p k) := by
   letI : Field k₀ := fieldK₀ p k
   exact IsAlgClosed.of_ringEquiv k k₀ (eK p k)
 
-example : (fieldK₀ p k).toCommRing = Ideal.Quotient.commRing (pIdeal p (WittVector p k)) := rfl
-
 end Base
 
 section Frame

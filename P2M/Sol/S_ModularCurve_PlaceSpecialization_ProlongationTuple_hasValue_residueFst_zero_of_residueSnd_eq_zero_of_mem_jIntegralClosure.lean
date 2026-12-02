@@ -182,9 +182,6 @@ abbrev D := Localization.AtPrime (𝔫₁ R hqN K w hw)
 scoped instance instIsIntegrallyClosed_D : IsIntegrallyClosed (D R hqN K w hw) :=
   isIntegrallyClosed_of_isLocalization _ (𝔫₁ R hqN K w hw).primeCompl (Ideal.primeCompl_le_nonZeroDivisors _)
 
-example : IsNoetherianRing (D R hqN K w hw) := inferInstance
-example : IsDomain (D R hqN K w hw) := inferInstance
-
 noncomputable def cst (K : IntermediateField ℚ (AlgebraicClosure ℚ)) (c : ↥(coeffSubring A K)) :
     ↥(jIntegralClosure (N * q) A K) :=
   ⟨CharPReduction.constSeries (coeffSubring A K) c,

@@ -10,7 +10,6 @@ namespace P2MW.S_AlgebraicCurve_CurveModel_range_sections_eq_map_eval2_polyPart_
 set_option autoImplicit false
 
 p2m_open "CategoryTheory AlgebraicGeometry AlgebraicCurve P2MW.S_AlgebraicCurve_CurveModel_range_sections_eq_map_eval2_polyPart_invPolyPart_of_coe_eq_compl.AlgebraicCurve Polynomial AlgebraicGeometry.Polynomial IsDedekindDomain"
-p2m_open_scoped "Polynomial AlgebraicGeometry.Polynomial"
 
 universe u
 

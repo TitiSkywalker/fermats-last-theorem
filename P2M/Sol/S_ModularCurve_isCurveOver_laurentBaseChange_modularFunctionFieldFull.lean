@@ -157,7 +157,3 @@ theorem solution (L : Type*) [Field L] [Algebra ℚ L]
     (N : ℕ) [NeZero N] : IsCurveOver L (laurentBaseChange L (modularFunctionFieldFull N)) :=
   AlgebraicCurve.R0.isCurveOver_laurentBaseChange L N
 
-example : ∀ (L : Type*) [Field L] [Algebra ℚ L] (N : ℕ) [NeZero N],
-    IsCurveOver L (laurentBaseChange L (modularFunctionFieldFull N)) := @solution
-
-#print axioms solution

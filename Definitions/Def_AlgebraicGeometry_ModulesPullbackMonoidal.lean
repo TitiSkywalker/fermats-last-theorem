@@ -52,8 +52,6 @@ instance pullback₀_monoidal : (pullback₀ f).Monoidal :=
   inferInstanceAs (PresheafOfModules.PullbackMonoidal.pb (Opens.map f.base)
     (R := X.sheaf.obj) (S := Y.sheaf.obj) f.c).Monoidal
 
-example : pullback₀ f = PresheafOfModules.pullback f.toRingCatSheafHom.hom := rfl
-
 variable (Y) in
 instance sheafify_isLocalization' : (Modules.sheafify Y).IsLocalization
     (SheafOfModules.presheafW (Opens.grothendieckTopology Y) Y.sheaf.obj) :=

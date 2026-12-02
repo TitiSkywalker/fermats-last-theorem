@@ -61,8 +61,6 @@ def sanovSubgroup : Subgroup SL(2, ℤ) := Subgroup.closure {sanovA, sanovB}
 
 open scoped Pointwise
 
-example : DistribMulAction SL(2, ℤ) (Fin 2 → ℤ) := inferInstance
-
 theorem smul_apply_0 (m : SL(2, ℤ)) (v : Fin 2 → ℤ) :
     (m • v) 0 = (m : Matrix (Fin 2) (Fin 2) ℤ) 0 0 * v 0 + (m : Matrix (Fin 2) (Fin 2) ℤ) 0 1 * v 1 := by
   show ((m : Matrix (Fin 2) (Fin 2) ℤ) *ᵥ v) 0 = _
@@ -4299,8 +4297,6 @@ theorem pairF_res_res {Φ' Φ : Subgroup SL(2, ℤ)} (h : Φ' ≤ Φ) [Φ.Finite
   rw [← pairF_smul_left, ← cores_res h a]
   exact (pairF_cores_left h (res h a) b (isPar_res h a ha) hb).symm
 
-example (Λ₁ Λ₂ Γ : Subgroup SL(2, ℤ)) [IsFreeGroup Λ₂] : IsFreeGroup ↥(Γ ⊓ Λ₁ ⊓ Λ₂) := inferInstance
-
 theorem pairD_indep (Λ₁ Λ₂ : Subgroup SL(2, ℤ)) [Λ₁.FiniteIndex] [Λ₂.FiniteIndex] [IsFreeGroup Λ₁]
     [IsFreeGroup Λ₂] (Γ : Subgroup SL(2, ℤ)) [Γ.FiniteIndex] [Invertible (2 : R)] [Invertible (6 : R)]
     [Invertible (((Γ ⊓ Λ₁).relIndex Γ : ℕ) : R)] [Invertible (((Γ ⊓ Λ₂).relIndex Γ : ℕ) : R)]
@@ -6874,10 +6870,6 @@ section DefPDInhabitants
 
 p2m_open "CongruenceSubgroup ModularCurve.Period P2MW.S_ModularCurve_PDPairing_index_Gamma_four.ModularCurve.Period"
 
-noncomputable example :
-    parabolicHoms ℤ (Gamma0 11) ℤ →ₗ[ℤ] parabolicHoms ℤ (Gamma0 11) ℤ →ₗ[ℤ] ℤ :=
-  ModularCurve.PDPairing.pairZ 11
-
 theorem defpd_inhabitant_pairZ :
     ModularCurve.PDPairing.pairZ 11 ⟨0, Submodule.zero_mem _⟩ ⟨0, Submodule.zero_mem _⟩ =
       ModularCurve.PDPairing.pairZFun 11 0 0 := rfl
@@ -6891,23 +6883,11 @@ theorem defpd_inhabitant_pairD :
 theorem defpd_inhabitant_pairF :
     ∃ r : ℚ, ModularCurve.PDPairing.pairF (Gamma 4) (0 : Additive ↥(Gamma 4) →+ ℚ) 0 = r := ⟨_, rfl⟩
 
-noncomputable example : (Additive ↥(Gamma0 11) →+ ℤ) →+ (Additive ↥(Gamma0 11) →+ ℤ) :=
-  ModularCurve.PDPairing.heckeT0 11 2 ℤ
-
-noncomputable example : (Additive ↥(Gamma0 11) →+ ℤ) →ₗ[ℤ] (Additive ↥(Gamma0 22) →+ ℤ) :=
-  ModularCurve.PDPairing.iDeg0 11 22 2 ℤ ℤ (by norm_num) (by norm_num)
-
-noncomputable example : (Additive ↥(Gamma0 22) →+ ℤ) →ₗ[ℤ] (Additive ↥(Gamma0 11) →+ ℤ) :=
-  ModularCurve.PDPairing.jDeg0 11 22 2 ℤ ℤ (by norm_num) (by norm_num)
-
 theorem defpd_inhabitant_heckeT0 : ModularCurve.PDPairing.heckeT0 11 2 ℤ 0 = 0 := map_zero _
 theorem defpd_inhabitant_iDeg0 :
     ModularCurve.PDPairing.iDeg0 11 22 2 ℤ ℤ (by norm_num) (by norm_num) 0 = 0 := map_zero _
 theorem defpd_inhabitant_jDeg0 :
     ModularCurve.PDPairing.jDeg0 11 22 2 ℤ ℤ (by norm_num) (by norm_num) 0 = 0 := map_zero _
-
-example : Module ℤ ↥(parabolicHoms ℤ (Gamma0 11) ℤ) := inferInstance
-example : AddCommGroup ↥(parabolicHoms ℤ (Gamma0 11) ℤ) := inferInstance
 
 end DefPDInhabitants
 p2m_reactivate "P2MW.S_ModularCurve_PDPairing_index_Gamma_four.ModularCurve P2MW.S_ModularCurve_PDPairing_index_Gamma_four.ModularCurve.Sanov P2MW.S_ModularCurve_PDPairing_index_Gamma_four.ModularCurve.PDPairing P2MW.S_ModularCurve_PDPairing_index_Gamma_four.ModularCurve.PDPairing.SanPM P2MW.S_ModularCurve_PDPairing_index_Gamma_four.ModularCurve.PDPairing.SanThree P2MW.S_ModularCurve_PDPairing_index_Gamma_four.ModularCurve.PDPairing.Schreier.TreeTransversal P2MW.S_ModularCurve_PDPairing_index_Gamma_four.ModularCurve.PDPairing.Schreier P2MW.S_ModularCurve_PDPairing_index_Gamma_four.ModularCurve.PDPairing.BaseTwo P2MW.S_ModularCurve_PDPairing_index_Gamma_four.ModularCurve.PDPairing.T1 P2MW.S_ModularCurve_PDPairing_index_Gamma_four.ModularCurve.PDPairing.TD"
@@ -7109,8 +7089,6 @@ theorem int_dvd_of_sixInt_dvd (p : ℕ) (hp : p.Prime) (hp5 : 5 ≤ p) (x : ℤ)
 
 scoped instance : Group.FG SL(2, ℤ) :=
   Group.fg_iff.mpr ⟨{ModularGroup.S, ModularGroup.T}, SpecialLinearGroup.SL2Z_generators, Set.toFinite _⟩
-
-example (N : ℕ) [NeZero N] : Group.FG ↥(Gamma0 N) := inferInstance
 
 theorem exists_common_denominator {G : Type*} [Group G] [Group.FG G] (ψ : Additive G →+ ↥sixInt) :
     ∃ k : ℕ, ∀ g : G, ∃ m : ℤ, ((ψ (Additive.ofMul g) : ↥sixInt) : ℚ) * 6 ^ k = m := by

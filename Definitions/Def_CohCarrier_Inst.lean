@@ -108,9 +108,6 @@ abbrev MLAt [NeZero M]
     (θbar : Gen M S → k) : Type :=
   (hdata M H S 𝒪 k hcomm θbar).ML
 
-example [NeZero M] (hcomm) (θbar : Gen M S → k) : Module 𝒪 (MLAt M H S 𝒪 k hcomm θbar) :=
-  inferInstance
-
 end Inst
 
 end CohCarrier

@@ -383,10 +383,6 @@ attribute [local instance] rankOneLaurent w4bNormed
 
 variable {K : Type*} [Field K]
 
-example : IsUltrametricDist (LaurentSeries K) := inferInstance
-example : CompleteSpace (LaurentSeries K) := inferInstance
-example : (w4bNormed K).toField = (inferInstance : Field (LaurentSeries K)) := rfl
-
 theorem charZero_laurentSeries [CharZero K] : CharZero (LaurentSeries K) :=
   charZero_of_injective_algebraMap (algebraMap K (LaurentSeries K)).injective
 
@@ -856,35 +852,6 @@ private theorem toricPoint_snd_coeff_mul' (hp : 0 < p) (c : K) {M : ℕ} (hM : M
   refine Finset.sum_congr rfl fun e _ => ?_
   rw [Nat.choose_succ_succ' e 1, Nat.choose_one_right, Nat.cast_add]
   ring
-
-example : (toricPoint ℚ 3 (-1)).1.coeff 0 = -1 / 4 := by
-  rw [toricPoint_fst_coeff_zero]; norm_num
-
-example : (toricPoint ℚ 3 (-1)).2.coeff 0 = 1 / 8 := by
-  rw [toricPoint_snd_coeff_zero]; norm_num
-
-example : (toricPoint ℚ 3 (-1)).1.coeff 3 = -4 := by
-  rw [show (3 : ℤ) = ((3 * 1 : ℕ) : ℤ) by norm_num, toricPoint_fst_coeff_mul ℚ 3 (by norm_num) (-1) one_ne_zero,
-    Nat.divisors_one, Finset.sum_singleton]
-  norm_num
-
-example : (toricPoint ℚ 3 (-1)).1.coeff 6 = -4 := by
-  rw [show (6 : ℤ) = ((3 * 2 : ℕ) : ℤ) by norm_num, toricPoint_fst_coeff_mul ℚ 3 (by norm_num) (-1) two_ne_zero,
-    Nat.Prime.divisors Nat.prime_two, Finset.sum_pair (by decide)]
-  norm_num
-
-example : (toricPoint ℚ 3 (-1)).2.coeff 3 = 2 := by
-  rw [show (3 : ℤ) = ((3 * 1 : ℕ) : ℤ) by norm_num, toricPoint_snd_coeff_mul ℚ 3 (by norm_num) (-1) one_ne_zero,
-    Nat.divisors_one, Finset.sum_singleton]
-  norm_num
-
-example : (toricPoint ℚ 3 (-1)).2.coeff 6 = 2 := by
-  rw [show (6 : ℤ) = ((3 * 2 : ℕ) : ℤ) by norm_num, toricPoint_snd_coeff_mul ℚ 3 (by norm_num) (-1) two_ne_zero,
-    Nat.Prime.divisors Nat.prime_two, Finset.sum_pair (by decide)]
-  norm_num [Nat.choose]
-
-example : (toricPoint ℚ 3 (-1)).1.coeff 4 = 0 :=
-  toricPoint_fst_coeff_of_not_dvd ℚ 3 (-1) (m := 4) (by decide)
 
 end ToricCoeffs
 p2m_reactivate "P2MW.S_ModularCurve_single_sq_div_one_sub_cube.ModularCurve"
@@ -1648,4 +1615,3 @@ theorem solution (K : Type*) [Field K] (j : ℕ) (hj : 0 < j) (c : K) :
       HahnSeries.ofPowerSeries ℤ K (PowerSeries.mk fun n => if j ∣ n then (((n / j).choose 2 : ℕ) : K) * c ^ (n / j) else 0) :=
   ModularCurve.single_sq_div_one_sub_cube K j hj c
 
-#print axioms solution

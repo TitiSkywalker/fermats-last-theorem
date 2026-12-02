@@ -159,7 +159,6 @@ namespace EQBK
 p2m_open "NumberField.LevelArith NumberField~mem_placesOverPrimes_iff~placesOverPrimes"
 
 open groupCohomology CategoryTheory
-p2m_open_scoped "NumberField.LevelArith P2MW.S_groupCohomology_finiteDimensional_and_nonempty_cyclotomicQuotientH2Rep_biprod_trivial_iso.NumberField.LevelArith"
 
 variable (S : Finset Nat.Primes) (L : IntermediateField ℚ (AlgebraicClosure ℚ))
 
@@ -224,7 +223,6 @@ namespace EQBK
 p2m_open "NumberField.LevelArith NumberField~mem_placesOverPrimes_iff~placesOverPrimes"
 
 open groupCohomology CategoryTheory
-p2m_open_scoped "NumberField.LevelArith P2MW.S_groupCohomology_finiteDimensional_and_nonempty_cyclotomicQuotientH2Rep_biprod_trivial_iso.NumberField.LevelArith"
 
 variable (S : Finset Nat.Primes) {L : IntermediateField ℚ (AlgebraicClosure ℚ)}
 

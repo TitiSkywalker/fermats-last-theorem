@@ -661,21 +661,6 @@ p2m_reactivate "P2MW.S_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mu
 end
 p2m_reactivate "P2MW.S_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_of_snd_eq_one.NumberField P2MW.S_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_of_snd_eq_one.NumberField.AdelicCountability P2MW.S_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_of_snd_eq_one.M4aS4"
 
-example : ∀ (F : Type) [Field F] [NumberField F]
-    (a : (NumberField.AdeleRing (NumberField.RingOfIntegers F) F)ˣ),
-    (a : NumberField.AdeleRing (NumberField.RingOfIntegers F) F).2 = 1 →
-    (MeasureTheory.distribHaarChar (NumberField.AdeleRing (NumberField.RingOfIntegers F) F) a : ℝ)
-      = ∏ w : NumberField.InfinitePlace F,
-          ‖(a : NumberField.AdeleRing (NumberField.RingOfIntegers F) F).1 w‖ ^ w.mult :=
-  fun F _ _ a ha =>
-    NumberField.AdeleRing.distribHaarChar_eq_prod_norm_pow_mult_of_snd_eq_one_impl F a ha
-
-#print axioms NumberField.AdeleRing.distribHaarChar_eq_prod_norm_pow_mult_of_snd_eq_one_impl
-#print axioms M4aS4.placeMeasure_image_mul
-#print axioms M4aS4.archMeasure_image_mul_pi
-#print axioms M4aS4.adelicMeasure_refSet_ne_zero
-#print axioms NumberField.AdelicCountability.instSecondCountableFiniteAdeleRing
-
 theorem solution
     (F : Type) [Field F] [NumberField F]
     (a : (NumberField.AdeleRing (NumberField.RingOfIntegers F) F)ˣ)

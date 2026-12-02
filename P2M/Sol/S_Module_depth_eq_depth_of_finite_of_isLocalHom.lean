@@ -672,13 +672,6 @@ theorem IsLocalRing.exists_isSMulRegular_and_isSMulRegular_of_isDiscreteValuatio
   (IsCohenMacaulayOfDim.of_isDiscreteValuationRing 𝓞).exists_isSMulRegular_and_isSMulRegular
     M Nat.one_pos hM
 
-example (𝓞 : Type*) [CommRing 𝓞] [IsDomain 𝓞] [IsDiscreteValuationRing 𝓞] :
-    ∃ x ∈ maximalIdeal 𝓞,
-      x ∉ (maximalIdeal 𝓞) ^ 2 ∧ IsSMulRegular 𝓞 x ∧ IsSMulRegular 𝓞 x := by
-  refine IsLocalRing.exists_isSMulRegular_and_isSMulRegular_of_isDiscreteValuationRing 𝓞 𝓞 ?_
-  rw [(IsCohenMacaulayOfDim.of_isDiscreteValuationRing 𝓞).depth_eq]
-  exact_mod_cast Nat.one_pos
-
 end
 p2m_reactivate "P2MW.S_Module_depth_eq_depth_of_finite_of_isLocalHom.Ws14Port.PowerSeries"
 
@@ -1202,24 +1195,8 @@ section SATGates
 
 variable (K : Type) [Field K]
 
-example : Module.depth (PowerSeries K) (QuotSMulTop (PowerSeries.X : PowerSeries K)
-      (PowerSeries K)) + 1 = Module.depth (PowerSeries K) (PowerSeries K) :=
-  Module.depth_quotSMulTop_succ_eq (PowerSeries K)
-    PowerSeries.X_mem_maximalIdeal PowerSeries.isSMulRegular_X
-
-example : ringKrullDim ((PowerSeries K) ⧸ Ideal.span {(PowerSeries.X : PowerSeries K)}) + 1 =
-      ringKrullDim (PowerSeries K) :=
-  Module.ringKrullDim_quotient_span_singleton_succ (PowerSeries K)
-    PowerSeries.isSMulRegular_X PowerSeries.X_mem_maximalIdeal
-
 local instance : IsLocalRing ((PowerSeries K) ⧸ Ideal.span {(PowerSeries.X : PowerSeries K)}) :=
   Module.isLocalRing_quotient_span_singleton (PowerSeries.X_mem_maximalIdeal (R := K))
-
-example : Module.depth ((PowerSeries K) ⧸ Ideal.span {(PowerSeries.X : PowerSeries K)})
-      (QuotSMulTop (PowerSeries.X : PowerSeries K) (PowerSeries K)) + 1 =
-      Module.depth (PowerSeries K) (PowerSeries K) :=
-  Module.depth_quotient_quotSMulTop_succ_eq (PowerSeries K)
-    PowerSeries.X_mem_maximalIdeal PowerSeries.isSMulRegular_X
 
 end SATGates
 p2m_reactivate "P2MW.S_Module_depth_eq_depth_of_finite_of_isLocalHom.Ws14Port.PowerSeries"
@@ -1338,10 +1315,6 @@ theorem gate_dvr_depth_pos
   (Module.depth_pos_iff_maximalIdeal_notMem_associatedPrimes 𝓞 𝓞).mpr
     (gate_dvr_maximalIdeal_notMem_associatedPrimes 𝓞)
 
-example (𝓞 : Type*) [CommRing 𝓞] [IsDomain 𝓞] [IsDiscreteValuationRing 𝓞] :
-    Module.depth 𝓞 𝓞 = 1 := by
-  exact_mod_cast (IsLocalRing.IsCohenMacaulayOfDim.of_isDiscreteValuationRing 𝓞).depth_eq
-
 theorem gate_field_maximalIdeal_mem_associatedPrimes (K : Type*) [Field K] :
     maximalIdeal K ∈ associatedPrimes K K := by
   rw [IsLocalRing.maximalIdeal_eq_bot, AssociatedPrimes.mem_iff, isAssociatedPrime_iff]
@@ -1352,9 +1325,6 @@ theorem gate_field_maximalIdeal_mem_associatedPrimes (K : Type*) [Field K] :
 theorem gate_field_depth_eq_zero (K : Type*) [Field K] : Module.depth K K = 0 :=
   (Module.depth_eq_zero_iff_maximalIdeal_mem_associatedPrimes K K).mpr
     (gate_field_maximalIdeal_mem_associatedPrimes K)
-
-example (K : Type*) [Field K] : Module.depth K K = 0 := by
-  exact_mod_cast (IsLocalRing.IsCohenMacaulayOfDim.of_field K).depth_eq
 
 theorem gate_field_maximalIdeal_mem_associatedPrimes_via_depth (K : Type*) [Field K] :
     maximalIdeal K ∈ associatedPrimes K K :=
@@ -1655,34 +1625,6 @@ p2m_reactivate "P2MW.S_Module_depth_eq_depth_of_finite_of_isLocalHom.Ws14Port.Po
 section Gates
 
 variable (K : Type) [Field K]
-
-example :
-    (⊥ : Ideal K) ∈ associatedPrimes K K ∧
-      .some (Module.depth K K) ≤ ringKrullDim (K ⧸ (⊥ : Ideal K)) ∧
-      (⊥ : Ideal K) ∈ minimalPrimes K := by
-  have hbot : (⊥ : Ideal K) ∈ associatedPrimes K K := by
-    rw [AssociatedPrimes.mem_iff, isAssociatedPrime_iff]
-    refine ⟨Ideal.isPrime_bot, 1, ?_⟩
-    ext r
-    rw [Submodule.mem_colon_singleton, smul_eq_mul, mul_one]
-  refine ⟨hbot, ?_, ?_⟩
-  · exact Module.depth_le_ringKrullDim_quotient_of_mem_associatedPrimes K hbot
-  · exact (IsLocalRing.IsCohenMacaulayOfDim.of_field K).mem_minimalPrimes_of_mem_associatedPrimes
-      hbot
-
-example :
-    ∃ p ∈ associatedPrimes (PowerSeries K) (PowerSeries K),
-      .some (Module.depth (PowerSeries K) (PowerSeries K)) ≤
-        ringKrullDim (PowerSeries K ⧸ p) := by
-  obtain ⟨p, hp⟩ := associatedPrimes.nonempty (PowerSeries K) (PowerSeries K)
-  exact ⟨p, hp,
-    Module.depth_le_ringKrullDim_quotient_of_mem_associatedPrimes (PowerSeries K) hp⟩
-
-example {p : Ideal (PowerSeries K)}
-    (hp : p ∈ associatedPrimes (PowerSeries K) (PowerSeries K)) :
-    p ∈ minimalPrimes (PowerSeries K) :=
-  (PowerSeries.isCohenMacaulayOfDim_succ K
-    (IsLocalRing.IsCohenMacaulayOfDim.of_field K)).mem_minimalPrimes_of_mem_associatedPrimes hp
 
 end Gates
 p2m_reactivate "P2MW.S_Module_depth_eq_depth_of_finite_of_isLocalHom.Ws14Port.PowerSeries"

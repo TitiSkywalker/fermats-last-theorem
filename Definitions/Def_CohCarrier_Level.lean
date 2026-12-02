@@ -161,8 +161,6 @@ variable (M : ℕ) (H : Subgroup (ZMod M)ˣ) (A : Type*) [AddCommGroup A]
 
 abbrev H1 : Type _ := Additive ↥(GammaH M H) →+ A
 
-example (R : Type*) [CommRing R] [Module R A] : Module R (H1 M H A) := inferInstance
-
 end Carrier
 
 section Operators

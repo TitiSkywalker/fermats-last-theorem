@@ -87,11 +87,6 @@ section SynthProbe
 
 variable (e : (L ≃ₐ[ℚ] L) ≃* GL (Fin 2) (ZMod 3))
 noncomputable example : Algebra (𝓞 ↥(fixFld (sylowH e))) (𝓞 ↥(fixFld (quatH e))) := inferInstance
-noncomputable example :
-    Algebra.IsIntegral (𝓞 ↥(fixFld (sylowH e))) (𝓞 ↥(fixFld (quatH e))) := inferInstance
-noncomputable example : Algebra (𝓞 ↥(fixFld (detKer e))) (𝓞 ↥(fixFld (quatH e))) := inferInstance
-noncomputable example :
-    Algebra.IsIntegral (𝓞 ↥(fixFld (detKer e))) (𝓞 ↥(fixFld (quatH e))) := inferInstance
 end SynthProbe
 
 end LanglandsTunnell

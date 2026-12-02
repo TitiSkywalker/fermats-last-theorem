@@ -80,8 +80,6 @@ noncomputable def pair (hn : 0 < n) : StandardEtalePair ℤ_[p] where
 
 abbrev B (hn : 0 < n) : Type := (pair p n hn).Ring
 
-example (hn : 0 < n) : Algebra.Etale ℤ_[p] (B p n hn) := inferInstance
-
 lemma finite_and_free (hn : 0 < n) : Module.Finite ℤ_[p] (B p n hn) ∧ Module.Free ℤ_[p] (B p n hn) := by
   let P := pair p n hn
   let A := AdjoinRoot P.f

@@ -14,12 +14,6 @@ theorem isFiniteMeasure_restrict_of_lt_top {D : Set ℍ} (hD : volume D < ∞) :
     IsFiniteMeasure ((volume : Measure ℍ).restrict D) :=
   ⟨by simpa [Measure.restrict_apply_univ] using hD⟩
 
-example (D : Set ℍ) : NormedAddCommGroup (AutomorphicL2 D) := inferInstance
-
-example (D : Set ℍ) : InnerProductSpace ℂ (AutomorphicL2 D) := inferInstance
-
-example (D : Set ℍ) : CompleteSpace (AutomorphicL2 D) := inferInstance
-
 theorem memLp_two_restrict_of_bound {D : Set ℍ} (hD : volume D < ∞) {f : ℍ → ℂ}
     (hf : AEStronglyMeasurable f ((volume : Measure ℍ).restrict D)) (C : ℝ)
     (hC : ∀ z : ℍ, ‖f z‖ ≤ C) :

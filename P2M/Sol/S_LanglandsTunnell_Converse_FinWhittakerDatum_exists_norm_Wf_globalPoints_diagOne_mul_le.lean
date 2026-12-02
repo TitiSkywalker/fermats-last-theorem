@@ -1615,9 +1615,6 @@ p2m_reactivate "P2MW.S_LanglandsTunnell_Converse_FinWhittakerDatum_exists_norm_W
 end LocalWhittaker
 p2m_reactivate "P2MW.S_LanglandsTunnell_Converse_FinWhittakerDatum_exists_norm_Wf_globalPoints_diagOne_mul_le.FiniteWhittaker"
 
-example (K : Type) [Field K] [NumberField K] : (⊤ : Ideal (NumberField.RingOfIntegers K)) ≠ ⊥ :=
-  top_ne_bot
-
 noncomputable section
 
 open IsDedekindDomain IsDedekindDomain.HeightOneSpectrum NumberField NumberField.AdelicLevel AutomorphicForm

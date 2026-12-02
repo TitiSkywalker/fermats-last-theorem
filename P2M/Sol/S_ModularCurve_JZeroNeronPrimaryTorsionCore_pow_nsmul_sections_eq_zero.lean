@@ -215,8 +215,6 @@ scoped instance instIsScalarTowerIntRatQbar :
   IsScalarTower.of_algebraMap_eq' (Subsingleton.elim _ _)
 
 example (m : ℕ) : CommRing (ℚbar ⊗[ℤ] C.H m) := inferInstance
-example (m : ℕ) : HopfAlgebra ℚbar (ℚbar ⊗[ℤ] C.H m) := inferInstance
-example (m : ℕ) : Algebra.FiniteType ℚbar (ℚbar ⊗[ℤ] C.H m) := inferInstance
 
 theorem tmul_one_injective (m : ℕ) :
     Function.Injective (fun h : C.H m => (1 : ℚbar) ⊗ₜ[ℤ] h) := by

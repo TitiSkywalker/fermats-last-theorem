@@ -16,11 +16,6 @@ theorem NumberField.AdelicFourier.fourierIntegral_mem_schwartzBruhat_psiQ_impl
     fourierIntegral NumberField.StandardAddChar.psiQ μ f ∈ schwartzBruhat ℚ :=
   NumberField.AdelicFourier.fourierIntegral_mem_schwartzBruhat ℚ μ NumberField.StandardAddChar.isGlobalAddChar_psiQ hf
 
-example : ∀ [MeasurableSpace (AdeleRing (𝓞 ℚ) ℚ)] [BorelSpace (AdeleRing (𝓞 ℚ) ℚ)]
-    (μ : MeasureTheory.Measure (AdeleRing (𝓞 ℚ) ℚ)) [μ.IsAddHaarMeasure] {f : AdeleRing (𝓞 ℚ) ℚ → ℂ} (_ : f ∈ schwartzBruhat ℚ),
-    fourierIntegral NumberField.StandardAddChar.psiQ μ f ∈ schwartzBruhat ℚ :=
-  fun μ _ _ hf => NumberField.AdelicFourier.fourierIntegral_mem_schwartzBruhat_psiQ_impl μ hf
-
 p2m_open "NumberField P2MW.S_NumberField_AdelicFourier_fourierIntegral_mem_schwartzBruhat_psiQ.NumberField NumberField.AdelicFourier P2MW.S_NumberField_AdelicFourier_fourierIntegral_mem_schwartzBruhat_psiQ.NumberField.AdelicFourier"
 
 theorem solution [MeasurableSpace (AdeleRing (𝓞 ℚ) ℚ)] [BorelSpace (AdeleRing (𝓞 ℚ) ℚ)]

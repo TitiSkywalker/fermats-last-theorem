@@ -23,8 +23,6 @@ instance algebraCompletion : Algebra K v.Completion := inferInstance
 theorem smul_completion_def (a : K) (x : v.Completion) : a • x = (a : v.Completion) * x :=
   Algebra.smul_def a x
 
-example : (Algebra.toSMul : SMul K v.Completion) = UniformSpace.Completion.instSMul K (WithVal v) := rfl
-
 end Valuation
 
 end

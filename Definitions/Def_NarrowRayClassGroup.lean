@@ -232,8 +232,6 @@ def rayClasses (𝔣 : Ideal (𝓞 K)) : Set (NarrowRayClassGroup K 𝔣) :=
 def rayClassSubgroup (𝔣 : Ideal (𝓞 K)) : Subgroup (NarrowRayClassGroup K 𝔣) :=
   Subgroup.closure (rayClasses K 𝔣)
 
-example (𝔣 : Ideal (𝓞 K)) : CommGroup (NarrowRayClassGroup K 𝔣) := inferInstance
-
 instance instNormalRayClassSubgroup (𝔣 : Ideal (𝓞 K)) : (rayClassSubgroup K 𝔣).Normal :=
   ⟨fun n hn g => by rwa [mul_comm g n, mul_inv_cancel_right]⟩
 
@@ -959,28 +957,5 @@ theorem coprimeToModulus_top : coprimeToModulus K (⊤ : Ideal (𝓞 K)) = ⊤ :
   exact absurd (top_le_iff.mp (Ideal.dvd_iff_le.mp hv)) v.isPrime.ne_top
 
 end Degenerate
-
-#print axioms Deep.NTSupply.coprimeToModulus
-#print axioms Deep.NTSupply.mem_coprimeToModulus_iff
-#print axioms Deep.NTSupply.narrowRaySet
-#print axioms Deep.NTSupply.narrowRaySubgroup
-#print axioms Deep.NTSupply.narrowRaySubgroup_le_coprimeToModulus
-#print axioms Deep.NTSupply.NarrowRayClassGroup
-#print axioms Deep.NTSupply.NarrowRayClassGroup.mk
-#print axioms Deep.NTSupply.one_mem_narrowRaySet
-#print axioms Deep.NTSupply.raySymbol
-#print axioms Deep.NTSupply.raySymbol_mul
-#print axioms Deep.NTSupply.raySymbolHom
-#print axioms Deep.NTSupply.raySymbolHom_prime
-#print axioms Deep.NTSupply.raySymbolDescend
-#print axioms Deep.NTSupply.raySymbolDescend_mk
-#print axioms Deep.NTSupply.raySymbolDescend_primeClass
-#print axioms Deep.NTSupply.raySymbolIdealHom
-#print axioms Deep.NTSupply.primeUnit
-#print axioms Deep.NTSupply.primeClass
-#print axioms Deep.NTSupply.movingLemma
-#print axioms Deep.NTSupply.finite
-#print axioms Deep.NTSupply.coprimeToModulus_top
-#print axioms Deep.NTSupply.finite_closure_of_involutions
 
 end Deep.NTSupply

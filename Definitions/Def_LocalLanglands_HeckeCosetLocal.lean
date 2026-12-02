@@ -395,6 +395,4 @@ theorem localRepSome_collapse_of_isUnit (hϖu : IsUnit ϖ) (b : R) :
 
 end Defs
 
-example : Fintype.card (Option (Fin 2)) = 2 + 1 := by decide
-
 end LocalGL2

@@ -596,7 +596,6 @@ theorem ord_wFF_eq_of_eq_placeInfty (v : Place k (drinfeldFunctionField q k))
   have : (0 : ℤ) < q + 1 := by positivity
   nlinarith [h]
 
-#print "INF-core-ok"
 end InftyCensus
 
 section InftyCensus2
@@ -758,7 +757,6 @@ theorem not_mem_or_not_mem_iff_direction (v : Place k (drinfeldFunctionField q k
     · rw [(ord_uFF_sub_pos_iff q k v a).mp hpos]
       exact (placeOfPoint_mem_S_iff q k a).mpr ((isRoot_P0_iff q k a).mpr ha)
 
-#print "CENSUS-ok"
 end InftyCensus2
 
 section InftyCensus3
@@ -854,7 +852,6 @@ theorem existsUnique_place_of_point {a b : k} (hab : a * b ^ q - a ^ q * b = 1) 
   · rw [eval_pderiv_fPoly]
     exact neg_ne_zero.mpr (pow_ne_zero _ (ne_zero_of_point q k hab))
 
-#print "AFF-1-ok"
 end AffineCensus
 
 section AffineCensus2
@@ -934,7 +931,6 @@ theorem exists_point_of_mem_of_mem (v : Place k (drinfeldFunctionField q k))
   · rw [mem_nonunits_iff_ord_pos _ (sub_ne_zero.mpr (yF_ne_algebraMap q k _))]
     exact (Place.mem_and_evalAt_eq_iff_ord_sub_algebraMap_pos v hv _ _ (yF_ne_algebraMap q k _)).mp ⟨hy, rfl⟩
 
-#print "AFF-2-ok"
 end AffineCensus2
 
 end GenusAux

@@ -360,10 +360,6 @@ example : Prop :=
   letI : Fact (Nat.Prime 5) := ⟨by norm_num⟩
   HeckeInputsFibre (ZMod 5) 7 2
 
-example : Prop :=
-  letI : Fact (Nat.Prime 5) := ⟨by norm_num⟩
-  HeckeDivFibreDescends (ZMod 5) 7 2
-
 end ModularCurve
 
 end

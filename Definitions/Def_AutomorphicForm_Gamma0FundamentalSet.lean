@@ -109,8 +109,6 @@ theorem gate_volume_top_eq : volume (gammaFundamentalSet (⊤ : Subgroup SL(2, �
     rw [huniq q]
   rw [this, FLT.HyperbolicMeasure.volume_smul_sl2z]
 
-example : volume (gammaFundamentalSet (Gamma0 11)) < ⊤ := volume_gamma0_lt_top 11
-
 theorem gate_truncated_nonempty (Γ : Subgroup SL(2, ℤ)) :
     (truncatedGammaFundamentalSet Γ 2).Nonempty := by
   refine ⟨(Quotient.out (QuotientGroup.mk 1 : SL(2, ℤ) ⧸ Γ))⁻¹ • UpperHalfPlane.ρ,

@@ -713,7 +713,6 @@ p2m_reactivate "P2MW.S_WeierstrassCurve_Psi2Sq_mul_wronskian_sq.WeierstrassCurve
 set_option autoImplicit false
 
 p2m_open "Polynomial"
-p2m_open_scoped "Polynomial.Bivariate"
 
 namespace WeierstrassCurve
 p2m_export "WeierstrassCurve" "map_b₄ Affine ΨSq_zero Affine.Equation a₃ leadingCoeff_ΨSq a₁ map map_b₂ map_Φ b₂ Φ_zero mk Ψ₂Sq a₄ a₂ a₆ Affine.Point.some Affine.nonsingular_iff' ΨSq_neg Affine.degree_polynomial ofJ1728_Δ reduction Affine.map_polynomial ofJ1728 map_ΨSq ΨSq toAffine Affine.Point map_b₆ map_injective map_Δ Affine.monic_polynomial b₆ Δ Affine.Point.add_of_X_ne Affine.equation_iff Φ_neg Affine.polynomial Affine.Point.neg_some map_Ψ₂Sq Affine.Point.add_self_of_Y_ne baseChange b₄ Affine.evalEval_psi_sq Affine.Point.smul_some_eq_zero_iff Affine.Point.zsmul_some_eq_some_div"
@@ -835,7 +834,6 @@ p2m_reactivate "P2MW.S_WeierstrassCurve_Psi2Sq_mul_wronskian_sq.WeierstrassCurve
 set_option autoImplicit false
 
 p2m_open "Polynomial"
-p2m_open_scoped "Polynomial.Bivariate"
 
 namespace WeierstrassCurve
 p2m_export "WeierstrassCurve" "map_b₄ Affine ΨSq_zero Affine.Equation a₃ leadingCoeff_ΨSq a₁ map map_b₂ map_Φ b₂ Φ_zero mk Ψ₂Sq a₄ a₂ a₆ Affine.Point.some Affine.nonsingular_iff' ΨSq_neg Affine.degree_polynomial ofJ1728_Δ reduction Affine.map_polynomial ofJ1728 map_ΨSq ΨSq toAffine Affine.Point map_b₆ map_injective map_Δ Affine.monic_polynomial b₆ Δ Affine.Point.add_of_X_ne Affine.equation_iff Φ_neg Affine.polynomial Affine.Point.neg_some map_Ψ₂Sq Affine.Point.add_self_of_Y_ne baseChange b₄ Affine.evalEval_psi_sq Affine.Point.smul_some_eq_zero_iff Affine.Point.zsmul_some_eq_some_div"

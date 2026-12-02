@@ -61,10 +61,6 @@ attribute [local instance] moduleFreeAlg
 
 noncomputable abbrev ML : Type (max u v) := LocalizedModule D.mTheta.primeCompl V
 
-example : AddCommGroup D.ML := inferInstance
-example : Module (Localization D.mTheta.primeCompl) D.ML := inferInstance
-example : Module D.FreeAlg D.ML := inferInstance
-
 noncomputable def toML : V →ₗ[D.FreeAlg] D.ML := LocalizedModule.mkLinearMap D.mTheta.primeCompl V
 
 theorem algebraMap_freeAlg_smul (r : 𝒪) (v : V) : (algebraMap 𝒪 D.FreeAlg r) • v = r • v := by
@@ -74,12 +70,6 @@ theorem algebraMap_freeAlg_smul (r : 𝒪) (v : V) : (algebraMap 𝒪 D.FreeAlg 
 
 instance V_isScalarTower : IsScalarTower 𝒪 D.FreeAlg V :=
   ⟨fun r a v => by rw [Algebra.smul_def, mul_smul, algebraMap_freeAlg_smul]⟩
-
-example : Module 𝒪 D.ML := inferInstance
-
-example : IsScalarTower 𝒪 (Localization D.mTheta.primeCompl) D.ML := inferInstance
-
-example : IsScalarTower 𝒪 D.FreeAlg D.ML := inferInstance
 
 noncomputable def toMLₒ : V →ₗ[𝒪] D.ML := D.toML.restrictScalars 𝒪
 

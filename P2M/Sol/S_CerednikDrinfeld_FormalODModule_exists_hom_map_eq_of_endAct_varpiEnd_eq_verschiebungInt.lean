@@ -367,25 +367,6 @@ open CerednikDrinfeld MvFormalGroup MvFormalGroup.CartierModule
 variable {p : ℕ} [Fact p.Prime] {R : Type} [CommRing R] [CharP R p]
   (X : FormalODModule p R)
 
-example (w : WittVector p R) (f : CartierModule p X.F) :
-    w • verschiebungInt f = verschiebungInt (WittVector.frobenius w • f) := smul_verschiebungInt w f
-example (w : WittVector p R) (f : CartierModule p X.F) :
-    frobenius (w • f) = WittVector.frobenius w • frobenius f := frobenius_smul w f
-example (w : WittVector p R) (f : CartierModule p X.F) :
-    verschiebungInt (w • frobenius f) = WittVector.verschiebung w • f := verschiebungInt_smul_frobenius w f
-example (f : CartierModule p X.F) : frobenius (verschiebungInt f) = (p : WittVector p R) • f := by
-  rw [frobenius_verschiebungInt_eq_smul]
-example (f : CartierModule p X.F) : endAct X.varpiEnd (endAct X.varpiEnd f) = (p : ℕ) • f :=
-  FormalODModule.endAct_varpiEnd_endAct_varpiEnd X f
-example (w : WittVector p R) (f : CartierModule p X.F) : endAct X.varpiEnd (w • f) = w • endAct X.varpiEnd f :=
-  endAct_smul_witt X.varpiEnd w f
-example (f : CartierModule p X.F) : endAct X.varpiEnd (verschiebungInt f) = verschiebungInt (endAct X.varpiEnd f) :=
-  endAct_verschiebungInt X.varpiEnd f
-example (f : CartierModule p X.F) : endAct X.varpiEnd (frobenius f) = frobenius (endAct X.varpiEnd f) :=
-  endAct_frobenius X.varpiEnd f
-example (f : CartierModule p X.F) : verschiebungInt (frobenius f) = (p : WittVector p R) • f := by
-  rw [verschiebungInt_apply_eq_verschiebung, verschiebung_frobenius_eq_smul]
-
 section Structural
 
 variable (γ : Fin 2 → CartierModule p X.F) (u v : WittVector p R)

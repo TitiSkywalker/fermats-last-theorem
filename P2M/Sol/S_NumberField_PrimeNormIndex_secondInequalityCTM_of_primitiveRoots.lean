@@ -1742,9 +1742,6 @@ private theorem index_range_sq_eq_two {F : Type*} [Field F] [Finite F] (h2 : (2 
     rw [h1, ← h3]; ring
   exact Nat.eq_of_mul_eq_mul_left hpos h4
 
-example : ((powMonoidHom 2 : (ZMod 3)ˣ →* (ZMod 3)ˣ).range).index = 2 :=
-  index_range_sq_eq_two (by decide)
-
 end FiniteField
 
 section Local

@@ -40,8 +40,6 @@ scoped instance isIso_fst_specMap_self : IsIso (pullback.fst c (specMap κ κ)) 
 theorem isIntegral_pullback_specMap_self [IsIntegral C] : IsIntegral (pullback c (specMap κ κ)) :=
   IsIntegral.of_isIso (inv (pullback.fst c (specMap κ κ)))
 
-example [LocallyOfFiniteType c] : LocallyOfFiniteType (pullback.snd c (specMap κ κ)) := inferInstance
-
 theorem curveHyp_pullback_specMap_self (hC : ∀ Z : Set C, IsClosed Z → Z ≠ Set.univ → Z.Finite) :
     ∀ Z : Set ↥(pullback c (specMap κ κ)), IsClosed Z → Z ≠ Set.univ → Z.Finite := by
   intro Z hZ hZne

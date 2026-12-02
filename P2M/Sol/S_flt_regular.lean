@@ -41,8 +41,6 @@ section Port_FLT_Deep_RegularPrimes_lean
 
 p2m_open "Nat Polynomial NumberField P2MW.S_flt_regular.NumberField"
 
-p2m_open_scoped "NumberField P2MW.S_flt_regular.NumberField"
-
 variable (n p : ℕ) [hp : Fact p.Prime]
 
 def IsRegularNumber : Prop :=
@@ -268,8 +266,6 @@ end Port_FLT_Deep_Regular_FinpFarm_lean
 section Port_FLT_Deep_Regular_CyclotomicFarm_lean
 
 p2m_open "Finset Nat Finset.Nat Polynomial Int Finset.Int NumberField P2MW.S_flt_regular.NumberField NumberField.IsCMField Ideal NumberField.Ideal"
-
-p2m_open_scoped "NumberField P2MW.S_flt_regular.NumberField"
 
 namespace FltRegular
 
@@ -1336,8 +1332,6 @@ section Port_FLT_Deep_Regular_CyclotomicRing_lean
 noncomputable section
 
 p2m_open "Polynomial NumberField P2MW.S_flt_regular.NumberField"
-
-p2m_open_scoped "NumberField P2MW.S_flt_regular.NumberField"
 
 namespace FltRegular
 

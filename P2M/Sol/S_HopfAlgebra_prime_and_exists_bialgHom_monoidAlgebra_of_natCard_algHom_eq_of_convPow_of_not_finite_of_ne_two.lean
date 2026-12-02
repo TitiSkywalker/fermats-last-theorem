@@ -218,11 +218,6 @@ scoped instance isDiscreteValuationRing_ratLocalizedAt : IsDiscreteValuationRing
   IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain ℤ (P := Ideal.span {(ℓ : ℤ)})
     (by simpa using (Int.natCast_ne_zero.2 hℓ.out.ne_zero)) (ratLocalizedAt ℓ)
 
-example : IsPrincipalIdealRing (ratLocalizedAt ℓ) := inferInstance
-example : IsIntegrallyClosed (ratLocalizedAt ℓ) := inferInstance
-example : IsLocalRing (ratLocalizedAt ℓ) := inferInstance
-example : IsDedekindDomain (ratLocalizedAt ℓ) := inferInstance
-
 theorem maximalIdeal_ratLocalizedAt :
     IsLocalRing.maximalIdeal (ratLocalizedAt ℓ) = Ideal.span {(ℓ : ratLocalizedAt ℓ)} := by
   rw [← IsLocalization.AtPrime.map_eq_maximalIdeal (Ideal.span {(ℓ : ℤ)}) (ratLocalizedAt ℓ),
@@ -1696,7 +1691,6 @@ theorem MonoidAlgebra.sub_algebraMap_counit_mul_normElem (x : MonoidAlgebra R G)
     (x - algebraMap R (MonoidAlgebra R G) (Coalgebra.counit (R := R) x)) * MonoidAlgebra.normElem R G = 0 := by
   rw [sub_mul, MonoidAlgebra.mul_normElem_eq_counit_smul, ← Algebra.smul_def, sub_self]
 
-#print axioms MonoidAlgebra.normElem_mul_sub_algebraMap_counit
 end NORM
 p2m_reactivate "P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.GaloisRep P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.MonoidAlgebra P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.Algebra.TensorProduct P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.AlgHom"
 
@@ -2086,7 +2080,6 @@ p2m_reactivate "P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_na
 
 section LocEtLeg
 attribute [-instance] AddCommGroup.toIntModule LieRing.instLieAlgebra
-p2m_open_scoped "TensorProduct P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.TensorProduct"
 
 theorem span_range_restrictBaseChange_eq_span_range_of_of_ne
     (q : ℕ) [Fact q.Prime] (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓq : ℓ ≠ q)

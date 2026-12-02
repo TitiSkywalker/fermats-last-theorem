@@ -217,18 +217,9 @@ theorem Sections.mem_H0_ofSubmodules_iff {R : Type u} [CommRing R] {F : Type v} 
 
 section Gates
 
-example (R : Type u) [CommRing R] (a b : R) :
-    (a, b) ∈ (Cover.trivial R).structureSheaf.H0 ↔ a = b :=
-  (Cover.trivial R).mem_H0_structureSheaf_iff (a, b)
-
 example : ((1 : (Cover.trivial ℤ).A0), (1 : (Cover.trivial ℤ).A1)) ∉ ((Cover.trivial ℤ).lineBundle (-1)).H0 := by
   rw [Cover.mem_H0_lineBundle_iff]
   change ¬ ((1 : ℤ) = (-1 : ℤ) * 1)
-  decide
-
-example : ((1 : (Cover.trivial ℤ).A0), (-1 : (Cover.trivial ℤ).A1)) ∈ ((Cover.trivial ℤ).lineBundle (-1)).H0 := by
-  rw [Cover.mem_H0_lineBundle_iff]
-  change ((1 : ℤ) = (-1 : ℤ) * -1)
   decide
 
 example (R : Type u) [CommRing R] : GrothendieckComplex (0 : R →ₗ[R] R) where

@@ -383,10 +383,6 @@ attribute [local instance] rankOneLaurent w4bNormed
 
 variable {K : Type*} [Field K]
 
-example : IsUltrametricDist (LaurentSeries K) := inferInstance
-example : CompleteSpace (LaurentSeries K) := inferInstance
-example : (w4bNormed K).toField = (inferInstance : Field (LaurentSeries K)) := rfl
-
 theorem charZero_laurentSeries [CharZero K] : CharZero (LaurentSeries K) :=
   charZero_of_injective_algebraMap (algebraMap K (LaurentSeries K)).injective
 
@@ -856,35 +852,6 @@ private theorem toricPoint_snd_coeff_mul' (hp : 0 < p) (c : K) {M : ℕ} (hM : M
   refine Finset.sum_congr rfl fun e _ => ?_
   rw [Nat.choose_succ_succ' e 1, Nat.choose_one_right, Nat.cast_add]
   ring
-
-example : (toricPoint ℚ 3 (-1)).1.coeff 0 = -1 / 4 := by
-  rw [toricPoint_fst_coeff_zero]; norm_num
-
-example : (toricPoint ℚ 3 (-1)).2.coeff 0 = 1 / 8 := by
-  rw [toricPoint_snd_coeff_zero]; norm_num
-
-example : (toricPoint ℚ 3 (-1)).1.coeff 3 = -4 := by
-  rw [show (3 : ℤ) = ((3 * 1 : ℕ) : ℤ) by norm_num, toricPoint_fst_coeff_mul ℚ 3 (by norm_num) (-1) one_ne_zero,
-    Nat.divisors_one, Finset.sum_singleton]
-  norm_num
-
-example : (toricPoint ℚ 3 (-1)).1.coeff 6 = -4 := by
-  rw [show (6 : ℤ) = ((3 * 2 : ℕ) : ℤ) by norm_num, toricPoint_fst_coeff_mul ℚ 3 (by norm_num) (-1) two_ne_zero,
-    Nat.Prime.divisors Nat.prime_two, Finset.sum_pair (by decide)]
-  norm_num
-
-example : (toricPoint ℚ 3 (-1)).2.coeff 3 = 2 := by
-  rw [show (3 : ℤ) = ((3 * 1 : ℕ) : ℤ) by norm_num, toricPoint_snd_coeff_mul ℚ 3 (by norm_num) (-1) one_ne_zero,
-    Nat.divisors_one, Finset.sum_singleton]
-  norm_num
-
-example : (toricPoint ℚ 3 (-1)).2.coeff 6 = 2 := by
-  rw [show (6 : ℤ) = ((3 * 2 : ℕ) : ℤ) by norm_num, toricPoint_snd_coeff_mul ℚ 3 (by norm_num) (-1) two_ne_zero,
-    Nat.Prime.divisors Nat.prime_two, Finset.sum_pair (by decide)]
-  norm_num [Nat.choose]
-
-example : (toricPoint ℚ 3 (-1)).1.coeff 4 = 0 :=
-  toricPoint_fst_coeff_of_not_dvd ℚ 3 (-1) (m := 4) (by decide)
 
 end ToricCoeffs
 p2m_reactivate "P2MW.S_ModularCurve_coeff_slotSubst_tateUnivY.ModularCurve"
@@ -1646,4 +1613,3 @@ open _root_.ModularCurve _root_.P2MW.S_ModularCurve_coeff_slotSubst_tateUnivY.Mo
 theorem solution {K : Type*} [CommRing K] (p : ℕ) (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p) (n : ℕ) : PowerSeries.coeff n (slotSubst K p c j tateUnivY) = (if j ∣ n then (((n / j).choose 2 : ℕ) : K) * (c : K) ^ (n / j) else 0) + ∑ M ∈ Finset.range (n + 1), ∑ e ∈ M.divisors, ((if n = p * M + j * e then ((e.choose 2 : ℕ) : K) * (c : K) ^ e else 0) - (if n + j * e = p * M then (((e + 1).choose 2 : ℕ) : K) * ((c⁻¹ : Kˣ) : K) ^ e else 0) + (if n = p * M then (e : K) else 0)) :=
   ModularCurve.W4Bdev.coeff_slotSubst_tateUnivY p c j hj hjp n
 
-#print axioms solution

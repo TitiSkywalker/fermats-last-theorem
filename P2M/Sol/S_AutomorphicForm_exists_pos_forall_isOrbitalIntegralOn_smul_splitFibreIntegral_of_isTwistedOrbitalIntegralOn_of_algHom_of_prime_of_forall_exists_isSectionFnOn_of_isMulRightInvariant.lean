@@ -340,12 +340,6 @@ variable {ι : Type*} [Fintype ι] {H : ι → Type*} [∀ i, Group (H i)] [∀ 
   [∀ i, IsTopologicalGroup (H i)] [∀ i, MeasurableSpace (H i)] [∀ i, BorelSpace (H i)]
   [∀ i, LocallyCompactSpace (H i)] [∀ i, SecondCountableTopology (H i)]
 
-example (ν : ∀ i, Measure (H i)) [∀ i, (ν i).IsHaarMeasure] : SigmaFinite (Measure.pi ν) := inferInstance
-
-example (ν : ∀ i, Measure (H i)) [∀ i, (ν i).IsHaarMeasure] : (Measure.pi ν).IsMulLeftInvariant := inferInstance
-
-example : MeasurableMul₂ (∀ i, H i) := inferInstance
-
 theorem exists_map_eq_smul_pi (μ : Measure G) [μ.IsHaarMeasure] (ν : ∀ i, Measure (H i))
     [∀ i, (ν i).IsHaarMeasure] (Θ : G ≃* (∀ i, H i)) (hΘ : Continuous Θ) (hΘs : Continuous Θ.symm) :
     ∃ c : NNReal, c ≠ 0 ∧ Measure.map Θ μ = c • Measure.pi ν := by
@@ -1516,4 +1510,3 @@ theorem solution
     push_cast
     ring
 
-#print axioms solution

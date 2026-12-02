@@ -32,9 +32,6 @@ abbrev Pt : Type := K →ₐ[ℤ] L
 abbrev KQ : Type :=
   @TensorProduct ℤ _ ℚ K _ _ (Algebra.toModule (R := ℤ) (A := ℚ)) (Algebra.toModule (R := ℤ) (A := K))
 
-example : HopfAlgebra ℚ (KQ K) := inferInstance
-example : CommRing (KQ K) := inferInstance
-
 variable {K} in
 
 abbrev tmulQ (r : ℚ) (k : K) : KQ K :=

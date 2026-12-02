@@ -312,8 +312,6 @@ section GaugeIntegral2
 
 variable (v : HeightOneSpectrum (𝓞 ℚ))
 
-example : IsUltrametricDist (v.adicCompletion ℚ) := inferInstance
-
 private theorem nnnorm_entry_le_one_of_mem_localMaximalCompact3 {k : GL (Fin 3) (v.adicCompletion ℚ)}
     (hk : k ∈ localMaximalCompact3 (𝓞 ℚ) ℚ v) (i j : Fin 3) :
     ‖(k : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) i j‖₊ ≤ 1 := by

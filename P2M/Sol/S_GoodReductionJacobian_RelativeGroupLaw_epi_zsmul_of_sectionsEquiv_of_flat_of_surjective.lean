@@ -13,9 +13,6 @@ universe u
 
 namespace P3Fppf
 
-example {R : Type u} [CommRing R] :
-    (smallFppfTopology (Spec (CommRingCat.of R))).HasSheafCompose (forget Ab.{u + 1}) := inferInstance
-
 theorem isLocallySurjective_zsmul
     {R : Type u} [CommRing R] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)}
     (G : RelativeGroupLaw R f)

@@ -1317,13 +1317,6 @@ end Representation
 
 end
 
-#check @Representation.exists_trace_ne_zero
-#check @Representation.inv_eq_of_quadratic
-#check @Representation.trace_smul_bracket
-#check @Representation.relations_lift
-#check @Representation.exists_eq_conj_sub_of_cocycle_of_trace_eq_zero
-#check @Representation.exists_blrDecomposition_of_spanTop_of_quadraticAnnihilation
-
 set_option autoImplicit false
 p2m_open "Matrix P2MW.S_Representation_exists_blrDecomposition_of_spanTop_of_quadraticAnnihilation.Matrix"
 p2m_open "Representation P2MW.S_Representation_exists_blrDecomposition_of_spanTop_of_quadraticAnnihilation.Representation"

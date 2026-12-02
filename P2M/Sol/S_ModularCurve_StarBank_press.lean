@@ -193,9 +193,6 @@ example : ¬ IsPrimitiveRoot ((1 : ℚˣ) : ℚ) 2 := by
   have := h.pow_inj (i := 0) (j := 1) (by omega) (by omega) (by simp)
   omega
 
-example : qTwist ((1 : ℚˣ) ^ 0) (jqModC ℚ) = qTwist ((1 : ℚˣ) ^ 1) (jqModC ℚ) := by
-  simp [qTwist_one_apply]
-
 open _root_.ModularCurve _root_.P2MW.S_ModularCurve_StarBank_press.ModularCurve in
 
 theorem solution {K : Type*} [Field K] (p : ℕ) [Fact p.Prime] (ζ : Kˣ)
@@ -206,4 +203,3 @@ theorem solution {K : Type*} [Field K] (p : ℕ) [Fact p.Prime] (ζ : Kˣ)
         ∏ b ∈ Finset.range p, (Polynomial.X - Polynomial.C (qTwist (ζ ^ b) (jqModC K))) :=
   ModularCurve.StarBank.press p ζ hζ hR
 
-#print axioms solution

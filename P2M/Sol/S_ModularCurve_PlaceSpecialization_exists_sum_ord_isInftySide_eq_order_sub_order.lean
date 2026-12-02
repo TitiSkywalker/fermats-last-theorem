@@ -917,10 +917,6 @@ theorem norm_algebraMap_Kv_Lv (x : Kv K v) : ‖algebraMap (Kv K v) (Lv K v) x�
 theorem norm_coe_Ωv_Lv (x : Ωv K v) : ‖((x : Ωv K v) : Lv K v)‖ = ‖x‖ :=
   UniformSpace.Completion.norm_coe x
 
-example (g : PowerSeries (Ov K v)) (hg : g.map (IsLocalRing.residue _) ≠ 0) :
-    ∃ f h, g.IsWeierstrassFactorization f h :=
-  PowerSeries.exists_isWeierstrassFactorization hg
-
 end Adic
 p2m_reactivate "P2MW.S_ModularCurve_PlaceSpecialization_exists_sum_ord_isInftySide_eq_order_sub_order.CuspDisc"
 

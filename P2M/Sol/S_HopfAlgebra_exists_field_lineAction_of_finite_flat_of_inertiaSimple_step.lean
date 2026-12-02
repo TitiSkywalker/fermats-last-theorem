@@ -247,8 +247,6 @@ variable {R₀ : Type u₁} [CommRing R₀] {H : Type u₂} [CommRing H] [HopfAl
 
 abbrev V : Type (max u₂ u₃) := ↥(sg K') ⧸ (sg K).subgroupOf (sg K')
 
-example : CommGroup (V K K') := inferInstance
-
 def cls (f : Pt R₀ H L p) (hf : f ∈ K') : V K K' := QuotientGroup.mk ⟨f, hf⟩
 
 theorem cls_eq_cls_iff {f g : Pt R₀ H L p} (hf : f ∈ K') (hg : g ∈ K') :

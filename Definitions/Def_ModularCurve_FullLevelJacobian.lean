@@ -375,8 +375,6 @@ variable (q : ℕ) [Fact q.Prime] (M' : ℕ) (lam : ℕ) [Fact lam.Prime]
 
 local notation "Gal" => (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
 
-example : DistribMulAction (AddMonoid.End (Jac q M')) (Jac q M') := inferInstance
-
 def tateEnd : AddMonoid.End (Jac q M') →+* Module.End ℤ_[lam] (TateModule lam (Jac q M')) where
   toFun := TateModule.rep lam (Jac q M') (AddMonoid.End (Jac q M'))
   map_one' := map_one _

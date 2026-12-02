@@ -47,15 +47,6 @@ theorem solution
   have hval : cyc σ = u := cyc_eq_of_forall_pow_eq m cyc hcyc σ u hσact
   exact ⟨σ, hσI, hval ▸ hu⟩
 
-example :
-    ∀ (q : ℕ) (_ : q.Prime) (m : ℕ), ((Odd q ∧ m = q) ∨ (q = 2 ∧ m = 8)) →
-    ∀ (cyc : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) →* (ZMod m)ˣ),
-      (∀ σ (μ : AlgebraicClosure ℚ), μ ^ m = 1 → σ μ = μ ^ ((cyc σ : ZMod m)).val) →
-    ∀ {K : Type} [Field K] (χ : (ZMod m)ˣ →* Kˣ), χ ≠ 1 →
-    ∀ A : ValuationSubring (AlgebraicClosure ℚ), A.LiesOverPrime q →
-      ∃ σ ∈ A.inertiaSubgroupIn ℚ, χ (cyc σ) ≠ 1 :=
-  solution
-
 theorem solution_corollary_neg_one
     (q : ℕ) (hq : q.Prime) (m : ℕ) (hm : (Odd q ∧ m = q) ∨ (q = 2 ∧ m = 8))
     (cyc : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) →* (ZMod m)ˣ)
@@ -73,8 +64,3 @@ theorem solution_corollary_neg_one
   · exact absurd (Units.ext (by rw [h1, Units.val_one])) hσ
   · exact Units.ext (by rw [h1, Units.coe_neg_one])
 
-#check @ValuationSubring.exists_mem_inertiaSubgroupIn_apply_eq_pow_of_pow_eight_eq_one
-#check @solution
-#check @solution_corollary_neg_one
-#print axioms solution
-#print axioms solution_corollary_neg_one

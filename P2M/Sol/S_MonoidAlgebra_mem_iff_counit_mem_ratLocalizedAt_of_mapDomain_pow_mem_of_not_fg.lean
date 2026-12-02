@@ -200,11 +200,6 @@ scoped instance isDiscreteValuationRing_ratLocalizedAt : IsDiscreteValuationRing
   IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain ℤ (P := Ideal.span {(ℓ : ℤ)})
     (by simpa using (Int.natCast_ne_zero.2 hℓ.out.ne_zero)) (ratLocalizedAt ℓ)
 
-example : IsPrincipalIdealRing (ratLocalizedAt ℓ) := inferInstance
-example : IsIntegrallyClosed (ratLocalizedAt ℓ) := inferInstance
-example : IsLocalRing (ratLocalizedAt ℓ) := inferInstance
-example : IsDedekindDomain (ratLocalizedAt ℓ) := inferInstance
-
 theorem maximalIdeal_ratLocalizedAt :
     IsLocalRing.maximalIdeal (ratLocalizedAt ℓ) = Ideal.span {(ℓ : ratLocalizedAt ℓ)} := by
   rw [← IsLocalization.AtPrime.map_eq_maximalIdeal (Ideal.span {(ℓ : ℤ)}) (ratLocalizedAt ℓ),

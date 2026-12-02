@@ -105,7 +105,6 @@ scoped instance isMulCommutative_integralHeckeAlgebra : IsMulCommutative (integr
     rintro _ ⟨s, rfl⟩ _ ⟨t, rfl⟩
     rw [← map_mul, ← map_mul, mul_comm])
 
-example : Module (integralHeckeAlgebra p J) (TateModule p J) := inferInstance
 set_option synthInstance.maxHeartbeats 320000 in
 example : IsScalarTower ℤ_[p] (integralHeckeAlgebra p J) (TateModule p J) := inferInstance
 
@@ -1275,24 +1274,6 @@ noncomputable section
 section Checks
 variable {p : ℕ} [Fact p.Prime]
 
-#check (inferInstance : IsDiscreteValuationRing ℤ_[p])
-
-#check @IsIntegralClosure.isDedekindDomain
-#check @integralClosure.isDedekindDomain
-
-#check @IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain
-
-#check @Module.free_of_finite_type_torsion_free'
-
-#check @Ideal.ResidueField
-#check @Ideal.ResidueField.lift
-#check @Ideal.ResidueField.map
-
-#check @Ideal.exists_ideal_over_maximal_of_isIntegral
-
-#check @isField_of_isIntegral_of_isField'
-
-#check (inferInstance : IsFractionRing ℤ_[p] ℚ_[p])
 end Checks
 p2m_reactivate "P2MW.S_ModularCurve_residualRealization_of_occurs.ModularCurve.X4IntegralSide.LatticeMod P2MW.S_ModularCurve_residualRealization_of_occurs.ModularCurve.X4IntegralSide P2MW.S_ModularCurve_residualRealization_of_occurs.ModularCurve"
 
@@ -1487,11 +1468,6 @@ p2m_open "ModularCurve~baseChangeHom~baseChangeHom_injective"
 namespace X4Fclause
 
 section Checks
-#check @IntermediateField.restrictNormalHom_ker
-#check @IntermediateField.normal_iSup
-#check @IntermediateField.finiteDimensional_iSup_of_finite
-#check @IntermediateField.fixingSubgroup_antitone
-#check @AlgHom.fieldRange
 end Checks
 p2m_reactivate "P2MW.S_ModularCurve_residualRealization_of_occurs.ModularCurve.X4IntegralSide.LatticeMod P2MW.S_ModularCurve_residualRealization_of_occurs.ModularCurve.X4IntegralSide P2MW.S_ModularCurve_residualRealization_of_occurs.ModularCurve P2MW.S_ModularCurve_residualRealization_of_occurs.ModularCurve.X4DvrSource"
 
@@ -1645,9 +1621,6 @@ variable (p : ℕ) [Fact p.Prime] (J : Type) [AddCommGroup J] [Module HeckeAlg J
   [Module.Finite ℤ_[p] (TateModule p J)] [Module.Free ℤ_[p] (TateModule p J)]
 
 section Checks
-#check @Localization.subalgebra.ofField
-#check @Localization.subalgebra.isLocalization_ofField
-#check @RingHom.exists_comp_algebraMap_eq_of_isIntegral_of_isAlgClosed
 end Checks
 p2m_reactivate "P2MW.S_ModularCurve_residualRealization_of_occurs.ModularCurve.X4IntegralSide.LatticeMod P2MW.S_ModularCurve_residualRealization_of_occurs.ModularCurve.X4IntegralSide P2MW.S_ModularCurve_residualRealization_of_occurs.ModularCurve P2MW.S_ModularCurve_residualRealization_of_occurs.ModularCurve.X4DvrSource P2MW.S_ModularCurve_residualRealization_of_occurs.ModularCurve.X4Det"
 

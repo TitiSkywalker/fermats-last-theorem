@@ -78,11 +78,6 @@ theorem algebraMap_mem_maximalIdeal_iff (g : A) :
 scoped instance : CharZero (IsLocalRing.ResidueField (R t₀)) :=
   (resIso t₀).toRingHom.charZero_iff (resIso t₀).injective |>.mpr inferInstance
 
-example : Algebra (R t₀) K0 := inferInstance
-example : IsScalarTower A (R t₀) K0 := inferInstance
-example : IsFractionRing (R t₀) K0 := inferInstance
-example : Algebra (Polynomial ℚ) K0 := inferInstance
-
 abbrev ιX : Polynomial ℚ →+* A := Polynomial.mapRingHom ι
 
 abbrev ψR : Polynomial ℚ →+* R t₀ := (algebraMap A (R t₀)).comp ιX
@@ -431,8 +426,6 @@ theorem solution (W : WeierstrassCurve (Polynomial ℚ)) (t₀ : ℚ) (hΔ : W.�
   exact ⟨CAlpha.sp t₀ W, fun σ P => CAlpha.sp_galois t₀ σ W P,
     fun n hn P hP h0 => CAlpha.sp_torsion_injective t₀ W hn P hP h0,
     fun x y h => CAlpha.sp_some_algebraMap t₀ W x y h⟩
-
-#print axioms solution
 
 end
 p2m_reactivate "P2MW.S_WeierstrassCurve_exists_specializationHom.CAlpha"

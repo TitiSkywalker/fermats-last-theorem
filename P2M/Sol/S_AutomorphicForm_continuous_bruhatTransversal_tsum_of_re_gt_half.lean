@@ -2746,29 +2746,8 @@ theorem AutomorphicForm.continuous_bruhatTransversal_tsum_of_re_gt_half_impl
   intro α
   exact AutomorphicForm.RhSContinuity.rhs_hole F α (fun x => rfl)
 
-example : ∀ (F : Type) [Field F] [NumberField F],
-
-    let α : (AdeleRing (𝓞 F) F)ˣ →* ℝˣ :=
-      ((NNReal.toRealHom : ℝ≥0 →+* ℝ).toMonoidHom.comp
-        (distribHaarChar (AdeleRing (𝓞 F) F))).toHomUnits
-    ∀ (hα : ∀ x, 0 < ((α x : ℝˣ) : ℝ))
-      (μ ν : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ)
-      (_hμ : IsUnitaryChar (𝓞 F) F μ) (_hν : IsUnitaryChar (𝓞 F) F ν)
-      (s : ℂ) (_hs : 1 / 2 < s.re) (φ : AdelicGL2 (𝓞 F) F → ℂ)
-      (_hφ : IsInducedSection (𝓞 F) F (etaFst μ α hα s) (etaSnd ν α hα s) φ)
-      (_hφc : Continuous φ),
-    Continuous (fun g : AdelicGL2 (𝓞 F) F => ∑' ξ : F, φ (adelicWeyl (𝓞 F) F
-      * unipotentGL2 (algebraMap F (AdeleRing (𝓞 F) F) ξ) * g)) :=
-  fun F _ _ => AutomorphicForm.continuous_bruhatTransversal_tsum_of_re_gt_half_impl F
-
 end
 p2m_reactivate "P2MW.S_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half.NumberField P2MW.S_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half.NumberField.AdelicCountability P2MW.S_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half.M4aS4 P2MW.S_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half.AutomorphicForm P2MW.S_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half.AutomorphicForm.WeylIntegrable"
-
-#print axioms AutomorphicForm.continuous_bruhatTransversal_tsum_of_re_gt_half_impl
-#print axioms AutomorphicForm.RhSContinuity.rhs_hole
-#print axioms AutomorphicForm.WeylIntegrable.bruhatTransversal_norm_le_summable_uniform
-#print axioms AutomorphicForm.WeylIntegrable.jE1_hole
-#print axioms NumberField.AdeleRing.distribHaarChar_eq_prod_norm_pow_mult_of_snd_eq_one_impl
 
 p2m_open "MeasureTheory NumberField P2MW.S_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half.NumberField NumberField.AdelicHaar"
 p2m_open "AutomorphicForm P2MW.S_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half.AutomorphicForm"

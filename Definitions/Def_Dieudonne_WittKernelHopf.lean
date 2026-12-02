@@ -205,10 +205,6 @@ abbrev Coord : Type (max u v) := WittGroup.Coord k p n J ⧸ ideal k p n a b J
 
 variable [CharP k p]
 
-noncomputable example : HopfAlgebra k (Coord k p n a b J) := inferInstance
-
-example : Coalgebra.IsCocomm k (Coord k p n a b J) := inferInstance
-
 noncomputable def π : WittGroup.Coord k p n J →ₐc[k] Coord k p n a b J :=
   HopfAlgebra.quotientBialgHom k (ideal k p n a b J)
 

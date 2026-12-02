@@ -16,7 +16,6 @@ attribute [-instance] AlgebraicClosure.Rat.isGalois
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000
 p2m_open "CategoryTheory groupCohomology NumberField.LevelArith P2MW.S_NumberField_LevelArith_exists_addEquiv_quotientToInvariants_sUnitsMaxRep_sUnitsRep.NumberField.LevelArith"
-p2m_open_scoped "NumberField.LevelArith P2MW.S_NumberField_LevelArith_exists_addEquiv_quotientToInvariants_sUnitsMaxRep_sUnitsRep.NumberField.LevelArith"
 set_option maxHeartbeats 800000
 set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false

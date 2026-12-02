@@ -753,23 +753,6 @@ variable [IsCurveOver (AlgebraicClosure ℚ) Fbase]
       FiniteDimensional (IntermediateField.adjoin (AlgebraicClosure ℚ) ({x} : Set (𝕋.objField j))) (𝕋.objField j))
     {r : ℕ} [Fact r.Prime] (hA : A.LiesOverPrime r)
 
-example (j : Obj q q') : (mkFCSideΩ' 𝕋 hfg A hA S scalar galF ρ ϖ Γ s ιM hΓℓ hI0a hI0b hI3a hI3b galFC hC_base hC_ext hC_arr hcurve hfg').FC j = ↥(Mumford.invariantFieldOf A.valuation.Completion (ℍ[ℚ, ad, bd])ˣ (Omega.HolRingOf ϖ ρ) (Γ j)) := rfl
-
-example (j : Obj q q') (x : 𝕋.objField j) :
-    ((@algebraMap (𝕋.objField j) ↥(Mumford.invariantFieldOf A.valuation.Completion (ℍ[ℚ, ad, bd])ˣ (Omega.HolRingOf ϖ ρ) (Γ j)) _ _ ((mkFCSideΩ' 𝕋 hfg A hA S scalar galF ρ ϖ Γ s ιM hΓℓ hI0a hI0b hI3a hI3b galFC hC_base hC_ext hC_arr hcurve hfg').instAlgF j) x : ↥(Mumford.invariantFieldOf A.valuation.Completion (ℍ[ℚ, ad, bd])ˣ (Omega.HolRingOf ϖ ρ) (Γ j))) :
-      FractionRing (Omega.HolRingOf ϖ ρ)) = ιM j x := rfl
-
-example (α : Arr q q') (x : ↥(Mumford.invariantFieldOf A.valuation.Completion (ℍ[ℚ, ad, bd])ˣ (Omega.HolRingOf ϖ ρ) (Γ (cod α)))) :
-    (Subtype.val ((mkFCSideΩ' 𝕋 hfg A hA S scalar galF ρ ϖ Γ s ιM hΓℓ hI0a hI0b hI3a hI3b galFC hC_base hC_ext hC_arr hcurve hfg').φC α x) : FractionRing (Omega.HolRingOf ϖ ρ))
-      = (if α.2 = 0 then (1 : (ℍ[ℚ, ad, bd])ˣ) else s α.1) • (x : FractionRing (Omega.HolRingOf ϖ ρ)) := rfl
-
-example (j : Obj q q') : (mkFCSideΩ' 𝕋 hfg A hA S scalar galF ρ ϖ Γ s ιM hΓℓ hI0a hI0b hI3a hI3b galFC hC_base hC_ext hC_arr hcurve hfg').galFC j = galFC j := rfl
-
-example (N : ℕ) (hdegT : ∀ α : Arr q q', finrankAlong (AlgebraicClosure ℚ) (𝕋.φ α) = arrowDegree N α)
-    (α : Arr q q') :
-    finrankAlong A.valuation.Completion ((mkFCSideΩ' 𝕋 hfg A hA S scalar galF ρ ϖ Γ s ιM hΓℓ hI0a hI0b hI3a hI3b galFC hC_base hC_ext hC_arr hcurve hfg').φC α) = arrowDegree N α :=
-  FCSide.finrankAlong_φC_eq_arrowDegree _ hfg hA N hdegT α
-
 end checks
 p2m_reactivate "P2MW.S_CerednikDrinfeld_exists_shimuraCurveModel_goodReduction_and_equivariantUniformization_pair_of_six_mul_dvd_of_neZero.WprimeGlue.MumfordAux"
 

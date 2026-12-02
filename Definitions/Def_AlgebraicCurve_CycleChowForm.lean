@@ -127,14 +127,6 @@ theorem norm_eval_chowForm_le {F : Type} [Field F] [Algebra (AlgebraicClosure �
   rw [map_pow, norm_pow]
   exact pow_le_pow_left₀ (norm_nonneg _) (norm_linearForm_apply_le σ (evalVec s w) a) _
 
-example {F : Type} [Field F] [Algebra (AlgebraicClosure ℚ) F] (s : Fin 0 → F)
-    (E B : Divisor (AlgebraicClosure ℚ) F) (k : ℕ) (u : F) : ChowReciprocity s E k u B :=
-  fun a _ _ _ _ _ ha => (ha (by simp [linSec])).elim
-
-example {F : Type} [Field F] [Algebra (AlgebraicClosure ℚ) F] {r : ℕ} (s : Fin r → F)
-    (a : Fin r → AlgebraicClosure ℚ) : MvPolynomial.eval a (chowForm s 0) = 1 := by
-  simp
-
 end AlgebraicCurve
 
 end

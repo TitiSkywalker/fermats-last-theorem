@@ -2840,9 +2840,6 @@ p2m_reactivate "P2MW.S_ModularCurve_exists_variableChange_veluQuotient_toricSlot
 end
 p2m_reactivate "P2MW.S_ModularCurve_exists_variableChange_veluQuotient_toricSlotSet.ModularCurve"
 
-#check @ModularCurve.toricChange_smul_veluQuotient_of_const
-#check @ModularCurve.toricChange_smul_veluQuotient
-
 open _root_.ModularCurve _root_.P2MW.S_ModularCurve_exists_variableChange_veluQuotient_toricSlotSet.ModularCurve in
 
 theorem solution (K : Type*) [Field K]
@@ -2857,4 +2854,3 @@ theorem solution (K : Type*) [Field K]
                 (tateLaurent K).map (qExpand K (p * p)) :=
   ModularCurve.exists_variableChange_veluQuotient_toricSlotSet K p hp ζ hζ hE
 
-#print axioms solution

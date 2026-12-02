@@ -497,8 +497,6 @@ variable (A : Subalgebra ℚ_[p] (Module.End ℚ_[p] (ℚ_[p] ⊗[ℤ_[p]] T)))
 theorem subalgebra_smul_def (a : A) (v : ℚ_[p] ⊗[ℤ_[p]] T) :
     a • v = (a : Module.End ℚ_[p] (ℚ_[p] ⊗[ℤ_[p]] T)) v := rfl
 
-example : IsScalarTower ℚ_[p] A (ℚ_[p] ⊗[ℤ_[p]] T) := inferInstance
-
 variable (b : Module.Basis (Fin 2) A (ℚ_[p] ⊗[ℤ_[p]] T))
 
 def munit (i j : Fin 2) : Module.End ℚ_[p] (ℚ_[p] ⊗[ℤ_[p]] T) where

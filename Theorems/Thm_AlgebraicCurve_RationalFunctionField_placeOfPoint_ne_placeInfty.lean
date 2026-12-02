@@ -12,4 +12,3 @@ attribute [-simp] AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInf
 
 open AlgebraicCurve AlgebraicCurve.RationalFunctionField
 theorem P2M.Dup.AlgebraicCurve.RationalFunctionField.placeOfPoint_ne_placeInfty (K : Type*) [Field K] [DecidableEq (RatFunc K)] (a : K) : placeOfPoint K a ≠ placeInfty K := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicCurve_RationalFunctionField_placeOfPoint_ne_placeInfty.solution
-#p2m_type_eq_warn P2M.Dup.AlgebraicCurve.RationalFunctionField.placeOfPoint_ne_placeInfty AlgebraicCurve.RationalFunctionField.placeOfPoint_ne_placeInfty

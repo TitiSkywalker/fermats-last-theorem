@@ -216,8 +216,6 @@ set_option pp.funBinderTypes true
 set_option pp.deepTerms true
 set_option pp.proofs true
 set_option pp.maxSteps 20000
-#check @CerednikDrinfeld.ribbon_kernelEquiv
-#check @CerednikDrinfeld.ribbon_componentGroup_equiv
 
 end CerednikDrinfeld
 

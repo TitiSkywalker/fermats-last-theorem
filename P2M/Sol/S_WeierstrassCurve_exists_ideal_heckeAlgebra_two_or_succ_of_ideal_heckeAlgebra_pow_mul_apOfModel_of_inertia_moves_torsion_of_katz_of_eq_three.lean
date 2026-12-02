@@ -673,33 +673,6 @@ private theorem exists_enlarged_eigensystem (p : ℕ) [Fact p.Prime] (W : Weiers
   · intro ℓ hℓS hℓp
     exact ⟨fun h => hℓS ⟨Or.inl h, hℓp⟩, fun h => hℓS ⟨Or.inr h, hℓp⟩⟩
 
-example (p : ℕ) [Fact p.Prime] (N' : ℕ) [NeZero N'] (k' : ℤ) (hk'2 : 2 ≤ k')
-    (S₀ : Set ℕ) (𝔪' : Ideal (heckeAlgebra N' k' S₀)) (h𝔪' : 𝔪'.IsMaximal)
-    (hp𝔪' : (p : heckeAlgebra N' k' S₀) ∈ 𝔪') :
-    ∃ (F : Type) (_ : Field F) (_ : Finite F) (_ : CharP F p)
-      (θ : heckeAlgebra N' k' (S₀ \ {p}) →+* F),
-      RingHom.ker (θ.comp (Subalgebra.inclusion (heckeAlgebra_mono Set.diff_subset)).toRingHom) = 𝔪' :=
-  exists_coefficientField_eigensystem p N' k' hk'2 S₀ 𝔪' h𝔪' hp𝔪'
-
-example (p : ℕ) [Fact p.Prime] (W : WeierstrassCurve ℤ) (hΔ : W.Δ ≠ 0)
-    (N' : ℕ) [NeZero N'] (hpN' : ¬ p ∣ N') (k' : ℤ) (S₀ : Set ℕ) (hS₀fin : S₀.Finite)
-    (F : Type) [Field F] (θ : heckeAlgebra N' k' (S₀ \ {p}) →+* F)
-    (ρ : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) →* Matrix.GeneralLinearGroup (Fin 2) F)
-    (hatt : ∀ (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓS : ℓ ∉ S₀) (hℓN : ¬ ℓ ∣ N'),
-      W.IsGoodPrimeFor ℓ →
-        ∀ A : ValuationSubring (AlgebraicClosure ℚ), A.LiesOverPrime ℓ →
-          ∀ σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ, A.IsFrobeniusAt σ ℓ →
-            Matrix.trace (ρ σ).val = θ (heckeAlgebra.T hℓ hℓN (fun hx => hℓS hx.1))) :
-    ∃ (S : Set ℕ) (_ : S.Finite) (hpS : p ∉ S) (θ' : heckeAlgebra N' k' S →+* F),
-      θ' (heckeAlgebra.T (Fact.out : p.Prime) hpN' hpS) =
-          θ (heckeAlgebra.T (Fact.out : p.Prime) hpN' (by simp : p ∉ S₀ \ {p})) ∧
-        (∀ (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓN : ¬ ℓ ∣ N') (hℓS : ℓ ∉ S), ℓ ≠ p →
-          ∀ A : ValuationSubring (AlgebraicClosure ℚ), A.LiesOverPrime ℓ →
-            ∀ σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ, A.IsFrobeniusAt σ ℓ →
-              Matrix.trace (ρ σ).val = θ' (heckeAlgebra.T hℓ hℓN hℓS)) ∧
-        (∀ ℓ : ℕ, ℓ ∉ S → ℓ ≠ p → ℓ ∉ S₀ ∧ W.IsGoodPrimeFor ℓ) :=
-  exists_enlarged_eigensystem p W hΔ N' hpN' k' S₀ hS₀fin θ ρ hatt
-
 end ThetaBricks
 
 section Twist
@@ -1089,9 +1062,6 @@ private theorem exponent_pairs_of_two_triangular_forms (M g g' : GL (Fin 2) F) {
     exact ⟨int_dvd_sub_of_pow_eq hm hζ h0, int_dvd_sub_of_pow_eq hm hζ h1⟩
 
 end NiveauOne
-
-example (P : ValuationSubring (AlgebraicClosure ℚ)) : IsAlgClosed (IsLocalRing.ResidueField P) :=
-  inferInstance
 
 section Cross
 

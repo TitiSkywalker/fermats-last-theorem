@@ -62,13 +62,6 @@ variable {R : Type u} [CommRing R]
 section Probe
 variable {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of R)) [IsProper c] [SmoothOfRelativeDimension 1 c]
   [GeometricallyIntegral c] {k : Type u} [Field k] (x : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of R))
-example : IsProper (pullback.snd c x) := inferInstance
-example : IsSeparated (pullback.snd c x) := inferInstance
-example : SmoothOfRelativeDimension 1 (pullback.snd c x) := inferInstance
-example : GeometricallyIntegral (pullback.snd c x) := inferInstance
-example : IsIntegral (pullback c x) :=
-  GeometricallyIntegral.geometrically_isIntegral _ _ _ (.of_hasPullback c x)
-example : IsLocalRing k := inferInstance
 example : (𝟙_ (pullback c x).Modules)
     = (SheafOfModules.unit (pullback c x).ringCatSheaf : (pullback c x).Modules) := rfl
 example : fibreAt c (𝟙 _) x = pullback.snd (pullback.snd c (𝟙 _)) x := rfl

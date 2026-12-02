@@ -392,10 +392,6 @@ attribute [local instance] rankOneLaurent w4bNormed
 
 variable {K : Type*} [Field K]
 
-example : IsUltrametricDist (LaurentSeries K) := inferInstance
-example : CompleteSpace (LaurentSeries K) := inferInstance
-example : (w4bNormed K).toField = (inferInstance : Field (LaurentSeries K)) := rfl
-
 theorem charZero_laurentSeries [CharZero K] : CharZero (LaurentSeries K) :=
   charZero_of_injective_algebraMap (algebraMap K (LaurentSeries K)).injective
 
@@ -1094,22 +1090,9 @@ p2m_reactivate "P2MW.S_ModularCurve_toricPoint_equation.ModularCurve"
 end
 p2m_reactivate "P2MW.S_ModularCurve_toricPoint_equation.ModularCurve"
 
-#check @ModularCurve.toricPoint_equation
-#check @ModularCurve.nonToricPoint_equation
-#check @ModularCurve.tateUniv_equation
-#check @ModularCurve.tie_a₄
-#check @ModularCurve.tie_a₆
-#check @ModularCurve.tie_toricPoint_fst
-#check @ModularCurve.tie_toricPoint_snd
-#check @ModularCurve.tie_nonToricPoint_fst
-#check @ModularCurve.tie_nonToricPoint_snd
-#check @ModularCurve.tateBase_eq_map_slotHom
-#check @ModularCurve.slotHom_generic_injective
-
 open _root_.ModularCurve _root_.P2MW.S_ModularCurve_toricPoint_equation.ModularCurve in
 
 theorem solution (K : Type*) [Field K] [CharZero K] (p : ℕ) [NeZero p] (c : K) (hc0 : c ≠ 0) (hc1 : c ≠ 1) :
     (tateBase K p).toAffine.Equation (toricPoint K p c).1 (toricPoint K p c).2 :=
   ModularCurve.toricPoint_equation K p c hc0 hc1
 
-#print axioms solution

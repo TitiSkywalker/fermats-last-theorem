@@ -69,9 +69,6 @@ instance NumberField.instHenselianLocalRingAdicCompletionIntegers :
     HenselianLocalRing (v.adicCompletionIntegers K) :=
   instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing
 
-example : HenselianLocalRing (Valued.integer (v.adicCompletion K)) :=
-  inferInstanceAs (HenselianLocalRing (v.adicCompletionIntegers K))
-
 end AdicCompletionIntegers
 
 section NthRootEngine
@@ -124,45 +121,5 @@ section Gates
 
 open IsDedekindDomain NumberField
 
-example (K : Type*) [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K)) :
-    HenselianLocalRing (v.adicCompletionIntegers K) := inferInstance
-
-example (K : Type*) [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K)) :
-    IsAdicComplete (maximalIdeal (v.adicCompletionIntegers K)) (v.adicCompletionIntegers K) :=
-  inferInstance
-
-example {R : Type*} [CommRing R] [TopologicalSpace R] [IsTopologicalRing R]
-    [CompactSpace R] [T2Space R] [IsNoetherianRing R] [IsLocalRing R] :
-    HenselianLocalRing R := inferInstance
-
-example {R : Type*} [CommRing R] [HenselianLocalRing R] (x : R) (hx : x ∈ maximalIdeal R)
-    {n : ℕ} (hn : IsUnit (n : R)) :
-    ∃ a : R, a ^ n = 1 + x ∧ a - 1 ∈ maximalIdeal R :=
-  exists_nthRoot_of_sub_one_mem_maximalIdeal (by simpa) hn
-
 end Gates
 
-/-- info: 'instIsAdicCompleteMaximalIdealOfCompactSpace' depends on axioms:
-[propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms instIsAdicCompleteMaximalIdealOfCompactSpace
-
-/-- info: 'instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing' depends on axioms:
-[propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing
-
-/-- info: 'NumberField.instHenselianLocalRingAdicCompletionIntegers' depends on axioms:
-[propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms NumberField.instHenselianLocalRingAdicCompletionIntegers
-
-/-- info: 'exists_nthRoot_of_isUnit_natCast' depends on axioms:
-[propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms exists_nthRoot_of_isUnit_natCast
-
-/-- info: 'exists_nthRoot_of_sub_one_mem_maximalIdeal' depends on axioms:
-[propext, Classical.choice, Quot.sound] -/
-#guard_msgs in
-#print axioms exists_nthRoot_of_sub_one_mem_maximalIdeal

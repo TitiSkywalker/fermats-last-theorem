@@ -3881,9 +3881,6 @@ private theorem index_range_sq_eq_two {F : Type*} [Field F] [Finite F] (h2 : (2 
     rw [h1, ← h3]; ring
   exact Nat.eq_of_mul_eq_mul_left hpos h4
 
-example : ((powMonoidHom 2 : (ZMod 3)ˣ →* (ZMod 3)ˣ).range).index = 2 :=
-  index_range_sq_eq_two (by decide)
-
 end FiniteField
 p2m_reactivate "P2MW.S_M4aKummer_normClassIndex_dvd_two.M4aHerbrand P2MW.S_M4aKummer_normClassIndex_dvd_two.M4aKummer P2MW.S_M4aKummer_normClassIndex_dvd_two.M4aKummer.RadicandBasis"
 
@@ -4784,17 +4781,6 @@ end SquareClassLocal
 p2m_reactivate "P2MW.S_M4aKummer_normClassIndex_dvd_two.M4aHerbrand P2MW.S_M4aKummer_normClassIndex_dvd_two.M4aKummer P2MW.S_M4aKummer_normClassIndex_dvd_two.M4aKummer.RadicandBasis"
 end M4aLocalCFT
 p2m_reactivate "P2MW.S_M4aKummer_normClassIndex_dvd_two.M4aHerbrand P2MW.S_M4aKummer_normClassIndex_dvd_two.M4aKummer P2MW.S_M4aKummer_normClassIndex_dvd_two.M4aKummer.RadicandBasis"
-
-example {K : Type*} [Field K] [NumberField K]
-    (v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K)) :
-    Nat.card ((v.adicCompletion K)ˣ ⧸
-      (MonoidHom.range (powMonoidHom 2 : (v.adicCompletion K)ˣ →* (v.adicCompletion K)ˣ))) =
-    4 * Nat.card ((v.adicCompletionIntegers K) ⧸
-      Ideal.span ({(2 : v.adicCompletionIntegers K)} : Set (v.adicCompletionIntegers K))) ∧
-    Nat.card ((v.adicCompletion K)ˣ ⧸
-      (MonoidHom.range (powMonoidHom 2 : (v.adicCompletion K)ˣ →* (v.adicCompletion K)ˣ)))
-      ≠ 0 :=
-  M4aLocalCFT.SquareClassLocal.card_units_mod_sq v
 
 end Fold_Head4Assembly
 p2m_reactivate "P2MW.S_M4aKummer_normClassIndex_dvd_two.M4aHerbrand P2MW.S_M4aKummer_normClassIndex_dvd_two.M4aKummer P2MW.S_M4aKummer_normClassIndex_dvd_two.M4aKummer.RadicandBasis"
@@ -7228,15 +7214,6 @@ private theorem exists_ne_zero_sub_one_mem_forall_sign (J : Ideal (𝓞 k)) (hJ 
   rw [ha0, zero_sub] at ha1
   rw [Ideal.eq_top_iff_one]
   simpa using J.neg_mem ha1
-
-example : ∃ a : 𝓞 ℚ, a - 1 ∈ (Ideal.span {(3 : 𝓞 ℚ)} : Ideal (𝓞 ℚ)) ∧
-    ∀ τ : ℚ →+* ℝ, τ (algebraMap (𝓞 ℚ) ℚ a) ≠ 0 ∧ (τ (algebraMap (𝓞 ℚ) ℚ a) < 0 ↔ τ ∈ (Set.univ : Set (ℚ →+* ℝ))) :=
-  exists_sub_one_mem_forall_sign ℚ _ (by
-    rw [Ne, Ideal.span_singleton_eq_bot]
-    intro h
-    have h' := congrArg (algebraMap (𝓞 ℚ) ℚ) h
-    rw [map_ofNat, map_zero] at h'
-    norm_num at h') Set.univ
 
 end M4aKummer
 p2m_reactivate "P2MW.S_M4aKummer_normClassIndex_dvd_two.M4aHerbrand P2MW.S_M4aKummer_normClassIndex_dvd_two.M4aKummer P2MW.S_M4aKummer_normClassIndex_dvd_two.M4aKummer.RadicandBasis"

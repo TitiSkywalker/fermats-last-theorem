@@ -376,8 +376,6 @@ abbrev Kf : Subfield (Fix F₀ I H) := FixedPoints.subfield ↥(Q F₀ I H) (Fix
 
 theorem Q_smul_def (γ : ↥(Q F₀ I H)) (x : Fix F₀ I H) : γ • x = (γ : Fix F₀ I H ≃+* Fix F₀ I H) x := rfl
 
-example : FaithfulSMul ↥(Q F₀ I H) (Fix F₀ I H) := inferInstance
-
 def artin [H.FiniteIndex] :
     haveI := finite_range_psi F₀ I H
     ↥(Q F₀ I H) ≃* (Fix F₀ I H ≃ₐ[↥(Kf F₀ I H)] Fix F₀ I H) :=
@@ -406,8 +404,6 @@ set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000
 
 variable (F₀ : IntermediateField ℚ (LaurentSeries ℚ))
-
-example (G : Type) [Group G] (A B : Subgroup G) [A.FiniteIndex] : (A.subgroupOf B).FiniteIndex := inferInstance
 
 section Descent
 
@@ -677,4 +673,3 @@ theorem solution
   exact GaloisDescent.exists_smul_eq_and_mk_eq (qExpFunctionFieldC ℚ (CohCarrier.GammaH M H)) hC hO
     (A.inertiaSubgroupIn ℚ) x (fun σ hσ => hx σ hσ)
 
-#print axioms solution

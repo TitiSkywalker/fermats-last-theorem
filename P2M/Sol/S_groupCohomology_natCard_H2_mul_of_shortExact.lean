@@ -50,10 +50,6 @@ private theorem tateShortComplex_shortExact {X : ShortComplex (Rep k G)} (hX : X
   HomologicalComplex.shortExact_of_degreewise_shortExact _ fun _ =>
     (hX.map_of_exact (forget₂ (Rep k G) (ModuleCat k)))
 
-example (X : ShortComplex (Rep k G)) (i : ℕ) :
-    (tateShortComplex g X).map (HomologicalComplex.eval (ModuleCat k) (ComplexShape.down ℕ) i)
-      = X.map (forget₂ (Rep k G) (ModuleCat k)) := rfl
-
 section Identifications
 
 variable (A : Rep k G)

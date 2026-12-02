@@ -29,11 +29,6 @@ scoped instance surjective_ι : Surjective (ι F K) := by
     inferInstanceAs (Subsingleton (PrimeSpectrum F))
   exact ⟨(⊥ : PrimeSpectrum K), Subsingleton.elim _ _⟩
 
-example (L : IntermediateField F K) (L' : IntermediateField L K)
-    (X₀ : Scheme.{0}) (f₀ : X₀ ⟶ Spec (CommRingCat.of L')) : X₀ ⟶ Spec (CommRingCat.of (L'.restrictScalars F)) := f₀
-
-example (L : IntermediateField F K) (L' : IntermediateField L K) : ι (L'.restrictScalars F) K = ι L' K := rfl
-
 theorem finiteDimensional_restrictScalars (L : IntermediateField F K) (L' : IntermediateField L K)
     [FiniteDimensional F L] [FiniteDimensional L L'] : FiniteDimensional F (L'.restrictScalars F) := by
   have : FiniteDimensional F L' := FiniteDimensional.trans F L L'

@@ -6349,38 +6349,6 @@ variable {Ψ : HeckeEigensystem ℚ ℂ}
 private theorem neg_one_mem_Gamma0 (N : ℕ) : (-1 : SL(2, ℤ)) ∈ Gamma0 N := by
   simp [CongruenceSubgroup.Gamma0_mem]
 
-example (R : SmoothCuspRealizationAt ℚ h4pins Ψ)
-    (w : InfinitePlace ℚ) (hw : w.IsReal)
-    (harch : HasArchCharacterAt₀ ℚ w (archWeightOneAt hw) R.toFun)
-    (homega : ∀ (t : ℝˣ), (0 : ℝ) < (t : ℝ) → ∀ g : AdelicGL2 (𝓞 ℚ) ℚ,
-      R.toFun (adelicArchGLInclAt ℚ w (Matrix.GeneralLinearGroup.map
-          ((InfinitePlace.Completion.ringEquivRealOfIsReal hw).symm.toRingHom)
-          (Matrix.GeneralLinearGroup.scalar (Fin 2) t)) * g)
-        = ((t : ℝ) : ℂ) * R.toFun g)
-    (hepsval : ∀ (m : ℕ) (hm : 0 < m),
-      (∀ q : ℕ, ∀ hq : q.Prime, q ∣ m →
-        ¬ q ∣ Ideal.absNorm Ψ.level ∧ q ≠ 3
-          ∧ ratPrime ⟨q, hq⟩ ∉ R.exceptionalSet
-          ∧ Ψ.b (ratPrime ⟨q, hq⟩) = ((chiNegThree q : ℤ) : ℂ) * ((q : ℂ))⁻¹) →
-      ((omegaUnit R (Units.map (finIncl (𝓞 ℚ) ℚ)
-          (epsUnitHom Ψ.level_ne_bot (ratUnit m hm))) : ℂˣ) : ℂ)
-        = ((chiNegThree m : ℤ) : ℂ))
-    (hdet : ∀ q : ℕ, ∀ hq : q.Prime, ¬ q ∣ Ideal.absNorm Ψ.level → q ≠ 3 →
-      ratPrime ⟨q, hq⟩ ∉ R.exceptionalSet →
-      Ψ.b (ratPrime ⟨q, hq⟩) = ((chiNegThree q : ℤ) : ℂ) * ((q : ℂ))⁻¹)
-    (hN3 : 3 ∣ Ideal.absNorm Ψ.level) :
-    (descentF R w hw) ∣[(1 : ℤ)] (-1 : SL(2, ℤ))
-      = ((chiNegThree ((((-1 : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 1 1 : ZMod 3).val :
-          ℕ) : ℤ) : ℂ) • (descentF R w hw) :=
-  descent_slash_gamma0 R w hw harch homega hepsval hdet hN3 (-1)
-    (neg_one_mem_Gamma0 _)
-
-example : ((((-1 : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 1 1 : ZMod 3).val : ℕ) = 2
-    ∧ EisensteinWeightOne.chiNegThree 2 = -1 := by
-  constructor
-  · decide
-  · decide
-
 end MinusIdentityTest
 p2m_reactivate "P2MW.S_AutomorphicForm_exists_weightOne_cuspForm_of_isCusp_viaGeneralCuspNotion.HeckeDictionary"
 

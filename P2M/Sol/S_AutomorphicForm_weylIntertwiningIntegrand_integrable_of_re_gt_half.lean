@@ -2369,33 +2369,6 @@ p2m_open "MeasureTheory NumberField P2MW.S_AutomorphicForm_weylIntertwiningInteg
 p2m_open "AutomorphicForm P2MW.S_AutomorphicForm_weylIntertwiningIntegrand_integrable_of_re_gt_half.AutomorphicForm"
 open scoped NNReal
 
-example : ∀ (F : Type) [Field F] [NumberField F],
-    let α : (AdeleRing (𝓞 F) F)ˣ →* ℝˣ :=
-      ((NNReal.toRealHom : ℝ≥0 →+* ℝ).toMonoidHom.comp
-        (distribHaarChar (AdeleRing (𝓞 F) F))).toHomUnits
-    ∀ (hα : ∀ x, 0 < ((α x : ℝˣ) : ℝ))
-      (μ ν : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ)
-      (_hμ : IsUnitaryChar (𝓞 F) F μ) (_hν : IsUnitaryChar (𝓞 F) F ν)
-      (s : ℂ) (_hs : 1 / 2 < s.re) (φ : AdelicGL2 (𝓞 F) F → ℂ)
-      (_hφ : IsInducedSection (𝓞 F) F (etaFst μ α hα s) (etaSnd ν α hα s) φ)
-      (_hφc : Continuous φ)
-      (g : AdelicGL2 (𝓞 F) F),
-    letI := adeleBorel (𝓞 F) F
-    Integrable (fun x : AdeleRing (𝓞 F) F =>
-      φ ((adelicWeyl (𝓞 F) F)⁻¹ * unipotentGL2 x * g)) (adelicAddHaar (𝓞 F) F) :=
-  fun F _ _ => AutomorphicForm.weylIntertwiningIntegrand_integrable_of_re_gt_half_impl F
-
-#print axioms AutomorphicForm.weylIntertwiningIntegrand_integrable_of_re_gt_half_impl
-#print axioms AutomorphicForm.WeylIntegrable.integrable_weylIntegrand
-#print axioms AutomorphicForm.WeylIntegrable.distribHaarChar_finIdele
-#print axioms AutomorphicForm.WeylIntegrable.weyl_unipotent_eq
-#print axioms AutomorphicForm.WeylIntegrable.norm_apply_weyl_unipotent_le
-#print axioms AutomorphicForm.WeylIntegrable.normProd_le_relIndex
-#print axioms AutomorphicForm.WeylIntegrable.tsum_relIndex_rpow_lt_top
-#print axioms AutomorphicForm.WeylIntegrable.lintegral_archSlab_archWeight_lt_top
-#print axioms AutomorphicForm.WeylIntegrable.ofReal_rpow_le_domG
-#print axioms NumberField.AdeleRing.distribHaarChar_eq_prod_norm_pow_mult_of_snd_eq_one_impl
-
 p2m_open "MeasureTheory NumberField P2MW.S_AutomorphicForm_weylIntertwiningIntegrand_integrable_of_re_gt_half.NumberField NumberField.AdelicHaar"
 p2m_open "AutomorphicForm P2MW.S_AutomorphicForm_weylIntertwiningIntegrand_integrable_of_re_gt_half.AutomorphicForm"
 open scoped NNReal

@@ -4848,13 +4848,6 @@ theorem bumpV_mem_of_smul_mem {W : Submodule ℂ (PSCarrier p μ₁ μ₂)} {c :
 end Vectors
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.LocalGL2 P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.FLT P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.FLT.PrincipalSeriesGL2Padic P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.FLT.PrincipalSeriesGL2Padic.PSCarrier P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.FLT.EKAverage P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.P6B"
 
-example (h₁ : IsUnramified p μ₁) (h₂ : IsUnramified p μ₂) (k : ℤ) :
-    bumpV p μ₁ μ₂ (bumpFn_mem_principalSeries p μ₁ μ₂ h₁ h₂) k
-      = PSCarrier.bumpV p μ₁ μ₂ h₁ h₂ k := rfl
-example (h₁ : IsUnramified p μ₁) (h₂ : IsUnramified p μ₂) (s : ℤ) :
-    phiV p μ₁ μ₂ (bumpFn_mem_principalSeries p μ₁ μ₂ h₁ h₂) s
-      = PSCarrier.phiV p μ₁ μ₂ h₁ h₂ s := rfl
-
 end PSCarrier.G
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.LocalGL2 P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.FLT P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.FLT.PrincipalSeriesGL2Padic P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.FLT.PrincipalSeriesGL2Padic.PSCarrier P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.FLT.EKAverage P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.P6B P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.FLT.PrincipalSeriesGL2Padic.PSCarrier.G"
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.LocalGL2 P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.FLT P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.FLT.PrincipalSeriesGL2Padic P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.FLT.PrincipalSeriesGL2Padic.PSCarrier P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.FLT.EKAverage P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.P6B"
@@ -6267,10 +6260,6 @@ theorem avgOp_eq_three_region_ram (hex : ∃ n, RatioTrivialAt p μ₁ μ₂ n)
         exact toFn_avgOp_lowerUnip_eq_zero_of_sep p μ₁ μ₂ hm hM hjm hy1 hvnorm hne hdisp
   · rw [toFn_two_term, toFn_avgOp_weyl, bumpFn_weyl, phiFn_weyl, mul_zero, zero_add, mul_one]
 
-example (j : ℤ) (hex : ∃ n, RatioTrivialAt p μ₁ μ₂ n) (h1 : ratioCond p μ₁ μ₂ hex = 1) :
-    G.phiV p μ₁ μ₂ hΨ (j - (ratioCond p μ₁ μ₂ hex : ℤ)) = G.phiV p μ₁ μ₂ hΨ (j - 1) := by
-  rw [h1, Nat.cast_one]
-
 end ThreeRegion
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.LocalGL2 P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.FLT P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.FLT.PrincipalSeriesGL2Padic P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.FLT.PrincipalSeriesGL2Padic.PSCarrier P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.FLT.EKAverage P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.P6B P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.FLT.PrincipalSeriesGL2Padic.PSCarrier.G"
 
@@ -6687,8 +6676,6 @@ theorem PSCarrier.isIrreducibleGLRep_of_hasCharConductor_of_ratio_impl (p : ℕ)
 end FLT.PrincipalSeriesGL2Padic
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.LocalGL2 P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.FLT P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.FLT.PrincipalSeriesGL2Padic P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.FLT.PrincipalSeriesGL2Padic.PSCarrier P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.FLT.EKAverage P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.P6B P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.FLT.PrincipalSeriesGL2Padic.PSCarrier.G"
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.LocalGL2 P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.FLT P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.FLT.PrincipalSeriesGL2Padic P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.FLT.PrincipalSeriesGL2Padic.PSCarrier P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.FLT.EKAverage P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.P6B P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio.FLT.PrincipalSeriesGL2Padic.PSCarrier.G"
-
-#print axioms FLT.PrincipalSeriesGL2Padic.PSCarrier.isIrreducibleGLRep_of_hasCharConductor_of_ratio_impl
 
 theorem solution (p : ℕ) [Fact p.Prime] {μ₁ μ₂ : ℚ_[p]ˣ →* ℂˣ}
     {c₁ c₂ : ℕ} (hc₁ : LocalNewvector.HasCharConductor p μ₁ c₁) (hc₂ : LocalNewvector.HasCharConductor p μ₂ c₂)

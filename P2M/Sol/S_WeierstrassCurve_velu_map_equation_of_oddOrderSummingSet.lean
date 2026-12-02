@@ -3042,8 +3042,6 @@ section
 
 p2m_open "Polynomial P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.Polynomial WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine WeierstrassCurve.Affine.Point P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine.Point"
 
-p2m_open_scoped "WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine"
-
 noncomputable section
 
 namespace WeierstrassCurve
@@ -3361,8 +3359,6 @@ noncomputable section
 
 p2m_open "Polynomial P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.Polynomial IsDedekindDomain WithZero IsLocalRing"
 
-p2m_open_scoped "Polynomial P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.Polynomial"
-
 namespace AlgebraicCurve
 
 namespace Place
@@ -3435,7 +3431,6 @@ section
 noncomputable section
 
 open IsDedekindDomain WithZero IsLocalRing
-p2m_open_scoped "Polynomial P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.Polynomial"
 
 namespace AlgebraicCurve
 
@@ -4766,7 +4761,7 @@ namespace AlgebraicCurve
 
 variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F']
 
-namespace Place p2m_export "AlgebraicCurve.Place" "ord_prod" end Place
+namespace Place  end Place
 theorem Place.ord_div (v : Place K F) {f g : F} (hf : f ≠ 0) (hg : g ≠ 0) :
     v.ord (f / g) = v.ord f - v.ord g := by
   rw [div_eq_mul_inv, v.ord_mul hf (inv_ne_zero hg), v.ord_inv]
@@ -4944,8 +4939,6 @@ p2m_reactivate "P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.
 section
 
 p2m_open "Polynomial P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.Polynomial WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine WeierstrassCurve.Affine.Point P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine.Point"
-
-p2m_open_scoped "WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine"
 
 noncomputable section
 
@@ -5129,8 +5122,6 @@ section
 
 p2m_open "Polynomial P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.Polynomial WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine WeierstrassCurve.Affine.Point P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine.Point"
 
-p2m_open_scoped "WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine"
-
 noncomputable section
 
 namespace WeierstrassCurve
@@ -5267,8 +5258,6 @@ section
 
 p2m_open "Polynomial P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.Polynomial WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine WeierstrassCurve.Affine.Point P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine.Point"
 
-p2m_open_scoped "WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine"
-
 noncomputable section
 
 namespace WeierstrassCurve
@@ -5348,8 +5337,6 @@ p2m_reactivate "P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.
 section
 
 p2m_open "Polynomial P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.Polynomial WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine WeierstrassCurve.Affine.Point P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine.Point"
-
-p2m_open_scoped "WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine"
 
 noncomputable section
 
@@ -6025,8 +6012,6 @@ section
 
 p2m_open "Polynomial P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.Polynomial WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine WeierstrassCurve.Affine.Point P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine.Point"
 
-p2m_open_scoped "WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine"
-
 noncomputable section
 
 namespace WeierstrassCurve
@@ -6253,8 +6238,6 @@ p2m_reactivate "P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.
 section
 
 p2m_open "Polynomial P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.Polynomial WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine WeierstrassCurve.Affine.Point P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine.Point"
-
-p2m_open_scoped "WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine"
 
 noncomputable section
 
@@ -6930,8 +6913,6 @@ section
 
 p2m_open "Polynomial P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.Polynomial WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine WeierstrassCurve.Affine.Point P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine.Point"
 
-p2m_open_scoped "WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine"
-
 noncomputable section
 
 namespace WeierstrassCurve
@@ -7243,8 +7224,6 @@ section
 
 p2m_open "Polynomial P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.Polynomial WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine WeierstrassCurve.Affine.Point P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine.Point"
 
-p2m_open_scoped "WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine"
-
 noncomputable section
 
 namespace WeierstrassCurve
@@ -7456,8 +7435,6 @@ p2m_reactivate "P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.
 section
 
 p2m_open "Polynomial P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.Polynomial WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine WeierstrassCurve.Affine.Point P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine.Point"
-
-p2m_open_scoped "WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine"
 
 noncomputable section
 
@@ -7909,8 +7886,6 @@ section
 
 p2m_open "Polynomial P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.Polynomial WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine WeierstrassCurve.Affine.Point P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine.Point"
 
-p2m_open_scoped "WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine"
-
 noncomputable section
 
 namespace WeierstrassCurve
@@ -8178,8 +8153,6 @@ section
 
 p2m_open "Polynomial P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.Polynomial WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine WeierstrassCurve.Affine.Point P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine.Point"
 
-p2m_open_scoped "WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine"
-
 noncomputable section
 
 namespace WeierstrassCurve
@@ -8347,8 +8320,6 @@ p2m_reactivate "P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.
 section
 
 p2m_open "Polynomial P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.Polynomial WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine WeierstrassCurve.Affine.Point P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine.Point"
-
-p2m_open_scoped "WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine"
 
 noncomputable section
 
@@ -8903,8 +8874,6 @@ section
 
 p2m_open "Polynomial P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.Polynomial WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine WeierstrassCurve.Affine.Point P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine.Point"
 
-p2m_open_scoped "WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine"
-
 noncomputable section
 
 namespace WeierstrassCurve
@@ -9069,8 +9038,6 @@ p2m_reactivate "P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.
 section
 
 p2m_open "Polynomial P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.Polynomial WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine WeierstrassCurve.Affine.Point P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine.Point"
-
-p2m_open_scoped "WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_velu_map_equation_of_oddOrderSummingSet.WeierstrassCurve.Affine"
 
 noncomputable section
 

@@ -375,8 +375,6 @@ abbrev Kf : Subfield (Fix N I H) := FixedPoints.subfield ↥(Q N I H) (Fix N I H
 
 theorem Q_smul_def (γ : ↥(Q N I H)) (x : Fix N I H) : γ • x = (γ : Fix N I H ≃+* Fix N I H) x := rfl
 
-example : FaithfulSMul ↥(Q N I H) (Fix N I H) := inferInstance
-
 def artin [H.FiniteIndex] :
     haveI := finite_range_psi N I H
     ↥(Q N I H) ≃* (Fix N I H ≃ₐ[↥(Kf N I H)] Fix N I H) :=
@@ -405,8 +403,6 @@ set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000
 
 variable (N : ℕ) [NeZero N]
-
-example (G : Type) [Group G] (A B : Subgroup G) [A.FiniteIndex] : (A.subgroupOf B).FiniteIndex := inferInstance
 
 section Descent
 

@@ -40,5 +40,3 @@ theorem solution {K L : Type*} [Field K] [Field L] [Algebra K L]
   rw [hcard1, mul_one] at heq
   exact heq
 
-#check @solution
-#print axioms solution

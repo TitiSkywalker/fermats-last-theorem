@@ -26,9 +26,6 @@ p2m_open "M4aHerbrand"
 variable (E F : Type*) [Field E] [Field F] [NumberField F] [Algebra E F] (w : HeightOneSpectrum (𝓞 F))
 
 example (σ : F ≃ₐ[E] F) : Ideal (𝓞 F) := σ • w.asIdeal
-example (σ : F ≃ₐ[E] F) (x : 𝓞 F) : ((σ • x : 𝓞 F) : F) = σ x := rfl
-example (σ : F ≃ₐ[E] F) (x : F) : σ • x = σ x := rfl
-example (a : 𝓞 F) : algebraMap (𝓞 F) F a = (a : F) := rfl
 
 theorem smul_valuationSubring_le (σ : F ≃ₐ[E] F) (hσ : σ • w.asIdeal = w.asIdeal) :
     σ • (w.valuation F).valuationSubring ≤ (w.valuation F).valuationSubring := by

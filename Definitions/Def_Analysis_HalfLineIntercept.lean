@@ -55,15 +55,6 @@ theorem intercept_affineExample : intercept affineExample = 7 :=
 theorem affineExample_zero : affineExample 0 = 37 := by
   norm_num [affineExample]
 
-example : intercept (fun x : ℝ => (7 : ℂ) + 3 * (x : ℂ)) = 7 :=
-  intercept_eq_of_forall_le_eq_add_mul ⟨0, fun R _ => show (7 : ℂ) + 3 * (R : ℂ) = (R : ℂ) * 3 + 7 by ring⟩
-
-example : slope (fun x : ℝ => (7 : ℂ) + 3 * (x : ℂ)) = 3 :=
-  slope_eq_of_forall_le_eq_add_mul ⟨0, fun R _ => show (7 : ℂ) + 3 * (R : ℂ) = (R : ℂ) * 3 + 7 by ring⟩
-
-example : intercept (fun _ : ℝ => (7 : ℂ)) = 7 :=
-  intercept_eq_of_forall_le_eq_add_mul ⟨0, fun R _ => show (7 : ℂ) = (R : ℂ) * 0 + 7 by ring⟩
-
 end HalfLine
 
 end

@@ -103,12 +103,6 @@ p2m_reactivate "P2MW.S_NumberField_AdelicFourier_integrableOn_tsum_translate_ade
 end
 p2m_reactivate "P2MW.S_NumberField_AdelicFourier_integrableOn_tsum_translate_adelicBox_of_mem_pureTensorSet.NumberField P2MW.S_NumberField_AdelicFourier_integrableOn_tsum_translate_adelicBox_of_mem_pureTensorSet.NumberField.AdelicFourier"
 
-example : ∀ (F : Type) [Field F] [NumberField F] {Φ : NumberField.AdeleRing (𝓞 F) F → ℂ}
-    (_ : Φ ∈ NumberField.AdelicFourier.pureTensorSet F),
-    MeasureTheory.IntegrableOn (fun t => ∑' ξ : F, Φ (t + algebraMap F (NumberField.AdeleRing (𝓞 F) F) ξ))
-      (NumberField.AdelicBox.adelicBox F) (NumberField.AdelicHaar.adelicAddHaar (𝓞 F) F) :=
-  fun F _ _ _ hΦ => NumberField.AdelicFourier.integrableOn_tsum_translate_adelicBox_of_mem_pureTensorSet_impl F hΦ
-
 p2m_open "NumberField P2MW.S_NumberField_AdelicFourier_integrableOn_tsum_translate_adelicBox_of_mem_pureTensorSet.NumberField NumberField.AdelicFourier P2MW.S_NumberField_AdelicFourier_integrableOn_tsum_translate_adelicBox_of_mem_pureTensorSet.NumberField.AdelicFourier NumberField.AdelicBox NumberField.AdelicHaar"
 
 theorem solution (F : Type) [Field F] [NumberField F]

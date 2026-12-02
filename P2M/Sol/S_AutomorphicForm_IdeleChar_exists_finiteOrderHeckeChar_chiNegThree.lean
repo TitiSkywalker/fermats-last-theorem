@@ -562,18 +562,6 @@ private theorem chi3IdeleChar_det_heckeGen (p : Nat.Primes) (hp : (p : ℕ) ≠ 
     det_heckeGenAt]
   exact chi3IdeleChar_idealeAt p hp _ (valued_uniformizerUnit ℚ (ratPrime p))
 
-example :
-    ((chi3IdeleInt (idealeAt (ratPrime ⟨2, Nat.prime_two⟩) (primeUnit ⟨2, Nat.prime_two⟩)) : ℤˣ) : ℤ) = -1 := by
-  rw [chi3IdeleInt_idealeAt ⟨2, Nat.prime_two⟩ (by decide) _ (valued_primeUnit _)]; decide
-
-example :
-    ((chi3IdeleInt (idealeAt (ratPrime ⟨5, Nat.prime_five⟩) (primeUnit ⟨5, Nat.prime_five⟩)) : ℤˣ) : ℤ) = -1 := by
-  rw [chi3IdeleInt_idealeAt ⟨5, Nat.prime_five⟩ (by decide) _ (valued_primeUnit _)]; decide
-
-example :
-    ((chi3IdeleInt (idealeAt (ratPrime ⟨7, by norm_num⟩) (primeUnit ⟨7, by norm_num⟩)) : ℤˣ) : ℤ) = 1 := by
-  rw [chi3IdeleInt_idealeAt ⟨7, by norm_num⟩ (by decide) _ (valued_primeUnit _)]; decide
-
 end Values
 
 section Neighbourhood

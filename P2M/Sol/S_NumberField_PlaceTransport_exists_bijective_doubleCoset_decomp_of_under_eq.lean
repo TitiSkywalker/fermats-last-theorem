@@ -20,8 +20,6 @@ p2m_export "NumberField.PlaceTransport" "mem_smul_asIdeal_iff transport orbit_eq
 namespace Dict
 p2m_open "NumberField.PlaceTransport NumberField"
 
-p2m_open_scoped "NumberField.PlaceTransport P2MW.S_NumberField_PlaceTransport_exists_bijective_doubleCoset_decomp_of_under_eq.NumberField.PlaceTransport Pointwise"
-
 variable {E F : Type} [Field E] [NumberField E] [Field F] [NumberField F] [Algebra E F]
 
 section overK
@@ -105,8 +103,6 @@ namespace PlaceTransport
 p2m_export "NumberField.PlaceTransport" "mem_smul_asIdeal_iff transport orbit_eq_setOf_under_eq stabilizer_eq_decomp under_smul"
 namespace Dict
 p2m_open "NumberField.PlaceTransport NumberField"
-
-p2m_open_scoped "NumberField.PlaceTransport P2MW.S_NumberField_PlaceTransport_exists_bijective_doubleCoset_decomp_of_under_eq.NumberField.PlaceTransport Pointwise"
 
 variable {E F : Type} [Field E] [NumberField E] [Field F] [NumberField F] [Algebra E F] [IsGalois E F]
 

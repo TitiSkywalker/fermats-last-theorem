@@ -132,15 +132,9 @@ end ModularCurve.TatePoint
 
 end
 
-noncomputable example (data : ModularCurve.ModularPolynomialData 3) (j₀ : ModularCurve.TatePoint.Qbar) :
-    ModularCurve.TatePoint.RootsAt data (ModularCurve.TatePoint.nearCurve j₀).j ≃
-      ModularCurve.TatePoint.CycSubH (ModularCurve.TatePoint.nearCurve j₀) 3 :=
-  ModularCurve.TatePoint.dictNOdd 3 (by decide) data j₀
-
 open scoped Classical
 open _root_.ModularCurve _root_.P2MW.S_ModularCurve_TatePoint_fullKernelDiscAt_of_odd.ModularCurve _root_.ModularCurve.TatePoint _root_.P2MW.S_ModularCurve_TatePoint_fullKernelDiscAt_of_odd.ModularCurve.TatePoint in
 
 theorem solution (N : ℕ) [NeZero N] (hN : Odd N) : FullKernelDiscAt N :=
   ModularCurve.TatePoint.fullKernelDiscAt_of_odd_aux N hN
 
-#print axioms solution

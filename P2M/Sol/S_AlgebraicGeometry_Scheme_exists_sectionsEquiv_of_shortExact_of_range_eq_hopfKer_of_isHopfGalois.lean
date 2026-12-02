@@ -219,11 +219,6 @@ abbrev overFppfComapPrecoverage : Precoverage (Over S) :=
 abbrev smallFppfComapPrecoverage : Precoverage S.Fppf :=
   fppfPrecoverage.comap (Fppf.forget S ⋙ Over.forget S)
 
-example : (overFppfComapPrecoverage S).HasIsos := inferInstance
-example : (overFppfComapPrecoverage S).IsStableUnderComposition := inferInstance
-example : (overFppfComapPrecoverage S).IsStableUnderBaseChange := inferInstance
-example : (overFppfComapPrecoverage S).HasPullbacks := inferInstance
-
 variable {S}
 
 theorem mem_smallFppfComapPrecoverage_iff {U : S.Fppf} (R : Presieve U) :

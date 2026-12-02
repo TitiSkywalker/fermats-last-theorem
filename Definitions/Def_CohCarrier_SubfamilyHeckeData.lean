@@ -38,10 +38,6 @@ abbrev MLSubAt [NeZero M] {G : Type} (φ : G → Gen M S)
     (θbar : G → k) : Type :=
   (hdataSub M H S 𝒪 k φ hcomm θbar).ML
 
-example [NeZero M] {G : Type} (φ : G → Gen M S) (hcomm) (θbar : G → k) :
-    Module 𝒪 (MLSubAt M H S 𝒪 k φ hcomm θbar) :=
-  inferInstance
-
 end Sub
 
 end CohCarrier

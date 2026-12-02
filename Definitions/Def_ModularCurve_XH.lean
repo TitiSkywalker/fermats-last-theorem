@@ -130,8 +130,6 @@ abbrev JH : Type _ :=
 example : DistribMulAction (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (JH M H) :=
   inferInstance
 
-example : DistribMulAction (AddMonoid.End (JH M H)) (JH M H) := inferInstance
-
 def JH.torsionGaloisRep (n : ℕ) :
     (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) →*
       Module.End (ZMod n) (Pic0.torsion (AlgebraicClosure ℚ) (xHFunctionFieldBar M H) n) :=
@@ -169,8 +167,6 @@ theorem JH.tateEnd_apply_coe (f : AddMonoid.End (JH M H)) (x : TateModule p (JH 
 
 abbrev JHC (K : Type*) [Field K] : Type _ :=
   Pic0 K (xHFunctionFieldC K M H)
-
-example (K : Type*) [Field K] : AddCommGroup (JHC M H K) := inferInstance
 
 end Jacobian
 

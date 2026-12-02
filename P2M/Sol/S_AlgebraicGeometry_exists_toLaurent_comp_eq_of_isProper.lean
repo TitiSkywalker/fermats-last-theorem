@@ -33,8 +33,6 @@ scoped instance isDomain_O : IsDomain (O k) :=
 scoped instance isDVR_O : IsDiscreteValuationRing (O k) :=
   IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain (Polynomial k) (P0_ne_bot k) (O k)
 
-example : ValuationRing (O k) := inferInstance
-
 abbrev Kx : Type u := FractionRing (Polynomial k)
 
 theorem isUnit_algebraMap_Kx (y : (P0 k).primeCompl) : IsUnit (algebraMap (Polynomial k) (Kx k) y) := by

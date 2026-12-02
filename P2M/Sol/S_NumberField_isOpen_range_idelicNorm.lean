@@ -140,10 +140,6 @@ theorem tower {v : HeightOneSpectrum (𝓞 K)} (wKM : v.Extension (𝓞 M)) :
   rw [IsScalarTower.algebraMap_apply K L M]
   rfl
 
-example {v : HeightOneSpectrum (𝓞 K)} (wKM : v.Extension (𝓞 M)) :
-    Module.Finite ((restr K L M wKM).1.adicCompletion L) ((lift K L M wKM).1.adicCompletion M) :=
-  inferInstance
-
 theorem finite_LM {v : HeightOneSpectrum (𝓞 K)} (wKM : v.Extension (𝓞 M)) :
     letI := algLM K L M wKM
     Module.Finite ((restr K L M wKM).1.adicCompletion L) (wKM.1.adicCompletion M) := by

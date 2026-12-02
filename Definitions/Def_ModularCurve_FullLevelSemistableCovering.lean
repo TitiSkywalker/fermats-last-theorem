@@ -81,15 +81,6 @@ structure SemistableCovering
 attribute [instance] SemistableCovering.instFieldIg SemistableCovering.instAlgebraIg
   SemistableCovering.instFieldSS SemistableCovering.instAlgebraSS
 
-example {SS : Finset (Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M'))}
-    (𝒞 : SemistableCovering q M' A SS) (P : Place (AlgebraicClosure ℚ) (fieldBar q M')) :=
-  𝒞.partition P
-
-example {SS : Finset (Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M'))}
-    (𝒞 : SemistableCovering q M' A SS) (ℓ : CuspidalType.ProjLine q) (s : ↥SS) :
-    (𝒞.An ℓ s).IsAttached (𝒞.CIg ℓ) (𝒞.xs ℓ s) :=
-  (𝒞.isAttached ℓ s).1
-
 namespace SemistableCovering
 
 variable {q M' A}

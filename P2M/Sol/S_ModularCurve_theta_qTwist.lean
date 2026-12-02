@@ -145,13 +145,6 @@ private theorem ModularCurve.PhiGen.weightTwo_theta_coeff {R : Type*} [CommRing 
     simp only [zsmul_eq_mul, Int.cast_mul, Int.cast_natCast, add_zero, zero_add]
     ring
 
-example {R : Type*} [CommRing R] (f : LaurentSeries R) :
-    LaurentSeries.derivative R f = LaurentSeries.derivative ℤ f := rfl
-
-example {K : Type*} [Field K] [Algebra ℚ K] (f : LaurentSeries K) :
-    (HahnSeries.single (1 : ℤ) (1 : K) : LaurentSeries K) * LaurentSeries.derivative K f
-      = (HahnSeries.single (1 : ℤ) (1 : K) : LaurentSeries K) * LaurentSeries.derivative ℚ f := rfl
-
 example :
     let F : LaurentSeries ℚ := HahnSeries.single (-1 : ℤ) (1 : ℚ) + HahnSeries.single (0 : ℤ) (744 : ℚ)
       + HahnSeries.single (1 : ℤ) (196884 : ℚ) + HahnSeries.single (2 : ℤ) (21493760 : ℚ)
@@ -162,24 +155,8 @@ example :
   simp only [F, w0, HahnSeries.coeff_add, HahnSeries.coeff_single]
   norm_num
 
-example :
-    let F : LaurentSeries ℚ := HahnSeries.single (-1 : ℤ) (1 : ℚ) + HahnSeries.single (0 : ℤ) (744 : ℚ)
-      + HahnSeries.single (1 : ℤ) (196884 : ℚ) + HahnSeries.single (2 : ℤ) (21493760 : ℚ)
-      + HahnSeries.single (3 : ℤ) (864299970 : ℚ) + HahnSeries.single (4 : ℤ) (20245856256 : ℚ)
-    let θF : LaurentSeries ℚ :=
-      (HahnSeries.single (1 : ℤ) (1 : ℚ) : LaurentSeries ℚ) * LaurentSeries.derivative ℚ F
-    let w0 : ℤ → ℚ := fun n => (if (2 : ℤ) ∣ n then F.coeff (n / 2) else 0) + (2 : ℚ) * F.coeff (2 * n)
-    let w2 : ℤ → ℚ := fun n => θF.coeff (2 * n) + (if (2 : ℤ) ∣ n then (2 : ℚ) * θF.coeff (n / 2) else 0)
-    (w2 (-2) = -2 ∧ w2 (-1) = 0 ∧ w2 0 = 0 ∧ w2 1 = 42987520 ∧ w2 2 = 80983818792) ∧
-      (w2 (-2) = (-2 : ℤ) • w0 (-2) ∧ w2 (-1) = (-1 : ℤ) • w0 (-1) ∧ w2 0 = (0 : ℤ) • w0 0 ∧
-        w2 1 = (1 : ℤ) • w0 1 ∧ w2 2 = (2 : ℤ) • w0 2) := by
-  intro F θF w0 w2
-  simp only [F, θF, w0, w2, ModularCurve.theta_coeff, HahnSeries.coeff_add, HahnSeries.coeff_single]
-  norm_num
-
 open _root_.ModularCurve _root_.P2MW.S_ModularCurve_theta_qTwist.ModularCurve _root_.ModularCurve.PhiGen _root_.P2MW.S_ModularCurve_theta_qTwist.ModularCurve.PhiGen in
 
 theorem solution {R : Type*} [CommRing R] (u : Rˣ) (f : LaurentSeries R) : (HahnSeries.single (1 : ℤ) (1 : R) : LaurentSeries R) * LaurentSeries.derivative R (qTwist u f) = qTwist u ((HahnSeries.single (1 : ℤ) (1 : R) : LaurentSeries R) * LaurentSeries.derivative R f) :=
   ModularCurve.theta_qTwist u f
 
-#print axioms solution

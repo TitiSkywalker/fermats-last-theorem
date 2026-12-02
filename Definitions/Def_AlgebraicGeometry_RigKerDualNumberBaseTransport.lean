@@ -110,8 +110,6 @@ section DualNumberTower
 variable (R' : Type u) [CommRing R'] [Algebra R R'] (B : Type u) [CommRing B] [Algebra R' B] [Algebra R B]
   [IsScalarTower R R' B]
 
-example : IsScalarTower R R' (DualNumber B) := inferInstance
-
 omit [Algebra R R'] [IsScalarTower R R' B] in
 
 theorem fstHom_toRingHom_eq :

@@ -46,9 +46,6 @@ def W27a3 : WeierstrassCurve ℚ := ⟨0, 0, 1, 0, 0⟩
 
 def S₀ : Finset (ℚ × ℚ) := {(0, 0)}
 
-example : W27a3.toAffine.Equation 0 0 := by
-  rw [Affine.equation_iff]; simp [W27a3]
-
 lemma veluTSum_S₀ : W27a3.veluTSum S₀ = 0 := by
   simp [W27a3, S₀, veluTSum, veluT_eq, b₂, b₄]
 
@@ -82,10 +79,6 @@ theorem j_veluQuotient_27a3 : (W27a3.veluQuotient S₀).j = 0 := by
   have hΔ : (W27a3.veluQuotient S₀).Δ ≠ 0 := by rw [Δ_veluQuotient_27a3]; norm_num
   rw [veluQuotient_j W27a3 S₀ hΔ, veluTSum_S₀]
   simp [W27a3, c₄, b₂, b₄]
-
-example : (1728 : ℚ) * (-19683) = (0 : ℚ) ^ 3 - (5832 : ℚ) ^ 2 := by norm_num
-
-example : S₀.Nonempty := ⟨(0, 0), Finset.mem_singleton_self _⟩
 
 end VeluQuotientJGates
 

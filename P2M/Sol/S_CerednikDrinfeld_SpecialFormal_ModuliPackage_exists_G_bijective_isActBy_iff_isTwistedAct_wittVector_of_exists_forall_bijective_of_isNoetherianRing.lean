@@ -965,61 +965,6 @@ theorem assemble_of_perLeg
       ⟨GL_fwd Fr ι Φ θ η E vdet hvdet hM hbij hnat hDet hLoc B g x x',
        GL_bwd Fr ι Φ θ η E vdet hvdet hbij hnat hη₃ m hm hDet hIso hLoc hEx B g x x'⟩)
 
-example
-    {r : ℕ} [Fact r.Prime] (k : Type) [Field k] [CharP k r] [IsAlgClosed k]
-    [Algebra ℤ_[r] (WittVector r k)]
-    (Fr : WittVector r k ≃ₐ[ℤ_[r]] WittVector r k) (hFr : ∀ x : WittVector r k, Fr x = WittVector.frobenius x)
-    (ι : Zp2 r →+* WittVector r k)
-    (Φ : FormalODModule r (WittVector r k ⧸ pIdeal r (WittVector r k)))
-    (M : ModuliPackage.{0, 0} r (WittVector r k))
-    (η : ∀ (B : Type) [CommRing B] (ψ : WittVector r k →+* B) (hB : IsNilpotent (r : B)),
-      Rigidified r Φ B → M.obj B ψ hB)
-    (θ : ∀ (B : Type) [CommRing B] [IsNoetherianRing B] [Algebra ℤ_[r] B] (ψ : WittVector r k →+* B) (hB : IsNilpotent (r : B)),
-        M.obj B ψ hB → OmegaObj (K := ℚ_[r]) (r : ℤ_[r]) B)
-    (E : Subring.centralizer (Set.range Φ.actEnd ∪ {Φ.varpiEnd}) →+* Matrix (Fin 2) (Fin 2) ℚ_[r])
-    (hGLdef : ∀ (B : Type) [CommRing B] [IsNoetherianRing B] (ψ : WittVector r k →+* B) (t : Rigidified r Φ B), t.IsAdmissible ι ψ →
-        ∀ (e : Subring.centralizer (Set.range Φ.actEnd ∪ {Φ.varpiEnd})) (m' : ℕ),
-          FormalODModule.HasKernelOfDegree (e : MvFormalGroup.End Φ.F).toPowerSeries (r ^ (2 * m')) →
-          ∃ t' : Rigidified r Φ B,
-            t'.IsAdmissible ι (ψ.comp ((WittVector.frobenius : WittVector r k →+* WittVector r k) ^ m')) ∧
-            t'.X = t.X ∧
-            ∃ c : ℕ,
-              (t.Xbar.act ((r : Zp2 r) ^ (c + t.n))).comp
-                  (t'.ρ.comp fun i => (MvPowerSeries.X i : MvPowerSeries (Fin 2) (B ⧸ pIdeal r B)) ^ (r ^ m')) =
-                (t.Xbar.act ((r : Zp2 r) ^ (c + t'.n))).comp
-                  (t.ρ.comp (Series.map (residueMap ψ) (e : MvFormalGroup.End Φ.F).toPowerSeries)))
-    (hGLeq : ∀ (B : Type) [CommRing B] [IsNoetherianRing B] [Algebra ℤ_[r] B] (ψ : WittVector r k →+* B) (hB : IsNilpotent (r : B))
-        (e : Subring.centralizer (Set.range Φ.actEnd ∪ {Φ.varpiEnd})) (m' : ℕ),
-        FormalODModule.HasKernelOfDegree (e : MvFormalGroup.End Φ.F).toPowerSeries (r ^ (2 * m')) →
-        ∀ (g : Matrix.GeneralLinearGroup (Fin 2) ℚ_[r]), (g : Matrix (Fin 2) (Fin 2) ℚ_[r]) = E e →
-        ∀ (t t' : Rigidified r Φ B), t.IsAdmissible ι ψ →
-          t'.IsAdmissible ι (ψ.comp ((WittVector.frobenius : WittVector r k →+* WittVector r k) ^ m')) →
-          t'.X = t.X →
-          (∃ c : ℕ,
-              (t.Xbar.act ((r : Zp2 r) ^ (c + t.n))).comp
-                  (t'.ρ.comp fun i => (MvPowerSeries.X i : MvPowerSeries (Fin 2) (B ⧸ pIdeal r B)) ^ (r ^ m')) =
-                (t.Xbar.act ((r : Zp2 r) ^ (c + t'.n))).comp
-                  (t.ρ.comp (Series.map (residueMap ψ) (e : MvFormalGroup.End Φ.F).toPowerSeries))) →
-          DeligneDatum.IsPullback (K := ℚ_[r]) (π := (r : ℤ_[r])) B g (θ B ψ hB (η B ψ hB t))
-            (θ B (ψ.comp ((WittVector.frobenius : WittVector r k →+* WittVector r k) ^ m')) hB
-              (η B (ψ.comp ((WittVector.frobenius : WittVector r k →+* WittVector r k) ^ m')) hB t'))) :
-    (∀ (L : Type) [CommRing L] [IsNoetherianRing L] [Algebra ℤ_[r] L] (ψ : WittVector r k →+* L) (hL : IsNilpotent (r : L))
-      (e : Subring.centralizer (Set.range Φ.actEnd ∪ {Φ.varpiEnd})) (m' : ℕ),
-      FormalODModule.HasKernelOfDegree (e : MvFormalGroup.End Φ.F).toPowerSeries (r ^ (2 * m')) →
-      ∀ (g₀ : Matrix.GeneralLinearGroup (Fin 2) ℚ_[r]), (g₀ : Matrix (Fin 2) (Fin 2) ℚ_[r]) = E e →
-      ∀ (t t' : Rigidified r Φ L), t.IsAdmissible ι ψ → t'.IsAdmissible ι (ψ.comp (frPow Fr ((m' : ℤ) - 2 * (0 : ℕ)))) →
-        Rigidified.IsTranslate (e : MvFormalGroup.End Φ.F).toPowerSeries 0 m' ψ t t' →
-        DeligneDatum.IsPullback (K := ℚ_[r]) (π := (r : ℤ_[r])) L g₀ (θ L ψ hL (η L ψ hL t))
-          (θ L (ψ.comp (frPow Fr ((m' : ℤ) - 2 * (0 : ℕ)))) hL (η L (ψ.comp (frPow Fr ((m' : ℤ) - 2 * (0 : ℕ)))) hL t'))) ∧
-    (∀ (L : Type) [CommRing L] [IsNoetherianRing L] (ψ : WittVector r k →+* L) (t : Rigidified r Φ L), t.IsAdmissible ι ψ →
-      ∀ (e : Subring.centralizer (Set.range Φ.actEnd ∪ {Φ.varpiEnd})) (m' : ℕ),
-      FormalODModule.HasKernelOfDegree (e : MvFormalGroup.End Φ.F).toPowerSeries (r ^ (2 * m')) →
-      ∃ t' : Rigidified r Φ L, t'.IsAdmissible ι (ψ.comp (frPow Fr ((m' : ℤ) - 2 * (0 : ℕ)))) ∧
-        Rigidified.IsTranslate (e : MvFormalGroup.End Φ.F).toPowerSeries 0 m' ψ t t') :=
-  ⟨fun L _ _ _ ψ hL e m' hker g₀ hg₀ t t' ht ht' hrel =>
-      hLocFwd_zero Fr ι Φ θ η E hFr hGLeq L ψ hL e m' hker g₀ hg₀ t t' ht ht' hrel,
-   fun L _ _ ψ t ht e m' hker => hEx_zero Fr ι Φ hFr hGLdef L ψ t ht e m' hker⟩
-
 end R4F4aEd2
 p2m_reactivate "P2MW.S_CerednikDrinfeld_SpecialFormal_ModuliPackage_exists_G_bijective_isActBy_iff_isTwistedAct_wittVector_of_exists_forall_bijective_of_isNoetherianRing.R4F4aEd2"
 

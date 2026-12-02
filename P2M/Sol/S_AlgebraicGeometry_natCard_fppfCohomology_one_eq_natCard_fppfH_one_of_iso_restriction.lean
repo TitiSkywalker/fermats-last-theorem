@@ -146,19 +146,6 @@ scoped instance : (Scheme.Fppf.forget specInt ⋙ Over.forget specInt).IsCoconti
   isCocontinuous_comp (Scheme.Fppf.forget specInt) (Over.forget specInt)
     (smallFppfTopology specInt) (fppfTopology.over specInt)
 
-noncomputable example :=
-  (Scheme.Fppf.forget specInt ⋙ Over.forget specInt).sheafAdjunctionCocontinuous Ab.{1}
-    (smallFppfTopology specInt) Scheme.fppfTopology.{0}
-
-noncomputable example : Sheaf Scheme.fppfTopology.{0} Ab.{1} ⥤ Sheaf (smallFppfTopology specInt) Ab.{1} :=
-  (Scheme.Fppf.forget specInt ⋙ Over.forget specInt).sheafPushforwardContinuous Ab.{1}
-    (smallFppfTopology specInt) Scheme.fppfTopology.{0}
-
-example (X : Sheaf Scheme.fppfTopology.{0} Ab.{1}) :
-    (((Scheme.Fppf.forget specInt ⋙ Over.forget specInt).sheafPushforwardContinuous Ab.{1}
-        (smallFppfTopology specInt) Scheme.fppfTopology.{0}).obj X).obj
-      = (Scheme.Fppf.forget specInt ⋙ Over.forget specInt).op ⋙ X.obj := rfl
-
 end CECH1DN
 p2m_reactivate "P2MW.S_AlgebraicGeometry_natCard_fppfCohomology_one_eq_natCard_fppfH_one_of_iso_restriction.CECH1DN"
 
@@ -175,20 +162,12 @@ noncomputable scoped instance : Res.IsLeftAdjoint :=
   ⟨_, ⟨(Scheme.Fppf.forget specInt ⋙ Over.forget specInt).sheafAdjunctionCocontinuous Ab.{1}
     (smallFppfTopology specInt) Scheme.fppfTopology.{0}⟩⟩
 
-example : PreservesColimitsOfSize.{1, 1} Res := inferInstance
-
 noncomputable scoped instance : PreservesLimitsOfSize.{1, 1} Res :=
   preservesLimits_of_reflects_of_preserves Res
     (sheafToPresheaf (smallFppfTopology specInt) Ab.{1})
 
-example {S : ShortComplex (Sheaf Scheme.fppfTopology.{0} Ab.{1})} (hS : S.ShortExact) :
-    (S.map Res).ShortExact :=
-  hS.map_of_exact Res
-
 scoped instance : Res.Additive where
   map_add := by intros; exact Sheaf.hom_ext rfl
-
-example : Res.PreservesZeroMorphisms := inferInstance
 
 end CECH1DN
 p2m_reactivate "P2MW.S_AlgebraicGeometry_natCard_fppfCohomology_one_eq_natCard_fppfH_one_of_iso_restriction.CECH1DN"

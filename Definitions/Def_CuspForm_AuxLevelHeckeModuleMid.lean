@@ -34,26 +34,8 @@ abbrev midML (N r : ℕ) [NeZero N] (S : Set ℕ) (𝒪 : Type) [CommRing 𝒪] 
   (midHeckeData N r S 𝒪 θ hc₁).ML
 
 example (N r : ℕ) [NeZero N] (S : Set ℕ) (𝒪 : Type) [CommRing 𝒪] [IsLocalRing 𝒪]
-    (θ : ↥(CuspForm.heckeAlgebra N 2 S) →+* IsLocalRing.ResidueField 𝒪) (hc₁ : MidOpComm N r S 𝒪)
-    (hc : OpComm N r S 𝒪) :
-    (midHeckeData N r S 𝒪 θ hc₁).FreeAlg = (heckeData N r S 𝒪 θ hc).FreeAlg := rfl
-
-example (N r : ℕ) [NeZero N] (S : Set ℕ) (𝒪 : Type) [CommRing 𝒪] [IsLocalRing 𝒪]
-    (θ : ↥(CuspForm.heckeAlgebra N 2 S) →+* IsLocalRing.ResidueField 𝒪) (hc₁ : MidOpComm N r S 𝒪)
-    (hc : OpComm N r S 𝒪) :
-    (midHeckeData N r S 𝒪 θ hc₁).mTheta = (heckeData N r S 𝒪 θ hc).mTheta := rfl
-
-example (N r : ℕ) [NeZero N] (S : Set ℕ) (𝒪 : Type) [CommRing 𝒪] [IsLocalRing 𝒪]
     (θ : ↥(CuspForm.heckeAlgebra N 2 S) →+* IsLocalRing.ResidueField 𝒪) (hc₁ : MidOpComm N r S 𝒪) :
     Module 𝒪 (midML N r S 𝒪 θ hc₁) := by infer_instance
-
-example (N r : ℕ) [NeZero N] (S : Set ℕ) (𝒪 : Type) [CommRing 𝒪] [IsLocalRing 𝒪]
-    (θ : ↥(CuspForm.heckeAlgebra N 2 S) →+* IsLocalRing.ResidueField 𝒪) (hc₁ : MidOpComm N r S 𝒪) :
-    Module (midHeckeData N r S 𝒪 θ hc₁).FreeAlg (midML N r S 𝒪 θ hc₁) := by infer_instance
-
-example (N r : ℕ) [NeZero N] (S : Set ℕ) (𝒪 : Type) [CommRing 𝒪] [IsLocalRing 𝒪]
-    (θ : ↥(CuspForm.heckeAlgebra N 2 S) →+* IsLocalRing.ResidueField 𝒪) (hc₁ : MidOpComm N r S 𝒪) :
-    IsScalarTower 𝒪 (midHeckeData N r S 𝒪 θ hc₁).FreeAlg (midML N r S 𝒪 θ hc₁) := by infer_instance
 
 end CuspForm.AuxLevel
 

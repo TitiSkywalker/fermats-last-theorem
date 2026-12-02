@@ -3005,10 +3005,6 @@ private theorem dual_all_step7b_rewrite
 
 section AssemblyEven
 
-example (K : Type*) [Field K] [IsAlgClosed K] [DecidableEq K] (m : ℕ) : StageLast K m :=
-  fun V _ hN h2 R hR hΔ χ hχker hχ ρ hρker hρ =>
-    fullKernelHom_eq_veluPointMap2_comp_of_stage_last V hN h2 R hR hΔ χ hχker hχ ρ hρker hρ
-
 private theorem dual_all {K : Type*} [Field K] [IsAlgClosed K] [DecidableEq K] (N : ℕ) :
     ∀ (W : WeierstrassCurve K) [W.IsElliptic], (N : K) ≠ 0 →
       ∀ (Q : W.toAffine.Point), addOrderOf Q = N →

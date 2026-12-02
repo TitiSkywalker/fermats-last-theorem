@@ -296,9 +296,6 @@ private theorem ModularCurve.qExpansion_div_mem_laurentBaseChange (N : ℕ) [NeZ
       ModularCurve.laurentBaseChange ℂ (ModularCurve.modularFunctionFieldFull N) :=
   AHBridge.main N g h hh
 
-example : ModularCurve.dedekindPsi 4 = 6 := by decide +kernel
-
-example : ModularCurve.dedekindPsi 1 = 1 := by decide +kernel
 example : Nat.card (𝒮ℒ ⧸ (Subgroup.map (Matrix.SpecialLinearGroup.mapGL ℝ)
     (CongruenceSubgroup.Gamma0 1)).subgroupOf 𝒮ℒ) = 1 := by
   rw [ModularCurve.card_quotient_gamma0_eq_index, Subgroup.index_eq_one]
@@ -317,4 +314,3 @@ theorem solution (N : ℕ) [NeZero N] {k : ℤ}
       ModularCurve.laurentBaseChange ℂ (ModularCurve.modularFunctionFieldFull N) :=
   ModularCurve.qExpansion_div_mem_laurentBaseChange N g h hh
 
-#print axioms solution

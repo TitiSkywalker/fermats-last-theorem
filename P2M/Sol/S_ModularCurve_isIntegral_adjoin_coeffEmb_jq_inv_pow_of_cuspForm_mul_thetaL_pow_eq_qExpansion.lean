@@ -455,9 +455,6 @@ theorem natCast_mem_strictPeriods_conj (γ : SL(2, ℤ)) :
   rw [map_mul, map_mul, map_inv, mapGL_T_zpow, Int.cast_natCast]
   rfl
 
-example [NeZero N] : ((Gamma0 N : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)).IsArithmetic :=
-  inferInstance
-
 theorem one_mem_strictPeriods_Gamma0 :
     (1 : ℝ) ∈ (Gamma0 N : Subgroup (GL (Fin 2) ℝ)).strictPeriods := by
   simp

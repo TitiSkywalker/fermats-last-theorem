@@ -297,13 +297,6 @@ theorem qExpFrobeniusPullbackModL_of_not (h : ¬ QExpFrobeniusInputsModL K Γ �
     qExpFrobeniusPullbackModL K Γ ℓ = 0 := by
   rw [qExpFrobeniusPullbackModL, dif_neg h]
 
-example (M : ℕ) : (JOneC M K →+ JOneC M K) :=
-  qExpFrobeniusPushforwardModL K (CongruenceSubgroup.Gamma1 M) ℓ
-
-example (M : ℕ) (y : JOneC M K) : JOneC M K :=
-  qExpFrobeniusPullbackModL K (CongruenceSubgroup.Gamma1 M) ℓ
-    (qExpFrobeniusPushforwardModL K (CongruenceSubgroup.Gamma1 M) ℓ y)
-
 end Jacobian
 
 end ModularCurve

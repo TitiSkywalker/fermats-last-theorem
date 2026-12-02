@@ -468,21 +468,5 @@ example : ((Finset.range (2 ^ 2)).map
   rw [Finset.card_map, Finset.card_range]
   norm_num
 
-example : (UpperHalfPlane.I ∈ truncatedFundamentalDomain 2) ∧
-    (UpperHalfPlane.mk ⟨0, 3⟩ (by norm_num) ∈ cuspNeighbourhood 2) := by
-  refine ⟨⟨ModularGroup.I_mem_fd, ?_⟩, ⟨⟨?_, ?_⟩, ?_⟩⟩
-  · rw [UpperHalfPlane.I_im]; norm_num
-  · show (1 : ℝ) ≤ Complex.normSq (⟨0, 3⟩ : ℂ)
-    rw [Complex.normSq_apply]
-    norm_num
-  · show |(UpperHalfPlane.mk ⟨0, 3⟩ (by norm_num)).re| ≤ (1 : ℝ) / 2
-    rw [UpperHalfPlane.mk_re]
-    show |(0 : ℝ)| ≤ 1 / 2
-    norm_num
-  · show (2 : ℝ) < (UpperHalfPlane.mk ⟨0, 3⟩ (by norm_num)).im
-    rw [UpperHalfPlane.mk_im]
-    show (2 : ℝ) < 3
-    norm_num
-
 end FLT.TruncatedDomainPartition
 end

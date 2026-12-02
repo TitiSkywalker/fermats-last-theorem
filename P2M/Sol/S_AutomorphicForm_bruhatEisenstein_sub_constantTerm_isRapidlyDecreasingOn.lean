@@ -288,7 +288,6 @@ set_option autoImplicit false
 noncomputable section
 
 p2m_open "MeasureTheory Function Topology BoundedContinuousFunction MeasureTheory.BoundedContinuousFunction"
-p2m_open_scoped "BoundedContinuousFunction MeasureTheory.BoundedContinuousFunction"
 
 namespace M4aP3B
 namespace TorusCT

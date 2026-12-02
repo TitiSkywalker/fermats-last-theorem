@@ -82,8 +82,6 @@ theorem finrank_Kj : Module.finrank ↥(Kj p) (FF p) = p + 1 := by
 scoped instance finiteDimensional_Kj : FiniteDimensional ↥(Kj p) (FF p) :=
   Module.finite_of_finrank_pos (by rw [finrank_Kj]; omega)
 
-example : Algebra.IsSeparable ↥(Kj p) (FF p) := inferInstance
-
 @[reducible] noncomputable def algQXB : Algebra ℚ[X] (Bq p) := (Polynomial.aeval (jB p)).toRingHom.toAlgebra
 
 @[reducible] noncomputable def algQXF : Algebra ℚ[X] (FF p) := (Polynomial.aeval (jF p)).toRingHom.toAlgebra

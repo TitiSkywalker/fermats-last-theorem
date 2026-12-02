@@ -58,9 +58,6 @@ scoped instance smulCommClass_op : SMulCommClass R Rᵐᵒᵖ M :=
     change r • ((MulOpposite.unop x) • m) = (MulOpposite.unop x) • (r • m)
     rw [smul_comm]⟩
 
-example : CommRing (TrivSqZeroExt R M) := inferInstance
-example : Algebra R (TrivSqZeroExt R M) := inferInstance
-
 theorem inr_mul_eq (m : M) (x : TrivSqZeroExt R M) :
     (TrivSqZeroExt.inr m : TrivSqZeroExt R M) * x = TrivSqZeroExt.inr (x.fst • m) := by
   refine TrivSqZeroExt.ext ?_ ?_

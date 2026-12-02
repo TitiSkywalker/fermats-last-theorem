@@ -234,14 +234,6 @@ section ModularInstance
 
 variable (M : ℕ) (H : Subgroup (ZMod M)ˣ) (ℓ : ℕ) [NeZero ℓ]
 
-example :
-    xHFunctionFieldBar M H →ₐ[AlgebraicClosure ℚ]
-      laurentBaseChange (AlgebraicClosure ℚ) (xHTopFunctionFieldC ℚ M H (M * ℓ)) :=
-  heckeAlphaHBar (AlgebraicClosure ℚ) M H ℓ
-
-example : JH M H →+ JH M H :=
-  heckeOperatorHAlong (AlgebraicClosure ℚ) M H ℓ
-
 end ModularInstance
 
 end ModularCurve

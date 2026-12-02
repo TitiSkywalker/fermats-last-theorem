@@ -489,9 +489,6 @@ scoped instance : EuclideanDomain Zphi :=
     mul_left_not_lt := fun a b hb h =>
       absurd h (not_lt_of_ge (natAbs_norm_le_natAbs_norm_mul a b hb)) }
 
-example : IsPrincipalIdealRing Zphi := inferInstance
-example : UniqueFactorizationMonoid Zphi := inferInstance
-
 end Zphi
 p2m_reactivate "P2MW.S_fermatLastTheoremFive.FLT5.Zphi P2MW.S_fermatLastTheoremFive.FLT5"
 

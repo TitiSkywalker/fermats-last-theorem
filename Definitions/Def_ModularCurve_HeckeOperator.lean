@@ -171,19 +171,6 @@ end Transpose
 
 section ModularInstance
 
-example :
-    (modularFunctionFieldBar N) →ₐ[AlgebraicClosure ℚ] (modularFunctionFieldBar (N * ℓ)) :=
-  heckeAlphaBar (AlgebraicClosure ℚ) N ℓ
-
-example (hα : HeckeAlphaBarIntegral (AlgebraicClosure ℚ) N ℓ)
-    (hβ : HeckeBetaBarIntegral (AlgebraicClosure ℚ) N ℓ)
-    [HasPrincipalDivisors (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * ℓ))]
-    (hFI : FundamentalIdentityAlong (AlgebraicClosure ℚ) (heckeBetaBar (AlgebraicClosure ℚ) N ℓ) hβ)
-    (hfin : FiniteAlong (AlgebraicClosure ℚ) (heckeAlphaBar (AlgebraicClosure ℚ) N ℓ))
-    (hN : NormFormulaAlong (AlgebraicClosure ℚ) (heckeAlphaBar (AlgebraicClosure ℚ) N ℓ) hfin) :
-    JZero N →+ JZero N :=
-  heckePic0Bar hα hβ hFI hfin hN
-
 end ModularInstance
 
 end ModularCurve

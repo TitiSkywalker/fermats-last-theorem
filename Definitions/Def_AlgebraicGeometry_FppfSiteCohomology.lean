@@ -25,13 +25,6 @@ instance : MorphismProperty.IsMultiplicative @LocallyOfFinitePresentation where
 
 abbrev fppfProperty : MorphismProperty Scheme.{u} := @Flat ⊓ @LocallyOfFinitePresentation
 
-example : fppfProperty.{u}.IsStableUnderBaseChange := inferInstance
-example : fppfProperty.{u}.IsMultiplicative := inferInstance
-example : fppfProperty.{u}.IsStableUnderComposition := inferInstance
-example : fppfProperty.{u}.RespectsIso := inferInstance
-example : fppfProperty.{u}.ContainsIdentities := inferInstance
-example : fppfProperty.{u}.HasPullbacks := inferInstance
-
 theorem fppfPrecoverage_eq_precoverage_fppfProperty :
     fppfPrecoverage.{u} = Scheme.precoverage fppfProperty := rfl
 
@@ -63,8 +56,6 @@ theorem etaleTopology_le_fppfTopology : etaleTopology.{u} ≤ fppfTopology :=
 
 theorem zariskiTopology_le_fppfTopology : zariskiTopology.{u} ≤ fppfTopology :=
   Precoverage.toGrothendieck_mono zariskiPrecoverage_le_fppfPrecoverage
-
-example : fppfTopology.{u}.Subcanonical := inferInstance
 
 protected def Fppf (S : Scheme.{u}) : Type (u + 1) := MorphismProperty.Over fppfProperty ⊤ S
 
@@ -116,8 +107,6 @@ instance (S : Scheme.{u}) :
       ((MorphismProperty.Over.forget fppfProperty ⊤ S).restrictedTopology
         (S.overGrothendieckTopology fppfProperty))
       (S.overGrothendieckTopology fppfProperty)
-
-example (S : Scheme.{u}) : EssentiallySmall.{u + 1} S.Fppf := inferInstance
 
 noncomputable def fppfTerminal (S : Scheme.{u}) : S.Fppf :=
   MorphismProperty.Over.mk ⊤ (𝟙 S) (fppfProperty.id_mem S)
@@ -279,10 +268,6 @@ theorem gate_H0_equiv_fires_on_zero_sheaf :
 section SpecInt
 
 noncomputable abbrev specInt : Scheme.{0} := Spec (CommRingCat.of ℤ)
-
-noncomputable example (F : Sheaf (smallFppfTopology specInt) Ab.{1}) :
-    AddCommGroup (fppfCohomology specInt F 1) :=
-  inferInstance
 
 open Abelian in
 

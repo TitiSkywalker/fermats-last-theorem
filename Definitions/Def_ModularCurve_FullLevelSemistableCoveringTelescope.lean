@@ -249,13 +249,6 @@ theorem forall_teleEdge_idx_iff
   · intro h e
     exact (tele e).2 ((key (𝒞.eEdge.symm e)).2 (h _ _))
 
-example (s : ↥W) : (𝒞.teleChart (𝒞.eSS s)).integers = (𝒞.CSS s).integers ∧ (𝒞.teleChart (𝒞.eSS s)).dom = (𝒞.CSS s).dom :=
-  ⟨𝒞.teleChart_eSS_integers s, 𝒞.teleChart_eSS_dom s⟩
-
-example (Q : ∀ (F : Type) [Field F] [Algebra (ResidueField A) F], ComponentChart A (fieldBar q M') F → Prop)
-    (hI : ∀ ℓ, Q _ (𝒞.CIg ℓ)) (hS : ∀ s, Q _ (𝒞.CSS s)) (i : Fin 𝒞.teleN) : Q _ (𝒞.teleChart i) :=
-  (𝒞.forall_teleChart_iff Q).2 ⟨hI, hS⟩ i
-
 end ModularCurve.FullLevel.SemistableCovering
 
 end

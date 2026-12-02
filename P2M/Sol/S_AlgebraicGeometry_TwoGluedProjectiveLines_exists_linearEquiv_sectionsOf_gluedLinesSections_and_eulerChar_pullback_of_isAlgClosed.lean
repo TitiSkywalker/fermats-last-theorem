@@ -103,8 +103,6 @@ p2m_open "AlgebraicGeometry.TwoGluedProjectiveLines AlgebraicGeometry"
 
 variable {R : Type u} [CommRing R] {X : Scheme.{u}} (𝒱 : X.TwoAffineOpenCover) (c : X ⟶ Spec (.of R))
 
-example (U : X.Opens) : (Γ((SheafOfModules.unit X.ringCatSheaf : X.Modules), U) : Type u) = Γ(X, U) := rfl
-
 def unitM0 : (𝒱.sectionsOf c (SheafOfModules.unit X.ringCatSheaf : X.Modules)).M0 ≃ₗ[(𝒱.cover c).A0]
     (𝒱.cover c).structureSheaf.M0 :=
   { toFun := fun t => (show Γ(X, 𝒱.U0) from t)

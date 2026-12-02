@@ -21,7 +21,6 @@ noncomputable section
 namespace FinFlatHopf
 
 p2m_open "Coalgebra HopfAlgebra TensorProduct Coalgebra.TensorProduct WithConv"
-p2m_open_scoped "TensorProduct Coalgebra.TensorProduct"
 
 variable {B : Type} [CommRing B] {H : Type} [CommRing H] [HopfAlgebra B H]
 

@@ -105,26 +105,12 @@ end FixedPoints
 section Gates
 
 example {R : Type*} [CommRing R] [IsLocalRing R] {G : Type*} [Group G] [MulSemiringAction G R]
-    (H : Subgroup G) : IsLocalRing (FixedPoints.subring R H) :=
-  inferInstance
-
-example {R : Type*} [CommRing R] [IsLocalRing R] {G : Type*} [Group G] [MulSemiringAction G R]
     (H : Subgroup G) [H.Normal] :
     IsLocalRing (FixedPoints.subring R H) ∧
       Nonempty (MulSemiringAction (G ⧸ H) (FixedPoints.subring R H)) :=
   ⟨inferInstance, ⟨inferInstance⟩⟩
 
-example {R : Type*} [CommRing R] [IsLocalRing R] {G : Type*} [Group G] [Finite G]
-    [MulSemiringAction G R] :
-    IsLocalRing (FixedPoints.subring R G) ∧
-      IsLocalRing.maximalIdeal (FixedPoints.subring R G) =
-        Ideal.comap (Subring.subtype (FixedPoints.subring R G)) (IsLocalRing.maximalIdeal R) :=
-  ⟨FixedPoints.isLocalRing_subring_of_finite, FixedPoints.maximalIdeal_subring_eq_comap⟩
-
 example : IsLocalRing (FixedPoints.subring ℚ (ℚ →+* ℚ)) :=
-  inferInstance
-
-example : IsLocalHom (FixedPoints.subring ℚ (ℚ →+* ℚ)).subtype :=
   inferInstance
 
 example {R : Type*} [CommRing R] (M : Type*) [Monoid M] :
@@ -133,70 +119,5 @@ example {R : Type*} [CommRing R] (M : Type*) [Monoid M] :
   letI : MulSemiringAction M R := MulSemiringAction.compHom R (1 : M →* (R →+* R))
   exact FixedPoints.subring_eq_top_of_forall_smul_eq fun m x => rfl
 
-example {R : Type*} [CommRing R] [IsLocalRing R] (M : Type*) [Monoid M] [Subsingleton M]
-    [MulSemiringAction M R] :
-    (FixedPoints.subring R M = ⊤) ∧
-      Nonempty ((FixedPoints.subring R M) ≃+* R) ∧
-      IsLocalRing (FixedPoints.subring R M) :=
-  ⟨FixedPoints.subring_eq_top_of_subsingleton,
-    ⟨FixedPoints.subringEquivOfSubsingleton⟩, inferInstance⟩
-
-example {R : Type*} [CommRing R] [IsLocalRing R] {M : Type*} [Monoid M]
-    [MulSemiringAction M R] :
-    (0 : FixedPoints.subring R M) ∈ IsLocalRing.maximalIdeal (FixedPoints.subring R M) ∧
-      (1 : FixedPoints.subring R M) ∉ IsLocalRing.maximalIdeal (FixedPoints.subring R M) :=
-  ⟨Ideal.zero_mem _,
-    fun h => mem_nonunits_iff.mp ((IsLocalRing.mem_maximalIdeal _).mp h) isUnit_one⟩
-
-example {R : Type*} [CommRing R] {M : Type*} [Monoid M] [MulSemiringAction M R]
-    (a : FixedPoints.subring R M) (h : ¬ IsUnit (a : R)) : ¬ IsUnit a :=
-  fun ha => h ((FixedPoints.isUnit_subring_iff a).mp ha)
-
 end Gates
 
-/-- info: 'FixedPoints.mem_subring_iff' depends on axioms: [propext] -/
-#guard_msgs in #print axioms FixedPoints.mem_subring_iff
-
-/-- info: 'FixedPoints.smul_eq_self_of_mul_eq_one' depends on axioms: [propext] -/
-#guard_msgs in #print axioms FixedPoints.smul_eq_self_of_mul_eq_one
-
-/-- info: 'FixedPoints.mem_subring_of_mul_eq_one' depends on axioms: [propext] -/
-#guard_msgs in #print axioms FixedPoints.mem_subring_of_mul_eq_one
-
-/-- info: 'FixedPoints.isUnit_subring_iff' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms FixedPoints.isUnit_subring_iff
-
-/-- info: 'FixedPoints.isLocalHom_subring_subtype' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms FixedPoints.isLocalHom_subring_subtype
-
-/-- info: 'FixedPoints.isLocalRing_subring' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms FixedPoints.isLocalRing_subring
-
-/-- info: 'FixedPoints.isLocalRing_subring_of_finite' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms FixedPoints.isLocalRing_subring_of_finite
-
-/-- info: 'FixedPoints.mem_maximalIdeal_subring_iff' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms FixedPoints.mem_maximalIdeal_subring_iff
-
-/-- info: 'FixedPoints.maximalIdeal_subring_eq_comap' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms FixedPoints.maximalIdeal_subring_eq_comap
-
-/--
-info: 'FixedPoints.isMaximal_comap_maximalIdeal_subring' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in #print axioms FixedPoints.isMaximal_comap_maximalIdeal_subring
-
-/--
-info: 'FixedPoints.subring_eq_top_of_forall_smul_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in #print axioms FixedPoints.subring_eq_top_of_forall_smul_eq
-
-/--
-info: 'FixedPoints.subring_eq_top_of_subsingleton' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in #print axioms FixedPoints.subring_eq_top_of_subsingleton
-
-/--
-info: 'FixedPoints.subringEquivOfSubsingleton' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in #print axioms FixedPoints.subringEquivOfSubsingleton

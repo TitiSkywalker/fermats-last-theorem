@@ -105,9 +105,6 @@ theorem placeWidthChar_of_placeRamificationJ_eq_zero {K : Type*} [Field K] [Deci
   unfold placeWidthChar
   rw [h, Nat.div_zero]
 
-example : jWidthChar 2 (0 : ZMod 2) = 12 := jWidthChar_two_of_eq_zero rfl
-example : jWidthChar 3 (0 : ZMod 3) = 6 := jWidthChar_three_of_eq_zero rfl
-example : jWidthChar 3 (1 : ZMod 3) = 1 := jWidthChar_three_of_ne_zero one_ne_zero
 example (j : ℚ) : jWidthChar 0 j = jWidth j := jWidthChar_zero_char j
 
 end ModularCurve

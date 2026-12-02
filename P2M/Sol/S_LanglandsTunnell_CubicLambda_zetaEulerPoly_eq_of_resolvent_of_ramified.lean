@@ -654,16 +654,6 @@ variable {E : Type} [Field E] [NumberField E] (p : HeightOneSpectrum (𝓞 ℚ))
 
 attribute [local instance] Ideal.Quotient.field
 
-example : Finite (𝓞 ℚ ⧸ p.asIdeal) := inferInstance
-example : Finite (𝓞 E ⧸ 𝔔.asIdeal) := inferInstance
-example : PerfectField (𝓞 ℚ ⧸ p.asIdeal) := inferInstance
-example : Algebra.IsAlgebraic (𝓞 ℚ ⧸ p.asIdeal) (𝓞 E ⧸ 𝔔.asIdeal) := inferInstance
-example : Algebra.IsSeparable (𝓞 ℚ ⧸ p.asIdeal) (𝓞 E ⧸ 𝔔.asIdeal) := inferInstance
-example : IsCyclic ((𝓞 E ⧸ 𝔔.asIdeal) ≃ₐ[𝓞 ℚ ⧸ p.asIdeal] (𝓞 E ⧸ 𝔔.asIdeal)) := inferInstance
-example [IsGalois ℚ E] : SMulCommClass (E ≃ₐ[ℚ] E) (𝓞 ℚ) (𝓞 E) := inferInstance
-example [IsGalois ℚ E] : Algebra.IsInvariant (𝓞 ℚ) (𝓞 E) (E ≃ₐ[ℚ] E) := inferInstance
-example [IsCyclic (E ≃ₐ[ℚ] E)] : IsMulCommutative (E ≃ₐ[ℚ] E) := inferInstance
-
 end InstanceExamples
 
 section Types

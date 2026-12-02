@@ -242,5 +242,3 @@ theorem solution
     hN tysL φ hφ hφc hφt N' hN' tysK f hf hfc hft hm hFLu hFLs hFLi (NumberField.Idele.idelicHaar L) ΩL hΩL hgen ΦK
     hΦKs hΦK (NumberField.Idele.idelicHaar K) ΩK hΩK hgeo
 
-#check @solution
-#print axioms solution

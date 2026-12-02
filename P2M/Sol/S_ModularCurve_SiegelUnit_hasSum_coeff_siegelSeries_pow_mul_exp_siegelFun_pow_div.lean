@@ -438,12 +438,6 @@ namespace ArchSkel
 
 abbrev R₀ : Type := integralClosure ℤ ℂ
 
-example : CommRing R₀ := inferInstance
-example : TopologicalSpace R₀ := inferInstance
-example : T2Space R₀ := inferInstance
-example : TopologicalSpace (PowerSeries R₀) := inferInstance
-example : Continuous (algebraMap R₀ ℂ) := continuous_subtype_val
-
 theorem isIntegral_zeta (N : ℕ) (hN : 0 < N) (s : ℤ) :
     IsIntegral ℤ (cexp (2 * π * I * (s : ℂ) / (N : ℂ))) := by
   refine IsIntegral.of_pow hN ?_
@@ -1335,4 +1329,3 @@ theorem solution
   rw [hsummand] at hpow
   simpa only [hval] using hpow
 
-#print axioms solution
